@@ -693,6 +693,12 @@
   font-weight: 700;
 }
 
+.source-provenance a {
+  color: var(--text);
+  font-weight: 400;
+  text-underline-offset: 3px;
+}
+
 .source-links {
   display: grid;
   gap: 4px;

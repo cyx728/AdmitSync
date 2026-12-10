@@ -215,8 +215,8 @@
           "start": {
             "date": "2026-10-06",
             "title": {
-              "zh-CN": "CEE 发布开放公告",
-              "en-US": "CEE announces applications are open"
+              "zh-CN": "发布开放公告",
+              "en-US": "application opening announcement"
             },
             "description": {
               "zh-CN": "CEE 当日确认已开始受理，以公告日作为图上起点。",
@@ -230,8 +230,8 @@
             "date": "2026-12-11",
             "time": "23:59",
             "title": {
-              "zh-CN": "CEE 申请截止",
-              "en-US": "CEE application deadline"
+              "zh-CN": "申请截止",
+              "en-US": "application deadline"
             },
             "description": {
               "zh-CN": "美国东部时间 23:59 截止。",

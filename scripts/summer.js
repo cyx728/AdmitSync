@@ -218,13 +218,14 @@
 
   function describeCountdownReference({ timestamp, timeZone, precision }) {
     const formatted = formatZonedTime(timestamp, timeZone);
+    const label = message(`项目本地时间 ${formatted}`, `Event local time ${formatted}`);
     if (precision === "month") {
-      return message(`仅公布月份，按图中参考时间 ${formatted} 计算。`, `Month announced. Based on the chart reference ${formatted}.`);
+      return label + message("（仅公布月份，按图示日期零时计算）", " (month only, using the chart date at midnight)");
     }
     if (precision === "day") {
-      return message(`仅公布日期，按当天当地零时 ${formatted} 计算。`, `Date announced. Based on local midnight ${formatted}.`);
+      return label + message("（仅公布日期，按当地零时计算）", " (date only, using local midnight)");
     }
-    return message(`项目当地时间 ${formatted}`, `Event local time ${formatted}`);
+    return label;
   }
 
   function refreshCountdown() {
@@ -291,19 +292,33 @@
       countdownReference.textContent = describeCountdownReference(info.countdown);
       const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const applicantTime = formatZonedTime(info.countdown.timestamp, localZone);
-      countdownLocalTime.textContent = `${message("申请者本地时间", "Your local time")} ${applicantTime}`;
+      countdownLocalTime.textContent = `${message("申请者当地时间", "Your local time")} ${applicantTime}`;
       refreshCountdown();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
     }
-    popoverDescription.textContent = info.description;
-    popoverProvenance.textContent = info.provenance === "inferred"
+    popoverDescription.hidden = Boolean(info.countdown);
+    popoverDescription.textContent = info.description ?? "";
+    const provenance = info.provenance === "inferred"
       ? message("推断", "Inferred")
       : message("官方直接写明", "Stated by the organizer");
-    popoverLinks.replaceChildren(...info.sources.map((id) => {
-      const item = element("li");
-      item.append(sourceLink(id));
-      return item;
-    }));
+    const links = info.sources.map((id) => sourceLink(id));
+    popoverLinks.hidden = Boolean(info.countdown);
+    if (info.countdown) {
+      popoverLinks.replaceChildren();
+      popoverProvenance.replaceChildren(message("来源：", "Sources: "));
+      links.forEach((link, index) => {
+        if (index > 0) popoverProvenance.append(message("、", ", "));
+        popoverProvenance.append(link);
+      });
+      popoverProvenance.append(message("，", ", "), provenance);
+    } else {
+      popoverProvenance.textContent = provenance;
+      popoverLinks.replaceChildren(...links.map((link) => {
+        const item = element("li");
+        item.append(link);
+        return item;
+      }));
+    }
     popover.hidden = false;
     popover.scrollTop = 0;
     placePopover();
@@ -338,7 +353,7 @@
         return;
       }
       showPopover(button, info, true);
-      if (event.detail === 0 && !popover.hidden) popoverLinks.querySelector("a")?.focus({ preventScroll: true });
+      if (event.detail === 0 && !popover.hidden) popover.querySelector("a")?.focus({ preventScroll: true });
     });
     return button;
   }
@@ -372,20 +387,21 @@
     return cell;
   }
 
-  function timelinePoint(event, point, position, fallbackTitle) {
-    const title = point.title ? local(point.title) : fallbackTitle;
+  function timelinePoint(programName, event, point, position, fallbackTitle) {
+    const nodeTitle = point.title ? local(point.title) : fallbackTitle;
     const date = formatDate(point.date);
+    const separator = language() === "zh-CN" && !/^[A-Za-z]/.test(nodeTitle) ? "" : " ";
+    const title = `${programName}${separator}${nodeTitle} (${date})`;
     const { exact } = dateBounds(point.date);
     const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
     const timeZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
     const marker = element("button", `timeline-point ${event.kind}`);
     marker.style.left = `${percent(position)}%`;
-    marker.setAttribute("aria-label", accessibleLabel(title, date));
+    marker.setAttribute("aria-label", title);
     marker.classList.toggle("is-approximate", !exact);
     return bindSourceButton(marker, {
       title,
-      tags: [date],
-      description: local(point.description ?? event.description),
+      tags: [],
       provenance: point.provenance ?? event.provenance,
       sources: point.sources ?? event.sources,
       countdown: {
@@ -401,11 +417,11 @@
     return accessibleLabel(title, start ? message("起始月份", "first month") : message("结束月份", "last month"));
   }
 
-  function renderEvent(event, lane) {
+  function renderEvent(programName, event, lane) {
     const title = local(event.title);
     const first = dateBounds(event.start.date);
     if (!event.end) {
-      lane.append(timelinePoint(event, event.start, (first.start + first.end) / 2, title));
+      lane.append(timelinePoint(programName, event, event.start, (first.start + first.end) / 2, title));
       return;
     }
 
@@ -428,15 +444,15 @@
       provenance: event.provenance,
       sources: event.sources,
     }));
-    lane.append(timelinePoint(event, event.start, first.start, intervalBoundary(title, first, true)));
+    lane.append(timelinePoint(programName, event, event.start, first.start, intervalBoundary(title, first, true)));
 
     for (const point of event.milestones ?? []) {
       const bounds = dateBounds(point.date);
-      const marker = timelinePoint(event, point, (bounds.start + bounds.end) / 2, title);
+      const marker = timelinePoint(programName, event, point, (bounds.start + bounds.end) / 2, title);
       marker.classList.add("is-milestone");
       lane.append(marker);
     }
-    lane.append(timelinePoint(event, event.end, endPosition, intervalBoundary(title, last, false)));
+    lane.append(timelinePoint(programName, event, event.end, endPosition, intervalBoundary(title, last, false)));
   }
 
   function timelineCell(program) {
@@ -448,11 +464,12 @@
     today.setAttribute("aria-hidden", "true");
     track.append(today);
 
+    const programName = local(program.name);
     const laneCount = Math.max(...program.timeline.map((event) => event.lane ?? 0)) + 1;
     if (laneCount === 2) track.classList.add("has-two-lanes");
     for (let index = 0; index < laneCount; index += 1) {
       const lane = element("div", "timeline-lane");
-      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(event, lane));
+      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(programName, event, lane));
       track.append(lane);
     }
     cell.append(track);
