@@ -173,7 +173,7 @@ button {
   min-height: calc(100vh - var(--header-height));
   flex: 1;
   background-color: var(--background);
-  background-image: url("../assets/images/university-constellation.svg");
+  background-image: url("../assets/images/university-constellation.svg?v=1796925549");
   background-position: center;
   background-size: contain;
   background-repeat: no-repeat;

@@ -1,7 +1,8 @@
 # University constellation background
 
 `university-constellation.svg` is a self-contained rendering of the latest
-[Canva design](https://www.canva.com/design/DAHdWIoL7p4/edit), read on 2026-12-11.
+[Canva design](https://canva.link/n8mcyuoh7hy8cle), read on 2026-12-11.
+The source reports `updated_at: 1796925549` (Canva preview version 12).
 It preserves the design's 63 emblems, positions, aspect ratios, colors and
 decorative elements, including the user's latest background color, `#fbf5e7`.
 
