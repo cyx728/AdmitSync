@@ -32,7 +32,7 @@
       <header class="summer-intro">
         <h1 class="summer-heading" data-i18n="summer">美国夏校</h1>
         <p class="summer-context" data-i18n="summerIntro">美国夏校通常在秋冬开放申请，春季公布录取结果，暑期开展活动。选项目时，可先核对年级、先修课和国际生适用的截止日。</p>
-        <p class="summer-controls" data-i18n="timelineControls">点按 ▸ 展开项目介绍，点按带 ↗ 的项目名称打开申请页。</p>
+        <p class="summer-controls" data-i18n="timelineControls">点按 ▸ 展开项目介绍，点按带 ↗ 的项目名称打开申请页。表头的筛选键可筛选和排序。</p>
       </header>
 
       <p class="catalog-status" role="status" data-catalog-status hidden></p>
@@ -52,6 +52,7 @@
             <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
           </ul>
         </div>
+        <div class="compact-filters" data-compact-filters hidden></div>
         <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
           <colgroup>
             <col class="col-index" />
@@ -68,11 +69,11 @@
           <thead>
             <tr>
               <th class="index-cell" scope="col" rowspan="2" data-i18n="index">序号</th>
-              <th class="program-cell" scope="col" rowspan="2" data-i18n="program">项目名称</th>
-              <th scope="col" rowspan="2" data-i18n="organizer">承办组织</th>
-              <th scope="col" rowspan="2" data-i18n="format">项目类型</th>
-              <th scope="col" rowspan="2" data-i18n="subject">学科类型</th>
-              <th scope="col" rowspan="2" data-i18n="difficulty">申请难度</th>
+              <th class="program-cell" scope="col" rowspan="2" data-filter-column="program"><span data-i18n="program">项目名称</span></th>
+              <th scope="col" rowspan="2" data-filter-column="organizer"><span data-i18n="organizer">承办组织</span></th>
+              <th scope="col" rowspan="2" data-filter-column="format"><span data-i18n="format">项目类型</span></th>
+              <th scope="col" rowspan="2" data-filter-column="subject"><span data-i18n="subject">学科类型</span></th>
+              <th scope="col" rowspan="2" data-filter-column="difficulty"><span data-i18n="difficulty">申请难度</span></th>
               <th class="timeline-heading" scope="colgroup" data-timeline-heading data-i18n="timeline">时间线</th>
               <th class="flag-cell" scope="col" rowspan="2">Flag</th>
             </tr>
@@ -86,6 +87,32 @@
         <ul class="data-notes" data-data-notes></ul>
       </div>
     </main>
+
+    <dialog class="filter-dialog" id="column-filter-dialog" aria-labelledby="column-filter-title">
+      <form method="dialog">
+        <h2 id="column-filter-title"></h2>
+        <fieldset class="filter-labels">
+          <legend data-i18n="filterLabels">要显示的标签</legend>
+          <div class="filter-actions">
+            <button type="button" data-select-labels="all" data-i18n="selectAllLabels">全选</button>
+            <button type="button" data-select-labels="none" data-i18n="selectNoLabels">全不选</button>
+          </div>
+          <div class="filter-options" data-filter-options></div>
+        </fieldset>
+        <label class="filter-sort">
+          <span data-i18n="sortLabel">排序</span>
+          <select name="order">
+            <option value="default" data-i18n="sortDefault">默认</option>
+            <option value="ascending">A-Z</option>
+            <option value="descending">Z-A</option>
+          </select>
+        </label>
+        <div class="filter-actions filter-footer">
+          <button type="button" data-filter-cancel data-i18n="filterCancel">取消</button>
+          <button type="submit" class="filter-apply" data-i18n="filterApply">应用</button>
+        </div>
+      </form>
+    </dialog>
 
     <aside class="source-popover" id="source-popover" aria-labelledby="source-title" hidden>
       <div class="source-header">

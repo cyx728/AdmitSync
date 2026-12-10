@@ -16,6 +16,11 @@
   const timelineHeading = comparison.querySelector("[data-timeline-heading]");
   const tableBody = comparison.querySelector("[data-programs]");
   const todayLegend = comparison.querySelector("[data-today-legend]");
+  const compactFilters = comparison.querySelector("[data-compact-filters]");
+  const filterDialog = document.getElementById("column-filter-dialog");
+  const filterForm = filterDialog.querySelector("form");
+  const filterOptions = filterForm.querySelector("[data-filter-options]");
+  const filterOrder = filterForm.elements.namedItem("order");
   const popover = document.getElementById("source-popover");
   const popoverTitle = document.getElementById("source-title");
   const popoverTags = popover.querySelector(".source-tags");
@@ -28,12 +33,15 @@
   const popoverProvenance = popover.querySelector(".source-provenance");
   const expandedPrograms = new Set();
   const flags = readFlags();
+  const filters = new Map();
 
   let catalog;
   let domain;
   let months;
   let openSource;
   let hideTimer;
+  let filterField;
+  let sorting;
 
   const language = () => document.documentElement.lang;
   const local = (value) => typeof value === "string" ? value : value[language()];
@@ -44,6 +52,102 @@
     if (className) node.className = className;
     if (value !== undefined) node.textContent = value;
     return node;
+  }
+
+  const filterControls = Array.from(comparison.querySelectorAll("[data-filter-column]"), (header) => {
+    const field = header.dataset.filterColumn;
+    const button = element("button", "column-filter");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", filterDialog.id);
+    button.append(header.firstElementChild);
+    button.addEventListener("click", () => openColumnFilter(field));
+    header.append(button);
+    return { field, header, button };
+  });
+
+  function filterLabels(program, field) {
+    if (field === "program") return [program.name];
+    const { summary, tags } = program.fields[field];
+    if (typeof summary === "string") return [...summary.split(" / "), ...tags];
+
+    const chinese = summary["zh-CN"].split(" / ");
+    const english = summary["en-US"].split(" / ");
+    const summaries = chinese.length === english.length
+      ? chinese.map((label, index) => ({ "zh-CN": label, "en-US": english[index] }))
+      : [summary];
+    return [...summaries, ...tags];
+  }
+
+  function filterLabelKey(label) {
+    const translations = typeof label === "string" ? [label, label] : [label["zh-CN"], label["en-US"]];
+    return JSON.stringify(translations);
+  }
+
+  function openColumnFilter(field) {
+    filterField = field;
+    hidePopover();
+    const selected = filters.get(field);
+    const labels = new Map(catalog.programs.flatMap((program) =>
+      filterLabels(program, field).map((label) => [filterLabelKey(label), local(label)])));
+    const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
+    const entries = [...labels].sort((first, second) => collator.compare(first[1], second[1]));
+
+    filterOptions.replaceChildren(...entries.map(([key, text]) => {
+      const option = element("label", "filter-option");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "label";
+      checkbox.value = key;
+      checkbox.checked = !selected || selected.has(key);
+      option.append(checkbox, element("span", "", text));
+      return option;
+    }));
+    filterOptions.scrollTop = 0;
+    filterDialog.querySelector("h2").textContent = admitSync.translate(field);
+    filterOrder.value = sorting?.field === field ? sorting.order : "default";
+    filterDialog.showModal();
+  }
+
+  function applyColumnFilter(event) {
+    event.preventDefault();
+    const selected = new Set(new FormData(filterForm).getAll("label"));
+    if (selected.size === filterOptions.childElementCount) filters.delete(filterField);
+    else filters.set(filterField, selected);
+
+    if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
+    else if (sorting?.field === filterField) sorting = undefined;
+    filterDialog.close();
+    renderProgramRows();
+  }
+
+  function matchingPrograms() {
+    const activeFilters = [...filters];
+    const programs = catalog.programs.filter((program) => activeFilters.every(([field, selected]) =>
+      filterLabels(program, field).some((label) => selected.has(filterLabelKey(label)))));
+
+    if (sorting) {
+      const { field, order } = sorting;
+      const direction = order === "ascending" ? 1 : -1;
+      const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
+      const value = (program) => local(field === "program" ? program.name : program.fields[field].summary);
+      programs.sort((first, second) => direction * collator.compare(value(first), value(second)));
+    }
+    return programs;
+  }
+
+  function renderFilterControls() {
+    compactFilters.hidden = !compactLayout.matches;
+    for (const { field, header, button } of filterControls) {
+      const container = compactLayout.matches ? compactFilters : header;
+      if (button.parentElement !== container) container.append(button);
+      const order = sorting?.field === field ? sorting.order : undefined;
+      const label = admitSync.translate(field);
+      button.setAttribute("aria-label", message(`${label}筛选和排序`, `Filter and sort by ${label}`));
+      button.toggleAttribute("data-active", filters.has(field) || Boolean(order));
+      if (order) header.setAttribute("aria-sort", order);
+      else header.removeAttribute("aria-sort");
+    }
   }
 
   function sourceLink(sourceId, label) {
@@ -507,13 +611,17 @@
     return section;
   }
 
+  function tableColumnCount() {
+    return months.length + (compactLayout.matches ? 0 : fieldNames.length + 3);
+  }
+
   function detailsRow(program, expanded) {
     const { intro } = program;
     const row = element("tr", "program-details");
     row.id = `details-${program.id}`;
     row.hidden = !expanded;
     const cell = element("td");
-    cell.colSpan = months.length + (compactLayout.matches ? 0 : fieldNames.length + 3);
+    cell.colSpan = tableColumnCount();
     const content = element("div", "detail-content");
     const preparation = element("p", "detail-application", local(intro.application));
     content.append(
@@ -588,13 +696,27 @@
     return [row, details];
   }
 
-  function render() {
+  function renderProgramRows() {
     hidePopover();
+    renderFilterControls();
+    const rows = matchingPrograms().flatMap(programRows);
+    if (!rows.length) {
+      const row = element("tr");
+      const cell = element("td", "filter-empty", admitSync.translate("filterEmpty"));
+      cell.colSpan = tableColumnCount();
+      row.append(cell);
+      rows.push(row);
+    }
+    tableBody.replaceChildren(...rows);
+    syncTodayMarker();
+  }
+
+  function render() {
     comparison.classList.toggle("is-compact", compactLayout.matches);
     comparison.querySelector("[data-season]").textContent = catalog.year;
     comparison.querySelector("[data-date-range]").textContent = dateSpan(calendarDate(domain.start), calendarDate(domain.end));
     renderMonthAxis();
-    tableBody.replaceChildren(...catalog.programs.flatMap(programRows));
+    renderProgramRows();
     notes.querySelector("[data-data-notes]").replaceChildren(...catalog.notes.map((note) => {
       const item = element("li");
       const link = sourceLink(note.source);
@@ -602,7 +724,6 @@
       item.append(link);
       return item;
     }));
-    syncTodayMarker();
   }
 
   function setStatus(key) {
@@ -638,6 +759,16 @@
     window.addEventListener("admitsync:language", render);
     window.addEventListener("focus", syncTodayMarker);
     window.setInterval(syncTodayMarker, 60_000);
+  }
+
+  filterForm.addEventListener("submit", applyColumnFilter);
+  filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
+  for (const button of filterForm.querySelectorAll("[data-select-labels]")) {
+    button.addEventListener("click", () => {
+      for (const checkbox of filterOptions.querySelectorAll("input")) {
+        checkbox.checked = button.dataset.selectLabels === "all";
+      }
+    });
   }
 
   popover.addEventListener("pointerenter", () => clearTimeout(hideTimer));
