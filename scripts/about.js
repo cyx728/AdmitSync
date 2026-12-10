@@ -13,7 +13,11 @@
     }
   }
 
-  function contributorCard({ login, avatar_url, html_url }) {
+  function displayName(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function contributorCard({ login, avatar_url, html_url, name }) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.className = "contributor-profile";
@@ -28,7 +32,21 @@
     avatar.height = 40;
     avatar.loading = "lazy";
     avatar.decoding = "async";
-    link.append(avatar, login);
+
+    const identity = document.createElement("span");
+    identity.className = "contributor-identity";
+    const alias = displayName(name);
+    if (alias && alias.toLowerCase() !== login.toLowerCase()) {
+      const title = document.createElement("strong");
+      title.textContent = alias;
+      const username = document.createElement("span");
+      username.className = "contributor-login";
+      username.textContent = `(${login})`;
+      identity.append(title, username);
+    } else {
+      identity.textContent = login;
+    }
+    link.append(avatar, identity);
     item.append(link);
     return item;
   }
@@ -78,17 +96,52 @@
     }
   }
 
-  async function load() {
+  async function contributorSnapshot() {
+    const response = await fetch("../data/contributors.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Contributor snapshot returned ${response.status}`);
+    const profiles = await response.json();
+    if (!Array.isArray(profiles)) throw new Error("Contributor snapshot must be an array");
+    return profiles.filter((profile) => profile && typeof profile === "object");
+  }
+
+  async function withDisplayNames(contributors, snapshot) {
+    const knownNames = new Map(snapshot.map(({ login, name }) => [login, displayName(name)]));
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 3_000);
     try {
-      showContributors(await githubContributors());
+      return await Promise.all(contributors.map(async (contributor) => {
+        const { login } = contributor;
+        const name = displayName(contributor.name) || knownNames.get(login);
+        if (name) return { ...contributor, name };
+        if (typeof login !== "string" || !/^[a-z0-9-]+$/i.test(login)) return contributor;
+
+        try {
+          const response = await fetch(`https://api.github.com/users/${login}`, {
+            headers: { Accept: "application/vnd.github+json" },
+            credentials: "omit",
+            signal: controller.signal,
+          });
+          if (!response.ok) return contributor;
+          const profile = await response.json();
+          return { ...contributor, name: displayName(profile.name) };
+        } catch {
+          return contributor;
+        }
+      }));
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  async function load() {
+    const saved = contributorSnapshot().catch(() => null);
+    try {
+      const contributors = await githubContributors();
+      showContributors(await withDisplayNames(contributors, (await saved) ?? []));
     } catch {
-      try {
-        const snapshot = await fetch("../data/contributors.json");
-        if (!snapshot.ok) throw new Error(`Contributor snapshot returned ${snapshot.status}`);
-        showContributors(await snapshot.json(), "aboutContributorsSnapshot");
-      } catch {
-        showStatus("aboutContributorsError");
-      }
+      const snapshot = await saved;
+      if (snapshot) showContributors(snapshot, "aboutContributorsSnapshot");
+      else showStatus("aboutContributorsError");
     }
   }
 

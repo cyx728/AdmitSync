@@ -280,6 +280,7 @@
 
   function openColumnFilter(field) {
     filterField = field;
+    filterDialog.classList.toggle("subject-filter", field === "subject");
     hidePopover();
     const selected = filters.get(field);
     const entries = [...filterEntries(field)];

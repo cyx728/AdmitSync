@@ -692,6 +692,15 @@
   background: #0004;
 }
 
+.filter-dialog.subject-filter {
+  width: 580px;
+  max-width: calc(100% - 24px);
+}
+
+.subject-filter .filter-options {
+  max-height: min(380px, 52dvh);
+}
+
 .filter-dialog form {
   display: grid;
   gap: 12px;
@@ -1043,16 +1052,5 @@
   .timeline-legend {
     gap: 6px 11px;
     font-size: 11px;
-  }
-}
-
-@media (max-width: 360px) {
-  .summer-page .nav-links {
-    gap: 10px;
-  }
-
-  .summer-page .nav-links a {
-    min-width: 0;
-    white-space: normal;
   }
 }
