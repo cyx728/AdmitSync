@@ -1,0 +1,497 @@
+"use strict";
+
+(() => {
+  const catalogUrl = "../data/us-summer.json";
+  const flagKey = "admitsync:summer-flags";
+  const fieldNames = ["organizer", "format", "subject", "difficulty"];
+  const day = 86_400_000;
+  const comparison = document.querySelector("[data-comparison]");
+  const status = document.querySelector("[data-catalog-status]");
+  const scroller = comparison.querySelector(".table-scroll");
+  const axis = comparison.querySelector("[data-month-axis]");
+  const tableBody = comparison.querySelector("[data-programs]");
+  const todayLegend = comparison.querySelector("[data-today-legend]");
+  const scrollHint = comparison.querySelector("[data-scroll-hint]");
+  const popover = document.getElementById("source-popover");
+  const popoverTitle = document.getElementById("source-title");
+  const popoverTags = popover.querySelector(".source-tags");
+  const popoverDescription = popover.querySelector(".source-description");
+  const popoverProvenance = popover.querySelector(".source-provenance");
+  const popoverLinks = popover.querySelector(".source-links");
+  const expandedPrograms = new Set();
+  const flags = readFlags();
+
+  let catalog;
+  let domain;
+  let months;
+  let openSource;
+  let hideTimer;
+
+  const language = () => document.documentElement.lang;
+  const local = (value) => typeof value === "string" ? value : value[language()];
+  const message = (zh, en) => language() === "zh-CN" ? zh : en;
+
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function sourceLink(sourceId) {
+    const source = catalog.sources[sourceId];
+    const link = element("a", "", local(source.label));
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function readFlags() {
+    try {
+      const saved = JSON.parse(admitSync.readPreference(flagKey));
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function makeFlag(program, name) {
+    const button = element("button", "flag-button");
+    button.type = "button";
+    button.setAttribute("aria-label", message(`标记 ${name}`, `Flag ${name}`));
+
+    function updateFlag() {
+      const flagged = flags.has(program.id);
+      button.setAttribute("aria-pressed", String(flagged));
+      button.textContent = flagged ? "⚑" : "⚐";
+    }
+
+    button.addEventListener("click", () => {
+      if (!flags.delete(program.id)) flags.add(program.id);
+      admitSync.writePreference(flagKey, JSON.stringify([...flags]));
+      updateFlag();
+    });
+    updateFlag();
+    return button;
+  }
+
+  function dateBounds(iso) {
+    const [year, month, date] = iso.split("-").map(Number);
+    const start = Date.UTC(year, month - 1, date ?? 1);
+    return { start, end: date ? start : Date.UTC(year, month, 0), exact: Boolean(date) };
+  }
+
+  function timelineDomain(rows) {
+    const dates = rows.flatMap((program) => program.timeline.flatMap((event) => [
+      event.start,
+      ...(event.end ? [event.end] : []),
+      ...(event.milestones ?? []),
+    ])).map((point) => dateBounds(point.date));
+    const last = new Date(Math.max(...dates.map((bounds) => bounds.end)));
+    return {
+      start: Math.min(...dates.map((bounds) => bounds.start)),
+      end: Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 0),
+    };
+  }
+
+  function monthSegments({ start, end }) {
+    const segments = [];
+    const current = new Date(start);
+    current.setUTCDate(1);
+    while (current.getTime() <= end) {
+      const month = current.getTime();
+      current.setUTCMonth(current.getUTCMonth() + 1);
+      segments.push({ month, start: Math.max(start, month), end: Math.min(end, current.getTime()) });
+    }
+    return segments;
+  }
+
+  function percent(timestamp) {
+    return (timestamp - domain.start) / Math.max(day, domain.end - domain.start) * 100;
+  }
+
+  function calendarDate(timestamp, monthOnly = false) {
+    const options = monthOnly ? { year: "numeric", month: "long" } : { dateStyle: "medium" };
+    return new Intl.DateTimeFormat(language(), { ...options, timeZone: "UTC" }).format(timestamp);
+  }
+
+  function formatDate(iso) {
+    const bounds = dateBounds(iso);
+    return calendarDate(bounds.start, !bounds.exact);
+  }
+
+  function dateSpan(first, last) {
+    return first === last ? first : `${first}${message(" 至 ", " to ")}${last}`;
+  }
+
+  function appendMonthRules(parent) {
+    for (const segment of months.slice(1)) {
+      const rule = element("span", "month-rule");
+      rule.style.left = `${percent(segment.start)}%`;
+      rule.setAttribute("aria-hidden", "true");
+      parent.append(rule);
+    }
+  }
+
+  function renderMonthAxis() {
+    const formatter = new Intl.DateTimeFormat(language(), { month: "short", timeZone: "UTC" });
+    axis.replaceChildren();
+    appendMonthRules(axis);
+    months.forEach((segment, index) => {
+      const date = new Date(segment.month);
+      const month = formatter.format(date);
+      const year = date.getUTCFullYear();
+      const showYear = index === 0 || date.getUTCMonth() === 0;
+      const label = showYear ? message(`${year}年${month}`, `${month} ’${String(year).slice(2)}`) : month;
+      const node = element("span", "month-label", label);
+      node.style.left = `clamp(12px, ${percent((segment.start + segment.end) / 2)}%, calc(100% - 10px))`;
+      axis.append(node);
+    });
+  }
+
+  function syncTodayMarker() {
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const visible = today >= domain.start && today <= domain.end;
+    todayLegend.hidden = !visible;
+    tableBody.style.setProperty("--today-position", `${percent(today)}%`);
+    tableBody.querySelectorAll(".today-rule").forEach((rule) => { rule.hidden = !visible; });
+  }
+
+  function placePopover() {
+    if (!openSource) return;
+    const rect = openSource.button.getBoundingClientRect();
+    const scrollRect = scroller.getBoundingClientRect();
+    // Sticky index and name columns can cover scrolled-away triggers.
+    const stickyName = comparison.querySelector("thead .program-cell");
+    const sticky = getComputedStyle(stickyName).position === "sticky";
+    const visibleLeft = sticky ? stickyName.getBoundingClientRect().right : scrollRect.left;
+    const left = Math.max(rect.left, visibleLeft);
+    const right = Math.min(rect.right, scrollRect.right);
+    if (right <= left || rect.bottom < 0 || rect.top > innerHeight) {
+      hidePopover();
+      return;
+    }
+
+    const margin = 10;
+    const gap = 7;
+    const width = popover.offsetWidth;
+    const height = popover.offsetHeight;
+    const center = (left + right) / 2;
+    const below = rect.bottom + gap;
+    const above = rect.top - gap - height;
+    const position = below + height <= innerHeight - margin || rect.top < innerHeight - rect.bottom ? below : above;
+    popover.style.left = `${Math.min(Math.max(margin, center - width / 2), innerWidth - margin - width)}px`;
+    popover.style.top = `${Math.max(margin, Math.min(position, innerHeight - margin - height))}px`;
+  }
+
+  function hidePopover(restoreFocus = false) {
+    clearTimeout(hideTimer);
+    if (!openSource) return;
+    const button = openSource.button;
+    if (restoreFocus) button.focus({ preventScroll: true });
+    button.setAttribute("aria-expanded", "false");
+    openSource = null;
+    popover.hidden = true;
+  }
+
+  function showPopover(button, info, pinned = false) {
+    clearTimeout(hideTimer);
+    if (openSource?.button === button) {
+      openSource.pinned ||= pinned;
+      return;
+    }
+    hidePopover();
+    openSource = { button, pinned };
+    button.setAttribute("aria-expanded", "true");
+    popoverTitle.textContent = info.title;
+    popoverTags.replaceChildren(...info.tags.map((tag) => element("span", "source-tag", tag)));
+    popoverDescription.textContent = info.description;
+    popoverProvenance.textContent = info.provenance === "inferred"
+      ? message("推断", "Inferred")
+      : message("官方直接写明", "Stated by the organizer");
+    popoverLinks.replaceChildren(...info.sources.map((id) => {
+      const item = element("li");
+      item.append(sourceLink(id));
+      return item;
+    }));
+    popover.hidden = false;
+    popover.scrollTop = 0;
+    placePopover();
+  }
+
+  function schedulePopoverHide() {
+    clearTimeout(hideTimer);
+    if (openSource?.pinned) return;
+    hideTimer = window.setTimeout(() => {
+      const button = openSource?.button;
+      if (button?.matches(":hover, :focus-visible")) return;
+      if (popover.matches(":hover, :focus-within")) return;
+      hidePopover();
+    }, 240);
+  }
+
+  function bindSourceButton(button, info) {
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", popover.id);
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !openSource?.pinned) showPopover(button, info);
+    });
+    button.addEventListener("pointerleave", schedulePopoverHide);
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) showPopover(button, info);
+    });
+    button.addEventListener("blur", schedulePopoverHide);
+    button.addEventListener("click", (event) => {
+      if (openSource?.button === button && openSource.pinned) {
+        hidePopover();
+        return;
+      }
+      showPopover(button, info, true);
+      if (event.detail === 0 && !popover.hidden) popoverLinks.querySelector("a")?.focus({ preventScroll: true });
+    });
+    return button;
+  }
+
+  function accessibleLabel(title, detail) {
+    return message(`${title}（${detail}）`, `${title} (${detail})`);
+  }
+
+  function fieldCell(program, fieldName) {
+    const field = program.fields[fieldName];
+    const summary = local(field.summary);
+    const title = admitSync.translate(fieldName);
+    const cell = element("td");
+    const button = element("button", "field-trigger");
+    button.append(element("span", "", summary));
+    button.setAttribute("aria-label", accessibleLabel(title, summary));
+    cell.append(bindSourceButton(button, {
+      title,
+      tags: field.tags.map(local),
+      description: local(field.description),
+      provenance: field.provenance,
+      sources: field.sources,
+    }));
+    return cell;
+  }
+
+  function timelinePoint(event, point, position, fallbackTitle) {
+    const title = point.title ? local(point.title) : fallbackTitle;
+    const date = formatDate(point.date);
+    const marker = element("button", `timeline-point ${event.kind}`);
+    marker.style.left = `${percent(position)}%`;
+    marker.setAttribute("aria-label", accessibleLabel(title, date));
+    marker.classList.toggle("is-approximate", !dateBounds(point.date).exact);
+    return bindSourceButton(marker, {
+      title,
+      tags: [date],
+      description: local(point.description ?? event.description),
+      provenance: point.provenance ?? event.provenance,
+      sources: point.sources ?? event.sources,
+    });
+  }
+
+  function intervalBoundary(title, bounds, start) {
+    if (bounds.exact) return message(`${title}${start ? "开始" : "结束"}`, accessibleLabel(title, start ? "start" : "end"));
+    return accessibleLabel(title, start ? message("起始月份", "first month") : message("结束月份", "last month"));
+  }
+
+  function renderEvent(event, lane) {
+    const title = local(event.title);
+    const first = dateBounds(event.start.date);
+    if (!event.end) {
+      lane.append(timelinePoint(event, event.start, (first.start + first.end) / 2, title));
+      return;
+    }
+
+    const last = dateBounds(event.end.date);
+    const endPosition = event.end.anchor === "month-center" ? (last.start + last.end) / 2 : last.end;
+    const period = dateSpan(formatDate(event.start.date), formatDate(event.end.date));
+    const windowButton = element("button", `timeline-window ${event.kind}`);
+    windowButton.style.left = `${percent(first.start)}%`;
+    windowButton.style.width = `${percent(endPosition) - percent(first.start)}%`;
+    windowButton.setAttribute("aria-label", accessibleLabel(title, period));
+    windowButton.classList.toggle("is-approximate", !first.exact || !last.exact);
+    windowButton.append(element("span", "bar-caption", local(event.caption ?? event.title)));
+    lane.append(bindSourceButton(windowButton, {
+      title,
+      tags: [period],
+      description: local(event.description),
+      provenance: event.provenance,
+      sources: event.sources,
+    }));
+    lane.append(timelinePoint(event, event.start, first.start, intervalBoundary(title, first, true)));
+
+    for (const point of event.milestones ?? []) {
+      const bounds = dateBounds(point.date);
+      const marker = timelinePoint(event, point, (bounds.start + bounds.end) / 2, title);
+      marker.classList.add("is-milestone");
+      lane.append(marker);
+    }
+    lane.append(timelinePoint(event, event.end, endPosition, intervalBoundary(title, last, false)));
+  }
+
+  function timelineCell(program) {
+    const cell = element("td", "timeline-cell");
+    const track = element("div", "timeline-track");
+    appendMonthRules(track);
+    const today = element("span", "today-rule");
+    today.setAttribute("aria-hidden", "true");
+    track.append(today);
+
+    const laneCount = Math.max(...program.timeline.map((event) => event.lane ?? 0)) + 1;
+    if (laneCount === 2) track.classList.add("has-two-lanes");
+    for (let index = 0; index < laneCount; index += 1) {
+      const lane = element("div", "timeline-lane");
+      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(event, lane));
+      track.append(lane);
+    }
+    cell.append(track);
+    return cell;
+  }
+
+  function officialExcerpt(intro) {
+    const quote = element("figure");
+    const caption = element("figcaption", "", message("中文译自 ", "Official excerpt from "));
+    caption.append(sourceLink(intro.source));
+    quote.append(element("blockquote", "", local(intro.excerpt)), caption);
+    return quote;
+  }
+
+  function trackDetails(track) {
+    const section = element("section", "track-intro");
+    section.append(
+      element("h4", "", local(track.name)),
+      officialExcerpt(track.intro),
+      element("p", "detail-application", local(track.intro.application)),
+    );
+    return section;
+  }
+
+  function detailsRow(program, expanded) {
+    const { intro } = program;
+    const row = element("tr", "program-details");
+    row.id = `details-${program.id}`;
+    row.hidden = !expanded;
+    const cell = element("td");
+    cell.colSpan = 8;
+    const content = element("div", "detail-content");
+    const preparation = element("p", "detail-application", `${local(intro.application)} `);
+    preparation.append(sourceLink(intro.applicationSource));
+    content.append(
+      element("h3", "", local(program.fullName)),
+      element("p", "", local(intro.overview)),
+    );
+    if (intro.excerpt) content.append(officialExcerpt(intro));
+    content.append(preparation);
+    if (program.tracks) {
+      const tracks = element("div", "detail-tracks");
+      tracks.append(...program.tracks.map(trackDetails));
+      content.append(tracks);
+    }
+    cell.append(content);
+    row.append(cell);
+    return row;
+  }
+
+  function programRows(program, index) {
+    const name = local(program.name);
+    const row = element("tr", "program-row");
+    row.dataset.program = program.id;
+    const details = detailsRow(program, expandedPrograms.has(program.id));
+    const nameCell = element("th", "program-cell");
+    nameCell.scope = "row";
+    const disclosure = element("button", "program-name", name);
+    disclosure.type = "button";
+    disclosure.setAttribute("aria-label", local(program.fullName));
+    disclosure.setAttribute("aria-controls", details.id);
+    disclosure.setAttribute("aria-expanded", String(!details.hidden));
+    disclosure.addEventListener("click", () => {
+      details.hidden = !details.hidden;
+      disclosure.setAttribute("aria-expanded", String(!details.hidden));
+      if (details.hidden) expandedPrograms.delete(program.id);
+      else expandedPrograms.add(program.id);
+    });
+    nameCell.append(disclosure);
+
+    const flagCell = element("td", "flag-cell");
+    flagCell.append(makeFlag(program, name));
+    row.append(
+      element("td", "index-cell", String(index + 1)),
+      nameCell,
+      ...fieldNames.map((field) => fieldCell(program, field)),
+      timelineCell(program),
+      flagCell,
+    );
+    return [row, details];
+  }
+
+  function render() {
+    hidePopover();
+    comparison.querySelector("[data-season]").textContent = catalog.year;
+    comparison.querySelector("[data-date-range]").textContent = dateSpan(calendarDate(domain.start), calendarDate(domain.end));
+    renderMonthAxis();
+    tableBody.replaceChildren(...catalog.programs.flatMap(programRows));
+    comparison.querySelector("[data-data-notes]").replaceChildren(...catalog.notes.map((note) => {
+      const item = element("li");
+      const link = sourceLink(note.source);
+      link.textContent = local(note.text);
+      item.append(link);
+      return item;
+    }));
+    syncTodayMarker();
+  }
+
+  function setStatus(key) {
+    status.dataset.i18n = key;
+    status.textContent = admitSync.translate(key);
+    status.hidden = false;
+  }
+
+  async function load() {
+    if (location.protocol === "file:") {
+      setStatus("catalogFileError");
+      return;
+    }
+
+    setStatus("catalogLoading");
+    try {
+      const response = await fetch(catalogUrl);
+      if (!response.ok) throw new Error(`Summer catalog request returned ${response.status}`);
+      catalog = await response.json();
+      domain = timelineDomain(catalog.programs);
+      months = monthSegments(domain);
+      render();
+    } catch (error) {
+      console.error(error);
+      setStatus("catalogError");
+      return;
+    }
+
+    status.hidden = true;
+    comparison.hidden = false;
+    const showScrollHint = () => { scrollHint.hidden = scroller.scrollWidth <= scroller.clientWidth; };
+    showScrollHint();
+    new ResizeObserver(showScrollHint).observe(scroller);
+    window.addEventListener("admitsync:language", render);
+    window.addEventListener("focus", syncTodayMarker);
+    window.setInterval(syncTodayMarker, 60_000);
+  }
+
+  popover.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+  popover.addEventListener("pointerleave", schedulePopoverHide);
+  popover.addEventListener("focusout", schedulePopoverHide);
+  popover.querySelector(".source-close").addEventListener("click", () => hidePopover(true));
+  document.addEventListener("pointerdown", (event) => {
+    if (openSource && !popover.contains(event.target) && !openSource.button.contains(event.target)) hidePopover();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && openSource) hidePopover(popover.contains(document.activeElement));
+  });
+  document.addEventListener("scroll", placePopover, true);
+  window.addEventListener("resize", placePopover);
+
+  load();
+})();

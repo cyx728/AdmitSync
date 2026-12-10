@@ -1,0 +1,613 @@
+{
+  "year": 2027,
+  "sources": {
+    "cee-overview": {
+      "label": "CEE Research Science Institute",
+      "url": "https://www.cee.org/programs/research-science-institute"
+    },
+    "cee-application": {
+      "label": {
+        "zh-CN": "CEE 申请说明",
+        "en-US": "CEE Application guidelines"
+      },
+      "url": "https://www.cee.org/programs/apply-rsi"
+    },
+    "cee-2027": {
+      "label": {
+        "zh-CN": "CEE 2027 项目公告",
+        "en-US": "CEE 2027 program announcement"
+      },
+      "url": "https://www.cee.org/newsevents/press-releases/applications-being-accepted-2027-research-science-institute"
+    },
+    "cee-research": {
+      "label": {
+        "zh-CN": "CEE 研究报告与论文",
+        "en-US": "CEE Research presentations and papers"
+      },
+      "url": "https://www.cee.org/programs/research-science-institute-rsi/distinguished-written-papers-and-oral-presentations"
+    },
+    "cee-faq": {
+      "label": "CEE RSI Application FAQs",
+      "url": "https://www.cee.org/programs/research-science-institute-rsi/rsi-application-faqs"
+    },
+    "ssp-preparation": {
+      "label": {
+        "zh-CN": "SSP International 申请准备与先修课",
+        "en-US": "SSP International Preparation and prerequisite coursework"
+      },
+      "url": "https://ssp.org/getting-started/"
+    },
+    "ssp-overview": {
+      "label": {
+        "zh-CN": "SSP International 项目总览",
+        "en-US": "SSP International Program overview"
+      },
+      "url": "https://ssp.org/program-overview/"
+    },
+    "ssp-astrophysics": {
+      "label": "SSP International Astrophysics",
+      "url": "https://ssp.org/astrophysics/"
+    },
+    "ssp-application": {
+      "label": {
+        "zh-CN": "SSP International 申请日程",
+        "en-US": "SSP International Application calendar"
+      },
+      "url": "https://ssp.org/application/"
+    },
+    "ssp-bacterial-genomics": {
+      "label": "SSP International Bacterial Genomics",
+      "url": "https://ssp.org/bacterial-genomics/"
+    },
+    "ssp-biochemistry": {
+      "label": "SSP International Biochemistry",
+      "url": "https://ssp.org/biochemistry/"
+    },
+    "ssp-cell-biology": {
+      "label": "SSP International Cell Biology",
+      "url": "https://ssp.org/cell-biology/"
+    }
+  },
+  "programs": [
+    {
+      "id": "rsi",
+      "name": "RSI",
+      "fullName": "Research Science Institute (RSI)",
+      "intro": {
+        "overview": {
+          "zh-CN": "CEE 与 MIT、Stanford 合作举办的六周科研项目，录取学员免费参加。首周为密集的 STEM 课程，随后在导师指导下进行五周独立研究。",
+          "en-US": "CEE runs this six-week program with MIT and Stanford, free to admitted students. A week of intensive STEM classes is followed by five weeks of individual research with a mentor."
+        },
+        "excerpt": {
+          "zh-CN": "学员阅读所在领域的最新文献，执行详细的研究计划，并以学术会议的形式口头汇报和撰写研究报告。",
+          "en-US": "They read the most current literature in their field, execute a detailed research plan, and deliver conference-style oral and written reports on their findings."
+        },
+        "application": {
+          "zh-CN": "通常在高中十一年级申请。国际申请者应核对所在国家或地区的选拔方式及日程。",
+          "en-US": "Students typically apply in grade 11. International applicants should check the selection process and dates for their country or region."
+        },
+        "source": "cee-overview",
+        "applicationSource": "cee-application"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "CEE / MIT / Stanford",
+          "tags": [
+            "Center for Excellence in Education (CEE)",
+            "Massachusetts Institute of Technology (MIT)",
+            "Stanford University"
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "CEE 主办，MIT 和 Stanford 合作举办并提供校区。",
+            "en-US": "CEE organizes RSI in collaboration with MIT and Stanford, which host the two sessions."
+          },
+          "sources": [
+            "cee-2027"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            },
+            {
+              "zh-CN": "导师指导的独立研究",
+              "en-US": "Mentored individual research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "官网介绍包含 STEM 课程和五周独立科研，AdmitSync 据此归为科研型。",
+            "en-US": "AdmitSync classifies RSI as research-based because the official description pairs STEM coursework with five weeks of individual research."
+          },
+          "sources": [
+            "cee-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "跨学科 STEM",
+            "en-US": "STEM"
+          },
+          "tags": [
+            {
+              "zh-CN": "自然科学 / 物理学",
+              "en-US": "Physical sciences / Physics"
+            },
+            {
+              "zh-CN": "生命科学 / 生物学",
+              "en-US": "Life sciences / Biology"
+            },
+            {
+              "zh-CN": "数学 / 应用数学",
+              "en-US": "Mathematics / Applied mathematics"
+            },
+            {
+              "zh-CN": "信息科学 / 计算机科学",
+              "en-US": "Computing / Computer science"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "按一级学科 / 二级方向列出往届研究示例。导师和主题根据学员兴趣及背景分配。",
+            "en-US": "These are past research examples, grouped as broad field / discipline. Mentor and project assignments depend on students’ interests and backgrounds."
+          },
+          "sources": [
+            "cee-research",
+            "cee-faq"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "AdmitSync 根据 CEE 常见问题所披露的竞争程度标为极高。该页面称以往录取比例低于 2.5%。",
+            "en-US": "AdmitSync rates selectivity as very high. CEE’s FAQ reports an acceptance rate below 2.5%."
+          },
+          "sources": [
+            "cee-faq"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "采用 CEE 公布的申请通道日程。国际选拔时间可能因国家或地区而异。",
+            "en-US": "This is the CEE application schedule. International selection dates may vary by country or region."
+          },
+          "sources": [
+            "cee-2027",
+            "cee-application"
+          ],
+          "start": {
+            "date": "2026-10-06",
+            "title": {
+              "zh-CN": "CEE 发布开放公告",
+              "en-US": "CEE announces applications are open"
+            },
+            "description": {
+              "zh-CN": "CEE 当日确认已开始受理，以公告日作为图上起点。",
+              "en-US": "CEE confirmed that applications were already open. The chart starts on the announcement date."
+            },
+            "sources": [
+              "cee-2027"
+            ]
+          },
+          "end": {
+            "date": "2026-12-11",
+            "title": {
+              "zh-CN": "CEE 申请截止",
+              "en-US": "CEE application deadline"
+            },
+            "description": {
+              "zh-CN": "美国东部时间 23:59 截止。",
+              "en-US": "Due at 11:59 p.m. Eastern Time."
+            },
+            "sources": [
+              "cee-application"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜窗口",
+            "en-US": "Decision window"
+          },
+          "description": {
+            "zh-CN": "CEE 的常见问题注明 3 月统一发放录取结果。",
+            "en-US": "CEE’s FAQ gives March for the release of all admissions decisions."
+          },
+          "sources": [
+            "cee-faq"
+          ],
+          "start": {
+            "date": "2027-03"
+          },
+          "end": {
+            "date": "2027-03"
+          },
+          "caption": {
+            "zh-CN": "放榜窗口",
+            "en-US": "Decisions"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "MIT 校区活动",
+            "en-US": "MIT session"
+          },
+          "caption": "MIT",
+          "description": {
+            "zh-CN": "MIT 校区六周活动。",
+            "en-US": "Six-week session at MIT."
+          },
+          "sources": [
+            "cee-2027"
+          ],
+          "start": {
+            "date": "2027-06-20"
+          },
+          "end": {
+            "date": "2027-07-31"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "Stanford 校区活动",
+            "en-US": "Stanford session"
+          },
+          "caption": "Stanford",
+          "lane": 1,
+          "description": {
+            "zh-CN": "Stanford 校区六周活动。",
+            "en-US": "Six-week session at Stanford."
+          },
+          "sources": [
+            "cee-2027"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "end": {
+            "date": "2027-08-07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ssp",
+      "name": "SSP",
+      "fullName": "Summer Science Program (SSP)",
+      "intro": {
+        "overview": {
+          "zh-CN": "SSP International 的五周住宿科研项目。学员在大学校园内组队研究，并在导师指导下报告研究结果。",
+          "en-US": "SSP International runs this five-week residential program. Students work on a university campus in research teams and share their findings with guidance from mentors."
+        },
+        "applicationSource": "ssp-preparation",
+        "application": {
+          "zh-CN": "申请时选择一个研究方向。先修课须按官网要求取得成绩和学分。",
+          "en-US": "Applicants choose one research track. Required coursework must be completed for a grade and credit."
+        }
+      },
+      "fields": {
+        "organizer": {
+          "summary": "SSP Intl.",
+          "tags": [
+            "SSP International"
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "SSP International 是主办方，具体校区在录取后分配。",
+            "en-US": "SSP International runs the program. Campus assignments follow admission."
+          },
+          "sources": [
+            "ssp-overview",
+            "ssp-astrophysics"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            },
+            {
+              "zh-CN": "团队研究",
+              "en-US": "Collaborative research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "AdmitSync 根据官网介绍的团队研究与成果交流安排，归为科研型。",
+            "en-US": "AdmitSync classifies the track as research-based because participants work in teams and share their research findings."
+          },
+          "sources": [
+            "ssp-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "高",
+            "en-US": "High"
+          },
+          "tags": [
+            {
+              "zh-CN": "高",
+              "en-US": "High"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "AdmitSync 根据主办方公布的有限名额与综合评审方式标为高。",
+            "en-US": "AdmitSync rates selectivity as high based on SSP’s limited places and holistic admissions review."
+          },
+          "sources": [
+            "ssp-application"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "天体物理 / 生命科学",
+            "en-US": "Physics / Biology"
+          },
+          "tags": [
+            {
+              "zh-CN": "自然科学 / 天体物理",
+              "en-US": "Physical sciences / Astrophysics"
+            },
+            {
+              "zh-CN": "生命科学 / 细菌基因组学",
+              "en-US": "Life sciences / Bacterial Genomics"
+            },
+            {
+              "zh-CN": "生命科学 / 生物化学",
+              "en-US": "Life sciences / Biochemistry"
+            },
+            {
+              "zh-CN": "生命科学 / 细胞生物学",
+              "en-US": "Life sciences / Cell Biology"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "每个标签依次列出一级学科和 SSP 公布的研究方向。",
+            "en-US": "Each tag gives the broad field followed by the research track named by SSP."
+          },
+          "sources": [
+            "ssp-preparation",
+            "ssp-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "四个研究方向共用申请日程。1 月 4 日开放，国际申请于 1 月截止，美国本土申请于 2 月截止。",
+            "en-US": "All four tracks share the application schedule. Applications open January 4, with deadlines in January for international applicants and February for domestic applicants."
+          },
+          "sources": [
+            "ssp-application",
+            "ssp-astrophysics"
+          ],
+          "start": {
+            "date": "2027-01-04",
+            "title": {
+              "zh-CN": "申请开放",
+              "en-US": "Applications open"
+            },
+            "description": {
+              "zh-CN": "美国东部时间 10:00 开放。",
+              "en-US": "Applications open at 10 a.m. Eastern Time."
+            },
+            "sources": [
+              "ssp-application"
+            ]
+          },
+          "end": {
+            "date": "2027-02",
+            "anchor": "month-center",
+            "title": {
+              "zh-CN": "美国本土申请截止",
+              "en-US": "Domestic application deadline"
+            },
+            "description": {
+              "zh-CN": "项目官网公布至 2 月，具体日期待公布。",
+              "en-US": "The track page lists February. The exact date is pending."
+            },
+            "sources": [
+              "ssp-astrophysics"
+            ]
+          },
+          "milestones": [
+            {
+              "date": "2027-01",
+              "title": {
+                "zh-CN": "国际申请截止",
+                "en-US": "International application deadline"
+              },
+              "description": {
+                "zh-CN": "项目官网公布至 1 月，具体日期待公布。",
+                "en-US": "The track page lists January. The exact date is pending."
+              },
+              "sources": [
+                "ssp-astrophysics"
+              ]
+            }
+          ],
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜窗口",
+            "en-US": "Decision window"
+          },
+          "description": {
+            "zh-CN": "SSP 预计于 3 至 4 月公布录取结果。",
+            "en-US": "SSP expects to release decisions in March and April."
+          },
+          "sources": [
+            "ssp-application"
+          ],
+          "start": {
+            "date": "2027-03"
+          },
+          "end": {
+            "date": "2027-04"
+          },
+          "caption": {
+            "zh-CN": "放榜窗口",
+            "en-US": "Decisions"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "预计开课",
+            "en-US": "Expected session start"
+          },
+          "description": {
+            "zh-CN": "项目方向页面预计在 6 月中下旬开课。项目为期五周，各校区具体起止日待公布。",
+            "en-US": "The track page expects sessions to begin in mid-to-late June. The five-week program’s individual campus dates are pending."
+          },
+          "sources": [
+            "ssp-astrophysics",
+            "ssp-overview"
+          ],
+          "start": {
+            "date": "2027-06"
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "id": "ssp-astrophysics",
+          "name": {
+            "zh-CN": "天体物理",
+            "en-US": "Astrophysics"
+          },
+          "intro": {
+            "excerpt": {
+              "zh-CN": "学员运用天体物理、微积分和科学编程，研究包括近地小行星在内的天体，探索太空。",
+              "en-US": "Participants in the Summer Science Program in Astrophysics engage in space exploration, studying celestial bodies such as near-Earth asteroids using astrophysics, calculus, and scientific programming."
+            },
+            "application": {
+              "zh-CN": "先修课为物理和预备微积分，或在学校未开设物理时修读微积分。",
+              "en-US": "The prerequisite is physics plus precalculus, or calculus if the student’s school does not offer physics."
+            },
+            "source": "ssp-astrophysics"
+          }
+        },
+        {
+          "id": "ssp-bacterial-genomics",
+          "name": {
+            "zh-CN": "细菌基因组学",
+            "en-US": "Bacterial Genomics"
+          },
+          "intro": {
+            "excerpt": {
+              "zh-CN": "细菌基因组学方向的学员研究一种非致病细菌对环境压力的耐受性如何演化。",
+              "en-US": "Participants in the Summer Science Program in Bacterial Genomics study the evolution of stress resistance in a non-pathogenic bacterium."
+            },
+            "application": {
+              "zh-CN": "先修课为生物和代数 II。",
+              "en-US": "Prerequisites are biology and Algebra II."
+            },
+            "source": "ssp-bacterial-genomics"
+          }
+        },
+        {
+          "id": "ssp-biochemistry",
+          "name": {
+            "zh-CN": "生物化学",
+            "en-US": "Biochemistry"
+          },
+          "intro": {
+            "excerpt": {
+              "zh-CN": "研究酶的结构、功能与演化，并设计可用于防治真菌病原体的酶抑制剂。",
+              "en-US": "Research enzyme structure, function, and evolution to design enzyme inhibitors that can combat fungal pathogens."
+            },
+            "application": {
+              "zh-CN": "先修课为生物和化学，同时需要扎实的代数基础。",
+              "en-US": "Prerequisites are biology and chemistry, with strong algebra skills."
+            },
+            "source": "ssp-biochemistry"
+          }
+        },
+        {
+          "id": "ssp-cell-biology",
+          "name": {
+            "zh-CN": "细胞生物学",
+            "en-US": "Cell Biology"
+          },
+          "intro": {
+            "excerpt": {
+              "zh-CN": "使用基因编辑技术研究酵母，观察改变细胞周期相关基因会产生什么影响。",
+              "en-US": "Employ cutting-edge gene editing techniques in yeast to determine the impact of altering cell cycle genes."
+            },
+            "application": {
+              "zh-CN": "先修课为生物和代数 II。",
+              "en-US": "Prerequisites are biology and Algebra II."
+            },
+            "source": "ssp-cell-biology"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": {
+        "zh-CN": "RSI 国际选拔日程可能因国家或地区而异。",
+        "en-US": "RSI international selection dates may vary by country or region."
+      },
+      "source": "cee-application"
+    },
+    {
+      "text": {
+        "zh-CN": "SSP 各校区的具体活动起止日期待公布。",
+        "en-US": "Exact SSP session dates by campus are pending."
+      },
+      "source": "ssp-application"
+    }
+  ]
+}

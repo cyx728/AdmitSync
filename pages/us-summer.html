@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="对照美国夏校的申请、放榜和活动日期，核对项目主办方与出处。" />
+    <title data-i18n="summerTitle">美国夏校 | AdmitSync</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/summer.css" />
+    <script src="../scripts/main.js" defer></script>
+    <script src="../scripts/summer.js" defer></script>
+  </head>
+  <body class="summer-page">
+    <header class="site-header">
+      <div class="topbar">
+        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
+          <a href="../index.html" data-site-link data-i18n="home">主页</a>
+          <a href="us-undergraduate.html" data-site-link data-i18n="undergraduate">美国本科</a>
+          <a href="us-summer.html" aria-current="page" data-site-link data-i18n="summer">美国夏校</a>
+        </nav>
+        <div class="site-tools">
+          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
+            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+          </div>
+          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="summer-main">
+      <div class="summer-intro">
+        <h1 data-i18n="summer">美国夏校</h1>
+        <p data-i18n="summerIntro">美国夏校通常在秋冬开放申请，春季公布录取结果，暑期开展活动。选项目时，可先核对年级、先修课和国际生适用的截止日。</p>
+      </div>
+
+      <p class="catalog-status" role="status" data-catalog-status hidden></p>
+      <noscript><p class="catalog-status" data-i18n="noScript">请启用 JavaScript 查看项目和时间线。</p></noscript>
+
+      <section class="comparison" aria-labelledby="comparison-heading" data-comparison hidden>
+        <div class="comparison-toolbar">
+          <div>
+            <h2 id="comparison-heading"><span data-season></span> <span data-i18n="seasonTimeline">申请时间线</span></h2>
+            <p class="date-range" data-date-range></p>
+          </div>
+          <ul class="timeline-legend">
+            <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
+            <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
+            <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="session">活动</span></li>
+            <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
+            <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
+          </ul>
+        </div>
+        <p class="scroll-hint" data-scroll-hint data-i18n="scrollHint" hidden>左右滑动查看完整时间线和 Flag。</p>
+        <div class="table-scroll" tabindex="0" aria-labelledby="comparison-heading" aria-describedby="timeline-help" role="region">
+          <table class="program-table" aria-labelledby="comparison-heading">
+            <colgroup>
+              <col class="col-index" />
+              <col class="col-program" />
+              <col class="col-organizer" />
+              <col class="col-format" />
+              <col class="col-subject" />
+              <col class="col-difficulty" />
+              <col class="col-timeline" />
+              <col class="col-flag" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="index-cell" scope="col" data-i18n="index">序号</th>
+                <th class="program-cell" scope="col" data-i18n="program">项目名称</th>
+                <th scope="col" data-i18n="organizer">承办组织</th>
+                <th scope="col" data-i18n="format">项目类型</th>
+                <th scope="col" data-i18n="subject">学科类型</th>
+                <th scope="col" data-i18n="difficulty">申请难度</th>
+                <th class="timeline-cell" scope="col">
+                  <span class="screen-reader-only" data-i18n="timeline">时间线</span>
+                  <div class="timeline-axis" data-month-axis aria-hidden="true"></div>
+                </th>
+                <th class="flag-cell" scope="col">Flag</th>
+              </tr>
+            </thead>
+            <tbody data-programs></tbody>
+          </table>
+        </div>
+        <div class="comparison-notes">
+          <p id="timeline-help" data-i18n="timelineHelp">悬停或点按字段、时间线与节点可查看出处。Flag 标记保存在本浏览器。</p>
+          <ul class="data-notes" data-data-notes></ul>
+        </div>
+      </section>
+    </main>
+
+    <aside class="source-popover" id="source-popover" aria-labelledby="source-title" hidden>
+      <div class="source-header">
+        <h3 id="source-title"></h3>
+        <button class="source-close" type="button" aria-label="关闭来源详情" data-i18n-label="closeSource">×</button>
+      </div>
+      <div class="source-tags"></div>
+      <p class="source-description"></p>
+      <p class="source-provenance"></p>
+      <ul class="source-links"></ul>
+    </aside>
+  </body>
+</html>
