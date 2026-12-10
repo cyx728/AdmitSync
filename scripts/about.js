@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const endpoint = "https://api.github.com/repos/cyx728/AdmitSync/contributors?per_page=100";
+  const endpoint = "https://api.github.com/repos/cyx728/AdmitSync/stats/contributors";
   const list = document.querySelector("[data-contributors]");
   const status = document.querySelector("[data-contributor-status]");
 
@@ -51,22 +51,28 @@
   async function githubContributors() {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 8_000);
-    const contributors = [];
     try {
-      let page = endpoint;
-      while (page) {
-        const response = await fetch(page, {
+      for (const delay of [0, 1_000, 2_000]) {
+        if (delay) await new Promise((resolve) => window.setTimeout(resolve, delay));
+
+        const response = await fetch(endpoint, {
           headers: { Accept: "application/vnd.github+json" },
           credentials: "omit",
           signal: controller.signal,
         });
-        if (response.status === 204) break;
+        // GitHub returns 202 while it computes statistics for the default branch.
+        if (response.status === 202) continue;
+        if (response.status === 204) return [];
         if (!response.ok) throw new Error(`GitHub contributors request returned ${response.status}`);
-        contributors.push(...await response.json());
-        const next = response.headers.get("Link")?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
-        page = next?.startsWith("https://api.github.com/") ? next : null;
+
+        const activity = await response.json();
+        if (!Array.isArray(activity)) throw new Error("GitHub contributor statistics must be an array");
+        return activity
+          .filter((entry) => entry?.author && entry.total > 0)
+          .sort((a, b) => b.total - a.total)
+          .map(({ author }) => author);
       }
-      return contributors;
+      throw new Error("GitHub contributor statistics are still being computed");
     } finally {
       window.clearTimeout(timeout);
     }

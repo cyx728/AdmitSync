@@ -37,4 +37,4 @@ python scripts/serve.py
 
 ## 仓库贡献者
 
-[About 页面](pages/about.html)从 GitHub 公开 API 读取仓库贡献者，显示账号名、头像和个人主页链接。连接 GitHub 失败时，页面会显示随站点收录的已核验名单，并标注其来源。[GitHub 贡献者接口文档](https://docs.github.com/en/rest/repos/repos#list-repository-contributors)
+[About 页面](pages/about.html)通过 GitHub 贡献活动统计 API 读取与 Insights → Contributors 图表同口径的数据，按提交数降序显示账号名、头像和个人主页链接。统计暂不可用时，页面会显示随站点收录的已核验名单，并标注其来源。[GitHub 贡献活动统计接口文档](https://docs.github.com/en/rest/metrics/statistics#get-all-contributor-commit-activity)
