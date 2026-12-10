@@ -75,9 +75,13 @@ button {
   position: relative;
   z-index: 10;
   min-height: var(--header-height);
-  border-bottom: 1px solid #dedede;
-  background: #fff;
-  color: var(--text);
+  border-bottom: 1px solid #272727;
+  background: #000;
+  color: #fff;
+}
+
+.site-header :focus-visible {
+  outline-color: #fff;
 }
 
 .topbar {
@@ -143,9 +147,9 @@ button {
 .language-switch {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid #bcbcbc;
+  border: 1px solid #626262;
   border-radius: 999px;
-  background: #fff;
+  background: #151515;
 }
 
 .language-switch button {
@@ -161,7 +165,7 @@ button {
 }
 
 .language-switch button[aria-pressed="true"] {
-  background: #ededed;
+  background: #626262;
 }
 
 .home-main {
