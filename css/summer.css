@@ -572,7 +572,6 @@
   position: fixed;
   z-index: 20;
   width: min(330px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
   overflow: auto;
   padding: 13px 15px 14px;
   border: 1px solid #dedede;

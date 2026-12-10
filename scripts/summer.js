@@ -6,6 +6,7 @@
   const fieldNames = ["organizer", "format", "subject", "difficulty"];
   const day = 86_400_000;
   const hour = 3_600_000;
+  const siteHeader = document.querySelector(".site-header");
   const notes = document.querySelector("[data-timeline-notes]");
   const comparison = document.querySelector("[data-comparison]");
   const status = document.querySelector("[data-catalog-status]");
@@ -243,9 +244,10 @@
   function placePopover() {
     if (!openSource) return;
     const rect = openSource.button.getBoundingClientRect();
+    const headerBottom = siteHeader.getBoundingClientRect().bottom;
     const left = Math.max(rect.left, 0);
     const right = Math.min(rect.right, innerWidth);
-    const top = Math.max(rect.top, 0);
+    const top = Math.max(rect.top, headerBottom);
     const bottom = Math.min(rect.bottom, innerHeight);
     if (right <= left || bottom <= top) {
       hidePopover();
@@ -254,14 +256,17 @@
 
     const margin = 10;
     const gap = 7;
+    const topEdge = headerBottom + margin;
+    const bottomEdge = innerHeight - margin;
+    popover.style.maxHeight = `${bottomEdge - topEdge}px`;
     const width = popover.offsetWidth;
     const height = popover.offsetHeight;
     const center = (left + right) / 2;
     const below = bottom + gap;
     const above = top - gap - height;
-    const position = below + height <= innerHeight - margin || top < innerHeight - bottom ? below : above;
+    const position = below + height <= bottomEdge || top - topEdge < bottomEdge - bottom ? below : above;
     popover.style.left = `${Math.min(Math.max(margin, center - width / 2), innerWidth - margin - width)}px`;
-    popover.style.top = `${Math.max(margin, Math.min(position, innerHeight - margin - height))}px`;
+    popover.style.top = `${Math.max(topEdge, Math.min(position, bottomEdge - height))}px`;
   }
 
   function hidePopover(restoreFocus = false) {
