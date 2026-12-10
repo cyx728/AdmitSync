@@ -318,12 +318,23 @@
 
 .program-name {
   display: inline-flex;
+  min-width: 0;
   align-items: baseline;
   gap: 4px;
   cursor: pointer;
   font-weight: 690;
   line-height: 1.25;
   text-decoration: none;
+}
+
+.program-name-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.program-full-name {
+  font-size: 10.5px;
+  font-weight: 400;
 }
 
 .program-name:hover {
@@ -676,6 +687,43 @@
   max-height: min(230px, 36dvh);
   margin-top: 8px;
   overflow: auto;
+}
+
+.filter-branch-heading {
+  display: flex;
+  align-items: center;
+}
+
+.filter-disclosure {
+  width: 23px;
+  height: 23px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.filter-disclosure::before {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-block: 4px solid transparent;
+  border-left: 5px solid currentColor;
+  content: "";
+}
+
+.filter-disclosure[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.filter-disclosure:hover {
+  background: #e9e9e9;
+}
+
+.filter-children {
+  margin: 1px 0 3px 11px;
+  padding-left: 13px;
+  border-left: 1px solid #dedede;
 }
 
 .filter-option {

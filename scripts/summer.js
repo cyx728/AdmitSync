@@ -84,6 +84,69 @@
     return JSON.stringify(translations);
   }
 
+  function filterTree(entries, field) {
+    const root = new Map();
+    for (const [key, text] of entries) {
+      let siblings = root;
+      const path = field === "subject" ? text.split(/:\s+|\s+\/\s+/) : [text];
+      for (const [index, part] of path.entries()) {
+        if (!siblings.has(part)) siblings.set(part, { children: new Map(), keys: [] });
+        const node = siblings.get(part);
+        if (index === path.length - 1) node.keys.push(key);
+        siblings = node.children;
+      }
+    }
+    return root;
+  }
+
+  function filterOption(text, key, selected) {
+    const option = element("label", "filter-option");
+    const checkbox = element("input");
+    checkbox.type = "checkbox";
+    if (key === undefined) checkbox.dataset.filterGroup = "";
+    else {
+      checkbox.name = "label";
+      checkbox.value = key;
+      checkbox.checked = !selected || selected.has(key);
+    }
+    option.append(checkbox, element("span", "", text));
+    return option;
+  }
+
+  function filterTreeOptions(tree, selected) {
+    return [...tree].flatMap(([text, node]) => {
+      if (!node.children.size) return node.keys.map((key) => filterOption(text, key, selected));
+
+      const branch = element("div", "filter-branch");
+      const heading = element("div", "filter-branch-heading");
+      const disclosure = element("button", "filter-disclosure");
+      const children = element("div", "filter-children");
+      disclosure.type = "button";
+      disclosure.setAttribute("aria-label", message(`展开或折叠 ${text}`, `Toggle subcategories for ${text}`));
+      disclosure.setAttribute("aria-expanded", "true");
+      disclosure.addEventListener("click", () => {
+        children.hidden = !children.hidden;
+        disclosure.setAttribute("aria-expanded", String(!children.hidden));
+      });
+      heading.append(disclosure, filterOption(text));
+      for (const key of node.keys) {
+        children.append(filterOption(message(`${text}（表格标签）`, `${text} (table label)`), key, selected));
+      }
+      children.append(...filterTreeOptions(node.children, selected));
+      branch.append(heading, children);
+      return [branch];
+    });
+  }
+
+  function syncFilterGroups() {
+    for (const input of filterOptions.querySelectorAll("[data-filter-group]")) {
+      const leaves = input.closest(".filter-branch").querySelectorAll('input[name="label"]');
+      const count = [...leaves].filter((leaf) => leaf.checked).length;
+      input.checked = count === leaves.length;
+      input.indeterminate = count > 0 && count < leaves.length;
+    }
+  }
+
   function openColumnFilter(field) {
     filterField = field;
     hidePopover();
@@ -93,16 +156,8 @@
     const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
     const entries = [...labels].sort((first, second) => collator.compare(first[1], second[1]));
 
-    filterOptions.replaceChildren(...entries.map(([key, text]) => {
-      const option = element("label", "filter-option");
-      const checkbox = element("input");
-      checkbox.type = "checkbox";
-      checkbox.name = "label";
-      checkbox.value = key;
-      checkbox.checked = !selected || selected.has(key);
-      option.append(checkbox, element("span", "", text));
-      return option;
-    }));
+    filterOptions.replaceChildren(...filterTreeOptions(filterTree(entries, field), selected));
+    syncFilterGroups();
     filterOptions.scrollTop = 0;
     filterDialog.querySelector("h2").textContent = admitSync.translate(field);
     filterOrder.value = sorting?.field === field ? sorting.order : "default";
@@ -112,7 +167,7 @@
   function applyColumnFilter(event) {
     event.preventDefault();
     const selected = new Set(new FormData(filterForm).getAll("label"));
-    if (selected.size === filterOptions.childElementCount) filters.delete(filterField);
+    if (selected.size === filterOptions.querySelectorAll('input[name="label"]').length) filters.delete(filterField);
     else filters.set(filterField, selected);
 
     if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
@@ -597,6 +652,9 @@
       });
       citations.append(message("。", ". "));
     }
+    if (!intro.excerpt && intro.source && intro.source !== intro.applicationSource) {
+      citations.append(message("项目介绍参考 ", "Program overview from "), sourceLink(intro.source), message("。", ". "));
+    }
     citations.append(message("申请资料见 ", "Application details from "), sourceLink(intro.applicationSource));
     return citations;
   }
@@ -658,12 +716,18 @@
       if (details.hidden) expandedPrograms.delete(program.id);
       else expandedPrograms.add(program.id);
     });
-    const application = sourceLink(program.applySource ?? program.intro.applicationSource, name);
+    const fullName = typeof program.fullName === "string" ? program.fullName : program.fullName["en-US"];
+    const acronym = ` (${name})`;
+    const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
+    const displayName = `${name} （${englishName}）`;
+    const application = sourceLink(program.applySource ?? program.intro.applicationSource, "");
+    const nameText = element("span", "program-name-text", name);
+    nameText.append(element("span", "program-full-name", ` （${englishName}）`));
     application.className = "program-name";
-    application.setAttribute("aria-label", message(`${name} 申请入口（新标签页）`, `${name} application portal (opens in a new tab)`));
+    application.setAttribute("aria-label", message(`${displayName} 申请入口（新标签页）`, `${displayName} application portal (opens in a new tab)`));
     const external = element("span", "program-external-arrow", "↗");
     external.setAttribute("aria-hidden", "true");
-    application.append(external);
+    application.append(nameText, external);
     identity.append(disclosure, application);
 
     const flag = makeFlag(program, name);
@@ -740,7 +804,7 @@
 
     setStatus("catalogLoading");
     try {
-      const response = await fetch(catalogUrl);
+      const response = await fetch(catalogUrl, { cache: "no-cache" });
       if (!response.ok) throw new Error(`Summer catalog request returned ${response.status}`);
       catalog = await response.json();
       domain = timelineDomain(catalog.programs);
@@ -763,11 +827,20 @@
 
   filterForm.addEventListener("submit", applyColumnFilter);
   filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
+  filterOptions.addEventListener("change", (event) => {
+    const input = event.target;
+    if (input.hasAttribute("data-filter-group")) {
+      const leaves = input.closest(".filter-branch").querySelectorAll('input[name="label"]');
+      for (const leaf of leaves) leaf.checked = input.checked;
+    }
+    syncFilterGroups();
+  });
   for (const button of filterForm.querySelectorAll("[data-select-labels]")) {
     button.addEventListener("click", () => {
-      for (const checkbox of filterOptions.querySelectorAll("input")) {
+      for (const checkbox of filterOptions.querySelectorAll('input[name="label"]')) {
         checkbox.checked = button.dataset.selectLabels === "all";
       }
+      syncFilterGroups();
     });
   }
 
