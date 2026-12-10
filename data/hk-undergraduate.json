@@ -1,0 +1,1727 @@
+{
+  "year": 2027,
+  "timeZone": "Asia/Hong_Kong",
+  "sources": {
+    "qs-hk": {
+      "url": "https://www.topuniversities.com/world-university-rankings?countries=hk",
+      "label": {
+        "zh-CN": "2027 QS 香港院校名次",
+        "en-US": "2027 QS ranks in Hong Kong"
+      }
+    },
+    "ugc": {
+      "url": "https://www.ugc.edu.hk/eng/ugc/site/fund_inst.html",
+      "label": {
+        "zh-CN": "香港教资会资助大学名录",
+        "en-US": "Hong Kong UGC-funded universities"
+      }
+    },
+    "jupas": {
+      "url": "https://www.jupas.edu.hk/en/calendar/",
+      "label": {
+        "zh-CN": "JUPAS 2027 联招日历",
+        "en-US": "JUPAS 2027 admissions calendar"
+      }
+    },
+    "hkbu-calendar": {
+      "url": "https://iss.hkbu.edu.hk/amsappl_nj/eventcalendar.jsf",
+      "label": {
+        "zh-CN": "浸大直申系统轮次日历",
+        "en-US": "HKBU direct admission calendar"
+      }
+    },
+    "lingnan-dates": {
+      "url": "https://www.ln.edu.hk/admissions/ug/index.php/f/letusexplorelu/96/UGLeaflet_Internatinoal_6pp_2026oct_PDF.pdf#page=4",
+      "label": {
+        "zh-CN": "岭大国际学历招生简章",
+        "en-US": "Lingnan international qualifications leaflet"
+      }
+    },
+    "admission-hku": {
+      "url": "https://www.admissions.hku.hk/apply/international-qualifications",
+      "label": {
+        "zh-CN": "香港大学本科申请",
+        "en-US": "The University of Hong Kong undergraduate admissions"
+      }
+    },
+    "admission-cuhk": {
+      "url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/important-dates/",
+      "label": {
+        "zh-CN": "香港中文大学本科申请",
+        "en-US": "The Chinese University of Hong Kong undergraduate admissions"
+      }
+    },
+    "admission-hkust": {
+      "url": "https://join.hkust.edu.hk/admissions/international-qualifications",
+      "label": {
+        "zh-CN": "香港科技大学本科申请",
+        "en-US": "The Hong Kong University of Science and Technology undergraduate admissions"
+      }
+    },
+    "admission-polyu": {
+      "url": "https://www38.polyu.edu.hk/eAdmission/index.do",
+      "label": {
+        "zh-CN": "香港理工大学本科申请",
+        "en-US": "The Hong Kong Polytechnic University undergraduate admissions"
+      }
+    },
+    "admission-cityuhk": {
+      "url": "https://www.cityu.edu.hk/admo/admissions/international-admissions",
+      "label": {
+        "zh-CN": "香港城市大学本科申请",
+        "en-US": "City University of Hong Kong undergraduate admissions"
+      }
+    },
+    "admission-hkbu": {
+      "url": "https://admissions.hkbu.edu.hk/admissions/international-qualifications.html",
+      "label": {
+        "zh-CN": "香港浸会大学本科申请",
+        "en-US": "Hong Kong Baptist University undergraduate admissions"
+      }
+    },
+    "admission-eduhk": {
+      "url": "https://www.apply.eduhk.hk/ug/nonlocal_dates",
+      "label": {
+        "zh-CN": "香港教育大学本科申请",
+        "en-US": "The Education University of Hong Kong undergraduate admissions"
+      }
+    },
+    "admission-lingnan": {
+      "url": "https://www.ln.edu.hk/admissions/ug/index.php",
+      "label": {
+        "zh-CN": "岭南大学本科申请",
+        "en-US": "Lingnan University undergraduate admissions"
+      }
+    }
+  },
+  "notes": [
+    {
+      "source": "ugc",
+      "text": {
+        "zh-CN": "教资会资助的八所院校",
+        "en-US": "The eight UGC-funded universities"
+      }
+    },
+    {
+      "source": "qs-hk",
+      "text": {
+        "zh-CN": "2027 QS 世界大学排名中的香港院校",
+        "en-US": "Hong Kong institutions in the 2027 QS World University Rankings"
+      }
+    },
+    {
+      "source": "jupas",
+      "text": {
+        "zh-CN": "香港中学文凭考试申请者可查阅 JUPAS 2027 联招日历",
+        "en-US": "HKDSE applicants can check the JUPAS 2027 admissions calendar"
+      }
+    }
+  ],
+  "programs": [
+    {
+      "id": "hku",
+      "rank": "11",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港大学",
+        "en-US": "HKU"
+      },
+      "fullName": {
+        "zh-CN": "香港大学",
+        "en-US": "The University of Hong Kong"
+      },
+      "applySource": "admission-hku",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "首轮 / 滚动",
+            "en-US": "First round / Rolling"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "首轮后递交的材料滚动审核。每份录取通知列明答复期限，校方通常给三至四周。",
+            "en-US": "Applications submitted after the first-round deadline are reviewed on a rolling basis. The offer sets the reply deadline, typically three to four weeks."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "薄扶林",
+            "en-US": "Pok Fu Lam"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于薄扶林。2027 QS 世界大学名次 11。",
+          "en-US": "Main campus in Pok Fu Lam. 2027 QS World University Rankings rank 11."
+        },
+        "application": {
+          "zh-CN": "首轮后递交的材料滚动审核。每份录取通知列明答复期限，校方通常给三至四周。",
+          "en-US": "Applications submitted after the first-round deadline are reviewed on a rolling basis. The offer sets the reply deadline, typically three to four weeks."
+        },
+        "applicationSource": "admission-hku",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "港大的薄扶林校区位于港岛西部，本部大楼和钟楼保留了早期校园的建筑风貌。本科院系涵盖建筑、工程、商学、法律和医学等领域，通识课程 Common Core 让学生从本专业之外选择议题研修。",
+              "en-US": "HKU’s Pok Fu Lam campus is on western Hong Kong Island. Its Main Building and clock tower date from the university’s early campus. Undergraduate study spans areas including architecture, engineering, business, law, and medicine, and the Common Core lets students explore questions beyond their major."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Main_Building_of_the_University_of_Hong_Kong_and_clock_tower.JPG/960px-Main_Building_of_the_University_of_Hong_Kong_and_clock_tower.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Main_Building_of_the_University_of_Hong_Kong_and_clock_tower.JPG",
+            "caption": {
+              "zh-CN": "香港大学本部大楼与钟楼",
+              "en-US": "The Main Building and clock tower at HKU"
+            },
+            "width": 3456,
+            "height": 2304,
+            "credit": "Adon3465",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-09-23"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "首轮申请截止",
+            "en-US": "First-round deadline"
+          },
+          "start": {
+            "date": "2026-11-25",
+            "time": "12:00",
+            "dateLabel": {
+              "zh-CN": "2026年11月25日 12:00 香港时间",
+              "en-US": "25 November 2026 at 12:00 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "首轮材料提交期限",
+            "en-US": "First-round supporting documents deadline"
+          },
+          "start": {
+            "date": "2026-12-03"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ],
+          "description": {
+            "zh-CN": "部分院系另设材料日期。",
+            "en-US": "Some faculties set separate deadlines for supporting documents."
+          }
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "首轮结果开始公布",
+            "en-US": "First-round results begin"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "自2026年12月起",
+              "en-US": "From December 2026"
+            },
+            "anchorDay": 1
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "最终申请截止",
+            "en-US": "Final deadline"
+          },
+          "start": {
+            "date": "2027-08-25",
+            "time": "12:00",
+            "dateLabel": {
+              "zh-CN": "2027年8月25日 12:00 香港时间",
+              "en-US": "25 August 2027 at 12:00 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hku"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuhk",
+      "rank": "18",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港中文大学",
+        "en-US": "CUHK"
+      },
+      "fullName": {
+        "zh-CN": "香港中文大学",
+        "en-US": "The Chinese University of Hong Kong"
+      },
+      "applySource": "admission-cuhk",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前录取 / 常规",
+            "en-US": "Advance offer / Regular"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "提前批未获得录取的申请者会继续参加常规批。内地高考申请者按学校的高考招生路径办理。",
+            "en-US": "Applicants who receive no advance offer remain in consideration for the regular round. Mainland Gaokao applicants should follow the separate Gaokao route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "沙田",
+            "en-US": "Sha Tin"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于沙田。2027 QS 世界大学名次 18。",
+          "en-US": "Main campus in Sha Tin. 2027 QS World University Rankings rank 18."
+        },
+        "application": {
+          "zh-CN": "提前批未获得录取的申请者会继续参加常规批。内地高考申请者按学校的高考招生路径办理。",
+          "en-US": "Applicants who receive no advance offer remain in consideration for the regular round. Mainland Gaokao applicants should follow the separate Gaokao route."
+        },
+        "applicationSource": "admission-cuhk",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "港中大的沙田校园沿山坡展开，可以俯瞰吐露港，校内巴士连接教学楼与书院。书院为不同专业的学生提供住宿与通识活动，专业教学则由工程、商学、医学、社会科学等院系承担。",
+              "en-US": "CUHK’s hillside campus in Sha Tin overlooks Tolo Harbour. Campus buses connect teaching buildings and colleges. The colleges provide residential and general education activities across majors, while faculties such as engineering, business, medicine, and social science oversee degree teaching."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chinese_University_of_Hong_Kong_%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8.JPG/960px-Chinese_University_of_Hong_Kong_%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Chinese_University_of_Hong_Kong_%E9%A6%99%E6%B8%AF%E4%B8%AD%E6%96%87%E5%A4%A7%E5%AD%B8.JPG",
+            "caption": {
+              "zh-CN": "沙田山坡上的香港中文大学校园",
+              "en-US": "CUHK’s hillside campus in Sha Tin"
+            },
+            "width": 3008,
+            "height": 2000,
+            "credit": "Citobun",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-10-02"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前录取批截止",
+            "en-US": "Advance offer deadline"
+          },
+          "start": {
+            "date": "2026-11-12"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "提前录取批发榜",
+            "en-US": "Advance offers begin"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "自2026年12月起",
+              "en-US": "From December 2026"
+            },
+            "anchorDay": 1
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Regular-round deadline"
+          },
+          "start": {
+            "date": "2027-01-07"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "常规批发榜",
+            "en-US": "Regular-round offers begin"
+          },
+          "start": {
+            "date": "2027-02",
+            "dateLabel": {
+              "zh-CN": "自2027年2月起",
+              "en-US": "From February 2027"
+            },
+            "anchorDay": 1
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cuhk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hkust",
+      "rank": "33",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港科技大学",
+        "en-US": "HKUST"
+      },
+      "fullName": {
+        "zh-CN": "香港科技大学",
+        "en-US": "The Hong Kong University of Science and Technology"
+      },
+      "applySource": "admission-hkust",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "优先 / 滚动",
+            "en-US": "Priority / Rolling"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "优先批截止后，校方从11月26日起按滚动方式审核。不同时点递交材料可能对应不同的通知日期。",
+            "en-US": "After the priority deadline, applications are reviewed on a rolling basis from 26 November. Notification dates vary with the application."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "清水湾",
+            "en-US": "Clear Water Bay"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于清水湾。2027 QS 世界大学名次 33。",
+          "en-US": "Main campus in Clear Water Bay. 2027 QS World University Rankings rank 33."
+        },
+        "application": {
+          "zh-CN": "优先批截止后，校方从11月26日起按滚动方式审核。不同时点递交材料可能对应不同的通知日期。",
+          "en-US": "After the priority deadline, applications are reviewed on a rolling basis from 26 November. Notification dates vary with the application."
+        },
+        "applicationSource": "admission-hkust",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "港科大建在清水湾半岛，教学楼和宿舍面向海湾。本科课程包括理学、工程、工商管理及跨学科方向，学生可在各学院的专业课程之外选读不同学科，部分专业设有独立的项目或研究机会。",
+              "en-US": "HKUST’s Clear Water Bay campus looks out over the water from the peninsula. Its undergraduate programmes cover science, engineering, business, and interdisciplinary study. Students can take courses outside their home discipline, and some programmes offer independent projects or research."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/HKUST_campus_view_looking_from_above.jpg/960px-HKUST_campus_view_looking_from_above.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg",
+            "caption": {
+              "zh-CN": "清水湾畔的香港科技大学校园",
+              "en-US": "Aerial view of HKUST’s Clear Water Bay campus"
+            },
+            "width": 2657,
+            "height": 1772,
+            "credit": "Hkust pao",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-10-02"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "优先批截止",
+            "en-US": "Priority-round deadline"
+          },
+          "start": {
+            "date": "2026-11-25"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "录取结果陆续公布",
+            "en-US": "Offers begin"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "自2026年12月下旬起",
+              "en-US": "From late December 2026"
+            },
+            "anchorDay": 25
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "最终申请截止",
+            "en-US": "Final deadline"
+          },
+          "start": {
+            "date": "2027-06-30"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkust"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polyu",
+      "rank": "50",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港理工大学",
+        "en-US": "PolyU"
+      },
+      "fullName": {
+        "zh-CN": "香港理工大学",
+        "en-US": "The Hong Kong Polytechnic University"
+      },
+      "applySource": "admission-polyu",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前 / 常规 / 延长",
+            "en-US": "Early / Main / Extended"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "校方在 eAdmission 公布申请进度及个别通知。延长批以该轮开放的课程为准。",
+            "en-US": "Check eAdmission for your application status and individual notifications. The extended round depends on which courses remain open."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "红磡",
+            "en-US": "Hung Hom"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于红磡。2027 QS 世界大学名次 50。",
+          "en-US": "Main campus in Hung Hom. 2027 QS World University Rankings rank 50."
+        },
+        "application": {
+          "zh-CN": "校方在 eAdmission 公布申请进度及个别通知。延长批以该轮开放的课程为准。",
+          "en-US": "Check eAdmission for your application status and individual notifications. The extended round depends on which courses remain open."
+        },
+        "applicationSource": "admission-polyu",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "港理工红磡校区靠近维多利亚港，红砖教学楼与平台步道相连。本科方向包括设计、工程、酒店及旅游管理、医疗与社会科学。部分专业通过工作实习或行业项目让学生把课程用于实际场景。",
+              "en-US": "PolyU’s Hung Hom campus is near Victoria Harbour, with red-brick buildings linked by raised walkways. Undergraduate fields include design, engineering, hotel and tourism management, health, and social science. Some programmes use placements or industry projects to put coursework into practice."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Hkpolyu.jpg/960px-Hkpolyu.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Hkpolyu.jpg",
+            "caption": {
+              "zh-CN": "香港理工大学红磡校区",
+              "en-US": "The Hong Kong Polytechnic University’s Hung Hom campus"
+            },
+            "width": 1600,
+            "height": 1200,
+            "credit": "Simon Shek",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-09-23"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前批截止",
+            "en-US": "Early-round deadline"
+          },
+          "start": {
+            "date": "2026-11-17"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Main-round deadline"
+          },
+          "start": {
+            "date": "2027-02-11"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "延长批截止",
+            "en-US": "Extended-round deadline"
+          },
+          "start": {
+            "date": "2027-05-14"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-polyu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cityuhk",
+      "rank": "=52",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港城市大学",
+        "en-US": "CityUHK"
+      },
+      "fullName": {
+        "zh-CN": "香港城市大学",
+        "en-US": "City University of Hong Kong"
+      },
+      "applySource": "admission-cityuhk",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前 / 常规",
+            "en-US": "Early / Main"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "校方分批公布早轮和主轮录取结果，具体通知见申请系统。部分课程另有面试或作品集要求。",
+            "en-US": "The university publishes early- and main-round outcomes in batches. Check the application system for an individual notification. Some programmes have interview or portfolio requirements."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "九龙塘",
+            "en-US": "Kowloon Tong"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于九龙塘。2027 QS 世界大学名次 =52。",
+          "en-US": "Main campus in Kowloon Tong. 2027 QS World University Rankings rank =52."
+        },
+        "application": {
+          "zh-CN": "校方分批公布早轮和主轮录取结果，具体通知见申请系统。部分课程另有面试或作品集要求。",
+          "en-US": "The university publishes early- and main-round outcomes in batches. Check the application system for an individual notification. Some programmes have interview or portfolio requirements."
+        },
+        "applicationSource": "admission-cityuhk",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "港城大的九龙塘校区邻近铁路站，教学楼、图书馆与创意媒体设施分布在相近街区。本科提供工程、商科、创意媒体和兽医学等方向。创意媒体课程结合艺术制作与计算技术，也有按专业规定提交作品集的申请路径。",
+              "en-US": "CityUHK’s Kowloon Tong campus is near the railway station, with teaching buildings, the library, and creative media facilities close together. Its undergraduate fields include engineering, business, creative media, and veterinary medicine. Creative media combines production and computing, with portfolio requirements for some routes."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/City_University_of_Hong_Kong",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/C01-086.jpg/960px-C01-086.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:C01-086.jpg",
+            "caption": {
+              "zh-CN": "香港城市大学九龙塘校园",
+              "en-US": "CityUHK’s Kowloon Tong campus"
+            },
+            "width": 2100,
+            "height": 1400,
+            "credit": "City University of Hong Kong",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-09-24"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前批截止",
+            "en-US": "Early-round deadline"
+          },
+          "start": {
+            "date": "2026-11-15"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "提前批放榜",
+            "en-US": "Early-round decisions"
+          },
+          "start": {
+            "date": "2026-12"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Main-round deadline"
+          },
+          "start": {
+            "date": "2027-01-15"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "常规批放榜窗口",
+            "en-US": "Main-round decisions"
+          },
+          "start": {
+            "date": "2027-02"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cityuhk"
+          ],
+          "description": {
+            "zh-CN": "学校公布的常规批放榜区间为2月至5月。",
+            "en-US": "The university publishes a February to May window for main-round decisions."
+          },
+          "end": {
+            "date": "2027-05"
+          },
+          "caption": {
+            "zh-CN": "滚动放榜",
+            "en-US": "Rolling decisions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hkbu",
+      "rank": "216",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港浸会大学",
+        "en-US": "HKBU"
+      },
+      "fullName": {
+        "zh-CN": "香港浸会大学",
+        "en-US": "Hong Kong Baptist University"
+      },
+      "applySource": "admission-hkbu",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前 / 常规 / 延长",
+            "en-US": "Early / Main / Extended"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此行适用于非本地、非内地的国际申请者。香港本地和内地申请者查阅校方日历中的对应轮次。提前批若至1月底仍未获录取，会与常规批申请一并考虑。",
+            "en-US": "These dates apply to non-local, non-mainland applicants. Hong Kong local and mainland applicants should use the dates listed for their route. Early applicants who have no offer by late January are considered with the main round."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkbu",
+            "hkbu-calendar"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkbu"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "九龙塘",
+            "en-US": "Kowloon Tong"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkbu"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于九龙塘。2027 QS 世界大学名次 216。",
+          "en-US": "Main campus in Kowloon Tong. 2027 QS World University Rankings rank 216."
+        },
+        "application": {
+          "zh-CN": "此行适用于非本地、非内地的国际申请者。香港本地和内地申请者查阅校方日历中的对应轮次。提前批若至1月底仍未获录取，会与常规批申请一并考虑。",
+          "en-US": "These dates apply to non-local, non-mainland applicants. Hong Kong local and mainland applicants should use the dates listed for their route. Early applicants who have no offer by late January are considered with the main round."
+        },
+        "applicationSource": "admission-hkbu",
+        "additionalSources": [
+          "hkbu-calendar"
+        ],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "浸大的九龙塘教学区由数个相邻校园组成，传理、电影、视觉艺术、中医药与文理课程各有教学空间。部分本科生按学院或大类入学，之后再按具体课程规定确定主修。",
+              "en-US": "HKBU’s Kowloon Tong teaching area comprises several neighbouring campuses. Communication, film, visual arts, Chinese medicine, and the arts and sciences have dedicated teaching spaces. Some undergraduate routes admit students to a faculty or broad programme before they declare a major under that programme’s rules."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Hong_Kong_Baptist_University",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/HKBU_Baptist_University_Road_Campus_Overview_201612.jpg/960px-HKBU_Baptist_University_Road_Campus_Overview_201612.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:HKBU_Baptist_University_Road_Campus_Overview_201612.jpg",
+            "caption": {
+              "zh-CN": "香港浸会大学浸会大学道校园",
+              "en-US": "Hong Kong Baptist University’s Baptist University Road Campus"
+            },
+            "width": 1600,
+            "height": 1200,
+            "credit": "Wpcpey",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-10-02",
+            "time": "12:00",
+            "dateLabel": {
+              "zh-CN": "2026年10月2日 12:00 香港时间",
+              "en-US": "2 October 2026 at 12:00 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前批截止",
+            "en-US": "Early-round deadline"
+          },
+          "start": {
+            "date": "2026-11-16",
+            "time": "23:59",
+            "dateLabel": {
+              "zh-CN": "2026年11月16日 23:59 香港时间",
+              "en-US": "16 November 2026 at 23:59 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "提前批录取陆续发出",
+            "en-US": "Early offers begin"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "自2026年12月下旬起",
+              "en-US": "From late December 2026"
+            },
+            "anchorDay": 25
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-hkbu"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Main-round deadline"
+          },
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59",
+            "dateLabel": {
+              "zh-CN": "2027年2月1日 23:59 香港时间",
+              "en-US": "1 February 2027 at 23:59 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "延长批截止",
+            "en-US": "Extended-round deadline"
+          },
+          "start": {
+            "date": "2027-05-31",
+            "time": "23:59",
+            "dateLabel": {
+              "zh-CN": "2027年5月31日 23:59 香港时间",
+              "en-US": "31 May 2027 at 23:59 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eduhk",
+      "rank": "=406",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "香港教育大学",
+        "en-US": "EdUHK"
+      },
+      "fullName": {
+        "zh-CN": "香港教育大学",
+        "en-US": "The Education University of Hong Kong"
+      },
+      "applySource": "admission-eduhk",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前 / 常规 / 延后",
+            "en-US": "Early / Main / Late"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "校方的日期为暂定。面试及录取在公布的区间内滚动进行，个别申请状态以系统为准。",
+            "en-US": "The dates are provisional. Interviews and offers take place on a rolling basis within the published window. Check your own status in the application system."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "大埔",
+            "en-US": "Tai Po"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于大埔。2027 QS 世界大学名次 =406。",
+          "en-US": "Main campus in Tai Po. 2027 QS World University Rankings rank =406."
+        },
+        "application": {
+          "zh-CN": "校方的日期为暂定。面试及录取在公布的区间内滚动进行，个别申请状态以系统为准。",
+          "en-US": "The dates are provisional. Interviews and offers take place on a rolling basis within the published window. Check your own status in the application system."
+        },
+        "applicationSource": "admission-eduhk",
+        "additionalSources": [],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "教大的大埔校区位于新界，校园包括教学楼、图书馆和学生宿舍。除教师教育外，本科也提供语言、社会科学与创意艺术等方向。师资课程按培养方案组织学校体验或教学实践。",
+              "en-US": "EdUHK’s Tai Po campus in the New Territories includes teaching buildings, a library, and residences. Alongside teacher education, it offers undergraduate study in fields such as languages, social science, and the creative arts. Teacher education programmes include school experience or teaching practice according to the degree plan."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Education_University_of_Hong_Kong",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/HK_HKIEd_TaiPoCampus_AcademicBldg.JPG/960px-HK_HKIEd_TaiPoCampus_AcademicBldg.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:HK_HKIEd_TaiPoCampus_AcademicBldg.JPG",
+            "caption": {
+              "zh-CN": "香港教育大学大埔校园教学楼",
+              "en-US": "Academic buildings on EdUHK’s Tai Po campus"
+            },
+            "width": 1424,
+            "height": 1068,
+            "credit": "Chong Fat",
+            "license": {
+              "zh-CN": "公有领域",
+              "en-US": "Public domain"
+            },
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:HK_HKIEd_TaiPoCampus_AcademicBldg.JPG"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-10-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前批截止",
+            "en-US": "Early-round deadline"
+          },
+          "start": {
+            "date": "2026-11-16"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Main-round deadline"
+          },
+          "start": {
+            "date": "2027-01-06"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "延后批截止",
+            "en-US": "Late-round deadline"
+          },
+          "start": {
+            "date": "2027-05-07"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ]
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "面试与滚动放榜",
+            "en-US": "Interviews and rolling offers"
+          },
+          "start": {
+            "date": "2026-12"
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-eduhk"
+          ],
+          "description": {
+            "zh-CN": "学校将这段日期列为暂定安排。",
+            "en-US": "The university describes this window as provisional."
+          },
+          "end": {
+            "date": "2027-05"
+          },
+          "caption": {
+            "zh-CN": "滚动放榜",
+            "en-US": "Rolling decisions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lingnan",
+      "rank": "=581",
+      "rankSource": "qs-hk",
+      "name": {
+        "zh-CN": "岭南大学",
+        "en-US": "Lingnan University"
+      },
+      "fullName": {
+        "zh-CN": "岭南大学",
+        "en-US": "Lingnan University"
+      },
+      "applySource": "admission-lingnan",
+      "fields": {
+        "schoolType": {
+          "summary": {
+            "zh-CN": "教资会资助",
+            "en-US": "UGC-funded"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "香港大学教育资助委员会资助院校。",
+            "en-US": "The institution is funded by Hong Kong’s University Grants Committee."
+          },
+          "provenance": "official",
+          "sources": [
+            "ugc"
+          ]
+        },
+        "rounds": {
+          "summary": {
+            "zh-CN": "提前 / 常规 / 最终",
+            "en-US": "Early / Main / Final"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按国际学历招生简章所列的三个申请轮次递交。申请状态、面试和录取决定通过学校通知或申请系统查询。",
+            "en-US": "Submit by the international qualifications deadline for your chosen round. See the university’s notifications or application system for interviews and the outcome."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-lingnan",
+            "lingnan-dates"
+          ]
+        },
+        "platform": {
+          "summary": {
+            "zh-CN": "学校直申",
+            "en-US": "University portal"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "按校方的国际学历申请路径创建账号并提交。",
+            "en-US": "Apply through the university’s published international qualifications route."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-lingnan"
+          ]
+        },
+        "region": {
+          "summary": {
+            "zh-CN": "屯门",
+            "en-US": "Tuen Mun"
+          },
+          "tags": [],
+          "description": {
+            "zh-CN": "此处显示学校主要校区。",
+            "en-US": "This is the university’s main campus."
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-lingnan"
+          ]
+        }
+      },
+      "intro": {
+        "overview": {
+          "zh-CN": "主要校区位于屯门。2027 QS 世界大学名次 =581。",
+          "en-US": "Main campus in Tuen Mun. 2027 QS World University Rankings rank =581."
+        },
+        "application": {
+          "zh-CN": "按国际学历招生简章所列的三个申请轮次递交。申请状态、面试和录取决定通过学校通知或申请系统查询。",
+          "en-US": "Submit by the international qualifications deadline for your chosen round. See the university’s notifications or application system for interviews and the outcome."
+        },
+        "applicationSource": "admission-lingnan",
+        "additionalSources": [
+          "lingnan-dates"
+        ],
+        "profile": {
+          "paragraphs": [
+            {
+              "zh-CN": "岭南大学的屯门校区以步行庭院和宿舍区相连，本科以文理教育为基础。课程覆盖人文、商学、社会科学与数据科学。学校的服务研习将部分课程与社区合作联系起来。",
+              "en-US": "Lingnan’s Tuen Mun campus connects courtyards and residences in a walkable setting. Its undergraduate education has a liberal arts foundation and covers humanities, business, social science, and data science. Some courses incorporate community projects through service-learning."
+            }
+          ],
+          "references": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Lingnan_University",
+              "label": {
+                "zh-CN": "院校概况",
+                "en-US": "Institution overview"
+              }
+            }
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lingnan_University_Entrance_201311.jpg/960px-Lingnan_University_Entrance_201311.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Lingnan_University_Entrance_201311.jpg",
+            "caption": {
+              "zh-CN": "岭南大学屯门校园入口",
+              "en-US": "The main entrance to Lingnan University’s Tuen Mun campus"
+            },
+            "width": 3264,
+            "height": 2448,
+            "credit": "Wing1990hk",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-10-08"
+          },
+          "provenance": "official",
+          "sources": [
+            "lingnan-dates"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "提前批截止",
+            "en-US": "Early-round deadline"
+          },
+          "start": {
+            "date": "2026-11-30"
+          },
+          "provenance": "official",
+          "sources": [
+            "lingnan-dates"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止",
+            "en-US": "Main-round deadline"
+          },
+          "start": {
+            "date": "2027-02-28"
+          },
+          "provenance": "official",
+          "sources": [
+            "lingnan-dates"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "最终批截止",
+            "en-US": "Final-round deadline"
+          },
+          "start": {
+            "date": "2027-07-31"
+          },
+          "provenance": "official",
+          "sources": [
+            "lingnan-dates"
+          ]
+        }
+      ]
+    }
+  ]
+}

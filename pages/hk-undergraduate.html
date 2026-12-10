@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="对照香港八所教资会资助大学的 2027 年秋季本科新生申请。时间线采用国际学历直申日程。" />
+    <title data-i18n="hkUndergraduateTitle">香港本科 | AdmitSync</title>
+    <link rel="stylesheet" href="../css/style.css?v=4b2d8a259efc" />
+    <link rel="stylesheet" href="../css/summer.css?v=5b439b916592" />
+    <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
+    <script src="../scripts/main.js?v=ef62f561a145" defer></script>
+    <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
+    <script src="../scripts/summer.js?v=2794f1738667" defer></script>
+  </head>
+  <body class="summer-page" data-catalog="hk-undergraduate">
+    <header class="site-header">
+      <div class="topbar">
+        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
+          <a href="../index.html" data-site-link data-i18n="home">主页</a>
+          <a href="us-undergraduate.html" data-site-link data-i18n="undergraduate">美国本科</a>
+          <a href="hk-undergraduate.html" aria-current="page" data-site-link data-i18n="hkUndergraduate">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
+          <a href="flags.html" data-site-link data-i18n="flagComparison">Flag 对比</a>
+        </nav>
+        <div class="site-tools">
+          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
+            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+          </div>
+          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="summer-main">
+      <header class="summer-intro">
+        <h1 class="summer-heading" data-i18n="hkUndergraduate">香港本科</h1>
+        <p class="summer-context" data-i18n="hkIntro">对照香港八所教资会资助大学的 2027 年秋季本科新生申请。时间线采用国际学历直申日程。</p>
+        <ul class="summer-context">
+          <li data-i18n="hkDirect">持国际学历的申请者通常通过各校系统直接提交。优先批或提前批先审，常规批及延长批按学校公布的轮次办理。</li>
+          <li data-i18n="hkRolling">滚动审核。部分学校从某月起陆续发出录取，答复期限按个人录取通知计算。</li>
+          <li data-i18n="hkLocal">香港中学文凭考试申请者按联招（JUPAS）的资格和日程办理。符合香港本地身份且使用其他学历的申请者查阅各校的非联招路径。</li>
+          <li data-i18n="hkGaokao">内地高考路径按各校规定办理。申请系统和日程可与国际学历直申不同。</li>
+        </ul>
+        <p class="summer-controls" data-i18n="universityControls">点按 ▸ 查看各轮截止、放榜及适用条件。点按带 ↗ 的校名打开官方申请页。表头可筛选和排序。</p>
+      </header>
+
+      <p class="catalog-status" role="status" data-catalog-status hidden></p>
+      <noscript><p class="catalog-status" data-i18n="universityNoScript">请启用 JavaScript 查看学校和时间线。</p></noscript>
+
+      <section class="comparison" aria-labelledby="comparison-heading" data-comparison hidden>
+        <div class="comparison-header">
+          <div>
+            <h2 id="comparison-heading"><span data-season></span> <span data-i18n="fallAdmissionsTimeline">秋季入学申请时间线</span></h2>
+            <p class="date-range" data-date-range></p>
+          </div>
+          <div class="comparison-tools">
+            <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
+            <ul class="timeline-legend">
+              <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
+              <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
+              <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="ukReply">答复录取</span></li>
+              <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
+              <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="compact-filters" data-compact-filters hidden></div>
+        <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
+          <colgroup>
+            <col class="col-index" />
+            <col class="col-program" />
+            <col class="col-organizer" />
+            <col class="col-format" />
+            <col class="col-subject" />
+            <col class="col-difficulty" />
+          </colgroup>
+          <colgroup data-month-columns></colgroup>
+          <colgroup>
+            <col class="col-flag" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="index-cell" scope="col" rowspan="2" data-i18n="collegeRank">排名</th>
+              <th class="program-cell" scope="col" rowspan="2" data-filter-column="program"><span data-i18n="university">学校名称</span></th>
+              <th scope="col" rowspan="2" data-filter-column="schoolType"><span data-i18n="hkFunding">资助类别</span></th>
+              <th scope="col" rowspan="2" data-filter-column="rounds"><span data-i18n="rounds">申请轮次</span></th>
+              <th scope="col" rowspan="2" data-filter-column="platform"><span data-i18n="platform">申请平台</span></th>
+              <th scope="col" rowspan="2" data-filter-column="region"><span data-i18n="hkCampus">主要校区</span></th>
+              <th class="timeline-heading" scope="colgroup" data-timeline-heading data-i18n="timeline">时间线</th>
+              <th class="flag-cell" scope="col" rowspan="2" data-filter-column="flag"><span>Flag</span></th>
+            </tr>
+            <tr data-month-axis></tr>
+          </thead>
+          <tbody data-programs></tbody>
+        </table>
+      </section>
+      <div class="timeline-notes" data-timeline-notes hidden>
+        <p id="timeline-help" data-i18n="regionalTimelineHelp">QS 为 2027 世界大学综合排名，= 表示并列。点按时间节点可查日期依据、当地时间与时间差。Flag 保存在当前浏览器。</p>
+        <p data-i18n="hkScope">国际学历直申日期适用于表中所列的申请身份。面试、作品集、奖学金及个别专业的要求见各校公告。</p>
+        <ul class="data-notes" data-data-notes></ul>
+      </div>
+    </main>
+
+    <dialog class="filter-dialog" id="column-filter-dialog" aria-labelledby="column-filter-title">
+      <form method="dialog">
+        <h2 id="column-filter-title"></h2>
+        <fieldset class="filter-labels">
+          <legend data-i18n="filterLabels">要显示的标签</legend>
+          <div class="filter-actions">
+            <button type="button" data-select-labels="all" data-i18n="selectAllLabels">全选</button>
+            <button type="button" data-select-labels="none" data-i18n="selectNoLabels">全不选</button>
+          </div>
+          <div class="filter-options" data-filter-options></div>
+        </fieldset>
+        <label class="filter-sort">
+          <span data-i18n="sortLabel">排序</span>
+          <select name="order"></select>
+        </label>
+        <div class="filter-actions filter-footer">
+          <button type="button" data-filter-cancel data-i18n="filterCancel">取消</button>
+          <button type="submit" class="filter-apply" data-i18n="filterApply">应用</button>
+        </div>
+      </form>
+    </dialog>
+
+    <aside class="source-popover" id="source-popover" aria-labelledby="source-title" hidden>
+      <div class="source-header">
+        <h3 id="source-title"></h3>
+        <button class="source-close" type="button" aria-label="关闭来源详情" data-i18n-label="closeSource">×</button>
+      </div>
+      <div class="source-tags"></div>
+      <div class="source-countdown" hidden>
+        <p class="source-countdown-reading">
+          <span class="source-countdown-direction"></span>
+          <span class="source-countdown-value"></span>
+        </p>
+        <p class="source-countdown-reference"></p>
+        <p class="source-countdown-local"></p>
+        <button class="countdown-pin" type="button"></button>
+        <p class="countdown-pin-feedback" role="status" hidden></p>
+      </div>
+      <p class="source-description"></p>
+      <p class="source-provenance"></p>
+    </aside>
+  </body>
+</html>

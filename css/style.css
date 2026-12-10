@@ -102,7 +102,8 @@ button {
 }
 
 .nav-links {
-  gap: clamp(20px, 3vw, 40px);
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.1vw, 32px);
 }
 
 .nav-links a,
@@ -359,7 +360,15 @@ button {
 
 @media (max-width: 620px) {
   .nav-links {
-    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+
+  .nav-links a {
+    padding-block: 5px;
+    white-space: normal;
+    line-height: 1.25;
   }
 
   .nav-links a,
@@ -394,12 +403,11 @@ button {
 
 @media (max-width: 360px) {
   .nav-links {
-    gap: 10px;
+    column-gap: 12px;
   }
 
   .nav-links a {
     min-width: 0;
-    white-space: normal;
   }
 }
 

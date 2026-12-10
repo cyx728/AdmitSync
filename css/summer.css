@@ -166,6 +166,13 @@
   font-size: 12px;
 }
 
+[data-catalog="flags"] .comparison:not(.is-compact) .program-table {
+  --program-width: clamp(146px, 13vw, 220px);
+  --organizer-width: clamp(94px, 10vw, 150px);
+  --format-width: clamp(68px, 8vw, 120px);
+  --information-width: calc(var(--index-width) + var(--program-width) + var(--organizer-width) + var(--format-width));
+}
+
 .col-index {
   width: var(--index-width);
 }
@@ -622,6 +629,47 @@
   margin: 8px 0;
 }
 
+.undergraduate-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(37%, 400px);
+  align-items: start;
+  gap: clamp(18px, 3.5vw, 44px);
+  margin-bottom: 16px;
+}
+
+.undergraduate-profile-copy p {
+  max-width: 70ch;
+  line-height: 1.6;
+}
+
+.undergraduate-profile-photo {
+  margin: 0;
+}
+
+.undergraduate-profile-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #e9e9e9;
+}
+
+.undergraduate-profile-photo img[hidden] {
+  display: none;
+}
+
+.undergraduate-profile-photo figcaption {
+  margin-top: 6px;
+  color: var(--secondary-text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.undergraduate-photo-credit {
+  display: block;
+}
+
 .detail-excerpt {
   padding: 2px 0 2px 12px;
   border-left: 2px solid #b3b3b3;
@@ -1045,6 +1093,11 @@
 }
 
 @media (max-width: 660px) {
+  .undergraduate-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
   .comparison-header {
     padding-inline: 15px;
   }

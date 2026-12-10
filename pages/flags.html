@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="同一条时间轴显示你在各申请表标记的本科院校和夏校项目。点按实心旗标可以取消标记。" />
+    <title data-i18n="flagComparisonTitle">Flag 对比 | AdmitSync</title>
+    <link rel="stylesheet" href="../css/style.css?v=4b2d8a259efc" />
+    <link rel="stylesheet" href="../css/summer.css?v=5b439b916592" />
+    <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
+    <script src="../scripts/main.js?v=ef62f561a145" defer></script>
+    <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
+    <script src="../scripts/summer.js?v=2794f1738667" defer></script>
+  </head>
+  <body class="summer-page" data-catalog="flags">
+    <header class="site-header">
+      <div class="topbar">
+        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
+          <a href="../index.html" data-site-link data-i18n="home">主页</a>
+          <a href="us-undergraduate.html" data-site-link data-i18n="undergraduate">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="hkUndergraduate">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
+          <a href="flags.html" aria-current="page" data-site-link data-i18n="flagComparison">Flag 对比</a>
+        </nav>
+        <div class="site-tools">
+          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
+            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+          </div>
+          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="summer-main">
+      <header class="summer-intro">
+        <h1 class="summer-heading" data-i18n="flagHeading">已标记项目对比</h1>
+        <p class="summer-context" data-i18n="flagIntro">同一条时间轴显示你在各申请表标记的本科院校和夏校项目。点按实心旗标可以取消标记。</p>
+      </header>
+
+      <p class="catalog-status" role="status" tabindex="-1" data-catalog-status hidden></p>
+      <noscript><p class="catalog-status" data-i18n="flagNoScript">请启用 JavaScript 查看已标记的项目。</p></noscript>
+
+      <section class="comparison" aria-labelledby="comparison-heading" data-comparison hidden>
+        <div class="comparison-header">
+          <div>
+            <h2 id="comparison-heading" data-i18n="flagTimeline">已标记项目时间线</h2>
+            <p class="date-range" data-date-range></p>
+          </div>
+          <div class="comparison-tools">
+            <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
+            <ul class="timeline-legend">
+              <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
+              <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
+              <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="flagSession">答复／活动</span></li>
+              <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
+              <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="compact-filters" data-compact-filters hidden></div>
+        <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
+          <colgroup>
+            <col class="col-index" />
+            <col class="col-program" />
+            <col class="col-organizer" />
+            <col class="col-format" />
+          </colgroup>
+          <colgroup data-month-columns></colgroup>
+          <colgroup>
+            <col class="col-flag" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="index-cell" scope="col" rowspan="2" data-i18n="collegeRank">排名</th>
+              <th class="program-cell" scope="col" rowspan="2" data-filter-column="program"><span data-i18n="flagProgram">院校／项目</span></th>
+              <th scope="col" rowspan="2" data-filter-column="catalog"><span data-i18n="flagCatalog">来源表</span></th>
+              <th scope="col" rowspan="2" data-filter-column="format"><span data-i18n="flagType">类型</span></th>
+              <th class="timeline-heading" scope="colgroup" data-timeline-heading data-i18n="timeline">时间线</th>
+              <th class="flag-cell" scope="col" rowspan="2"><span>Flag</span></th>
+            </tr>
+            <tr data-month-axis></tr>
+          </thead>
+          <tbody data-programs></tbody>
+        </table>
+      </section>
+      <div class="timeline-notes" data-timeline-notes hidden>
+        <p id="timeline-help" data-i18n="flagHelp">时间节点保留原表的日期精度、当地时间和来源。标记保存在当前浏览器。</p>
+        <ul class="data-notes" data-data-notes></ul>
+      </div>
+    </main>
+
+    <dialog class="filter-dialog" id="column-filter-dialog" aria-labelledby="column-filter-title">
+      <form method="dialog">
+        <h2 id="column-filter-title"></h2>
+        <fieldset class="filter-labels">
+          <legend data-i18n="filterLabels">要显示的标签</legend>
+          <div class="filter-actions">
+            <button type="button" data-select-labels="all" data-i18n="selectAllLabels">全选</button>
+            <button type="button" data-select-labels="none" data-i18n="selectNoLabels">全不选</button>
+          </div>
+          <div class="filter-options" data-filter-options></div>
+        </fieldset>
+        <label class="filter-sort">
+          <span data-i18n="sortLabel">排序</span>
+          <select name="order"></select>
+        </label>
+        <div class="filter-actions filter-footer">
+          <button type="button" data-filter-cancel data-i18n="filterCancel">取消</button>
+          <button type="submit" class="filter-apply" data-i18n="filterApply">应用</button>
+        </div>
+      </form>
+    </dialog>
+
+    <aside class="source-popover" id="source-popover" aria-labelledby="source-title" hidden>
+      <div class="source-header">
+        <h3 id="source-title"></h3>
+        <button class="source-close" type="button" aria-label="关闭来源详情" data-i18n-label="closeSource">×</button>
+      </div>
+      <div class="source-tags"></div>
+      <div class="source-countdown" hidden>
+        <p class="source-countdown-reading">
+          <span class="source-countdown-direction"></span>
+          <span class="source-countdown-value"></span>
+        </p>
+        <p class="source-countdown-reference"></p>
+        <p class="source-countdown-local"></p>
+        <button class="countdown-pin" type="button"></button>
+        <p class="countdown-pin-feedback" role="status" hidden></p>
+      </div>
+      <p class="source-description"></p>
+      <p class="source-provenance"></p>
+    </aside>
+  </body>
+</html>

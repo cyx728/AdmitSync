@@ -153,6 +153,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州剑桥的私立大学。2027 QS 世界大学名次 1。","en-US":"Private university in Cambridge, Massachusetts. 2027 QS World University Rankings rank 1."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"麻省理工学院的剑桥主校区沿查尔斯河展开，大圆顶和 Killian Court 是主校区的标志。它以科学和工程起家，本科课程也涵盖建筑、规划、经济学和管理等领域。","en-US":"MIT’s Cambridge campus runs along the Charles River, with the Great Dome and Killian Court at its center. The institute grew out of science and engineering education, and its undergraduate offerings also span architecture, planning, economics, and management."},
+            {"zh-CN":"本科生研究机会计划 UROP 让学生可以加入教师指导的实验室或研究团队。参与方式包括申请有薪岗位、获取学分或以志愿者身份参与，具体取决于项目。","en-US":"Through the Undergraduate Research Opportunities Program, students can join faculty-led labs and research teams. Projects may offer pay, academic credit, or a volunteer option."}
+          ],
+          "references": [
+            {"url":"https://catalog.mit.edu/mit/undergraduate-education/academic-research-options/undergraduate-research-opportunities-program/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:MIT_Dome_night1_Edit.jpg",
+            "caption": {"zh-CN":"麻省理工学院标志性的大圆顶","en-US":"The Great Dome at MIT"},
+            "width": 2644,
+            "height": 1610,
+            "credit": "Fcb981, this edited version by Thermos",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
         "application": {"zh-CN":"MIT 使用自己的本科申请系统，并将常规轮次称为 Regular Action。EA 放榜时间来自本轮招生公告。","en-US":"MIT uses its own application portal and calls the regular round Regular Action. The EA release time comes from this cycle's admissions announcement."},
         "applicationSource": "mit-admission",
         "additionalSources": ["mit-ea"]
@@ -181,6 +201,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州斯坦福的私立大学。2027 QS 世界大学名次 =2。","en-US":"Private university in Stanford, California. 2027 QS World University Rankings rank =2."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"斯坦福大学坐落在帕洛阿尔托附近。主庭院的砂岩拱廊和纪念教堂构成校园老建筑群，校园内也有研究设施、博物馆和大片开放空间。","en-US":"Stanford’s campus is near Palo Alto. The sandstone arcades of the Main Quad and Memorial Church form its historic core, alongside research facilities, museums, and extensive open grounds."},
+            {"zh-CN":"本科专业覆盖人文与科学、工程和可持续发展等领域。学生可通过跨学科专业和本科研究，在计算、环境与公共事务等领域将不同学科结合起来。","en-US":"Undergraduates can study across humanities and sciences, engineering, and sustainability. Interdisciplinary majors and undergraduate research provide ways to combine fields such as computing, environmental studies, and public affairs."}
+          ],
+          "references": [
+            {"url":"https://stanford.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Stanford_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg/960px-Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg",
+            "caption": {"zh-CN":"斯坦福主庭院与纪念教堂","en-US":"Stanford’s Main Quad and Memorial Church"},
+            "width": 5120,
+            "height": 2962,
+            "credit": "Jawed",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"提交可选艺术作品集的申请人使用提前的申请截止日，作品集材料另有日期。","en-US":"Applicants submitting an optional arts portfolio have earlier application deadlines and separate portfolio materials dates."},
         "applicationSource": "stanford-admission",
         "additionalSources": []
@@ -211,6 +251,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州剑桥的私立大学。2027 QS 世界大学名次 5。","en-US":"Private university in Cambridge, Massachusetts. 2027 QS World University Rankings rank 5."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"哈佛学院是哈佛大学的本科教学单位，主要位于剑桥的哈佛园及周边。短距离内就有教学楼、图书馆和博物馆，学生的住宿与社群则由一年级宿舍和高年级的 House 体系衔接。","en-US":"Harvard College is the university’s undergraduate division, centered on Harvard Yard and the surrounding Cambridge neighborhood. Classrooms, libraries, and museums are close together. Students move from first-year dormitories into the House system for their upper years."},
+            {"zh-CN":"本科课程由主修方向、学院共同要求和选修组成。通识课程横跨审美与文化、伦理与公民生活、历史与社会、科学技术与社会，学生也可利用选修课探索主修以外的领域。","en-US":"The degree combines a concentration, college-wide requirements, and electives. General education courses span culture, ethics and civic life, history and society, and science and technology in society. Electives let students explore beyond their concentration."}
+          ],
+          "references": [
+            {"url":"https://college.harvard.edu/academics/liberal-arts-sciences","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Harvard_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Widener_Library.jpg/960px-Widener_Library.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Widener_Library.jpg",
+            "caption": {"zh-CN":"哈佛园内的魏德纳图书馆","en-US":"Widener Library in Harvard Yard"},
+            "width": 1500,
+            "height": 1002,
+            "credit": "(User:Wgreaves)",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "harvard-admission",
         "additionalSources": []
@@ -240,6 +300,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州帕萨迪纳的私立大学。2027 QS 世界大学名次 7。","en-US":"Private university in Pasadena, California. 2027 QS World University Rankings rank 7."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州理工学院的帕萨迪纳校区规模相对紧凑，教学楼与研究设施相邻。卡希尔中心聚集了天文学和天体物理相关研究，体现了学校对基础科学与实验研究的重视。","en-US":"Caltech’s compact Pasadena campus places teaching buildings alongside research facilities. The Cahill Center brings together astronomy and astrophysics, illustrating the institute’s emphasis on fundamental science and experimental research."},
+            {"zh-CN":"本科生先修读共同核心课程，包括数学、物理、化学和生物，再深入所选方向。SURF 暑期研究项目让本科生可以在导师指导下制定研究计划并开展项目。","en-US":"Undergraduates take a common core that includes mathematics, physics, chemistry, and biology before going deeper into their chosen field. The SURF program lets students develop and carry out a summer research project with a mentor."}
+          ],
+          "references": [
+            {"url":"https://sfp.caltech.edu/undergraduate-research/programs/surf","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/California_Institute_of_Technology","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Cahill_Center_for_Astronomy_and_Astrophysics_%28_Caltech%29.jpg/960px-Cahill_Center_for_Astronomy_and_Astrophysics_%28_Caltech%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Cahill_Center_for_Astronomy_and_Astrophysics_(_Caltech).jpg",
+            "caption": {"zh-CN":"加州理工学院卡希尔天文与天体物理中心","en-US":"Caltech’s Cahill Center for Astronomy and Astrophysics"},
+            "width": 3000,
+            "height": 1424,
+            "credit": "Dhilung",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
         "application": {"zh-CN":"REA 与 RD 均有学术先修要求。REA 同期申请限制及例外见招生办说明。","en-US":"Both rounds have academic preparation requirements. The admissions page lists concurrent-application restrictions and their exceptions for REA."},
         "applicationSource": "caltech-apply",
         "additionalSources": ["caltech-admission"]
@@ -269,6 +349,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州费城的私立大学。2027 QS 世界大学名次 15。","en-US":"Private university in Philadelphia, Pennsylvania. 2027 QS World University Rankings rank 15."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"宾夕法尼亚大学的主校区位于费城西部 University City，Locust Walk 串起老校区与各学院。College Hall 是这片校区早期建筑之一。","en-US":"Penn’s main campus is in West Philadelphia’s University City neighborhood. Locust Walk connects its historic center with the surrounding schools, and College Hall is one of the earliest buildings on this site."},
+            {"zh-CN":"本科教育由文理、工程、护理和沃顿商学院共同提供，各学院有各自的学位要求。学生可跨学院选课，部分方向还提供协调式双学位，把商科和工程、国际研究等领域结合起来。","en-US":"Penn’s undergraduate schools cover arts and sciences, engineering, nursing, and business, each with its own degree requirements. Students can take classes across schools, and some coordinated dual degrees combine business with fields such as engineering or international studies."}
+          ],
+          "references": [
+            {"url":"https://upenn.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Pennsylvania","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/College_Hall%2C_University_of_Pennsylvania.jpg/960px-College_Hall%2C_University_of_Pennsylvania.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:College_Hall,_University_of_Pennsylvania.jpg",
+            "caption": {"zh-CN":"宾夕法尼亚大学 College Hall","en-US":"College Hall at the University of Pennsylvania"},
+            "width": 4912,
+            "height": 3264,
+            "credit": "Michel Alexandre Salim",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"招生办会在放榜前至少一周通过申请渠道告知准确日期和时刻。","en-US":"Penn tells applicants the exact release date and time at least one week ahead."},
         "applicationSource": "penn-admission",
         "additionalSources": []
@@ -296,6 +396,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州伊萨卡的私立大学。2027 QS 世界大学名次 =16。","en-US":"Private university in Ithaca, New York. 2027 QS World University Rankings rank =16."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"康奈尔大学的伊萨卡校区坐落在卡尤加湖以南的山地，教学区之间有峡谷和溪流。Ho 广场、Sage Hall 和 Arts Quad 是校区中央可辨认的地标。","en-US":"Cornell’s Ithaca campus occupies hills south of Cayuga Lake, with gorges and streams between parts of the university. Ho Plaza, Sage Hall, and the Arts Quad are landmarks near the center of campus."},
+            {"zh-CN":"本科课程横跨文理、工程、农业与生命科学、建筑、劳工关系和酒店管理。不同学院在专业选择与培养要求上各有侧重，比较本科路径时可以从学院入手。","en-US":"Cornell offers undergraduate study in areas including arts and sciences, engineering, agriculture and life sciences, architecture, labor relations, and hotel administration. The schools differ in their undergraduate majors and degree requirements."}
+          ],
+          "references": [
+            {"url":"https://cornell.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Cornell_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Cornell_University%2C_Ho_Plaza_and_Sage_Hall.jpg/960px-Cornell_University%2C_Ho_Plaza_and_Sage_Hall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Cornell_University,_Ho_Plaza_and_Sage_Hall.jpg",
+            "caption": {"zh-CN":"康奈尔大学 Ho 广场与 Sage Hall","en-US":"Ho Plaza and Sage Hall at Cornell"},
+            "width": 2288,
+            "height": 1712,
+            "credit": "sach1tb",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"申请时需选择本科院或学院，部分专业需作品集。国际生助学金期限与申请轮次有关。","en-US":"Choose an undergraduate college or school when applying. Some programs require portfolios. International financial aid deadlines depend on the admission round."},
         "applicationSource": "cornell-admission",
         "additionalSources": []
@@ -323,6 +443,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"康涅狄格州纽黑文的私立大学。2027 QS 世界大学名次 =16。","en-US":"Private university in New Haven, Connecticut. 2027 QS World University Rankings rank =16."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"耶鲁本科教学以耶鲁学院为主体，位于纽黑文市中心。老校区的院落、大学图书馆和博物馆穿插在市街中，哈克尼斯塔是其中的标志。","en-US":"Yale College is the university’s undergraduate division in central New Haven. Old Campus courtyards, libraries, and museums are woven into the surrounding streets. Harkness Tower is a landmark in this part of campus."},
+            {"zh-CN":"本科生隶属于住宿学院，在那里与不同专业的同学共同生活。学生在主修之外修读人文与艺术、科学及社会科学等课程，并完成写作、定量推理和语言方面的要求。","en-US":"Students belong to residential colleges and live alongside peers from different majors. Outside their major, they take courses across humanities and arts, sciences, and social sciences, and meet writing, quantitative reasoning, and language requirements."}
+          ],
+          "references": [
+            {"url":"https://yale.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Yale_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg/960px-2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:2014-04-17-Yale-Old-Campus-Courtyard-Harkness-Tower.jpg",
+            "caption": {"zh-CN":"耶鲁老校区庭院与哈克尼斯塔","en-US":"Yale’s Old Campus courtyard and Harkness Tower"},
+            "width": 2300,
+            "height": 1450,
+            "credit": "Gunnar Klack",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"SCEA 允许部分不具约束力的提前或滚动申请，适用例外见 Yale 的申请轮次页面。","en-US":"Yale's SCEA allows some nonbinding early or rolling applications. Its timelines page lists the exceptions."},
         "applicationSource": "yale-apply",
         "additionalSources": ["yale-admission"]
@@ -351,6 +491,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马里兰州巴尔的摩的私立大学。2027 QS 世界大学名次 =20。","en-US":"Private university in Baltimore, Maryland. 2027 QS World University Rankings rank =20."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"约翰斯·霍普金斯大学多数本科课程在巴尔的摩的 Homewood 校区开设，吉尔曼大厅和开阔的庭院是校区中心。Krieger 文理学院和 Whiting 工程学院都在这里开展本科教学。","en-US":"Most Johns Hopkins undergraduate classes take place on the Homewood campus in Baltimore. Gilman Hall and its open quadrangle anchor the campus, which houses undergraduate instruction in both the Krieger School and the Whiting School."},
+            {"zh-CN":"学校的本科方向包括公共卫生研究、生物医学工程、国际研究和自然科学。巴尔的摩市中心的皮博迪学院承担音乐教育，构成与 Homewood 校区不同的学习环境。","en-US":"Undergraduate options include public health studies, biomedical engineering, international studies, and the natural sciences. The Peabody Institute provides music education in a separate setting in downtown Baltimore."}
+          ],
+          "references": [
+            {"url":"https://apply.jhu.edu/academics/learning-at-hopkins/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Johns_Hopkins_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Johns_Hopkins%27_Historic_Dome_-_panoramio.jpg/960px-Johns_Hopkins%27_Historic_Dome_-_panoramio.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Johns_Hopkins%27_Historic_Dome_-_panoramio.jpg",
+            "caption": {"zh-CN":"约翰斯·霍普金斯大学 Homewood 校区吉尔曼大厅圆顶","en-US":"The Gilman Hall dome on Johns Hopkins’ Homewood campus"},
+            "width": 3601,
+            "height": 2700,
+            "credit": "Art Anderson",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"ED II 与 RD 同日截止，各自的放榜和确认入学日期见上表。","en-US":"ED II and RD share a deadline. Their decision and reply dates are listed above."},
         "applicationSource": "hopkins-admission",
         "additionalSources": []
@@ -382,6 +542,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州伯克利的公立大学。2027 QS 世界大学名次 =20。","en-US":"Public university in Berkeley, California. 2027 QS World University Rankings rank =20."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学伯克利分校位于旧金山湾东岸，是加州大学系统的公立研究型校区。多伊纪念图书馆和萨瑟塔所在的校园中央区连接伯克利市区与东侧山坡。","en-US":"UC Berkeley is a public research campus on the eastern side of San Francisco Bay. The central campus around Doe Memorial Library and Sather Tower links downtown Berkeley to the hills on its eastern side."},
+            {"zh-CN":"本科教学分布在文理、工程、商学、环境设计和计算与数据等学院。不同学院有各自的专业和学位要求，环境科学、政策与设计等方向也可以从不同院系切入。","en-US":"Undergraduate study spans letters and science, engineering, business, environmental design, and computing and data science. Colleges set their own major and degree requirements, so related interests such as environmental science, policy, or design can lead through different departments."}
+          ],
+          "references": [
+            {"url":"https://admissions.berkeley.edu/academics/academic-programs-majors-uc-berkeley-minors/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_Berkeley","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/UCB_Doe_Memorial_Library_oblique_view_dllu.jpg/960px-UCB_Doe_Memorial_Library_oblique_view_dllu.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_oblique_view_dllu.jpg",
+            "caption": {"zh-CN":"加州大学伯克利分校多伊纪念图书馆","en-US":"Doe Memorial Library at UC Berkeley"},
+            "width": 7130,
+            "height": 4807,
+            "credit": "Daniel L. Lu (user:dllu)",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"秋季新生在 UC 统一窗口提交申请，之后通过 MAP@Berkeley 查看材料和结果。","en-US":"File through the UC application window, then use MAP@Berkeley to check materials and decisions."},
         "applicationSource": "berkeley-apply",
         "additionalSources": ["berkeley-admission","uc-dates"]
@@ -409,6 +589,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"伊利诺伊州芝加哥的私立大学。2027 QS 世界大学名次 24。","en-US":"Private university in Chicago, Illinois. 2027 QS World University Rankings rank 24."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"芝加哥大学的主校区位于城市南部的海德公园。主四合院的哥特式建筑邻近研究设施、图书馆和 Midway Plaisance 绿带。","en-US":"The University of Chicago’s main campus is in Hyde Park on the city’s South Side. The Gothic buildings of its Main Quadrangles sit near research facilities, libraries, and the Midway Plaisance."},
+            {"zh-CN":"本科课程由共同核心、主修和选修组成。核心课程将人文、社会科学和自然科学的阅读及论证方法带入本科早期，学生随后在所选主修中继续训练这些方法。","en-US":"The College degree combines the Core, a major, and electives. The Core introduces ways of reading, reasoning, and making arguments across the humanities, social sciences, and natural sciences early in the degree."}
+          ],
+          "references": [
+            {"url":"https://college.uchicago.edu/new-student-advising/degree-requirements","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Chicago","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/University_of_Chicago_July_2013_19_%28Main_Quadrangles%29.jpg/960px-University_of_Chicago_July_2013_19_%28Main_Quadrangles%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:University_of_Chicago_July_2013_19_(Main_Quadrangles).jpg",
+            "caption": {"zh-CN":"芝加哥大学主四合院","en-US":"The Main Quadrangles at the University of Chicago"},
+            "width": 3072,
+            "height": 2304,
+            "credit": "Michael Barera",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"EA 与 ED I 同日截止，ED II 与 RD 同日截止。两个 ED 轮次均需签署提前决定协议。","en-US":"EA and ED I share a deadline, as do ED II and RD. Both ED rounds require an Early Decision agreement."},
         "applicationSource": "uchicago-admission",
         "additionalSources": []
@@ -440,6 +640,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"新泽西州普林斯顿的私立大学。2027 QS 世界大学名次 27。","en-US":"Private university in Princeton, New Jersey. 2027 QS World University Rankings rank 27."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"普林斯顿的校区与新泽西州同名城镇相连，拿骚堂和 Cannon Green 是历史校园的中心。住宿学院为来自不同专业的本科生提供共同的生活与学业社区。","en-US":"The campus adjoins the town of Princeton, New Jersey. Nassau Hall and Cannon Green anchor its historic center. Residential colleges give undergraduates from different majors a shared academic and living community."},
+            {"zh-CN":"本科生可走文理学士 A.B. 或工程学士 B.S.E. 路径。独立研究贯穿本科后期，通常以毕业论文结束，部分工程专业则以实质性的独立项目结项。","en-US":"Students pursue either an A.B. or a B.S.E. Independent work is central to the later undergraduate years and typically culminates in a senior thesis or, in some engineering departments, a substantial independent project."}
+          ],
+          "references": [
+            {"url":"https://admission.princeton.edu/academics/senior-thesis","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Princeton_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cannon_Green_and_Nassau_Hall%2C_Princeton_University.jpg/960px-Cannon_Green_and_Nassau_Hall%2C_Princeton_University.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Cannon_Green_and_Nassau_Hall,_Princeton_University.jpg",
+            "caption": {"zh-CN":"普林斯顿大学的拿骚堂与 Cannon Green 草坪","en-US":"Nassau Hall and Cannon Green at Princeton"},
+            "width": 5184,
+            "height": 3539,
+            "credit": "Ken Lund",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"SCEA 限制同期向美国其他私立高校提交提前申请。申请材料包含一篇带教师评语的写作样本。","en-US":"SCEA restricts simultaneous early applications to other U.S. private colleges. A graded written paper is part of the application."},
         "applicationSource": "princeton-admission",
         "additionalSources": []
@@ -469,6 +689,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州纽约的私立大学。2027 QS 世界大学名次 =43。","en-US":"Private university in New York, New York. 2027 QS World University Rankings rank =43."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"哥伦比亚大学的本科主校区位于曼哈顿晨边高地，College Walk 在洛氏纪念图书馆和巴特勒图书馆之间贯穿校园。校区与纽约城市街区直接相连。","en-US":"Columbia’s main undergraduate campus is in Manhattan’s Morningside Heights. College Walk crosses the campus between Low Memorial Library and Butler Library, connecting directly to the surrounding city streets."},
+            {"zh-CN":"哥伦比亚学院的共同核心课程以阅读、写作、讨论以及艺术与音乐体验为特色。哥伦比亚工程学院也安排人文课程，同时按工程学位设置数学、自然科学和专业课程。","en-US":"Columbia College’s Core emphasizes reading, writing, discussion, and encounters with art and music. Columbia Engineering includes humanities coursework while structuring mathematics, science, and technical courses around the engineering degree."}
+          ],
+          "references": [
+            {"url":"https://bulletin.columbia.edu/columbia-college/core-curriculum/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Columbia_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Columbia_University_-_Low_Memorial_Library_%2848170370506%29.jpg/960px-Columbia_University_-_Low_Memorial_Library_%2848170370506%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Columbia_University_-_Low_Memorial_Library_(48170370506).jpg",
+            "caption": {"zh-CN":"哥伦比亚大学洛氏纪念图书馆","en-US":"Low Memorial Library at Columbia"},
+            "width": 3916,
+            "height": 2937,
+            "credit": "Ajay Suresh from New York, NY, USA",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+          }
+        },
         "application": {"zh-CN":"本行适用于 Columbia College 与 Columbia Engineering。放榜节点采用校方公布的通知口径，具体时间查看申请门户。","en-US":"This row covers Columbia College and Columbia Engineering. Notification markers follow Columbia's published schedule. Check the applicant portal for the precise release time."},
         "applicationSource": "columbia-admission",
         "additionalSources": ["columbia-cds","columbia-common"]
@@ -497,6 +737,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"伊利诺伊州埃文斯顿的私立大学。2027 QS 世界大学名次 =45。","en-US":"Private university in Evanston, Illinois. 2027 QS World University Rankings rank =45."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"西北大学多数本科教学在埃文斯顿的密歇根湖畔校区开展。湖边、校园建筑和埃文斯顿市区相距不远，芝加哥市中心另有专业学院及教学设施。","en-US":"Northwestern’s undergraduate teaching is centered on its lakefront campus in Evanston. The lake, campus buildings, and downtown Evanston are close together. The university also has professional-school facilities in central Chicago."},
+            {"zh-CN":"西北的本科单位包括文理学院、工程学院、Medill 新闻学院、传播学院和 Bienen 音乐学院等。学季制让学生一年内能接触多个短学期的课程，部分项目可跨学院组合。","en-US":"Northwestern’s undergraduate schools include arts and sciences, engineering, Medill journalism, communication, and Bienen music. The quarter calendar divides the year into shorter terms, and some programs allow students to combine study across schools."}
+          ],
+          "references": [
+            {"url":"https://www.northwestern.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Northwestern_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Northwestern_University_Aerial.jpg/960px-Northwestern_University_Aerial.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Northwestern_University_Aerial.jpg",
+            "caption": {"zh-CN":"西北大学埃文斯顿湖畔校区航拍","en-US":"Aerial view of Northwestern’s Evanston lakefront campus"},
+            "width": 2048,
+            "height": 1150,
+            "credit": "Joshsukoff",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"Bienen 音乐学院的预筛和试演按学院日程办理。","en-US":"Bienen School of Music prescreening and auditions follow the school's schedule."},
         "applicationSource": "northwestern-admission",
         "additionalSources": []
@@ -526,6 +786,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州洛杉矶的公立大学。2027 QS 世界大学名次 49。","en-US":"Public university in Los Angeles, California. 2027 QS World University Rankings rank 49."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学洛杉矶分校坐落在洛杉矶西木区。罗伊斯大厅和 Powell 图书馆是校园的早期建筑，校园也连着医疗、博物馆和表演场馆。","en-US":"UCLA occupies a campus in Los Angeles’s Westwood neighborhood. Royce Hall and Powell Library are among its early buildings, with medical facilities, museums, and performance venues nearby."},
+            {"zh-CN":"本科生既可在文理学院学习，也可进入工程、艺术与建筑、音乐及戏剧影视等院系。校区采用学季制，艺术类方向的课程训练与文理方向的培养结构各有侧重。","en-US":"Undergraduates study in the College of Letters and Science or in schools such as engineering, arts and architecture, music, and theater, film and television. UCLA uses a quarter calendar, and requirements vary across academic divisions."}
+          ],
+          "references": [
+            {"url":"https://ucla.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_Los_Angeles","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2019_UCLA_Royce_Hall_2.jpg/960px-2019_UCLA_Royce_Hall_2.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_2.jpg",
+            "caption": {"zh-CN":"加州大学洛杉矶分校的罗伊斯大厅","en-US":"Royce Hall at UCLA"},
+            "width": 4791,
+            "height": 2875,
+            "credit": "Beyond My Ken",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"艺术、音乐、戏剧等专业可能要求另外提交材料或试演。","en-US":"Some arts, music, and theater majors require supplemental materials or auditions."},
         "applicationSource": "ucla-admission",
         "additionalSources": ["uc-dates"]
@@ -553,6 +833,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"密歇根州安娜堡的公立大学。2027 QS 世界大学名次 51。","en-US":"Public university in Ann Arbor, Michigan. 2027 QS World University Rankings rank 51."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"安娜堡校区的教学活动分布在中央校区和北校区等片区。安吉尔大厅位于中央校区，工程、建筑和部分艺术设施集中在北校区，校区巴士连接这些区域。","en-US":"Michigan’s Ann Arbor teaching spaces span Central Campus, North Campus, and other sites. Angell Hall sits on Central Campus, while North Campus houses engineering, architecture, and some arts facilities. Campus buses connect the areas."},
+            {"zh-CN":"文理学院 LSA、工程学院、Ross 商学院和音乐戏剧舞蹈学院各有各自的本科培养路径。学校的本科研究机会计划 UROP 为学生提供参与教师研究的途径。","en-US":"The College of Literature, Science, and the Arts, Engineering, Ross Business, and Music, Theatre & Dance offer distinct undergraduate paths. Michigan’s UROP connects students with faculty research."}
+          ],
+          "references": [
+            {"url":"https://lsa.umich.edu/urop","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Michigan","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/AngellHall2010.JPG/960px-AngellHall2010.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:AngellHall2010.JPG",
+            "caption": {"zh-CN":"密歇根大学安娜堡校区安吉尔大厅","en-US":"Angell Hall on Michigan’s Ann Arbor campus"},
+            "width": 4288,
+            "height": 2848,
+            "credit": "AndrewHorne",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
         "application": {"zh-CN":"密歇根大学提供 ED、EA、RD。音乐、戏剧与舞蹈学院使用单独的 RD 截止日。","en-US":"Michigan offers ED, EA, and RD. The School of Music, Theatre & Dance has a separate RD deadline."},
         "applicationSource": "michigan-admission",
         "additionalSources": []
@@ -584,6 +884,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州匹兹堡的私立大学。2027 QS 世界大学名次 55。","en-US":"Private university in Pittsburgh, Pennsylvania. 2027 QS World University Rankings rank 55."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"卡内基梅隆大学位于匹兹堡奥克兰一带，学校由技术教育与研究机构发展而来。Hamerschlag Hall 和 Scott Hall 分别呈现工程校区的历史建筑与现代研究设施。","en-US":"Carnegie Mellon is in Pittsburgh’s Oakland area and grew out of institutions devoted to technical education and research. Hamerschlag Hall and Scott Hall show two generations of the engineering campus."},
+            {"zh-CN":"学校的本科教学同时涵盖计算机科学、工程、商科、美术和人文社会科学。部分跨学院项目让学生结合艺术与技术，戏剧、设计及计算方向各有专门训练。","en-US":"Its undergraduate schools span computer science, engineering, business, fine arts, and humanities and social sciences. Some interdisciplinary programs combine arts and technology, while drama, design, and computing each have dedicated training."}
+          ],
+          "references": [
+            {"url":"https://cmu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Carnegie_Mellon_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg/960px-Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
+            "caption": {"zh-CN":"卡内基梅隆大学 Hamerschlag Hall 与 Scott Hall","en-US":"Hamerschlag Hall and Scott Hall at Carnegie Mellon"},
+            "width": 7291,
+            "height": 4101,
+            "credit": "Dllu",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"戏剧和音乐专业有单独的 RD 截止日及作品集或试演要求。","en-US":"Drama and Music have a separate RD deadline and portfolio or audition requirements."},
         "applicationSource": "cmu-admission",
         "additionalSources": []
@@ -614,6 +934,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州纽约的私立大学。2027 QS 世界大学名次 58。","en-US":"Private university in New York, New York. 2027 QS World University Rankings rank 58."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"纽约大学的曼哈顿教学楼围绕华盛顿广场及格林尼治村街区展开，布鲁克林也有教学区。课堂、宿舍、剧场和博物馆分布在城市街道中。","en-US":"NYU’s Manhattan buildings cluster around Washington Square and Greenwich Village, with another teaching hub in Brooklyn. Classrooms, residence halls, theaters, and museums are part of the surrounding city streets."},
+            {"zh-CN":"纽约校区有文理学院、Stern 商学院、Tisch 艺术学院和 Tandon 工程学院。各学院的本科课程组织方式不同，城市环境为艺术、媒体、商业和公共服务相关学习提供了实践场景。","en-US":"NYU’s home campus includes Arts and Science, Stern Business, Tisch School of the Arts, and Tandon Engineering. Their curricula differ, and the city provides settings for work in the arts, media, business, and public service."}
+          ],
+          "references": [
+            {"url":"https://nyu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/New_York_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/NYU07.JPG/960px-NYU07.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:NYU07.JPG",
+            "caption": {"zh-CN":"华盛顿广场附近的纽约大学楼宇","en-US":"NYU buildings near Washington Square"},
+            "width": 2592,
+            "height": 1952,
+            "credit": "Jonathan71",
+            "license": "CC BY-SA 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+          }
+        },
         "application": {"zh-CN":"本行定位于纽约校区。Tisch 的部分专业另有艺术审核安排，申请状态和放榜在 NYU 门户查看。","en-US":"This row covers the New York campus. Some Tisch programs have separate artistic review schedules. Check application status and decisions in NYU's portal."},
         "applicationSource": "nyu-apply",
         "additionalSources": ["nyu-admission","nyu-deadlines"]
@@ -644,6 +984,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"罗得岛州普罗维登斯的私立大学。2027 QS 世界大学名次 66。","en-US":"Private university in Providence, Rhode Island. 2027 QS World University Rankings rank 66."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"布朗大学的校园位于普罗维登斯的 College Hill，沿街分布着老校舍、宿舍和现代实验设施。University Hall 位于历史庭院 College Green 一侧。","en-US":"Brown sits on College Hill in Providence, where historic buildings, residence halls, and modern laboratories share the same neighborhood. University Hall borders the historic College Green."},
+            {"zh-CN":"布朗的开放课程由学生在完成写作能力与主修等学位要求的同时规划选课。学生可以探索不同学科，也可按校方流程设计独立的主修方向或开展独立学习。","en-US":"Brown’s Open Curriculum gives students latitude to plan their courses while completing degree requirements such as writing competence and a concentration. Students can explore across fields or propose an independent concentration or study."}
+          ],
+          "references": [
+            {"url":"https://college.brown.edu/design-your-education/explore-open-curriculum","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Brown_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Brown%27s_University_Hall_in_2007.jpg/960px-Brown%27s_University_Hall_in_2007.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Brown%27s_University_Hall_in_2007.jpg",
+            "caption": {"zh-CN":"布朗大学校园内的 University Hall","en-US":"University Hall at Brown University"},
+            "width": 2200,
+            "height": 1323,
+            "credit": "Kenneth C. Zirkel",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "brown-admission",
         "additionalSources": []
@@ -672,6 +1032,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"北卡罗来纳州达勒姆的私立大学。2027 QS 世界大学名次 70。","en-US":"Private university in Durham, North Carolina. 2027 QS World University Rankings rank 70."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"杜克大学坐落在北卡罗来纳州达勒姆。西校区以哥特式建筑和杜克教堂为中心，东校区承担主要的一年级住宿生活。","en-US":"Duke is in Durham, North Carolina. Gothic buildings and Duke Chapel anchor West Campus, while East Campus is home to the first-year residential community."},
+            {"zh-CN":"本科新生在 Trinity 文理学院或 Pratt 工程学院开始学习。Bass Connections 等跨学科项目让学生有机会参与由不同学科教师和同学组成的团队研究。","en-US":"Undergraduates begin in Trinity College of Arts & Sciences or the Pratt School of Engineering. Interdisciplinary programs such as Bass Connections let students work on research teams with faculty and peers from different fields."}
+          ],
+          "references": [
+            {"url":"https://bassconnections.duke.edu/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Duke_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Clocktower_Quad%2C_West_Campus%2C_Duke_University%2C_Durham%2C_NC_%2848960693176%29.jpg/960px-Clocktower_Quad%2C_West_Campus%2C_Duke_University%2C_Durham%2C_NC_%2848960693176%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Clocktower_Quad,_West_Campus,_Duke_University,_Durham,_NC_(48960693176).jpg",
+            "caption": {"zh-CN":"杜克大学西校区钟楼庭院","en-US":"Clocktower Quad on Duke’s West Campus"},
+            "width": 4032,
+            "height": 3024,
+            "credit": "Warren LeMay from Cullowhee, NC, United States",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"申请时选择 Trinity 文理学院或 Pratt 工程学院。两学院使用同一组本科新生申请轮次。","en-US":"Choose Trinity College of Arts & Sciences or Pratt School of Engineering on the application. Both use the same first-year rounds."},
         "applicationSource": "duke-admission",
         "additionalSources": []
@@ -701,6 +1081,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"得克萨斯州奥斯汀的公立大学。2027 QS 世界大学名次 72。","en-US":"Public university in Austin, Texas. 2027 QS World University Rankings rank 72."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"得克萨斯大学奥斯汀分校的主校区位于州议会大厦以北。主楼塔楼是校园轴线上的地标，教学和研究设施沿周边街区展开。","en-US":"UT Austin’s main campus is just north of the Texas State Capitol. UT Tower marks the university’s central axis, with teaching and research buildings extending into the surrounding blocks."},
+            {"zh-CN":"本科专业分布在文理、McCombs 商学院、Cockrell 工程学院和 Moody 传播学院等单位。学生可在城市校园中接触工程、商业、媒体与公共事务等多个方向。","en-US":"Undergraduate study spans liberal arts and science, McCombs Business, Cockrell Engineering, and Moody Communication, among other units. The university’s setting brings technical, business, media, and public-affairs fields into the same urban campus."}
+          ],
+          "references": [
+            {"url":"https://www.utexas.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Texas_at_Austin","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/UT_Tower_-_Main_Building.JPG/960px-UT_Tower_-_Main_Building.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:UT_Tower_-_Main_Building.JPG",
+            "caption": {"zh-CN":"得克萨斯大学奥斯汀分校主楼与塔楼","en-US":"The Main Building and UT Tower in Austin"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "Guðsþegn",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"本轮常规申请延至 12 月 7 日，补件延至 12 月 14 日。需试演的美术学院申请者仍使用 12 月 10 日补件截止。","en-US":"This cycle's regular application was extended to December 7 and supplemental materials to December 14. Materials for Fine Arts audition applicants remain due December 10."},
         "applicationSource": "ut-austin-admission",
         "additionalSources": ["ut-decisions"]
@@ -731,6 +1131,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"伊利诺伊州厄巴纳与香槟的公立大学。2027 QS 世界大学名次 74。","en-US":"Public university in Urbana and Champaign, Illinois. 2027 QS World University Rankings rank 74."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"伊利诺伊大学的校园横跨厄巴纳和香槟两座相邻城市。主草坪及北端的 Illini Union 构成步行校园的中心，工程教学楼与研究设施延伸至北侧。","en-US":"Illinois’s campus spans the neighboring cities of Urbana and Champaign. The Main Quad and Illini Union anchor the walkable center, while engineering classrooms and research facilities extend to the north."},
+            {"zh-CN":"Grainger 工程学院、Gies 商学院和文理学院提供不同的本科路径。学生可以在计算机、工程、统计、传媒及其他传统学科间找到专业选择，学院与专业的课程要求各自公布。","en-US":"The Grainger College of Engineering, Gies College of Business, and College of Liberal Arts & Sciences offer distinct undergraduate paths. Program choices include computing, engineering, statistics, media, and the traditional academic disciplines."}
+          ],
+          "references": [
+            {"url":"https://illinois.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Illinois_Urbana-Champaign","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/UIUC_Illini_Union_and_Main_Quad.jpg/960px-UIUC_Illini_Union_and_Main_Quad.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UIUC_Illini_Union_and_Main_Quad.jpg",
+            "caption": {"zh-CN":"伊利诺伊大学的主草坪与 Illini Union","en-US":"The Main Quad and Illini Union at Illinois"},
+            "width": 9996,
+            "height": 3528,
+            "credit": "Daniel Schwen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"申请表与支持材料分别截止，官网以美国中部时间计。","en-US":"The application and supporting materials have separate deadlines. Illinois lists the cutoffs in Central Time."},
         "applicationSource": "uiuc-admission",
         "additionalSources": []
@@ -761,6 +1181,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州拉霍亚的公立大学。2027 QS 世界大学名次 81。","en-US":"Public university in La Jolla, California. 2027 QS World University Rankings rank 81."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学圣迭戈分校位于拉霍亚海岸一带。盖泽尔图书馆是主校区的地标，临海的斯克里普斯海洋研究所将校园研究延伸到海洋与气候领域。","en-US":"UC San Diego lies along the La Jolla coast. Geisel Library is a landmark of the main campus, while the nearby Scripps Institution of Oceanography connects the university to marine and climate research."},
+            {"zh-CN":"每名本科生都隶属一所本科住宿学院。住宿学院决定部分通识要求和社区活动，主修则可从全校的学科中选择，因此可以同时比较专业课程与各住宿学院的要求。","en-US":"Undergraduates belong to one of the undergraduate colleges. Their college shapes part of their general education and community life, while majors are offered across the university. The two choices affect different parts of the degree."}
+          ],
+          "references": [
+            {"url":"https://admissions.ucsd.edu/why/colleges/index.html","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_San_Diego","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Geisel_Library%2C_UCSD.jpg/960px-Geisel_Library%2C_UCSD.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Geisel_Library,_UCSD.jpg",
+            "caption": {"zh-CN":"加州大学圣迭戈分校盖泽尔图书馆","en-US":"Geisel Library at UC San Diego"},
+            "width": 3072,
+            "height": 2304,
+            "credit": "belisario",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "ucsd-admission",
         "additionalSources": ["uc-dates"]
@@ -788,6 +1228,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州大学公园的公立大学。2027 QS 世界大学名次 =92。","en-US":"Public university in University Park, Pennsylvania. 2027 QS World University Rankings rank =92."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"University Park 是宾夕法尼亚州立大学位于州学院镇旁的主校区。Old Main、Pattee Mall 和图书馆构成校园步行核心，其余教学设施分布在较大的校区内。","en-US":"University Park is Penn State’s main campus beside State College. Old Main, Pattee Mall, and the libraries anchor the walkable center of a much larger campus."},
+            {"zh-CN":"宾州州立的本科教育覆盖工程、农业、信息科学、商学及文理等领域。学校还通过 2+2 路径让符合条件的学生在一个校区开始，再按专业规划转到另一校区完成学位。","en-US":"Penn State offers undergraduate study in engineering, agriculture, information sciences, business, and the liberal arts. Eligible students can use its 2+2 pathway to start at one campus and finish at another according to their program plan."}
+          ],
+          "references": [
+            {"url":"https://www.psu.edu/resources/first-year-students/2plus2plan","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Pennsylvania_State_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Penn_state_old_main_summer.jpg/960px-Penn_state_old_main_summer.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Penn_state_old_main_summer.jpg",
+            "caption": {"zh-CN":"宾夕法尼亚州立大学主校区的 Old Main","en-US":"Old Main at Penn State University Park"},
+            "width": 1600,
+            "height": 1200,
+            "credit": "George Chriss",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+          }
+        },
         "application": {"zh-CN":"11 月 1 日之后按滚动方式审核，University Park 的名额随审理进度变化。部分专业另有日期。","en-US":"Applications after November 1 are reviewed on a rolling basis. Space at University Park and some program deadlines vary."},
         "applicationSource": "penn-state-admission",
         "additionalSources": ["pennstate-schedule","pennstate-faq"]
@@ -815,6 +1275,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"华盛顿州西雅图的公立大学。2027 QS 世界大学名次 =92。","en-US":"Public university in Seattle, Washington. 2027 QS World University Rankings rank =92."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"华盛顿大学西雅图校区靠近 Union Bay，校园伸向湖边。Drumheller 喷泉和 Rainier Vista 形成面向山景的轴线，四合院的樱花也是校园的季节性景观。","en-US":"The University of Washington’s Seattle campus reaches toward Union Bay. Drumheller Fountain and Rainier Vista form an axis toward the mountains. The Quad’s cherry trees are another seasonal landmark."},
+            {"zh-CN":"本科方向包括计算机科学、工程、公共卫生、环境与海洋科学和文理学科。部分专业有容量限制或专门的入读途径，比较本科选项时值得同时查阅专业页面和校级招生说明。","en-US":"Undergraduate options span computing, engineering, public health, environmental and marine sciences, and arts and sciences. Some majors have capacity limits or specific entry pathways, which are explained on the university’s major and admissions pages."}
+          ],
+          "references": [
+            {"url":"https://washington.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Washington","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/MK03244_University_of_Washington_Drumheller_Fountain.jpg/960px-MK03244_University_of_Washington_Drumheller_Fountain.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:MK03244_University_of_Washington_Drumheller_Fountain.jpg",
+            "caption": {"zh-CN":"华盛顿大学西雅图校区的 Drumheller 喷泉","en-US":"Drumheller Fountain at the University of Washington"},
+            "width": 2764,
+            "height": 1555,
+            "credit": "Martin Kraft",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"秋季新生使用统一申请窗口。本轮延长后的申请截止为 12 月 1 日，STARS 成绩记录截止为 12 月 8 日。","en-US":"Seattle has a single fall first-year round. The extended application deadline is December 1 and the STARS record is due December 8."},
         "applicationSource": "uw-admission",
         "additionalSources": []
@@ -842,6 +1322,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州波士顿的私立大学。2027 QS 世界大学名次 94。","en-US":"Private university in Boston, Massachusetts. 2027 QS World University Rankings rank 94."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"波士顿大学的查尔斯河校区沿 Commonwealth Avenue 展开，融入波士顿的大街区。电车、公园和沿河步道连接多个教学与住宿片区。","en-US":"Boston University’s Charles River Campus stretches along Commonwealth Avenue through several Boston neighborhoods. Transit, parks, and the river path connect academic and residential areas."},
+            {"zh-CN":"本科教学横跨文理、工程、商学、传播和美术等学院。BU Hub 为学生设置贯穿学位的通识学习目标，主修课程和相关选修可以承担其中的一部分。","en-US":"Undergraduate study spans arts and sciences, engineering, business, communication, and fine arts. The BU Hub sets general education goals across the degree, some of which students can meet through courses in or alongside their major."}
+          ],
+          "references": [
+            {"url":"https://www.bu.edu/hub/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Boston_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Aerial_Boston_University.jpg/960px-Aerial_Boston_University.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Aerial_Boston_University.jpg",
+            "caption": {"zh-CN":"波士顿大学查尔斯河校区航拍","en-US":"Aerial view of Boston University’s Charles River Campus"},
+            "width": 3027,
+            "height": 1779,
+            "credit": "Pacamah",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"部分奖学金及艺术专业预筛材料在 12 月 1 日截止。","en-US":"Some merit scholarships and arts prescreening materials have a December 1 deadline."},
         "applicationSource": "bu-admission",
         "additionalSources": ["bu-faq"]
@@ -873,6 +1373,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"印第安纳州西拉法叶的公立大学。2027 QS 世界大学名次 =100。","en-US":"Public university in West Lafayette, Indiana. 2027 QS World University Rankings rank =100."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"普渡大学的西拉法叶校区位于沃巴什河西侧，工程教学楼、实验空间与校园主道相连。以校友命名的尼尔·阿姆斯特朗工程馆延续了学校的航空航天传统。","en-US":"Purdue’s West Lafayette campus sits west of the Wabash River, with engineering classrooms and labs along the main campus routes. Neil Armstrong Hall of Engineering reflects a tradition of study in flight and space."},
+            {"zh-CN":"工程新生通常先完成 First-Year Engineering 的共同课程，再进入专业工程方向。学校同时开设计算机、农业、管理和文理等本科项目。","en-US":"Engineering students generally complete a common First-Year Engineering curriculum before moving into a specific engineering discipline. The university also offers undergraduate programs in computing, agriculture, management, and the liberal arts."}
+          ],
+          "references": [
+            {"url":"https://engineering.purdue.edu/Engr/Academics/Undergraduate/first-year-engineering/First-Year-Engineering-Students/transition-to-major","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Purdue_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg/960px-Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+            "caption": {"zh-CN":"普渡大学尼尔·阿姆斯特朗工程馆","en-US":"Neil Armstrong Hall of Engineering at Purdue"},
+            "width": 5607,
+            "height": 3761,
+            "credit": "Julian Herzog (Website)",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        },
         "application": {"zh-CN":"常规轮次结果分批公布。本行采用西拉法叶校区，专业录满后可停止接收新申请。","en-US":"Regular decisions are released over a window. This row refers to West Lafayette, and majors can close as they fill."},
         "applicationSource": "purdue-apply",
         "additionalSources": ["purdue-admission","purdue-counselor"]
@@ -901,6 +1421,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"得克萨斯州休斯敦的私立大学。2027 QS 世界大学名次 122。","en-US":"Private university in Houston, Texas. 2027 QS World University Rankings rank 122."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"莱斯大学的休斯敦校区邻近博物馆区和得克萨斯医学中心，校园内有砂岩色砖石建筑、林荫步道和小型庭院。洛维特大厅是历史园区的地标。","en-US":"Rice’s Houston campus is near the Museum District and the Texas Medical Center. Brick buildings, shaded paths, and courtyards shape the campus, with Lovett Hall anchoring its historic center."},
+            {"zh-CN":"本科课程涵盖工程、自然科学、建筑、音乐和文理等领域。学生加入住宿学院，在主修之外共享用餐、活动和自治组织，形成跨专业的生活社群。","en-US":"Undergraduates can pursue engineering, natural sciences, architecture, music, and liberal arts. Residential colleges bring students from different majors together through dining, activities, and student government."}
+          ],
+          "references": [
+            {"url":"https://admission.rice.edu/life-rice/residential-colleges","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Rice_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Rice_University_-_Rice_statue_with_Lovett_Hall.JPG/960px-Rice_University_-_Rice_statue_with_Lovett_Hall.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Rice_University_-_Rice_statue_with_Lovett_Hall.JPG",
+            "caption": {"zh-CN":"莱斯雕像与洛维特大厅","en-US":"The Rice statue and Lovett Hall at Rice University"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "Daderot",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rice_University_-_Rice_statue_with_Lovett_Hall.JPG"
+          }
+        },
         "application": {"zh-CN":"这里采用国际新生页面。Shepherd 音乐学院另有试演及申请安排。","en-US":"Dates follow Rice's international first-year page. The Shepherd School of Music has separate application and audition requirements."},
         "applicationSource": "rice-admission",
         "additionalSources": []
@@ -932,6 +1472,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"威斯康星州麦迪逊的公立大学。2027 QS 世界大学名次 =131。","en-US":"Public university in Madison, Wisconsin. 2027 QS World University Rankings rank =131."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"威斯康星大学麦迪逊分校坐落在门多塔湖与市区之间。Bascom Hill、湖边的 Memorial Union 和教学区相邻，校园与州首府的城市生活相连。","en-US":"UW–Madison sits between Lake Mendota and the city. Bascom Hill, the lakeside Memorial Union, and academic buildings are close together, connecting the campus to life in the state capital."},
+            {"zh-CN":"学校从农业和公共教育传统发展成综合研究型大学，本科专业覆盖工程、商学、教育、自然资源和文理学科。Wisconsin Idea 体现了学校把研究与公共服务联系起来的传统。","en-US":"The university grew from traditions of agriculture and public education into a comprehensive research institution. Its undergraduate offerings span engineering, business, education, natural resources, and the liberal arts. The Wisconsin Idea reflects its connection between university work and public service."}
+          ],
+          "references": [
+            {"url":"https://chancellor.wisc.edu/wisconsin-idea/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bascom_Mall%2C_University_of_Wisconsin%2C_Madison%2C_WI_-_54302232407.jpg/960px-Bascom_Mall%2C_University_of_Wisconsin%2C_Madison%2C_WI_-_54302232407.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Bascom_Mall,_University_of_Wisconsin,_Madison,_WI_-_54302232407.jpg",
+            "caption": {"zh-CN":"威斯康星大学麦迪逊分校的 Bascom Mall","en-US":"Bascom Mall at UW–Madison"},
+            "width": 3841,
+            "height": 2881,
+            "credit": "w_lemay",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "wisconsin-apply",
         "additionalSources": ["wisconsin-admission"]
@@ -963,6 +1523,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州戴维斯的公立大学。2027 QS 世界大学名次 137。","en-US":"Public university in Davis, California. 2027 QS World University Rankings rank 137."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学戴维斯分校位于萨克拉门托以西的大学城，校园毗邻农业实验用地。树木园和斯帕福德湖提供了步行空间，校园和市区也有自行车通行网络。","en-US":"UC Davis sits in a college town west of Sacramento, near land used for agricultural research. The Arboretum and Lake Spafford provide walking routes, and a bicycle network connects campus with the town."},
+            {"zh-CN":"学校的本科专业包括植物科学、动物科学、环境科学、理学和工程。对食品、农业或生态感兴趣的学生，可以比较实验室方向与涉及田间、温室和自然环境的课程。","en-US":"Undergraduate options include plant science, animal science, environmental science, the physical sciences, and engineering. Students interested in food, agriculture, or ecology can explore both laboratory work and courses involving fields, greenhouses, or natural settings."}
+          ],
+          "references": [
+            {"url":"https://ucdavis.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_Davis","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Mrak_Hall_%28UC_Davis%29_Across_Lake_Spafford.jpg/960px-Mrak_Hall_%28UC_Davis%29_Across_Lake_Spafford.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Mrak_Hall_(UC_Davis)_Across_Lake_Spafford.jpg",
+            "caption": {"zh-CN":"从斯帕福德湖对岸望向加州大学戴维斯分校 Mrak Hall","en-US":"Mrak Hall across Lake Spafford at UC Davis"},
+            "width": 4080,
+            "height": 3072,
+            "credit": "KMashian",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        },
         "application": {"zh-CN":"校方时间线写明从 3 月中旬起可查看状态。录取后通过 MyAdmissions 提交入学意向。","en-US":"The campus timeline says results may be available as early as mid-March. Admitted students submit their intent through MyAdmissions."},
         "applicationSource": "uc-davis-admission",
         "additionalSources": ["uc-dates"]
@@ -990,6 +1570,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"佐治亚州亚特兰大的公立大学。2027 QS 世界大学名次 =142。","en-US":"Public university in Atlanta, Georgia. 2027 QS World University Rankings rank =142."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"佐治亚理工学院位于亚特兰大 Midtown，Tech Tower 所在的老校园邻近城市交通、新建实验室和创业空间。校园与周边商业街区有直接联系。","en-US":"Georgia Tech is in Midtown Atlanta. The historic campus around Tech Tower sits beside city transit, newer labs, and entrepreneurship facilities, with nearby commercial streets woven into the setting."},
+            {"zh-CN":"本科课程涵盖工程、计算、科学、设计、商业和人文。学校的合作教育及实习项目提供在学位期间获取实际工作经验的途径，工程设计课则让学生在团队中完成技术项目。","en-US":"Undergraduate offerings span engineering, computing, science, design, business, and liberal arts. Co-op and internship programs provide ways to gain work experience during the degree, and engineering design courses involve team projects."}
+          ],
+          "references": [
+            {"url":"https://gatech.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Georgia_Tech","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Tech_Tower-6.jpg/960px-Tech_Tower-6.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Tech_Tower-6.jpg",
+            "caption": {"zh-CN":"佐治亚理工学院 Tech Tower","en-US":"Tech Tower at Georgia Tech"},
+            "width": 3264,
+            "height": 1952,
+            "credit": "Mistercontributer",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"EA 1 适用于在佐治亚州上高中或符合州居民条件者。其他申请者，包括一般国际生，使用 EA 2。","en-US":"EA 1 is for Georgia high school students or Georgia residents. Other applicants, including most international applicants, use EA 2."},
         "applicationSource": "georgia-tech-admission",
         "additionalSources": []
@@ -1024,6 +1624,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州洛杉矶的私立大学。2027 QS 世界大学名次 153。","en-US":"Private university in Los Angeles, California. 2027 QS World University Rankings rank 153."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"南加州大学的 University Park 校区紧邻洛杉矶博览公园。多赫尼纪念图书馆、砖石教学楼与艺术表演空间集中在相近的街区。","en-US":"USC’s University Park campus adjoins Exposition Park in Los Angeles. Doheny Memorial Library, brick academic buildings, and arts venues are clustered together within the campus."},
+            {"zh-CN":"本科教学覆盖文理、商学、工程、新闻传播、电影艺术和音乐等领域。专业学院将创作、制作、表演或技术训练纳入学位课程，具体要求按专业区分。","en-US":"Undergraduate study spans arts and sciences, business, engineering, journalism and communication, cinematic arts, and music. Professional schools incorporate production, performance, design, or technical work according to the degree."}
+          ],
+          "references": [
+            {"url":"https://usc.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Southern_California","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Doheny_Memorial_Library_of_USC.jpg/960px-Doheny_Memorial_Library_of_USC.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Doheny_Memorial_Library_of_USC.jpg",
+            "caption": {"zh-CN":"南加州大学多赫尼纪念图书馆","en-US":"Doheny Memorial Library at USC"},
+            "width": 3962,
+            "height": 2971,
+            "credit": "EEJCC",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"多数专业可走 ED、EA 或 RD。舞蹈、戏剧与音乐仅适用提前截止的 RD。World Bachelor in Business 须走 ED 或 EA。","en-US":"Most majors offer ED, EA, and RD. Dance, Dramatic Arts, and Music use the earlier RD deadline. World Bachelor in Business requires ED or EA."},
         "applicationSource": "usc-admission",
         "additionalSources": []
@@ -1053,6 +1673,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"北卡罗来纳州教堂山的公立大学。2027 QS 世界大学名次 =158。","en-US":"Public university in Chapel Hill, North Carolina. 2027 QS World University Rankings rank =158."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"北卡罗来纳大学教堂山分校的历史校区与镇中心相邻。南楼、Old Well 和图书馆沿传统校园轴线分布，富兰克林街连接校区与当地商店和餐饮。","en-US":"UNC–Chapel Hill’s historic campus adjoins the town center. South Building, the Old Well, and campus libraries follow long-established routes, while Franklin Street connects the university with local shops and restaurants."},
+            {"zh-CN":"本科教学以文理学院为基础，并提供媒体与新闻、公共卫生、商业和信息相关路径。不同专业对选课基础和申请流程的要求各有不同。","en-US":"Undergraduate education is anchored in the College of Arts and Sciences and includes pathways in media and journalism, public health, business, and information science. Prerequisites and entry procedures vary by major."}
+          ],
+          "references": [
+            {"url":"https://unc.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/South_Building_quad_view.jpg/960px-South_Building_quad_view.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:South_Building_quad_view.jpg",
+            "caption": {"zh-CN":"北卡罗来纳大学教堂山分校南楼前的草坪","en-US":"The lawn in front of South Building at UNC–Chapel Hill"},
+            "width": 5973,
+            "height": 3982,
+            "credit": "ManavParikh",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"EA 按居住身份分批通知。国际申请者通常使用州外通知日期。","en-US":"EA decisions are split by residency. International applicants generally follow the nonresident schedule."},
         "applicationSource": "unc-admission",
         "additionalSources": []
@@ -1082,6 +1722,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"密苏里州圣路易斯的私立大学。2027 QS 世界大学名次 =162。","en-US":"Private university in St. Louis, Missouri. 2027 QS World University Rankings rank =162."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"圣路易斯华盛顿大学的丹福斯校区靠近森林公园，以石砌哥特式楼宇和相连的庭院为特色。医学院和临床研究设施位于另一片医学园区。","en-US":"WashU’s Danforth Campus, near Forest Park, is known for Gothic stone buildings and linked quadrangles. Its medical school and clinical research facilities are on a separate medical campus."},
+            {"zh-CN":"本科方向涵盖文理、Olin 商学院、McKelvey 工程学院以及 Sam Fox 艺术与设计学院。学生可在专业训练之外跨院选修，艺术、设计和工程各有专门的工作室或项目课程。","en-US":"Undergraduate study includes Arts & Sciences, Olin Business, McKelvey Engineering, and the Sam Fox School of Design & Visual Arts. Students can take electives across schools, and art, design, and engineering each have dedicated studios or project courses."}
+          ],
+          "references": [
+            {"url":"https://washu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Washington_University_in_St._Louis","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/WashU_Danforth_Campus.jpg/960px-WashU_Danforth_Campus.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:WashU_Danforth_Campus.jpg",
+            "caption": {"zh-CN":"圣路易斯华盛顿大学丹福斯校区","en-US":"The Danforth Campus of Washington University in St. Louis"},
+            "width": 3899,
+            "height": 2924,
+            "credit": "Doc2129",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"2027 秋入新增无入学约束的 EA。部分学者项目设独立优先日期。","en-US":"WashU added nonbinding EA for fall 2027. Designated scholar programs use a separate priority date."},
         "applicationSource": "washu-admission",
         "additionalSources": ["washu-scholars"]
@@ -1114,6 +1774,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"得克萨斯州大学城的公立大学。2027 QS 世界大学名次 169。","en-US":"Public university in College Station, Texas. 2027 QS World University Rankings rank 169."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"得克萨斯农工大学的主校区位于 College Station。Academic Building 和广场位于历史校园区，校园规模较大，教学、实验室和运动设施分布在不同片区。","en-US":"Texas A&M’s main campus is in College Station. The Academic Building and its plaza occupy the historic center of a large campus that extends to teaching, research, and athletics facilities."},
+            {"zh-CN":"农业、生命科学及工程是大学早期发展的重要方向，现有本科项目还包括商学、教育和文理。学员军团是校内有长期传统的自愿参加项目，与普通本科生共同组成校园社群。","en-US":"Agriculture, life sciences, and engineering are central to the university’s history. Undergraduate offerings also include business, education, and liberal arts. The Corps of Cadets is a longstanding voluntary program within the wider campus community."}
+          ],
+          "references": [
+            {"url":"https://www.tamu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Texas_A%26M_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/TAMU_Academic_Building.jpg/960px-TAMU_Academic_Building.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:TAMU_Academic_Building.jpg",
+            "caption": {"zh-CN":"得克萨斯农工大学的 Academic Building","en-US":"The Academic Building at Texas A&M"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "Srujan1001",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"本行适用于 College Station 校区。秋季结果陆续发布，国际新生页面给出最迟 3 月下旬。","en-US":"This row covers College Station. Fall decisions are released in batches, and the international first-year page gives late March as the latest point."},
         "applicationSource": "tamu-admission",
         "additionalSources": []
@@ -1142,6 +1822,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"亚利桑那州坦佩的公立大学。2027 QS 世界大学名次 172。","en-US":"Public university in Tempe, Arizona. 2027 QS World University Rankings rank 172."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"亚利桑那州立大学在凤凰城都会区有多个校区，本页对应坦佩校区。Old Main 见证了学校早期的师范教育历史，周围如今有现代教学与研究设施。","en-US":"ASU has multiple campuses in metropolitan Phoenix. This entry covers Tempe, where Old Main reflects the university’s origins in teacher education and sits beside modern teaching and research facilities."},
+            {"zh-CN":"坦佩的本科方向包括工程、商学、设计、科学和人文学科。Barrett 荣誉学院提供额外的荣誉课程、学术社区和毕业论文或创作项目。","en-US":"At Tempe, undergraduate options include engineering, business, design, science, and humanities. Barrett, The Honors College adds honors coursework, a learning community, and a thesis or creative project."}
+          ],
+          "references": [
+            {"url":"https://students.barretthonors.asu.edu/academics/honors-thesis","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Arizona_State_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2021_Arizona_State_University%2C_Tempe_Campus%2C_Old_Main.jpg/960px-2021_Arizona_State_University%2C_Tempe_Campus%2C_Old_Main.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:2021_Arizona_State_University,_Tempe_Campus,_Old_Main.jpg",
+            "caption": {"zh-CN":"亚利桑那州立大学坦佩校区的 Old Main","en-US":"Old Main on ASU’s Tempe campus"},
+            "width": 3785,
+            "height": 2201,
+            "credit": "Beyond My Ken",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"校方按材料完成进度滚动放榜。1 月 15 日是常规申请日期，之后是否仍可申请取决于校方安排。Barrett 荣誉学院另有时间线。","en-US":"ASU releases decisions on a rolling basis as files become complete. January 15 is the regular admission date. Applications may remain open afterwards. Barrett Honors College has its own dates."},
         "applicationSource": "asu-admission",
         "additionalSources": ["asu-rolling"]
@@ -1168,6 +1868,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州圣塔芭芭拉的公立大学。2027 QS 世界大学名次 173。","en-US":"Public university in Santa Barbara, California. 2027 QS World University Rankings rank 173."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学圣塔芭芭拉分校位于太平洋沿岸，校园夹在海岸、潟湖与 Isla Vista 社区之间。大学中心和 Storke Tower 坐落在校园中部。","en-US":"UC Santa Barbara is on the Pacific coast between the shoreline, campus lagoon, and Isla Vista. The University Center and Storke Tower stand near the middle of campus."},
+            {"zh-CN":"本科生可在文理学院、工程学院和创意研究学院学习。海岸环境为海洋科学等方向提供现场背景，创意研究学院则为部分学科组织跨年级的小规模课程与独立项目。","en-US":"Undergraduates study in Letters & Science, Engineering, or the College of Creative Studies. The coastline provides a field setting for marine science, and Creative Studies offers small classes and independent work in selected disciplines."}
+          ],
+          "references": [
+            {"url":"https://ucsb.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_Santa_Barbara","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/UCSB_University_Center_and_Storke_Tower.jpg/960px-UCSB_University_Center_and_Storke_Tower.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UCSB_University_Center_and_Storke_Tower.jpg",
+            "caption": {"zh-CN":"加州大学圣塔芭芭拉分校大学中心与 Storke Tower","en-US":"The University Center and Storke Tower at UC Santa Barbara"},
+            "width": 4552,
+            "height": 2936,
+            "credit": "Coolcaesar",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "ucsb-admission",
         "additionalSources": ["uc-dates"]
@@ -1195,6 +1915,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"密歇根州东兰辛的公立大学。2027 QS 世界大学名次 182。","en-US":"Public university in East Lansing, Michigan. 2027 QS World University Rankings rank 182."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"密歇根州立大学位于东兰辛，红雪松河穿过校区，博蒙特塔是历史校园地标。学校的农业教育渊源也反映在校园周围的实验与推广设施中。","en-US":"Michigan State is in East Lansing, where the Red Cedar River runs through campus and Beaumont Tower marks the historic core. Agricultural teaching and outreach remain visible in the university’s research facilities."},
+            {"zh-CN":"本科教学覆盖农业与自然资源、工程、传媒、商学和文理等领域。Lyman Briggs 和 James Madison 等住宿学院分别围绕科学与社会、公共事务设置相对集中的学习社区。","en-US":"Undergraduate study spans agriculture and natural resources, engineering, communication, business, and the liberal arts. Residential colleges such as Lyman Briggs and James Madison organize smaller communities around science and society or public affairs."}
+          ],
+          "references": [
+            {"url":"https://msu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Michigan_State_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/MSU_2014_Clocktower.jpg/960px-MSU_2014_Clocktower.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:MSU_2014_Clocktower.jpg",
+            "caption": {"zh-CN":"密歇根州立大学东兰辛校区的博蒙特塔","en-US":"Beaumont Tower at Michigan State"},
+            "width": 4608,
+            "height": 3456,
+            "credit": "Infrogmation of New Orleans",
+            "license": "CC BY-SA 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+          }
+        },
         "application": {"zh-CN":"RD 按滚动方式审理，2 月 1 日前材料齐全的申请者最迟 3 月 31 日收到初次结果。4 月 1 日为最终申请日。","en-US":"RD is reviewed on a rolling basis. Applicants with complete files by February 1 receive an initial decision by March 31. April 1 is the final application deadline."},
         "applicationSource": "msu-apply",
         "additionalSources": ["msu-admission"]
@@ -1224,6 +1964,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"佐治亚州亚特兰大的私立大学。2027 QS 世界大学名次 183。","en-US":"Private university in Atlanta, Georgia. 2027 QS World University Rankings rank 183."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"埃默里大学的亚特兰大校区位于 Druid Hills，主庭院周围分布着教室、图书馆和历史楼宇。大学也保有位于佐治亚州牛津镇的 Oxford 校区。","en-US":"Emory’s Atlanta campus is in Druid Hills, with classrooms, libraries, and historic buildings around its main quadrangle. The university also has a campus in Oxford, Georgia."},
+            {"zh-CN":"本科生可以在亚特兰大的 Emory College 开始，或先在 Oxford College 完成前两年再转入亚特兰大。后续路径包括文理主修，以及符合条件时进入商学或护理等专业学院。","en-US":"Students can start at Emory College in Atlanta or spend their first two years at Oxford College before continuing in Atlanta. Later options include arts and sciences majors and, for students who meet the requirements, professional study in areas such as business or nursing."}
+          ],
+          "references": [
+            {"url":"https://emory.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Emory_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Emory_Quad.jpg/960px-Emory_Quad.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Emory_Quad.jpg",
+            "caption": {"zh-CN":"埃默里大学亚特兰大校区主庭院","en-US":"Emory University’s Atlanta campus Quadrangle"},
+            "width": 2592,
+            "height": 1944,
+            "credit": "Mpspqr",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Emory_Quad.jpg"
+          }
+        },
         "application": {"zh-CN":"可申请 Emory College、Oxford College 或两者。Emory Scholar Programs 使用独立的优先申请日期。","en-US":"Applicants can choose Emory College, Oxford College, or both. Emory Scholar Programs have their own consideration deadline."},
         "applicationSource": "emory-admission",
         "additionalSources": []
@@ -1257,6 +2017,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"俄亥俄州哥伦布的公立大学。2027 QS 世界大学名次 =201。","en-US":"Public university in Columbus, Ohio. 2027 QS World University Rankings rank =201."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"俄亥俄州立大学哥伦布校区位于俄亥俄州首府。椭圆形的 Oval 绿地连接历史教学楼、图书馆和周边步行通道，校区外是城市街区。","en-US":"Ohio State’s Columbus campus is in the state capital. The Oval connects historic academic buildings, libraries, and pedestrian routes to the surrounding city."},
+            {"zh-CN":"大型公立校区的本科方向包括文理、工程、商学、教育和公共事务。各学院提供不同规模的专业课程和项目，学生也能通过本科研究机会进入校内研究团队。","en-US":"The large public campus offers undergraduate study in arts and sciences, engineering, business, education, and public affairs. Schools vary in program size and structure, and undergraduate research opportunities connect students with campus research teams."}
+          ],
+          "references": [
+            {"url":"https://osu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Ohio_State_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/The_Ohio_State_University_December_2013_24_%28University_Hall%29.jpg/960px-The_Ohio_State_University_December_2013_24_%28University_Hall%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:The_Ohio_State_University_December_2013_24_(University_Hall).jpg",
+            "caption": {"zh-CN":"俄亥俄州立大学哥伦布校区的 University Hall","en-US":"University Hall on Ohio State’s Columbus campus"},
+            "width": 3072,
+            "height": 2304,
+            "credit": "Michael Barera",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"本行适用于哥伦布校区。EA 依州居民身份与 Stamps Eminence 资格分批通知。","en-US":"This row covers Columbus. EA notification dates depend on Ohio residency and Stamps Eminence status."},
         "applicationSource": "ohio-state-apply",
         "additionalSources": ["ohio-state-admission"]
@@ -1286,6 +2066,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"佛罗里达州盖恩斯维尔的公立大学。2027 QS 世界大学名次 =228。","en-US":"Public university in Gainesville, Florida. 2027 QS World University Rankings rank =228."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"佛罗里达大学的盖恩斯维尔主校区以历史砖楼、大片树荫和开放草坪为特色。美洲广场邻近图书馆，是校园较早的公共空间。","en-US":"The University of Florida’s Gainesville campus features historic brick buildings, shaded walks, and open lawns. The Plaza of the Americas, near the libraries, is one of its early public spaces."},
+            {"zh-CN":"本科领域涵盖农业与生命科学、工程、新闻传播、商业和文理。附属的佛罗里达自然历史博物馆与校内研究设施也为学习生物多样性、环境和自然史提供背景。","en-US":"Undergraduate fields include agriculture and life sciences, engineering, journalism and communication, business, and liberal arts. The Florida Museum of Natural History and campus research facilities provide settings for studying biodiversity, the environment, and natural history."}
+          ],
+          "references": [
+            {"url":"https://www.ufl.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Florida","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/UF_PlazaOfTheAmericas.jpg/960px-UF_PlazaOfTheAmericas.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UF_PlazaOfTheAmericas.jpg",
+            "caption": {"zh-CN":"佛罗里达大学的美洲广场","en-US":"The Plaza of the Americas at the University of Florida"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "William M",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
         "application": {"zh-CN":"2026–27 申请季新增有约束力的 ED。每轮都有独立的申请与材料截止日。","en-US":"The 2026–27 cycle adds binding ED. Each round has its own application and materials deadlines."},
         "applicationSource": "florida-admission",
         "additionalSources": []
@@ -1320,6 +2120,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州罗切斯特的私立大学。2027 QS 世界大学名次 251。","en-US":"Private university in Rochester, New York. 2027 QS World University Rankings rank 251."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"罗切斯特大学的 River Campus 位于杰纳西河畔，拉什·里斯图书馆的塔楼是主要地标。市中心的伊斯曼音乐学院则拥有各自的教学与演出空间。","en-US":"Rochester’s River Campus sits on the Genesee River, with the tower of Rush Rhees Library as its landmark. The Eastman School of Music has its own teaching and performance spaces downtown."},
+            {"zh-CN":"罗切斯特的本科课程以主修和跨学科课程组合为骨架。学生通过称为 cluster 的主题课程组接触主修以外的学术领域，部分专业按各自的培养方案执行。","en-US":"The Rochester Curriculum combines a major with clusters of related courses in other academic areas. Clusters give students a way to explore a subject through several connected courses, with some programs following their own degree rules."}
+          ],
+          "references": [
+            {"url":"https://admissions.rochester.edu/academics/rochester-curriculum/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Rochester","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/RushRheesLibraryInWinterObliqueFromLeft.jpg/960px-RushRheesLibraryInWinterObliqueFromLeft.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:RushRheesLibraryInWinterObliqueFromLeft.jpg",
+            "caption": {"zh-CN":"罗切斯特大学河畔校区的拉什·里斯图书馆","en-US":"Rush Rhees Library on Rochester’s River Campus"},
+            "width": 4000,
+            "height": 3000,
+            "credit": "DanielPenfield",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"12 月 1 日对应奖学金优先、提早通知的非约束性路径。ED 录取者在通知后 3 周内回复。Eastman 独立音乐学士使用自己的申请。","en-US":"December 1 is the nonbinding priority scholarship date with earlier notification. ED admits reply within three weeks. Eastman-only music applicants use Eastman's own application."},
         "applicationSource": "rochester-apply",
         "additionalSources": ["rochester-admission"]
@@ -1351,6 +2171,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州欧文的公立大学。2027 QS 世界大学名次 =252。","en-US":"Public university in Irvine, California. 2027 QS World University Rankings rank =252."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"加州大学欧文分校的主校区围绕圆形的 Aldrich Park 展开，教学楼和图书馆沿环形道路布置。科学图书馆靠近理工教学和研究区。","en-US":"UC Irvine’s main campus is laid out around the circular Aldrich Park, with academic buildings and libraries along the ring roads. The Science Library sits near science and engineering facilities."},
+            {"zh-CN":"本科生可学习生物、工程、信息与计算机科学、社会科学、艺术及人文等方向。Donald Bren 信息与计算机科学学院集中开设计算机科学、信息学和相关的本科专业。","en-US":"Undergraduate options span biology, engineering, information and computer sciences, social sciences, arts, and humanities. The Donald Bren School brings together majors in computing, informatics, and related fields."}
+          ],
+          "references": [
+            {"url":"https://uci.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_California,_Irvine","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/UC_Irvine%2C_Science_Library.JPG/960px-UC_Irvine%2C_Science_Library.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:UC_Irvine,_Science_Library.JPG",
+            "caption": {"zh-CN":"加州大学欧文分校科学图书馆","en-US":"The Science Library at UC Irvine"},
+            "width": 1920,
+            "height": 1440,
+            "credit": "Mikejuinwind123",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"结果在申请者门户发布。校方请新生申请者在 3 月 31 日之后再联系招生办查询未收到的结果。","en-US":"Decisions appear in the applicant portal. Irvine asks first-year applicants to wait until after March 31 before contacting admissions about missing decisions."},
         "applicationSource": "uci-apply",
         "additionalSources": ["uci-admission","uc-dates","uc-decisions"]
@@ -1378,6 +2218,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马里兰州大学公园的公立大学。2027 QS 世界大学名次 =252。","en-US":"Public university in College Park, Maryland. 2027 QS World University Rankings rank =252."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"马里兰大学帕克分校位于华盛顿特区东北侧的大学城。麦凯尔丁草坪及倒影池连接校园主要教学区，校区周围有面向大都会地区的交通。","en-US":"The University of Maryland’s College Park campus is in a college town northeast of Washington, D.C. McKeldin Mall and its reflecting pool link the central academic areas, with transit connections to the wider region."},
+            {"zh-CN":"本科教学涵盖工程、计算机、商学、新闻、公共政策和文理等方向。部分热门专业通过 Limited Enrollment Programs 管理入读资格，学生可查阅各专业的先修与转入要求。","en-US":"Undergraduate study includes engineering, computing, business, journalism, public policy, and liberal arts. Some majors use Limited Enrollment Programs, with their own prerequisites and entry rules."}
+          ],
+          "references": [
+            {"url":"https://www.lep.umd.edu/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Maryland,_College_Park","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Mckeldin_Mall.jpg/960px-Mckeldin_Mall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Mckeldin_Mall.jpg",
+            "caption": {"zh-CN":"马里兰大学帕克分校的麦凯尔丁草坪","en-US":"McKeldin Mall at the University of Maryland"},
+            "width": 3235,
+            "height": 2420,
+            "credit": "Radhika Kshirsagar",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"日期适用于美国和国际本科新生。常规截止后仅在名额允许时继续滚动审理。","en-US":"Dates apply to U.S. and international first-year applicants. After the regular deadline applications are considered only as space allows."},
         "applicationSource": "maryland-apply",
         "additionalSources": ["maryland-admission"]
@@ -1406,6 +2266,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"明尼苏达州明尼阿波利斯与圣保罗的公立大学。2027 QS 世界大学名次 =255。","en-US":"Public university in Minneapolis and St. Paul, Minnesota. 2027 QS World University Rankings rank =255."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"明尼苏达大学双城分校包括明尼阿波利斯密西西比河两岸与圣保罗片区。东岸的诺斯罗普校园区有图书馆和多个教学楼，西岸及圣保罗也承担各自的教学任务。","en-US":"The Twin Cities campus spans both banks of the Mississippi River in Minneapolis as well as the St. Paul site. The Northrop area on the East Bank contains libraries and classrooms, while the West Bank and St. Paul house other academic units."},
+            {"zh-CN":"本科领域包括文理、工程、自然资源、商学和设计。Carlson 商学院、理工学院及食品农业与自然资源学院的培养要求各有侧重，跨校区选课时也应留意上课地点。","en-US":"Undergraduate fields include liberal arts, engineering, natural resources, business, and design. The Carlson School, College of Science and Engineering, and College of Food, Agricultural and Natural Resource Sciences have distinct curricula across the campus sites."}
+          ],
+          "references": [
+            {"url":"https://cape.umn.edu/majors","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Minnesota","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/UMN-NorthrupMall.jpg/960px-UMN-NorthrupMall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UMN-NorthrupMall.jpg",
+            "caption": {"zh-CN":"明尼苏达大学明尼阿波利斯东岸校区的诺斯罗普草坪","en-US":"Northrop Mall, on the University of Minnesota’s Minneapolis East Bank"},
+            "width": 3456,
+            "height": 2304,
+            "credit": "Ben Franske",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"QS 榜单按 University of Minnesota (System) 列示，此处时间线对应双城校区。护理专业须在 11 月 1 日前提交，滚动公布结果。","en-US":"QS lists the University of Minnesota system. This schedule covers Twin Cities. Nursing applications are due November 1 and decisions are released on a rolling basis."},
         "applicationSource": "minnesota-admission",
         "additionalSources": []
@@ -1437,6 +2317,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州阿默斯特的公立大学。2027 QS 世界大学名次 260。","en-US":"Public university in Amherst, Massachusetts. 2027 QS World University Rankings rank 260."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"马萨诸塞大学阿默斯特分校位于康涅狄格河谷的阿默斯特。老教堂和杜波依斯图书馆所在的中心校园，连接教学楼、实验设施和不同住宿区。","en-US":"UMass Amherst is in the Connecticut River Valley. The central campus around Old Chapel and the W.E.B. Du Bois Library connects classrooms, labs, and several residential areas."},
+            {"zh-CN":"本科方向有工程、自然科学、计算机、商学和教育等。作为五校联盟成员，本科生也可按联盟规则选修附近成员学校的部分课程。","en-US":"Undergraduate study includes engineering, natural sciences, computing, business, and education. Through the Five College Consortium, students can also take some courses at nearby member institutions under the consortium’s rules."}
+          ],
+          "references": [
+            {"url":"https://www.fivecolleges.edu/academics/cross-registration","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Massachusetts_Amherst","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/UMass_Amherst_campus_aerial_view.jpg/960px-UMass_Amherst_campus_aerial_view.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:UMass_Amherst_campus_aerial_view.jpg",
+            "caption": {"zh-CN":"马萨诸塞大学阿默斯特分校校园航拍","en-US":"An aerial view of UMass Amherst"},
+            "width": 4827,
+            "height": 3137,
+            "credit": "Quintin Soloviev",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        },
         "application": {"zh-CN":"招生办给出的最迟通知窗口为 EA 1 月底、RD 3 月底。","en-US":"The admissions office gives the end of January and the end of March as the latest windows for EA and RD."},
         "applicationSource": "umass-admission",
         "additionalSources": ["umass-decisions"]
@@ -1466,6 +2366,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"田纳西州纳什维尔的私立大学。2027 QS 世界大学名次 265。","en-US":"Private university in Nashville, Tennessee. 2027 QS World University Rankings rank 265."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"范德堡大学的主校区位于纳什维尔，林荫步道串起历史建筑、教学与住宿空间。校内植物种类丰富，校园本身也是一座植物园。","en-US":"Vanderbilt’s Nashville campus links historic buildings, classrooms, and residence halls through tree-lined paths. Its grounds are also an arboretum."},
+            {"zh-CN":"本科生可在文理学院、工程学院、Blair 音乐学院或专注教育与人类发展的 Peabody 学院学习。校园靠近纳什维尔的演出场馆、医院和其他城市机构。","en-US":"Undergraduates study in Arts and Science, Engineering, the Blair School of Music, or Peabody College of education and human development. Performance venues, hospitals, and other Nashville institutions are nearby."}
+          ],
+          "references": [
+            {"url":"https://www.vanderbilt.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Vanderbilt_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Vanderbilt_university_campus_2017.jpg/960px-Vanderbilt_university_campus_2017.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Vanderbilt_university_campus_2017.jpg",
+            "caption": {"zh-CN":"范德堡大学纳什维尔校区","en-US":"Vanderbilt University’s Nashville campus"},
+            "width": 2576,
+            "height": 1932,
+            "credit": "Stablenode",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"音乐学院和择优奖学金使用各自的截止日。校方按轮次公布结果。","en-US":"The School of Music and merit scholarships have their own deadlines. Vanderbilt releases decisions by round."},
         "applicationSource": "vanderbilt-admission",
         "additionalSources": []
@@ -1499,6 +2419,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"弗吉尼亚州夏洛茨维尔的公立大学。2027 QS 世界大学名次 268。","en-US":"Public university in Charlottesville, Virginia. 2027 QS World University Rankings rank 268."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"弗吉尼亚大学的夏洛茨维尔校区以圆厅和 Lawn 草坪为历史核心。托马斯·杰斐逊设计的学术村与蒙蒂塞洛共同列入世界遗产。","en-US":"The Rotunda and the Lawn form the historic core of UVA’s Charlottesville campus. Thomas Jefferson’s Academical Village is listed as a World Heritage site together with Monticello."},
+            {"zh-CN":"学校开设文理、工程、建筑、护理和商学等本科路径。圆厅和草坪两侧的建筑将教学空间、庭院与小型居住社区结合，是理解校园布局的起点。","en-US":"The university offers undergraduate paths in arts and sciences, engineering, architecture, nursing, and commerce. The buildings along the Lawn combine shared academic spaces, courtyards, and smaller residential communities."}
+          ],
+          "references": [
+            {"url":"https://whc.unesco.org/en/list/442/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Virginia","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/University_of_Virginia_Rotunda_2006.jpg/960px-University_of_Virginia_Rotunda_2006.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:University_of_Virginia_Rotunda_2006.jpg",
+            "caption": {"zh-CN":"弗吉尼亚大学圆厅","en-US":"The Rotunda at the University of Virginia"},
+            "width": 2048,
+            "height": 1482,
+            "credit": "Aaron Josephson; cropped by Ibn Battuta",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:University_of_Virginia_Rotunda_2006.jpg"
+          }
+        },
         "application": {"zh-CN":"申请表可列两个学术兴趣。护理、运动学等项目使用学校规定的专业申请安排。","en-US":"Applicants can list two academic interests. Nursing and Kinesiology have specific procedures for their programs."},
         "applicationSource": "uva-admission",
         "additionalSources": []
@@ -1529,6 +2469,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"新罕布什尔州汉诺威的私立大学。2027 QS 世界大学名次 =270。","en-US":"Private university in Hanover, New Hampshire. 2027 QS World University Rankings rank =270."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"达特茅斯学院位于新罕布什尔州汉诺威的康涅狄格河谷。Dartmouth Green 与 Dartmouth Hall 是小镇型校园的中心，步行即可进入镇中心。","en-US":"Dartmouth is in Hanover, New Hampshire, in the Connecticut River Valley. Dartmouth Green and Dartmouth Hall anchor a campus within walking distance of the town center."},
+            {"zh-CN":"学院以本科文理教育为基础，同时开设工程方向。D-Plan 将上课、校外学习和实习等安排放在不同学季，允许学生在符合学位和住宿规定的前提下规划在校时间。","en-US":"Dartmouth combines undergraduate liberal arts with engineering. Its D-Plan uses quarters to organize on-campus study, off-campus programs, and internships, with flexibility within degree and residency requirements."}
+          ],
+          "references": [
+            {"url":"https://admissions.dartmouth.edu/glossary-term/d-plan","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Dartmouth_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Dartmouth_College_campus_2007-06-23_Dartmouth_Hall_02.JPG/960px-Dartmouth_College_campus_2007-06-23_Dartmouth_Hall_02.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Dartmouth_College_campus_2007-06-23_Dartmouth_Hall_02.JPG",
+            "caption": {"zh-CN":"达特茅斯学院的 Dartmouth Hall","en-US":"Dartmouth Hall at Dartmouth College"},
+            "width": 2816,
+            "height": 2112,
+            "credit": "Kane5187",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dartmouth_College_campus_2007-06-23_Dartmouth_Hall_02.JPG"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "dartmouth-admission",
         "additionalSources": []
@@ -1558,6 +2518,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州匹兹堡的公立大学。2027 QS 世界大学名次 =279。","en-US":"Public university in Pittsburgh, Pennsylvania. 2027 QS World University Rankings rank =279."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"匹兹堡大学的奥克兰校区坐落在匹兹堡城市街区中。学问大教堂是校园制高点，楼内的国家教室按不同文化传统装饰与布置。","en-US":"Pitt’s Oakland campus sits within the city of Pittsburgh. The Cathedral of Learning is its most prominent landmark, with Nationality Rooms furnished to represent different cultural traditions."},
+            {"zh-CN":"本科专业覆盖文理、工程、商学、教育和健康相关学科。医学与生命科学设施集中在奥克兰，校内课程可与附近的博物馆和城市公共机构形成互补。","en-US":"Undergraduate study spans arts and sciences, engineering, business, education, and health-related fields. Medical and life-science facilities are concentrated in Oakland, near museums and civic institutions."}
+          ],
+          "references": [
+            {"url":"https://www.pitt.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Pittsburgh","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/PittCampus.jpg/960px-PittCampus.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:PittCampus.jpg",
+            "caption": {"zh-CN":"匹兹堡大学的学问大教堂及周边校园建筑","en-US":"The Cathedral of Learning and nearby buildings at the University of Pittsburgh"},
+            "width": 3084,
+            "height": 2448,
+            "credit": "Crazypaco",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"本行对应匹兹堡校区。多数面向新生的学院按滚动方式录取，结果按个案发布。图上的 2 月 1 日和 4 月 1 日是国际新生奖学金日期。","en-US":"This row covers Pittsburgh. Most first-year schools review on a rolling basis and release decisions individually. February 1 and April 1 are international scholarship dates."},
         "applicationSource": "pitt-apply",
         "additionalSources": ["pitt-admission","pitt-international"]
@@ -1583,6 +2563,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"华盛顿特区的私立大学。2027 QS 世界大学名次 =289。","en-US":"Private university in Washington, D.C.. 2027 QS World University Rankings rank =289."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"乔治城大学的主校区位于华盛顿特区的乔治城街区，靠近波托马克河。希利大厅及前方草坪是校区历史建筑与城市街道交界处的标志。","en-US":"Georgetown’s main campus is in the Georgetown neighborhood of Washington, D.C., near the Potomac River. Healy Hall and its lawn mark the meeting point of the historic campus and neighborhood streets."},
+            {"zh-CN":"学校有耶稣会教育传统，本科方向涵盖文理、Walsh 外交学院、McDonough 商学院、护理及健康领域。首都环境也为观察外交、公共政策和公共服务提供了现实场景。","en-US":"The university has a Jesuit educational tradition. Undergraduate options span arts and sciences, the Walsh School of Foreign Service, McDonough Business, nursing, and health. The capital provides a setting for studying diplomacy, policy, and public service."}
+          ],
+          "references": [
+            {"url":"https://www.georgetown.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Georgetown_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Healy_Hall_Georgetown_University.jpg/960px-Healy_Hall_Georgetown_University.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Healy_Hall_Georgetown_University.jpg",
+            "caption": {"zh-CN":"乔治城大学的希利大厅","en-US":"Healy Hall at Georgetown University"},
+            "width": 1926,
+            "height": 1632,
+            "credit": "APK",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"可走校方申请或 Common App。EA 本身不绑定入学，但同期禁止向其他学校提交有约束力的 ED。","en-US":"Applicants can use Georgetown's application or Common App. Georgetown EA is nonbinding and restricts simultaneous binding ED applications elsewhere."},
         "applicationSource": "georgetown-admission",
         "additionalSources": []
@@ -1612,6 +2612,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州威廉斯敦的文理学院。2027 U.S. News 美国文理学院名次 1。","en-US":"Liberal arts college in Williamstown, Massachusetts. 2027 U.S. News National Liberal Arts Colleges rank 1."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"威廉姆斯学院位于马萨诸塞州西部伯克希尔山区的威廉斯敦。Griffin Hall 等早期建筑沿镇中心分布，校园步行范围内有艺术博物馆和表演空间。","en-US":"Williams is in Williamstown, in the Berkshires of western Massachusetts. Historic buildings such as Griffin Hall are close to the town center, and the campus includes a museum and performance spaces."},
+            {"zh-CN":"学院的本科教育以人文、科学和社会科学为主。Tutorial 课程通常由两名学生与教师组成，学生轮流提交并评议作品，在小组讨论中训练写作与反馈。","en-US":"Williams offers undergraduate study across humanities, sciences, and social sciences. A tutorial usually pairs two students with a professor. The students alternate between presenting work and critiquing it in close discussion."}
+          ],
+          "references": [
+            {"url":"https://www.williams.edu/academics/undergraduate-study/tutorials/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Williams_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Williams_College_-_Griffin_Hall.JPG/960px-Williams_College_-_Griffin_Hall.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Williams_College_-_Griffin_Hall.JPG",
+            "caption": {"zh-CN":"威廉姆斯学院的 Griffin Hall","en-US":"Griffin Hall at Williams College"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "Daderot",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Williams_College_-_Griffin_Hall.JPG"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "williams-admission",
         "additionalSources": ["us-news"]
@@ -1641,6 +2661,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州阿默斯特的文理学院。2027 U.S. News 美国文理学院名次 2。","en-US":"Liberal arts college in Amherst, Massachusetts. 2027 U.S. News National Liberal Arts Colleges rank 2."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"阿默斯特学院位于马萨诸塞州阿默斯特镇中心附近。主庭院、Johnson Chapel 和 Frost 图书馆集中在步行校园内，学校专门开设本科教育。","en-US":"Amherst College is near the center of Amherst, Massachusetts. Its Main Quad, Johnson Chapel, and Frost Library are part of a walkable campus devoted to undergraduate education."},
+            {"zh-CN":"开放课程让学生能够在主修和一年级研讨课之外自由构建课程组合。学校也是五校联盟成员，学生可按规定跨校选课，拓展小型学院内的专业选择。","en-US":"Amherst’s open curriculum gives students latitude to build a program around their major and first-year seminar. The Five College Consortium also gives them access to approved courses at nearby institutions."}
+          ],
+          "references": [
+            {"url":"https://www.fivecolleges.edu/academics/cross-registration","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Amherst_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Amherst_College_Main_Quad.jpg/960px-Amherst_College_Main_Quad.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Amherst_College_Main_Quad.jpg",
+            "caption": {"zh-CN":"阿默斯特学院主庭院","en-US":"Amherst College’s Main Quad"},
+            "width": 1600,
+            "height": 1200,
+            "credit": "David Emmerman",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
         "application": {"zh-CN":"本轮 ED 申请在 11 月 9 日截止。招生办将 RD 放榜标为 3 月 20 日前后。","en-US":"ED applications are due November 9 this cycle. The admissions calendar expects RD decisions around March 20."},
         "applicationSource": "amherst-apply",
         "additionalSources": ["amherst-admission","us-news"]
@@ -1669,6 +2709,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"缅因州布伦瑞克的文理学院。2027 U.S. News 美国文理学院名次 =3。","en-US":"Liberal arts college in Brunswick, Maine. 2027 U.S. News National Liberal Arts Colleges rank =3."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"鲍登学院位于缅因州布伦瑞克。哈伯德大厅与草坪组成校区中心，海岸与岛屿环境为学院的野外教学提供了另一个学习地点。","en-US":"Bowdoin is in Brunswick, Maine. Hubbard Hall and the Quad form the center of campus, while the coast and islands provide a separate setting for field-based courses."},
+            {"zh-CN":"本科以文理教育为主，北极博物馆和 Schiller 海岸研究中心体现了学院对北极历史、海洋与环境科学的持续关注。学生可在课堂之外通过博物馆藏品或实地课程接触这些领域。","en-US":"Bowdoin is a liberal arts college. Its Arctic Museum and Schiller Coastal Studies Center reflect interests in Arctic history, marine science, and the environment. Collections and field courses complement classroom study."}
+          ],
+          "references": [
+            {"url":"https://www.bowdoin.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Bowdoin_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Hubbard_Hall_%282026%29.jpg/960px-Hubbard_Hall_%282026%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Hubbard_Hall_(2026).jpg",
+            "caption": {"zh-CN":"鲍登学院哈伯德大厅","en-US":"Hubbard Hall at Bowdoin College"},
+            "width": 5712,
+            "height": 4284,
+            "credit": "Seasider53",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "bowdoin-admission",
         "additionalSources": ["us-news"]
@@ -1698,6 +2758,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州克莱蒙特的文理学院。2027 U.S. News 美国文理学院名次 =3。","en-US":"Liberal arts college in Claremont, California. 2027 U.S. News National Liberal Arts Colleges rank =3."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"克莱蒙特麦肯纳学院位于洛杉矶以东的克莱蒙特，是克莱蒙特学院联盟成员。Kravis 中心的现代建筑与邻接学院的校园共享同一个大学城。","en-US":"Claremont McKenna is east of Los Angeles in the town of Claremont. Its contemporary Kravis Center sits within the college consortium’s shared academic community."},
+            {"zh-CN":"学院的本科学习覆盖文理，并在经济、政府、国际事务和公共政策等方向形成特色。学生可在符合规则的情况下选修联盟其他学院课程，共享部分图书馆及校园设施。","en-US":"The college provides a liberal arts education with a focus on areas such as economics, government, international relations, and public policy. Students can cross-register under consortium rules and share libraries and some facilities."}
+          ],
+          "references": [
+            {"url":"https://www.claremontmckenna.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Claremont_McKenna_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kravis_Center%2C_Claremont_McKenna_College%2C_July_2015.jpg/960px-Kravis_Center%2C_Claremont_McKenna_College%2C_July_2015.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Kravis_Center,_Claremont_McKenna_College,_July_2015.jpg",
+            "caption": {"zh-CN":"克莱蒙特麦肯纳学院 Kravis 中心","en-US":"The Kravis Center at Claremont McKenna College"},
+            "width": 6416,
+            "height": 3172,
+            "credit": "Victoire Chalupy",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "claremont-mckenna-admission",
         "additionalSources": ["us-news"]
@@ -1730,6 +2810,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州克莱蒙特的文理学院。2027 U.S. News 美国文理学院名次 =3。","en-US":"Liberal arts college in Claremont, California. 2027 U.S. News National Liberal Arts Colleges rank =3."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"波莫纳学院位于克莱蒙特，马斯顿庭院和成荫的步道构成校区中心。它是克莱蒙特学院联盟成员，周边相邻校院使课程、图书馆和校园活动可以在较短距离内连接。","en-US":"Pomona is in Claremont, with Marston Quad and shaded paths at its center. Its membership in the Claremont Colleges places shared resources, courses, and campus activities within walking distance."},
+            {"zh-CN":"本科教学覆盖人文学科、艺术、自然科学与社会科学。学生在主修之外可选修联盟内的课程，并可根据院系要求完成论文、创作、实验项目或其他高年级综合训练。","en-US":"Pomona teaches humanities, the arts, natural sciences, and social sciences. Students can take consortium courses alongside their major and complete a thesis, creative work, lab project, or other senior exercise as required by their department."}
+          ],
+          "references": [
+            {"url":"https://www.pomona.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Pomona_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Marston_Quad_viewed_through_a_California_sycamore.jpg/960px-Marston_Quad_viewed_through_a_California_sycamore.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Marston_Quad_viewed_through_a_California_sycamore.jpg",
+            "caption": {"zh-CN":"透过悬铃木眺望波莫纳学院马斯顿庭院","en-US":"Marston Quad at Pomona College viewed through a California sycamore"},
+            "width": 4608,
+            "height": 3456,
+            "credit": "Sdkb",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "pomona-apply",
         "additionalSources": ["pomona-admission","us-news"]
@@ -1759,6 +2859,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州斯沃斯莫尔的文理学院。2027 U.S. News 美国文理学院名次 =3。","en-US":"Liberal arts college in Swarthmore, Pennsylvania. 2027 U.S. News National Liberal Arts Colleges rank =3."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"斯沃斯莫尔学院位于费城西南郊，帕里什大厅坐落在校园的高地。Scott Arboretum 的林地和花园遍布校区，使教学空间与植物园相连。","en-US":"Swarthmore is southwest of Philadelphia. Parrish Hall occupies a hill at the center of campus, and the Scott Arboretum’s gardens and woodlands extend through the academic grounds."},
+            {"zh-CN":"学院在文理教育之外也设本科工程专业。荣誉项目以小型研讨课和独立准备为特点，部分学生会在学习结束时接受校外学者的考核。","en-US":"Swarthmore combines liberal arts with an undergraduate engineering program. Its Honors Program features small seminars and independent preparation, culminating in assessment by external examiners for participating students."}
+          ],
+          "references": [
+            {"url":"https://swarthmore.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Swarthmore_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Swarthmore_Parrish_Hall.jpg/960px-Swarthmore_Parrish_Hall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Swarthmore_Parrish_Hall.jpg",
+            "caption": {"zh-CN":"斯沃斯莫尔学院帕里什大厅","en-US":"Parrish Hall at Swarthmore College"},
+            "width": 2816,
+            "height": 2112,
+            "credit": "Kungming2",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
         "application": {"zh-CN":"校方把两轮提前决定称为 Fall ED 与 Winter ED。这里的放榜月份取自招生资料中的常规窗口。","en-US":"Swarthmore calls its binding rounds Fall ED and Winter ED. The decision windows are the regular windows listed in its admissions materials."},
         "applicationSource": "swarthmore-apply",
         "additionalSources": ["swarthmore-admission","swarthmore-facts","us-news"]
@@ -1787,6 +2907,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"加利福尼亚州克莱蒙特的文理学院。2027 U.S. News 美国文理学院名次 8。","en-US":"Liberal arts college in Claremont, California. 2027 U.S. News National Liberal Arts Colleges rank 8."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"哈维穆德学院位于克莱蒙特学院联盟内，主要面向本科层次的科学、工程和数学教育。香纳汉中心等教学楼与周围学院相邻。","en-US":"Harvey Mudd is part of the Claremont Colleges and focuses on undergraduate science, engineering, and mathematics. Teaching spaces such as the Shanahan Center sit near the other member campuses."},
+            {"zh-CN":"学生先接受共同的数理科学基础训练，同时修读人文、社科和艺术课程。Clinic 项目为部分专业组织与外部合作方共同开展的团队课题，内容可以是科学研究或工程设计。","en-US":"Students begin with a shared foundation in mathematics and science while also taking humanities, social science, and arts courses. In some majors, the Clinic Program brings student teams and external partners together on research or engineering projects."}
+          ],
+          "references": [
+            {"url":"https://www.hmc.edu/academics/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Harvey_Mudd_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Harvey_mudd_campus_photo.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Harvey_mudd_campus_photo.jpg",
+            "caption": {"zh-CN":"哈维穆德学院香纳汉中心与数学系一带","en-US":"The Shanahan Center and mathematics area at Harvey Mudd College"},
+            "width": 910,
+            "height": 512,
+            "credit": "Hmc5555",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"ED I 放榜使用本轮 12 月 11 日的单独公告。材料可以后补的日期与申请截止日不同。","en-US":"The cycle-specific announcement sets the December 11 ED I release. The separate materials submission dates follow the application deadline."},
         "applicationSource": "harvey-mudd-admission",
         "additionalSources": ["hmc-release","us-news"]
@@ -1818,6 +2958,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州韦尔斯利的文理学院。2027 U.S. News 美国文理学院名次 10。","en-US":"Liberal arts college in Wellesley, Massachusetts. 2027 U.S. News National Liberal Arts Colleges rank 10."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"韦尔斯利学院是马萨诸塞州的一所女子文理学院，校园沿瓦班湖展开。Green Hall 和湖边的林荫路连接历史教学区与较开阔的自然环境。","en-US":"Wellesley is a women’s liberal arts college in Massachusetts. Its campus stretches along Lake Waban, where Green Hall and wooded paths link the historic academic buildings to the lakeside grounds."},
+            {"zh-CN":"学生可在人文、社会科学、自然科学与艺术中选择主修。跨校选课项目为符合条件的学生提供在麻省理工学院等合作学校修课的机会。","en-US":"Students choose majors across the humanities, social sciences, natural sciences, and arts. Cross-registration gives eligible students access to courses at partner institutions including MIT."}
+          ],
+          "references": [
+            {"url":"https://registrar.mit.edu/registration-academics/registration-information/cross-registration/wellesley","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Wellesley_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Green_Hall%2C_Wellesley_College%2C_Wellesley_MA.jpg/960px-Green_Hall%2C_Wellesley_College%2C_Wellesley_MA.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Green_Hall,_Wellesley_College,_Wellesley_MA.jpg",
+            "caption": {"zh-CN":"韦尔斯利学院的 Green Hall","en-US":"Green Hall at Wellesley College"},
+            "width": 3264,
+            "height": 2448,
+            "credit": "John Phelan",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"表内 ED II 日期取自新生申请表，国际助学金 FAQ 另列 1 月 1 日。涉及国际助学金时请通过相应申请页面确认适用截止。","en-US":"The first-year application table lists January 5 for ED II. The international financial aid FAQ lists January 1. Confirm the applicable deadline on the relevant application page if requesting international aid."},
         "applicationSource": "wellesley-admission",
         "additionalSources": ["wellesley-faq","us-news"]
@@ -1850,6 +3010,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州波基普西的文理学院。2027 U.S. News 美国文理学院名次 =12。","en-US":"Liberal arts college in Poughkeepsie, New York. 2027 U.S. News National Liberal Arts Colleges rank =12."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"瓦萨学院坐落在纽约州哈德逊河谷的波基普西。Thompson 图书馆的哥特式建筑位于步行校园内，与树木园、艺术空间及现代科学设施相邻。","en-US":"Vassar is in Poughkeepsie in New York’s Hudson Valley. The Gothic Thompson Memorial Library is within a walkable campus that also includes an arboretum, arts spaces, and modern science facilities."},
+            {"zh-CN":"瓦萨始于女子高等教育，现为男女同校的本科文理学院。学生可选择传统学科或跨学科项目，并通过独立学习、校外调研等方式将课程延伸到专业之外。","en-US":"Founded as a college for women, Vassar is now a coeducational undergraduate liberal arts college. Students choose traditional disciplines or multidisciplinary programs, with options such as independent study and fieldwork."}
+          ],
+          "references": [
+            {"url":"https://www.vassar.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Vassar_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Thompson_Library_%28Vassar_College%29.jpg/960px-Thompson_Library_%28Vassar_College%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Thompson_Library_(Vassar_College).jpg",
+            "caption": {"zh-CN":"瓦萨学院汤普森图书馆","en-US":"Thompson Memorial Library at Vassar College"},
+            "width": 2022,
+            "height": 1264,
+            "credit": "Noteremote",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"招生页公布本轮申请截止，放榜参考校方 Common Data Set 的常规时间。具体日期以申请门户通知为准。","en-US":"The admissions page gives the application deadlines. Decision dates use the college's Common Data Set as a reference. Check the applicant portal for exact dates."},
         "applicationSource": "vassar-admission",
         "additionalSources": ["vassar-cds","us-news"]
@@ -1879,6 +3059,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"弗吉尼亚州列克星敦的文理学院。2027 U.S. News 美国文理学院名次 =12。","en-US":"Liberal arts college in Lexington, Virginia. 2027 U.S. News National Liberal Arts Colleges rank =12."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"华盛顿与李大学位于弗吉尼亚州谢南多厄谷地的列克星敦。Colonnade 的柱廊建筑与历史城镇相连，校园以步行为主。","en-US":"Washington and Lee is in Lexington in Virginia’s Shenandoah Valley. The columned buildings of the Colonnade connect the historic town to a walkable campus."},
+            {"zh-CN":"本科教育由文理学院和 Williams 商业、经济与政治学院提供。较短的春季学期让学生集中投入少数课程，可用于密集研讨、项目学习或校外课程。","en-US":"Undergraduate education is divided between the College and the Williams School of Commerce, Economics, and Politics. A short Spring Term lets students concentrate on intensive seminars, projects, or off-campus coursework."}
+          ],
+          "references": [
+            {"url":"https://www.wlu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://en.wikipedia.org/wiki/Washington_and_Lee_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/2008-0831-WashingtonandLeeUniversity.jpg/960px-2008-0831-WashingtonandLeeUniversity.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:2008-0831-WashingtonandLeeUniversity.jpg",
+            "caption": {"zh-CN":"华盛顿与李大学的 Colonnade 建筑群","en-US":"The Colonnade at Washington and Lee University"},
+            "width": 4827,
+            "height": 2048,
+            "credit": "Bobak Ha'Eri",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+          }
+        },
         "application": {"zh-CN":"ED II 和 RD 本轮均在 1 月 5 日截止。Johnson 奖学金文书有独立截止日。","en-US":"Both ED II and RD are due January 5 this cycle. The Johnson Scholarship essay has a separate deadline."},
         "applicationSource": "washington-lee-admission",
         "additionalSources": ["us-news"]
@@ -1908,6 +3108,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州克林顿的文理学院。2027 U.S. News 美国文理学院名次 =14。","en-US":"Liberal arts college in Clinton, New York. 2027 U.S. News National Liberal Arts Colleges rank =14."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"汉密尔顿学院位于纽约州中部的克林顿村，主校园坐落在村庄上方的山坡。旧校区的石砌建筑和后来扩建的教学设施集中在山顶，校园与村中心相隔一段坡路。","en-US":"Hamilton College sits on a hill above the village of Clinton in central New York. The campus brings together the older stone buildings and newer academic facilities, with the village center down the hill."},
+            {"zh-CN":"学院实行开放课程体系。学生在导师指导下规划主修和选修，同时须完成写作、定量与符号推理等毕业要求。这让有多种学术兴趣的学生可以较早尝试不同学科。","en-US":"Hamilton follows an open curriculum. Students plan their majors and electives with advisers while completing requirements in areas such as writing and quantitative and symbolic reasoning. The structure gives students room to explore several fields early on."}
+          ],
+          "references": [
+            {"url":"https://www.hamilton.edu/academics/open-curriculum","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Hamilton_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hamilton_College_Chapel_in_the_Sun_%28cropped%29.jpg/960px-Hamilton_College_Chapel_in_the_Sun_%28cropped%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Hamilton_College_Chapel_in_the_Sun_(cropped).jpg",
+            "caption": {"zh-CN":"汉密尔顿学院教堂","en-US":"The Hamilton College Chapel"},
+            "width": 2408,
+            "height": 1806,
+            "credit": "ProfessorGhostface",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "hamilton-admission",
         "additionalSources": ["hamilton-ed","hamilton-rd","us-news"]
@@ -1937,6 +3157,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"康涅狄格州米德尔敦的文理学院。2027 U.S. News 美国文理学院名次 =14。","en-US":"Liberal arts college in Middletown, Connecticut. 2027 U.S. News National Liberal Arts Colleges rank =14."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"卫斯理大学位于康涅狄格州米德尔敦，校园沿着高街向市中心展开。历史建筑群 College Row 与展览、演出和工作室空间分布在同一片校园。","en-US":"Wesleyan University is in Middletown, Connecticut, where the campus stretches along High Street toward downtown. Historic College Row shares the campus with exhibition, performance, and studio spaces."},
+            {"zh-CN":"本科课程涵盖文理学科、电影和表演艺术。跨学科项目 College of Letters 将文学、历史和哲学放在同一课程结构内，通过研讨和不同语言的阅读追踪欧洲及其文化联系。","en-US":"The undergraduate curriculum spans the liberal arts and sciences, film, and the performing arts. The interdisciplinary College of Letters brings literature, history, and philosophy together in seminars and uses reading across languages to study Europe and its cultural connections."}
+          ],
+          "references": [
+            {"url":"https://catalog.wesleyan.edu/departments/col/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Wesleyan_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/College_row_at_wesleyan.jpg/960px-College_row_at_wesleyan.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:College_row_at_wesleyan.jpg",
+            "caption": {"zh-CN":"卫斯理大学 College Row 历史建筑群","en-US":"College Row at Wesleyan University"},
+            "width": 2272,
+            "height": 1704,
+            "credit": "Smartalic34 (talk)",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "wesleyan-admission",
         "additionalSources": ["us-news"]
@@ -1965,6 +3205,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"明尼苏达州诺斯菲尔德的文理学院。2027 U.S. News 美国文理学院名次 =16。","en-US":"Liberal arts college in Northfield, Minnesota. 2027 U.S. News National Liberal Arts Colleges rank =16."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"卡尔顿学院位于明尼苏达州诺斯菲尔德，校园靠近坎农河。相邻的 Cowling Arboretum 保留了林地、草原和河岸生境，兼作教学场所和步道。","en-US":"Carleton College is in Northfield, Minnesota, near the Cannon River. The adjoining Cowling Arboretum includes woodlands, prairie, and river habitats that serve as both a teaching resource and a place to walk."},
+            {"zh-CN":"学院每学年设秋、冬、春三个学季。学生通常在毕业年完成主修的综合项目 Comps，形式因系而异，可以是论文、研究项目、作品或演出。","en-US":"Carleton divides its academic year into fall, winter, and spring terms. Students typically complete an integrative project in their major, called Comps, in their senior year. It may take the form of a paper, research project, creative work, or performance, depending on the department."}
+          ],
+          "references": [
+            {"url":"https://digitalcommons.carleton.edu/comps/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Carleton_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Carleton_College_Aerial.jpg/960px-Carleton_College_Aerial.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Carleton_College_Aerial.jpg",
+            "caption": {"zh-CN":"卡尔顿学院诺斯菲尔德校区航拍","en-US":"Aerial view of Carleton College in Northfield"},
+            "width": 1000,
+            "height": 667,
+            "credit": "Dogs1337",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "carleton-admission",
         "additionalSources": ["us-news"]
@@ -1993,6 +3253,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"北卡罗来纳州戴维森的文理学院。2027 U.S. News 美国文理学院名次 =16。","en-US":"Liberal arts college in Davidson, North Carolina. 2027 U.S. News National Liberal Arts Colleges rank =16."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"戴维森学院位于北卡罗来纳州戴维森镇，地处夏洛特以北。以 Chambers Building 为代表的教学楼围绕绿地分布，校园紧邻小镇的主街。","en-US":"Davidson College is in the town of Davidson, North Carolina, north of Charlotte. Academic buildings including the Chambers Building are arranged around green spaces near the town’s main street."},
+            {"zh-CN":"学院以本科文理教育为主。校园的荣誉守则由学生参与维护，受学生荣誉委员会的程序约束，也体现在考试等日常学习安排中。","en-US":"Davidson focuses on undergraduate liberal arts and sciences. Students help uphold the Honor Code through the Honor Council, and the code shapes day-to-day academic practices including examinations."}
+          ],
+          "references": [
+            {"url":"https://www.davidson.edu/about/mission-and-values/honor-code","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Davidson_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Chambers_Building%2C_Davidson_College_%28Davidson%2C_North_Carolina%29.jpg/960px-Chambers_Building%2C_Davidson_College_%28Davidson%2C_North_Carolina%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Chambers_Building,_Davidson_College_(Davidson,_North_Carolina).jpg",
+            "caption": {"zh-CN":"戴维森学院钱伯斯大楼","en-US":"Chambers Building at Davidson College"},
+            "width": 1799,
+            "height": 1325,
+            "credit": "Dacoslett at English Wikipedia",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chambers_Building,_Davidson_College_(Davidson,_North_Carolina).jpg"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "davidson-apply",
         "additionalSources": ["davidson-admission","us-news"]
@@ -2023,6 +3303,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"爱荷华州格林内尔的文理学院。2027 U.S. News 美国文理学院名次 =16。","en-US":"Liberal arts college in Grinnell, Iowa. 2027 U.S. News National Liberal Arts Colleges rank =16."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"格林内尔学院位于艾奥瓦州中部同名小城。校园坐落在当地住宅街区旁，Gates Tower 所在的历史宿舍群和较新的科学、人文教学楼相距很近。","en-US":"Grinnell College is in its namesake city in central Iowa. The campus borders local residential streets, and the historic residence halls around Gates Tower stand close to newer science and humanities buildings."},
+            {"zh-CN":"学院采用个别指导的课程体系，学生从一年级研讨课起与导师规划学习。Mentored Advanced Project 为学生提供与教师合作开展深入研究或创作的机会。","en-US":"Grinnell uses an individually advised curriculum. Students begin planning their studies with an adviser in the first-year tutorial. The Mentored Advanced Project gives students an opportunity to pursue sustained research or creative work with a faculty mentor."}
+          ],
+          "references": [
+            {"url":"https://www.grinnell.edu/academics/experience","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Grinnell_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/GrinnellCollegeGatesTower.jpg/960px-GrinnellCollegeGatesTower.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:GrinnellCollegeGatesTower.jpg",
+            "caption": {"zh-CN":"格林内尔学院的 Gates Tower","en-US":"Gates Tower at Grinnell College"},
+            "width": 3072,
+            "height": 2304,
+            "credit": "Aureliusxv",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "grinnell-admission",
         "additionalSources": ["us-news"]
@@ -2055,6 +3355,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州纽约的文理学院。2027 U.S. News 美国文理学院名次 =19。","en-US":"Liberal arts college in New York, New York. 2027 U.S. News National Liberal Arts Colleges rank =19."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"巴纳德学院是位于纽约曼哈顿晨边高地的女子文理学院，与哥伦比亚大学有长期学术合作。学院自己的校园位于百老汇西侧，与哥大的晨边校区隔街相望。","en-US":"Barnard is a women’s liberal arts college in Manhattan’s Morningside Heights with a longstanding academic partnership with Columbia University. Its own campus sits on the west side of Broadway, across from Columbia’s Morningside campus."},
+            {"zh-CN":"本科通识体系 Foundations 包含一年级研讨、写作及多种思维方法的课程。学生可按课程规定修读哥伦比亚大学的课程，并在巴纳德完成本校的专业与通识要求。","en-US":"Barnard’s Foundations curriculum includes a first-year seminar, writing, and courses organized around different modes of thinking. Students can take eligible Columbia courses while completing Barnard’s major and general education requirements."}
+          ],
+          "references": [
+            {"url":"https://catalog.barnard.edu/barnard-college/curriculum/requirements-liberal-arts-degree/foundations/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Barnard_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Barnard_College_of_Columbia_University_%2852008382627%29.jpg/960px-Barnard_College_of_Columbia_University_%2852008382627%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Barnard_College_of_Columbia_University_(52008382627).jpg",
+            "caption": {"zh-CN":"纽约市晨边高地的巴纳德学院校园","en-US":"Barnard College’s Morningside Heights campus"},
+            "width": 5184,
+            "height": 3240,
+            "credit": "ajay_suresh",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+          }
+        },
         "application": {"zh-CN":"ED 延后审理的申请会进入 RD。申请资格与补充材料见 Barnard 招生办。","en-US":"ED applicants who are deferred are reviewed in RD. Barnard's admissions office publishes eligibility and supplemental requirements."},
         "applicationSource": "barnard-apply",
         "additionalSources": ["barnard-admission","us-news"]
@@ -2083,6 +3403,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"佛蒙特州米德尔伯里的文理学院。2027 U.S. News 美国文理学院名次 =19。","en-US":"Liberal arts college in Middlebury, Vermont. 2027 U.S. News National Liberal Arts Colleges rank =19."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"明德学院坐落于佛蒙特州明德镇。校园从镇区向西延伸，建筑群与开阔草地相间，从高处可以望见周围山地。","en-US":"Middlebury College is in the town of Middlebury, Vermont. The campus extends west of the town center, with clusters of buildings and open lawns and views of the surrounding mountains from higher ground."},
+            {"zh-CN":"本科课程设有多个语言学科及环境研究项目。环境研究把自然科学与人文、社会科学结合起来，学生可沿不同方向了解生态、环境政策和人与地方的关系。","en-US":"Undergraduate offerings include several languages and an environmental studies program. Environmental studies combines natural science with the humanities and social sciences, with different pathways into ecology, environmental policy, and how people relate to places."}
+          ],
+          "references": [
+            {"url":"https://www.middlebury.edu/college/academics/environmental-studies","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Middlebury_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/McCardellBicentennialHall.jpg/960px-McCardellBicentennialHall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:McCardellBicentennialHall.jpg",
+            "caption": {"zh-CN":"明德学院麦卡德尔二百周年堂","en-US":"McCardell Bicentennial Hall at Middlebury College"},
+            "width": 2816,
+            "height": 1300,
+            "credit": "PenelopeIsMe",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"申请表可填写入学学期偏好，各轮申请与放榜日期遵循同一时间表。","en-US":"Applicants may indicate an entry-term preference. The same deadlines and notification windows apply."},
         "applicationSource": "middlebury-admission",
         "additionalSources": ["us-news"]
@@ -2111,6 +3451,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"弗吉尼亚州里士满的文理学院。2027 U.S. News 美国文理学院名次 21。","en-US":"Liberal arts college in Richmond, Virginia. 2027 U.S. News National Liberal Arts Colleges rank 21."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"里士满大学位于弗吉尼亚州里士满市中心以西。以西汉普顿湖为中心，红砖教学楼、步道和林地分布在湖两侧。","en-US":"The University of Richmond is west of downtown Richmond, Virginia. Westhampton Lake anchors the campus, with red-brick academic buildings, paths, and woodland on either side."},
+            {"zh-CN":"本科生可在文理学院、Robins 商学院和 Jepson 领导力学院修读课程。领导力研究是一项正式本科专业，课程结合历史、伦理、社会科学和实践。","en-US":"Undergraduates can take courses in the School of Arts and Sciences, the Robins School of Business, and the Jepson School of Leadership Studies. Leadership studies is a formal undergraduate major that draws on history, ethics, the social sciences, and practice."}
+          ],
+          "references": [
+            {"url":"https://www.richmond.edu/academics/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/University_of_Richmond","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Westhampton_Lake.jpg/960px-Westhampton_Lake.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Westhampton_Lake.jpg",
+            "caption": {"zh-CN":"里士满大学的韦斯特汉普顿湖","en-US":"Westhampton Lake at the University of Richmond"},
+            "width": 1026,
+            "height": 1002,
+            "credit": "Oleg Brovko",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
+        },
         "application": {"zh-CN":"放榜节点采用各申请轮次页面给出的预估通知日期。Richmond Scholars 另设 12 月 1 日申请日期。","en-US":"Decision markers use the approximate notification dates on each round's own page. December 1 is the Richmond Scholars consideration deadline."},
         "applicationSource": "richmond-admission",
         "additionalSources": ["richmond-ed","richmond-ea","richmond-rd","us-news"]
@@ -2144,6 +3504,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"缅因州沃特维尔的文理学院。2027 U.S. News 美国文理学院名次 =22。","en-US":"Liberal arts college in Waterville, Maine. 2027 U.S. News National Liberal Arts Colleges rank =22."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"科尔比学院位于缅因州沃特维尔，主校园建在 Mayflower Hill 上。校园与市区相隔数公里，学校的艺术项目也延伸至市中心。","en-US":"Colby College is in Waterville, Maine, where the main campus occupies Mayflower Hill. The campus is a few kilometers from the city center, and some of the college’s arts programs extend into downtown."},
+            {"zh-CN":"学院的本科文理课程可以借助校内的科尔比学院艺术博物馆。博物馆与不同学科教师合作，安排学生看原作、使用馆藏开展课程研究，也提供参与展览和公共项目的机会。","en-US":"The Colby College Museum of Art supports the undergraduate liberal arts curriculum. It works with faculty across disciplines to bring students into contact with original works and use the collection in course research, and it offers opportunities to contribute to exhibition and public programs."}
+          ],
+          "references": [
+            {"url":"https://museum.colby.edu/learn/academic-engagement","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Colby_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Colby_aerial_-_55166529029.jpg/960px-Colby_aerial_-_55166529029.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Colby_aerial_-_55166529029.jpg",
+            "caption": {"zh-CN":"科尔比学院五月花山校区航拍","en-US":"Aerial view of Colby College’s Mayflower Hill campus"},
+            "width": 2400,
+            "height": 1797,
+            "credit": "Maine Drone Imaging / Colby College Communications and Engagement",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "colby-apply",
         "additionalSources": ["colby-admission","us-news"]
@@ -2172,6 +3552,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"纽约州汉密尔顿的文理学院。2027 U.S. News 美国文理学院名次 =22。","en-US":"Liberal arts college in Hamilton, New York. 2027 U.S. News National Liberal Arts Colleges rank =22."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"科尔盖特大学位于纽约州中部汉密尔顿村。校园沿山坡展开，山上的历史建筑与坡下的 Taylor Lake 构成校园最易辨认的景观。","en-US":"Colgate University is in Hamilton, a village in central New York. The campus climbs a hillside, with historic buildings above and Taylor Lake below."},
+            {"zh-CN":"本科生在主修之外修读共同核心课程。课程以研讨为主，涉及科学、文化和社会问题，让不同专业的学生围绕同一题目阅读和讨论。","en-US":"Undergraduates take a shared Core Curriculum alongside their majors. Seminar-based courses address questions in science, culture, and society, bringing students from different fields together for reading and discussion."}
+          ],
+          "references": [
+            {"url":"https://www.colgate.edu/academics/core-curriculum","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Colgate_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Colgate_University_Across_Taylor_Lake.jpg/960px-Colgate_University_Across_Taylor_Lake.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Colgate_University_Across_Taylor_Lake.jpg",
+            "caption": {"zh-CN":"从泰勒湖对岸望向科尔盖特大学","en-US":"Colgate University across Taylor Lake"},
+            "width": 4272,
+            "height": 2848,
+            "credit": "Balon Greyjoy",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "colgate-admission",
         "additionalSources": ["us-news"]
@@ -2200,6 +3600,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州伍斯特的文理学院。2027 U.S. News 美国文理学院名次 =22。","en-US":"Liberal arts college in Worcester, Massachusetts. 2027 U.S. News National Liberal Arts Colleges rank =22."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"圣十字学院位于马萨诸塞州伍斯特市，主校园建在 Mount St. James 的坡地上。Dinand 图书馆及周围的石砌建筑是校园的一部分，向坡下可到达市区。","en-US":"The College of the Holy Cross is in Worcester, Massachusetts, on the slopes of Mount St. James. Dinand Library and the surrounding stone buildings form part of a campus that overlooks the city below."},
+            {"zh-CN":"学院延续耶稣会的文理教育传统。一年级 Montserrat 项目以跨学科小班研讨为核心，并把课程主题与新生的住宿社群和校园活动联系起来。","en-US":"Holy Cross follows a Jesuit liberal arts tradition. Its first-year Montserrat program centers on small interdisciplinary seminars and connects their themes with students’ residential communities and campus activities."}
+          ],
+          "references": [
+            {"url":"https://www.holycross.edu/academics/montserrat","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/College_of_the_Holy_Cross","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dinand_Library%2C_College_of_the_Holy_Cross.jpg/960px-Dinand_Library%2C_College_of_the_Holy_Cross.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Dinand_Library,_College_of_the_Holy_Cross.jpg",
+            "caption": {"zh-CN":"圣十字学院迪南德图书馆","en-US":"Dinand Library at the College of the Holy Cross"},
+            "width": 3600,
+            "height": 2073,
+            "credit": "Kenneth C. Zirkel",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "holy-cross-admission",
         "additionalSources": ["us-news"]
@@ -2228,6 +3648,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州北安普敦的文理学院。2027 U.S. News 美国文理学院名次 =22。","en-US":"Liberal arts college in Northampton, Massachusetts. 2027 U.S. News National Liberal Arts Colleges rank =22."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"史密斯学院是位于马萨诸塞州北安普敦的女子文理学院。校园的植物园包括温室和分散在各处的活植物收藏，步行可到镇中心。","en-US":"Smith is a women’s liberal arts college in Northampton, Massachusetts. Its botanic garden includes greenhouses and living collections across a campus within walking distance of downtown."},
+            {"zh-CN":"本科生可以在文理学科之外，通过 Picker 工程项目读工程科学。史密斯也是 Five College 联盟成员，符合条件的学生可以修读其他成员校课程。","en-US":"Alongside its liberal arts offerings, Smith offers engineering science through the Picker Engineering Program. It also participates in the Five College Consortium, through which eligible students can take courses at other member institutions."}
+          ],
+          "references": [
+            {"url":"https://www.smith.edu/academics/departments-programs-courses/engineering","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Smith_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Smith_College_Campus_view.jpg/960px-Smith_College_Campus_view.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Smith_College_Campus_view.jpg",
+            "caption": {"zh-CN":"史密斯学院北安普敦校区","en-US":"Smith College’s Northampton campus"},
+            "width": 5600,
+            "height": 4000,
+            "credit": "MonsieurNapoléon",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "smith-admission",
         "additionalSources": ["us-news"]
@@ -2257,6 +3697,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"缅因州刘易斯顿的文理学院。2027 U.S. News 美国文理学院名次 =26。","en-US":"Liberal arts college in Lewiston, Maine. 2027 U.S. News National Liberal Arts Colleges rank =26."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"贝茨学院位于缅因州刘易斯顿，红砖宿舍和教学楼围绕草地、步道和 Lake Andrews 分布，校园与市内街区相连。","en-US":"Bates College is in Lewiston, Maine. Its brick residence halls and academic buildings are arranged around lawns, paths, and Lake Andrews, and the campus connects directly to the surrounding city streets."},
+            {"zh-CN":"学院重视本科独立研究。主修通常以高级项目收尾，具体形式由院系决定。春季的 Short Term 允许学生集中修读一门课程，部分课程结合实地或实验工作。","en-US":"Bates emphasizes undergraduate independent research. A major typically culminates in a senior project whose form depends on the department. During the spring Short Term, students can concentrate on one course, some of which involve field or laboratory work."}
+          ],
+          "references": [
+            {"url":"https://www.bates.edu/academics/student-research-2/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Bates_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hathorn_Hall_%28extended%29.jpg/960px-Hathorn_Hall_%28extended%29.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Hathorn_Hall_(extended).jpg",
+            "caption": {"zh-CN":"贝茨学院哈索恩大厅","en-US":"Hathorn Hall at Bates College"},
+            "width": 4608,
+            "height": 3456,
+            "credit": "Odwallah",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "bates-admission",
         "additionalSources": ["us-news"]
@@ -2289,6 +3749,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州哈弗福德的文理学院。2027 U.S. News 美国文理学院名次 =26。","en-US":"Liberal arts college in Haverford, Pennsylvania. 2027 U.S. News National Liberal Arts Colleges rank =26."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"哈弗福德学院位于费城西部的 Main Line 郊区，源于贵格会办学传统。Founders Hall 前的草坪、环绕校园的步道和校园植物园是主要景观。","en-US":"Haverford College is on Philadelphia’s suburban Main Line and grew out of a Quaker educational tradition. The grounds feature the lawn in front of Founders Hall, a perimeter path, and a campus arboretum."},
+            {"zh-CN":"学院的本科主修一般要求在毕业年完成独立论文或其他高级项目。与布林莫尔学院的 Bi-College 合作使学生可按规定跨校选课，也让部分专业由两校共同提供。","en-US":"Haverford majors generally require an independent thesis or another senior project. Its Bi-College partnership with Bryn Mawr allows students to register for eligible courses across the two campuses and supports several jointly offered programs."}
+          ],
+          "references": [
+            {"url":"https://catalog.haverford.edu/academic-regulations/academic-regulations/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Haverford_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cherry_Trees_around_Haverford_College_Founders_Hall.jpg/960px-Cherry_Trees_around_Haverford_College_Founders_Hall.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Cherry_Trees_around_Haverford_College_Founders_Hall.jpg",
+            "caption": {"zh-CN":"哈弗福德学院 Founders Hall 与周围的樱树","en-US":"Cherry trees around Founders Hall at Haverford College"},
+            "width": 2048,
+            "height": 1536,
+            "credit": "Astr98",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"官方申请时间表给出的 ED II 回复期限为收到录取通知后两周。","en-US":"The application timeline gives ED II admits two weeks after notification to reply."},
         "applicationSource": "haverford-apply",
         "additionalSources": ["haverford-admission","us-news"]
@@ -2320,6 +3800,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"明尼苏达州圣保罗的文理学院。2027 U.S. News 美国文理学院名次 28。","en-US":"Liberal arts college in St. Paul, Minnesota. 2027 U.S. News National Liberal Arts Colleges rank 28."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"玛卡莱斯特学院位于明尼苏达州圣保罗市住宅区，Old Main 是校园较早的教学建筑。校园位于双城都会区，可接触圣保罗与明尼阿波利斯的文化和社区机构。","en-US":"Macalester College is in a residential area of Saint Paul, Minnesota. Old Main is one of its earliest academic buildings. Its location in the Twin Cities places cultural and community institutions in Saint Paul and Minneapolis within reach."},
+            {"zh-CN":"学院把国际视野和公民参与纳入本科教育。国际研究专业可结合语言与地区研究，探讨跨国的社会、政治和文化议题。","en-US":"Macalester emphasizes internationalism and civic engagement in its undergraduate education. Its international studies major can combine languages and area studies with the study of social, political, and cultural issues across borders."}
+          ],
+          "references": [
+            {"url":"https://www.macalester.edu/international-studies/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Macalester_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Macalester_Old_Main.jpg/960px-Macalester_Old_Main.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Macalester_Old_Main.jpg",
+            "caption": {"zh-CN":"玛卡莱斯特学院的 Old Main","en-US":"Old Main at Macalester College"},
+            "width": 1775,
+            "height": 1232,
+            "credit": "McGhiever",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "macalester-admission",
         "additionalSources": ["us-news"]
@@ -2353,6 +3853,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州刘易斯堡的文理学院。2027 U.S. News 美国文理学院名次 29。","en-US":"Liberal arts college in Lewisburg, Pennsylvania. 2027 U.S. News National Liberal Arts Colleges rank 29."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"巴克内尔大学位于宾夕法尼亚州刘易斯堡，邻近萨斯奎哈纳河。Rooke Chapel 和周围的教学楼位于地势较高的位置，步行可到镇区。","en-US":"Bucknell University is in Lewisburg, Pennsylvania, near the Susquehanna River. Rooke Chapel and nearby academic buildings occupy higher ground within walking distance of the town."},
+            {"zh-CN":"本科教育分布在文理学院、工程学院和 Freeman 管理学院。学生可按专业要求，在文理基础课程之外进一步探索实验、工程设计或面向企业与组织的项目。","en-US":"Undergraduate education spans the College of Arts and Sciences, College of Engineering, and Freeman College of Management. Depending on their programs, students can complement the liberal arts foundation with lab work, engineering design, or projects focused on businesses and organizations."}
+          ],
+          "references": [
+            {"url":"https://www.bucknell.edu/academics","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Bucknell_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Rooke-Chapel.JPG/960px-Rooke-Chapel.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Rooke-Chapel.JPG",
+            "caption": {"zh-CN":"巴克内尔大学鲁克教堂","en-US":"Rooke Chapel at Bucknell University"},
+            "width": 3776,
+            "height": 2520,
+            "credit": "Jllm06",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "bucknell-admission",
         "additionalSources": ["us-news"]
@@ -2384,6 +3904,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州伊斯顿的文理学院。2027 U.S. News 美国文理学院名次 30。","en-US":"Liberal arts college in Easton, Pennsylvania. 2027 U.S. News National Liberal Arts Colleges rank 30."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"拉法耶特学院位于宾夕法尼亚州伊斯顿。主校园设在 College Hill 山坡上，下方是伊斯顿市区及特拉华河与利哈伊河的交汇区域。","en-US":"Lafayette College is in Easton, Pennsylvania. Its main campus sits on College Hill above downtown and near the confluence of the Delaware and Lehigh rivers."},
+            {"zh-CN":"学院同时提供本科文理和工程专业。EXCEL Scholars 项目为本科生与教师合作研究提供机会，研究题目可以来自实验科学、工程、人文或社会科学。","en-US":"Lafayette offers undergraduate majors in the liberal arts, sciences, and engineering. Its EXCEL Scholars Program gives undergraduates opportunities to work with faculty on research in fields that include the sciences, engineering, humanities, and social sciences."}
+          ],
+          "references": [
+            {"url":"https://academics.lafayette.edu/undergraduate-research/excel-scholars-program/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Lafayette_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/LafayetteCollegeTheQuad.JPG/960px-LafayetteCollegeTheQuad.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:LafayetteCollegeTheQuad.JPG",
+            "caption": {"zh-CN":"拉法耶特学院主庭院","en-US":"The Quad at Lafayette College"},
+            "width": 2304,
+            "height": 1536,
+            "credit": "JlsElsewhere of English Wikipedia",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:LafayetteCollegeTheQuad.JPG"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "lafayette-admission",
         "additionalSources": ["us-news"]
@@ -2412,6 +3952,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"宾夕法尼亚州布林莫尔的文理学院。2027 U.S. News 美国文理学院名次 =31。","en-US":"Liberal arts college in Bryn Mawr, Pennsylvania. 2027 U.S. News National Liberal Arts Colleges rank =31."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"布林莫尔学院位于宾夕法尼亚州费城近郊的 Main Line 地区，本科部为女子文理学院。校园的石砌塔楼、拱廊和围合式庭院保留了学院哥特式建筑的风貌。","en-US":"Bryn Mawr College is on the Main Line outside Philadelphia, Pennsylvania, and its undergraduate division is a women’s liberal arts college. Stone towers, arcades, and enclosed courtyards give the campus its Collegiate Gothic character."},
+            {"zh-CN":"学院与哈弗福德学院共同运行 Bi-College 学术合作项目。两校之间可以跨校注册课程，一些专业和项目也由双方共同提供。","en-US":"Bryn Mawr and Haverford operate the Bi-College academic partnership. Students can register for courses across the two campuses, and some majors and programs are offered jointly."}
+          ],
+          "references": [
+            {"url":"https://www.brynmawr.edu/academics/academic-opportunities/academic-partnerships","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Bryn_Mawr_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Entrance_Bryn_Mawr.JPG/960px-Entrance_Bryn_Mawr.JPG",
+            "page": "https://commons.wikimedia.org/wiki/File:Entrance_Bryn_Mawr.JPG",
+            "caption": {"zh-CN":"布林莫尔学院校园入口","en-US":"Entrance to Bryn Mawr College"},
+            "width": 3957,
+            "height": 2373,
+            "credit": "Smallbones",
+            "license": {"zh-CN":"公有领域","en-US":"Public domain"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Entrance_Bryn_Mawr.JPG"
+          }
+        },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
         "applicationSource": "bryn-mawr-admission",
         "additionalSources": ["us-news"]
@@ -2442,6 +4002,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"俄亥俄州格兰维尔的文理学院。2027 U.S. News 美国文理学院名次 =31。","en-US":"Liberal arts college in Granville, Ohio. 2027 U.S. News National Liberal Arts Colleges rank =31."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"丹尼森大学位于俄亥俄州格兰维尔村，主校园在村中心上方的山顶。石砌教学楼和 Swasey Chapel 分布在坡地和草坪周围。","en-US":"Denison University is in Granville, Ohio, on a hill above the village center. Stone academic buildings and Swasey Chapel are set among the campus’s slopes and lawns."},
+            {"zh-CN":"文理课程覆盖人文、艺术、社会科学与自然科学。校内 Lisska 中心支持本科研究和学生参加学术会议，艺术课程则使用 Eisner 表演艺术中心的排练和演出空间。","en-US":"Denison’s liberal arts curriculum spans the humanities, arts, social sciences, and natural sciences. The Lisska Center supports undergraduate research and student participation in scholarly conferences, while arts courses use rehearsal and performance spaces in the Eisner Center."}
+          ],
+          "references": [
+            {"url":"https://denison.edu/academics/lisska","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Denison_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/SwaseyObservatoryChapelDenisonUniversity.jpg/960px-SwaseyObservatoryChapelDenisonUniversity.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:SwaseyObservatoryChapelDenisonUniversity.jpg",
+            "caption": {"zh-CN":"丹尼森大学的斯韦齐天文台与教堂","en-US":"The Swasey Observatory and Chapel at Denison University"},
+            "width": 3008,
+            "height": 2000,
+            "credit": "Pbass1956",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+          }
+        },
         "application": {"zh-CN":"ED 通常在各自截止日后约一个月通知。学校将 4 月 1 日列为所有录取结果成为正式结果的日期。","en-US":"ED decisions typically arrive about a month after the deadline. The college lists April 1 as the date on which all decisions become final."},
         "applicationSource": "denison-admission",
         "additionalSources": ["us-news"]
@@ -2471,6 +4051,26 @@
       },
       "intro": {
         "overview": {"zh-CN":"康涅狄格州哈特福德的文理学院。2027 U.S. News 美国文理学院名次 =31。","en-US":"Liberal arts college in Hartford, Connecticut. 2027 U.S. News National Liberal Arts Colleges rank =31."},
+        "profile": {
+          "paragraphs": [
+            {"zh-CN":"三一学院位于康涅狄格州首府哈特福德。Long Walk 的哥特式楼群和学院礼拜堂围绕草坪，构成校园最容易辨认的景观。","en-US":"Trinity College is in Hartford, the capital of Connecticut. The Gothic buildings of the Long Walk and the college chapel frame open lawns and form some of the campus’s most recognizable views."},
+            {"zh-CN":"学院提供文理教育，也设有本科工程项目。哈特福德参与与研究中心支持校内师生与当地机构合作，部分课程把课题设在哈特福德社区。","en-US":"Trinity offers a liberal arts education alongside an undergraduate engineering program. Its Center for Hartford Engagement and Research supports work with local organizations, and some courses involve projects in Hartford communities."}
+          ],
+          "references": [
+            {"url":"https://www.trincoll.edu/cher/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://en.wikipedia.org/wiki/Trinity_College_(Connecticut)","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
+          ],
+          "photo": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Trincollchapel.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Trincollchapel.jpg",
+            "caption": {"zh-CN":"哈特福德三一学院的教堂","en-US":"The Trinity College Chapel in Hartford"},
+            "width": 800,
+            "height": 600,
+            "credit": "Jtvoyager at English Wikipedia",
+            "license": {"zh-CN":"署名许可","en-US":"Attribution license"},
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Trincollchapel.jpg"
+          }
+        },
         "application": {"zh-CN":"本行对应康涅狄格州哈特福德的 Trinity College。","en-US":"This row covers Trinity College in Hartford, Connecticut."},
         "applicationSource": "trinity-college-admission",
         "additionalSources": ["us-news"]
