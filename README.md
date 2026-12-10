@@ -6,10 +6,10 @@ AdmitSync 汇集面向国际申请者的本科和夏校信息。美国夏校页�
 
 Windows 双击 [`start.bat`](start.bat)，macOS 双击 [`start.command`](start.command)。脚本优先使用可用的 Python 3，也可自动使用 Node.js。它会启动本地静态服务器并打开默认浏览器。关闭启动窗口可停止预览。
 
-也可在仓库根目录运行以下命令，访问 [本地站点](http://127.0.0.1:8000/)。夏校页面通过 HTTP 读取 JSON。
+也可在仓库根目录运行以下命令。终端会显示实际访问地址，默认端口被占用时会自动选用可用端口。
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+python scripts/serve.py
 ```
 
 ## GitHub Pages
