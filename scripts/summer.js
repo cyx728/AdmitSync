@@ -3,11 +3,42 @@
 (() => {
   const catalogUrl = "../data/us-summer.json";
   const flagKey = "admitsync:summer-flags";
+  const filterSettingsKey = "admitsync:summer-filters";
   const flagLabels = {
     flagged: { "zh-CN": "已标记", "en-US": "Flagged" },
     unflagged: { "zh-CN": "未标记", "en-US": "Unflagged" },
   };
   const fieldNames = ["organizer", "format", "subject", "difficulty"];
+  const formatColors = {
+    科研型: "#dbf0e6",
+    学术深化型: "#dfeafb",
+    大学学分型: "#fae8d5",
+    领导力型: "#f6dee8",
+    学科强化型: "#e9e0f8",
+    创作工坊型: "#f8eec0",
+    独立研究: "#d8f0f1",
+    团队研究: "#e9f2c9",
+  };
+  const subjectFamilies = {
+    自然科学: [212, 68],
+    生命科学: [139, 54],
+    数学: [262, 62],
+    信息科学: [187, 59],
+    社会科学: [24, 74],
+    人文: [331, 61],
+    艺术: [298, 55],
+    工程: [48, 70],
+    多学科: [226, 30],
+    跨学科: [167, 56],
+    商科: [7, 67],
+  };
+  const difficultyColors = {
+    中低: "#155438",
+    中: "#465a21",
+    中高: "#754d16",
+    高: "#8f3825",
+    极高: "#851e2a",
+  };
   const day = 86_400_000;
   const hour = 3_600_000;
   const siteHeader = document.querySelector(".site-header");
@@ -21,6 +52,7 @@
   const tableBody = comparison.querySelector("[data-programs]");
   const todayLegend = comparison.querySelector("[data-today-legend]");
   const compactFilters = comparison.querySelector("[data-compact-filters]");
+  const resetFilters = comparison.querySelector("[data-reset-filters]");
   const filterDialog = document.getElementById("column-filter-dialog");
   const filterForm = filterDialog.querySelector("form");
   const filterOptions = filterForm.querySelector("[data-filter-options]");
@@ -46,6 +78,7 @@
   let hideTimer;
   let filterField;
   let sorting;
+  let subjectColors;
 
   const language = () => document.documentElement.lang;
   const local = (value) => typeof value === "string" ? value : value[language()];
@@ -70,23 +103,105 @@
     return { field, header, button };
   });
 
+  function summaryLabels(summary) {
+    if (typeof summary === "string") return summary.split(" / ");
+
+    const chinese = summary["zh-CN"].split(" / ");
+    const english = summary["en-US"].split(" / ");
+    return chinese.length === english.length
+      ? chinese.map((label, index) => ({ "zh-CN": label, "en-US": english[index] }))
+      : [summary];
+  }
+
   function filterLabels(program, field) {
     if (field === "program") return [program.name];
     if (field === "flag") return [flags.has(program.id) ? flagLabels.flagged : flagLabels.unflagged];
     const { summary, tags } = program.fields[field];
-    if (typeof summary === "string") return [...summary.split(" / "), ...tags];
+    return [...summaryLabels(summary), ...tags];
+  }
 
-    const chinese = summary["zh-CN"].split(" / ");
-    const english = summary["en-US"].split(" / ");
-    const summaries = chinese.length === english.length
-      ? chinese.map((label, index) => ({ "zh-CN": label, "en-US": english[index] }))
-      : [summary];
-    return [...summaries, ...tags];
+  function chineseLabel(label) {
+    return typeof label === "string" ? label : label["zh-CN"];
+  }
+
+  function subjectPalette(programs) {
+    const topicsByFamily = new Map();
+    for (const program of programs) {
+      for (const tag of program.fields.subject.tags) {
+        const [family, topic] = chineseLabel(tag).split(": ");
+        if (!topicsByFamily.has(family)) topicsByFamily.set(family, new Set());
+        if (topic) topicsByFamily.get(family).add(topic);
+      }
+    }
+
+    const colors = new Map();
+    for (const [family, topics] of topicsByFamily) {
+      const [hue, saturation] = subjectFamilies[family] ?? [216, 36];
+      colors.set(family, `hsl(${hue} ${saturation}% 93%)`);
+      const shades = [...topics].sort();
+      shades.forEach((topic, index) => {
+        const lightness = 89 - 13 * index / Math.max(1, shades.length - 1);
+        colors.set(`${family}: ${topic}`, `hsl(${hue} ${saturation}% ${lightness}%)`);
+      });
+    }
+    return colors;
+  }
+
+  function fieldPill(className, field, label, text = local(label), details = []) {
+    const pill = element("span", className, text);
+    const name = chineseLabel(label);
+    let background;
+    if (field === "format") background = formatColors[name];
+    if (field === "difficulty") background = difficultyColors[name];
+    if (field === "subject") {
+      const related = details.map(chineseLabel).find((tag) => tag.endsWith(`: ${name}`) || tag.replace(": ", " ") === name);
+      background = subjectColors.get(name) ?? subjectColors.get(related);
+    }
+    if (background) {
+      pill.style.setProperty("--pill-background", background);
+      if (field === "difficulty") pill.style.setProperty("--pill-text", "#fff");
+    }
+    return pill;
   }
 
   function filterLabelKey(label) {
     const translations = typeof label === "string" ? [label, label] : [label["zh-CN"], label["en-US"]];
     return JSON.stringify(translations);
+  }
+
+  function filterEntries(field) {
+    const labels = field === "flag" ? Object.values(flagLabels) : catalog.programs.flatMap((program) => filterLabels(program, field));
+    return new Map(labels.map((label) => [filterLabelKey(label), local(label)]));
+  }
+
+  function saveFilterSettings() {
+    const selections = Object.fromEntries([...filters].map(([field, selected]) => [field, [...selected]]));
+    admitSync.writePreference(filterSettingsKey, JSON.stringify({ selections, sorting }));
+  }
+
+  function restoreFilterSettings() {
+    let saved;
+    try {
+      saved = JSON.parse(admitSync.readPreference(filterSettingsKey));
+    } catch {
+      return;
+    }
+    if (!saved) return;
+
+    for (const { field } of filterControls) {
+      const stored = saved.selections?.[field];
+      if (!Array.isArray(stored)) continue;
+      const entries = filterEntries(field);
+      const selected = new Set(stored.filter((key) => entries.has(key)));
+      // An empty selection is intentional only when the saved list was empty.
+      if (selected.size < entries.size && (selected.size || !stored.length)) filters.set(field, selected);
+    }
+
+    const order = saved.sorting;
+    if (order && order.field !== "flag" && filterControls.some(({ field }) => field === order.field) &&
+        ["ascending", "descending"].includes(order.order)) {
+      sorting = order;
+    }
   }
 
   function filterTree(entries, field) {
@@ -104,8 +219,7 @@
     return root;
   }
 
-  function filterOption(text, key, selected) {
-    const option = element("label", "filter-option");
+  function filterCheckbox(key, selected) {
     const checkbox = element("input");
     checkbox.type = "checkbox";
     if (key === undefined) checkbox.dataset.filterGroup = "";
@@ -114,7 +228,12 @@
       checkbox.value = key;
       checkbox.checked = !selected || selected.has(key);
     }
-    option.append(checkbox, element("span", "", text));
+    return checkbox;
+  }
+
+  function filterOption(text, key, selected) {
+    const option = element("label", "filter-option");
+    option.append(filterCheckbox(key, selected), element("span", "", text));
     return option;
   }
 
@@ -135,7 +254,9 @@
       });
       heading.append(disclosure, filterOption(text));
       for (const key of node.keys) {
-        children.append(filterOption(message(`${text}（表格标签）`, `${text} (table label)`), key, selected));
+        const summary = filterCheckbox(key, selected);
+        summary.hidden = true;
+        heading.append(summary);
       }
       children.append(...filterTreeOptions(node.children, selected));
       branch.append(heading, children);
@@ -144,11 +265,16 @@
   }
 
   function syncFilterGroups() {
-    for (const input of filterOptions.querySelectorAll("[data-filter-group]")) {
-      const leaves = input.closest(".filter-branch").querySelectorAll('input[name="label"]');
+    const branches = [...filterOptions.querySelectorAll(".filter-branch")].reverse();
+    for (const branch of branches) {
+      const [heading, children] = branch.children;
+      const input = heading.querySelector("[data-filter-group]");
+      const leaves = children.querySelectorAll('input[name="label"]');
       const count = [...leaves].filter((leaf) => leaf.checked).length;
       input.checked = count === leaves.length;
       input.indeterminate = count > 0 && count < leaves.length;
+      // Match a branch's own summary when all its subcategories are selected.
+      for (const summary of heading.querySelectorAll('input[name="label"]')) summary.checked = input.checked;
     }
   }
 
@@ -156,8 +282,7 @@
     filterField = field;
     hidePopover();
     const selected = filters.get(field);
-    const labels = field === "flag" ? Object.values(flagLabels) : catalog.programs.flatMap((program) => filterLabels(program, field));
-    const entries = [...new Map(labels.map((label) => [filterLabelKey(label), local(label)]))];
+    const entries = [...filterEntries(field)];
     const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
     if (field !== "flag") entries.sort((first, second) => collator.compare(first[1], second[1]));
 
@@ -180,6 +305,7 @@
       if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
       else if (sorting?.field === filterField) sorting = undefined;
     }
+    saveFilterSettings();
     filterDialog.close();
     renderProgramRows();
   }
@@ -201,6 +327,7 @@
 
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
+    resetFilters.disabled = !filters.size && !sorting;
     for (const { field, header, button } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
@@ -465,7 +592,7 @@
     openSource = { button, pinned, countdown: info.countdown };
     button.setAttribute("aria-expanded", "true");
     popoverTitle.textContent = info.title;
-    popoverTags.replaceChildren(...(info.tags ?? []).map((tag) => element("span", "source-tag", tag)));
+    popoverTags.replaceChildren(...(info.tags ?? []).map((tag) => fieldPill("source-tag", info.tagField, tag)));
     popoverCountdown.hidden = !info.countdown;
     if (info.countdown) {
       countdownReference.textContent = describeCountdownReference(info.countdown);
@@ -539,14 +666,17 @@
     const button = element("button", "field-trigger");
     if (labeled) {
       button.classList.add("field-labels");
-      button.append(...summary.split(" / ").map((label) => element("span", `field-label ${fieldName}`, label)));
+      const pills = summaryLabels(field.summary).flatMap((label) => local(label).split(" / ").map((text) =>
+        fieldPill(`field-label ${fieldName}`, fieldName, label, text, field.tags)));
+      button.append(...pills);
     } else {
       button.append(element("span", "field-summary", summary));
     }
     button.setAttribute("aria-label", accessibleLabel(title, summary));
     cell.append(bindSourceButton(button, {
       title,
-      tags: field.tags.map(local),
+      tags: field.tags,
+      tagField: fieldName,
       description: local(field.description),
       provenance: field.provenance,
       sources: field.sources,
@@ -828,8 +958,10 @@
       const response = await fetch(catalogUrl, { cache: "no-cache" });
       if (!response.ok) throw new Error(`Summer catalog request returned ${response.status}`);
       catalog = await response.json();
+      subjectColors = subjectPalette(catalog.programs);
       domain = timelineDomain(catalog.programs);
       months = monthSegments(domain);
+      restoreFilterSettings();
       render();
     } catch (error) {
       console.error(error);
@@ -847,6 +979,12 @@
   }
 
   filterForm.addEventListener("submit", applyColumnFilter);
+  resetFilters.addEventListener("click", () => {
+    filters.clear();
+    sorting = undefined;
+    saveFilterSettings();
+    renderProgramRows();
+  });
   filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
   filterOptions.addEventListener("change", (event) => {
     const input = event.target;

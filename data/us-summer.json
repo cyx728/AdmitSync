@@ -529,7 +529,7 @@
               "en-US": "Research"
             },
             {
-              "zh-CN": "导师指导的独立研究",
+              "zh-CN": "独立研究",
               "en-US": "Mentored individual research"
             }
           ],
@@ -1823,7 +1823,7 @@
       "applySource": "brown-apply",
       "intro": {
         "overview": {
-          "zh-CN": "Brown University 开展的领导力实践型项目，主题包括社会变革、领导力。",
+          "zh-CN": "Brown University 开展的领导力型项目，主题包括社会变革、领导力。",
           "en-US": "Brown University offers this leadership program in Social change, Leadership."
         },
         "application": {
@@ -1853,18 +1853,18 @@
         },
         "format": {
           "summary": {
-            "zh-CN": "领导力实践型",
+            "zh-CN": "领导力型",
             "en-US": "Leadership"
           },
           "tags": [
             {
-              "zh-CN": "领导力实践型",
+              "zh-CN": "领导力型",
               "en-US": "Leadership"
             }
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "依据主办方课程或活动安排归类为领导力实践型。",
+            "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
             "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [
@@ -2344,18 +2344,18 @@
         },
         "format": {
           "summary": {
-            "zh-CN": "领导力实践型",
+            "zh-CN": "领导力型",
             "en-US": "Leadership"
           },
           "tags": [
             {
-              "zh-CN": "领导力实践型",
+              "zh-CN": "领导力型",
               "en-US": "Leadership"
             }
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "依据主办方课程或活动安排归类为领导力实践型。",
+            "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
             "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [
@@ -4319,18 +4319,18 @@
         },
         "format": {
           "summary": {
-            "zh-CN": "领导力实践型",
+            "zh-CN": "领导力型",
             "en-US": "Leadership"
           },
           "tags": [
             {
-              "zh-CN": "领导力实践型",
+              "zh-CN": "领导力型",
               "en-US": "Leadership"
             }
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "依据主办方课程或活动安排归类为领导力实践型。",
+            "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
             "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [

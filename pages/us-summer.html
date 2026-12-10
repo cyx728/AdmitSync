@@ -6,10 +6,10 @@
     <meta name="description" content="对照美国夏校的申请、放榜和活动日期，核对项目主办方与出处。" />
     <title data-i18n="summerTitle">美国夏校 | AdmitSync</title>
     <!-- Update these revisions when the corresponding assets change so Pages cannot mix cached versions. -->
-    <link rel="stylesheet" href="../css/style.css?v=2bbbfe6f943b" />
-    <link rel="stylesheet" href="../css/summer.css?v=06445d959551" />
-    <script src="../scripts/main.js?v=82b68f818c8b" defer></script>
-    <script src="../scripts/summer.js?v=966ddbe9e1ec" defer></script>
+    <link rel="stylesheet" href="../css/style.css?v=a393052a2305" />
+    <link rel="stylesheet" href="../css/summer.css?v=8f5c164c978c" />
+    <script src="../scripts/main.js?v=127508b4765d" defer></script>
+    <script src="../scripts/summer.js?v=23cbf185f5fa" defer></script>
   </head>
   <body class="summer-page">
     <header class="site-header">
@@ -45,13 +45,16 @@
             <h2 id="comparison-heading"><span data-season></span> <span data-i18n="seasonTimeline">申请时间线</span></h2>
             <p class="date-range" data-date-range></p>
           </div>
-          <ul class="timeline-legend">
-            <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
-            <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
-            <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="session">活动</span></li>
-            <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
-            <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
-          </ul>
+          <div class="comparison-tools">
+            <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
+            <ul class="timeline-legend">
+              <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
+              <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
+              <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="session">活动</span></li>
+              <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
+              <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
+            </ul>
+          </div>
         </div>
         <div class="compact-filters" data-compact-filters hidden></div>
         <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
