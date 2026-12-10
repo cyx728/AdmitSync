@@ -1,0 +1,51 @@
+name: Sync GitHub Insights contributors
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-contributors
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'cyx728/AdmitSync'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Fetch contributor statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sync-contributors.cjs
+      - name: Publish the contributor list when it differs from the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          updated=false
+          if ! git diff --quiet -- data/contributors.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- data/contributors.json
+            # Attribute generated data to the sync job without adding a GitHub account to Insights.
+            git commit --author="AdmitSync contributor sync <contributors-sync@admitsync.invalid>" \
+              -m "chore: sync GitHub Insights contributors"
+            git push origin HEAD:main
+            updated=true
+          fi
+
+          snapshot="https://cyx728.github.io/AdmitSync/data/contributors.json"
+          if [[ "$updated" == true ]] || ! curl --fail --silent --show-error --max-time 10 "$snapshot?ref=$(git rev-parse HEAD)" | cmp -s data/contributors.json -; then
+            # A push authenticated with GITHUB_TOKEN does not trigger a Pages build.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi

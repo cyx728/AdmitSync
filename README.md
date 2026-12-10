@@ -59,4 +59,4 @@ Umami Cloud 统计页面浏览量及下表中的操作。统计脚本在 `https:
 
 ## 仓库贡献者
 
-[About 页面](pages/about.html)通过 GitHub 贡献活动统计 API 读取与 Insights → Contributors 图表同口径的数据，按提交数降序显示贡献者的头像、显示名称和用户名，并链接到个人主页。统计暂不可用时，页面会显示随站点收录的已核验名单，并标注其来源。[GitHub 贡献活动统计接口文档](https://docs.github.com/en/rest/metrics/statistics#get-all-contributor-commit-activity)
+[About 页面](pages/about.html)读取随站点发布的[贡献者名单](data/contributors.json)，按 GitHub Insights → Contributors 的提交数降序显示头像、显示名称和用户名。推送到 `main` 后和每天定时运行的 [GitHub Actions 工作流](.github/workflows/sync-contributors.yml)从 GitHub 贡献活动统计接口同步名单。有变更时，工作流更新文件并请求 GitHub Pages 重新发布。统计暂不可用时保留上次成功同步的名单。[GitHub 贡献活动统计接口文档](https://docs.github.com/en/rest/metrics/statistics#get-all-contributor-commit-activity)
