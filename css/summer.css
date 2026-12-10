@@ -3,7 +3,7 @@
   --decision: #98661e;
   --session: #735a9f;
   --today: #c92b32;
-  background: #fff;
+  background: var(--background);
 }
 
 .summer-main {
