@@ -22,6 +22,7 @@
   const countdownDirection = popoverCountdown.querySelector(".source-countdown-direction");
   const countdownValue = popoverCountdown.querySelector(".source-countdown-value");
   const countdownReference = popoverCountdown.querySelector(".source-countdown-reference");
+  const countdownLocalTime = popoverCountdown.querySelector(".source-countdown-local");
   const popoverDescription = popover.querySelector(".source-description");
   const popoverProvenance = popover.querySelector(".source-provenance");
   const popoverLinks = popover.querySelector(".source-links");
@@ -118,9 +119,9 @@
     return (timestamp - domain.start) / Math.max(day, domain.end - domain.start) * 100;
   }
 
-  function calendarDate(timestamp, monthOnly = false) {
+  function calendarDate(timestamp, monthOnly = false, timeZone = "UTC") {
     const options = monthOnly ? { year: "numeric", month: "long" } : { dateStyle: "medium" };
-    return new Intl.DateTimeFormat(language(), { ...options, timeZone: "UTC" }).format(timestamp);
+    return new Intl.DateTimeFormat(language(), { ...options, timeZone }).format(timestamp);
   }
 
   function formatDate(iso) {
@@ -200,17 +201,23 @@
     tableBody.querySelectorAll(".today-rule").forEach((rule) => { rule.hidden = !visible; });
   }
 
-  function describeCountdownReference({ timestamp, timeZone, precision }) {
-    const formatted = new Intl.DateTimeFormat(language(), {
+  function formatZonedTime(timestamp, timeZone) {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
       timeZone,
-      year: "numeric",
-      month: "short",
-      day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
       hourCycle: "h23",
-      timeZoneName: "short",
-    }).format(timestamp);
+      timeZoneName: "shortOffset",
+    });
+    const clock = Object.fromEntries(formatter.formatToParts(timestamp)
+      .filter((part) => part.type !== "literal")
+      .map((part) => [part.type, part.value]));
+    const offset = clock.timeZoneName === "GMT" ? "UTC+0" : clock.timeZoneName.replace("GMT", "UTC").replace("−", "-");
+    return `${calendarDate(timestamp, false, timeZone)} ${offset} ${clock.hour}:${clock.minute}`;
+  }
+
+  function describeCountdownReference({ timestamp, timeZone, precision }) {
+    const formatted = formatZonedTime(timestamp, timeZone);
     if (precision === "month") {
       return message(`仅公布月份，按图中参考时间 ${formatted} 计算。`, `Month announced. Based on the chart reference ${formatted}.`);
     }
@@ -282,6 +289,9 @@
     popoverCountdown.hidden = !info.countdown;
     if (info.countdown) {
       countdownReference.textContent = describeCountdownReference(info.countdown);
+      const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const applicantTime = formatZonedTime(info.countdown.timestamp, localZone);
+      countdownLocalTime.textContent = `${message("申请者本地时间", "Your local time")} ${applicantTime}`;
       refreshCountdown();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
     }
@@ -341,10 +351,16 @@
     const field = program.fields[fieldName];
     const summary = local(field.summary);
     const title = admitSync.translate(fieldName);
-    const cell = compact ? element("div", "compact-field") : element("td");
+    const labeled = fieldName !== "organizer";
+    const cell = compact ? element("div", "compact-field") : element("td", labeled ? "field-label-cell" : "");
     if (compact) cell.append(element("span", "compact-field-label", title));
     const button = element("button", "field-trigger");
-    button.append(element("span", "", summary));
+    if (labeled) {
+      button.classList.add("field-labels");
+      button.append(...summary.split(" / ").map((label) => element("span", `field-label ${fieldName}`, label)));
+    } else {
+      button.append(element("span", "field-summary", summary));
+    }
     button.setAttribute("aria-label", accessibleLabel(title, summary));
     cell.append(bindSourceButton(button, {
       title,

@@ -12,12 +12,29 @@
   padding: clamp(20px, 4vh, 48px) 0 48px;
 }
 
+.summer-intro {
+  margin-bottom: 19px;
+}
+
 .summer-heading {
-  margin: 0 0 20px;
+  margin: 0 0 9px;
   font-size: clamp(35px, 4.45vw, 64px);
   font-weight: 720;
   line-height: 1.13;
   letter-spacing: -0.055em;
+}
+
+.summer-context {
+  max-width: 850px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.summer-controls {
+  margin: 5px 0 0;
+  color: var(--secondary-text);
+  font-size: 12px;
 }
 
 .comparison {
@@ -219,6 +236,10 @@
   box-shadow: inset 1px 0 #e5e5e5;
 }
 
+.program-table .field-label-cell {
+  padding-inline: 3px;
+}
+
 .program-disclosure,
 .field-trigger,
 .flag-button {
@@ -291,12 +312,44 @@
   text-align: left;
 }
 
-.field-trigger span {
+.field-summary {
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
+}
+
+.field-trigger.field-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.field-label {
+  max-width: 100%;
+  padding: 1px 4px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.field-label.format {
+  background: #e1f2e7;
+}
+
+.field-label.subject {
+  background: #f2eafa;
+}
+
+.field-label.subject:nth-child(even) {
+  background: #e1eef8;
+}
+
+.field-label.difficulty {
+  background: #f8ecd7;
 }
 
 .field-trigger:hover,
@@ -510,11 +563,6 @@
   margin: 0;
 }
 
-.timeline-notes .summer-context {
-  max-width: 850px;
-  margin-bottom: 4px;
-}
-
 .data-notes {
   display: flex;
   flex-wrap: wrap;
@@ -626,7 +674,8 @@
   color: #b42318;
 }
 
-.source-countdown-reference {
+.source-countdown-reference,
+.source-countdown-local {
   margin: 2px 0 0;
   color: var(--secondary-text);
   font-size: 11px;
