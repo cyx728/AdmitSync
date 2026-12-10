@@ -5,16 +5,23 @@
   const flagKey = "admitsync:summer-flags";
   const fieldNames = ["organizer", "format", "subject", "difficulty"];
   const day = 86_400_000;
+  const hour = 3_600_000;
+  const notes = document.querySelector("[data-timeline-notes]");
   const comparison = document.querySelector("[data-comparison]");
   const status = document.querySelector("[data-catalog-status]");
-  const scroller = comparison.querySelector(".table-scroll");
+  const compactLayout = window.matchMedia("(max-width: 950px)");
   const axis = comparison.querySelector("[data-month-axis]");
+  const monthColumns = comparison.querySelector("[data-month-columns]");
+  const timelineHeading = comparison.querySelector("[data-timeline-heading]");
   const tableBody = comparison.querySelector("[data-programs]");
   const todayLegend = comparison.querySelector("[data-today-legend]");
-  const scrollHint = comparison.querySelector("[data-scroll-hint]");
   const popover = document.getElementById("source-popover");
   const popoverTitle = document.getElementById("source-title");
   const popoverTags = popover.querySelector(".source-tags");
+  const popoverCountdown = popover.querySelector(".source-countdown");
+  const countdownDirection = popoverCountdown.querySelector(".source-countdown-direction");
+  const countdownValue = popoverCountdown.querySelector(".source-countdown-value");
+  const countdownReference = popoverCountdown.querySelector(".source-countdown-reference");
   const popoverDescription = popover.querySelector(".source-description");
   const popoverProvenance = popover.querySelector(".source-provenance");
   const popoverLinks = popover.querySelector(".source-links");
@@ -38,9 +45,9 @@
     return node;
   }
 
-  function sourceLink(sourceId) {
+  function sourceLink(sourceId, label) {
     const source = catalog.sources[sourceId];
-    const link = element("a", "", local(source.label));
+    const link = element("a", "", label ?? local(source.label));
     link.href = source.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -121,6 +128,32 @@
     return calendarDate(bounds.start, !bounds.exact);
   }
 
+  function timestampInZone(date, time, timeZone) {
+    const wallTime = Date.parse(`${date}T${time}Z`);
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      hourCycle: "h23",
+    });
+
+    function offsetAt(instant) {
+      const parts = Object.fromEntries(formatter.formatToParts(instant)
+        .filter((part) => part.type !== "literal")
+        .map((part) => [part.type, Number(part.value)]));
+      return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second) - instant;
+    }
+
+    // Sample both sides of the date to account for daylight-saving transitions.
+    const candidates = [wallTime - offsetAt(wallTime - day), wallTime - offsetAt(wallTime + day)];
+    candidates.sort((first, second) => first - second);
+    return candidates.find((instant) => instant + offsetAt(instant) === wallTime) ?? candidates[1];
+  }
+
   function dateSpan(first, last) {
     return first === last ? first : `${first}${message(" 至 ", " to ")}${last}`;
   }
@@ -137,16 +170,24 @@
   function renderMonthAxis() {
     const formatter = new Intl.DateTimeFormat(language(), { month: "short", timeZone: "UTC" });
     axis.replaceChildren();
-    appendMonthRules(axis);
+    monthColumns.replaceChildren();
+    timelineHeading.colSpan = months.length;
     months.forEach((segment, index) => {
       const date = new Date(segment.month);
       const month = formatter.format(date);
       const year = date.getUTCFullYear();
-      const showYear = index === 0 || date.getUTCMonth() === 0;
+      const showYear = !compactLayout.matches && (index === 0 || date.getUTCMonth() === 0);
       const label = showYear ? message(`${year}年${month}`, `${month} ’${String(year).slice(2)}`) : month;
-      const node = element("span", "month-label", label);
-      node.style.left = `clamp(12px, ${percent((segment.start + segment.end) / 2)}%, calc(100% - 10px))`;
-      axis.append(node);
+      const column = element("col");
+      const share = (percent(segment.end) - percent(segment.start)) / 100;
+      const gutters = Number(index === 0) + Number(index === months.length - 1);
+      column.style.width = `calc(var(--timeline-width) * ${share} + var(--track-gutter) * ${gutters})`;
+      monthColumns.append(column);
+
+      const heading = element("th", "month-heading", label);
+      heading.scope = "col";
+      heading.setAttribute("aria-label", calendarDate(segment.month, true));
+      axis.append(heading);
     });
   }
 
@@ -159,17 +200,47 @@
     tableBody.querySelectorAll(".today-rule").forEach((rule) => { rule.hidden = !visible; });
   }
 
+  function describeCountdownReference({ timestamp, timeZone, precision }) {
+    const formatted = new Intl.DateTimeFormat(language(), {
+      timeZone,
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "short",
+    }).format(timestamp);
+    if (precision === "month") {
+      return message(`仅公布月份，按图中参考时间 ${formatted} 计算。`, `Month announced. Based on the chart reference ${formatted}.`);
+    }
+    if (precision === "day") {
+      return message(`仅公布日期，按当天当地零时 ${formatted} 计算。`, `Date announced. Based on local midnight ${formatted}.`);
+    }
+    return message(`项目当地时间 ${formatted}`, `Event local time ${formatted}`);
+  }
+
+  function refreshCountdown() {
+    const reference = openSource?.countdown;
+    if (!reference) return;
+
+    const remaining = reference.timestamp - Date.now();
+    const difference = Math.abs(remaining);
+    const days = String(Math.floor(difference / day)).padStart(2, "0");
+    const hours = String(Math.floor((difference % day) / hour)).padStart(2, "0");
+    countdownDirection.textContent = remaining < 0 ? message("已过去", "Elapsed") : message("还有", "Remaining");
+    countdownValue.textContent = `${days} d ${hours} h`;
+    popoverCountdown.dataset.urgency = difference < 3 * day ? "red" : difference < 7 * day ? "yellow" : "normal";
+  }
+
   function placePopover() {
     if (!openSource) return;
     const rect = openSource.button.getBoundingClientRect();
-    const scrollRect = scroller.getBoundingClientRect();
-    // Sticky index and name columns can cover scrolled-away triggers.
-    const stickyName = comparison.querySelector("thead .program-cell");
-    const sticky = getComputedStyle(stickyName).position === "sticky";
-    const visibleLeft = sticky ? stickyName.getBoundingClientRect().right : scrollRect.left;
-    const left = Math.max(rect.left, visibleLeft);
-    const right = Math.min(rect.right, scrollRect.right);
-    if (right <= left || rect.bottom < 0 || rect.top > innerHeight) {
+    const left = Math.max(rect.left, 0);
+    const right = Math.min(rect.right, innerWidth);
+    const top = Math.max(rect.top, 0);
+    const bottom = Math.min(rect.bottom, innerHeight);
+    if (right <= left || bottom <= top) {
       hidePopover();
       return;
     }
@@ -179,9 +250,9 @@
     const width = popover.offsetWidth;
     const height = popover.offsetHeight;
     const center = (left + right) / 2;
-    const below = rect.bottom + gap;
-    const above = rect.top - gap - height;
-    const position = below + height <= innerHeight - margin || rect.top < innerHeight - rect.bottom ? below : above;
+    const below = bottom + gap;
+    const above = top - gap - height;
+    const position = below + height <= innerHeight - margin || top < innerHeight - bottom ? below : above;
     popover.style.left = `${Math.min(Math.max(margin, center - width / 2), innerWidth - margin - width)}px`;
     popover.style.top = `${Math.max(margin, Math.min(position, innerHeight - margin - height))}px`;
   }
@@ -189,6 +260,7 @@
   function hidePopover(restoreFocus = false) {
     clearTimeout(hideTimer);
     if (!openSource) return;
+    clearInterval(openSource.countdownTimer);
     const button = openSource.button;
     if (restoreFocus) button.focus({ preventScroll: true });
     button.setAttribute("aria-expanded", "false");
@@ -203,10 +275,16 @@
       return;
     }
     hidePopover();
-    openSource = { button, pinned };
+    openSource = { button, pinned, countdown: info.countdown };
     button.setAttribute("aria-expanded", "true");
     popoverTitle.textContent = info.title;
     popoverTags.replaceChildren(...info.tags.map((tag) => element("span", "source-tag", tag)));
+    popoverCountdown.hidden = !info.countdown;
+    if (info.countdown) {
+      countdownReference.textContent = describeCountdownReference(info.countdown);
+      refreshCountdown();
+      openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
+    }
     popoverDescription.textContent = info.description;
     popoverProvenance.textContent = info.provenance === "inferred"
       ? message("推断", "Inferred")
@@ -259,11 +337,12 @@
     return message(`${title}（${detail}）`, `${title} (${detail})`);
   }
 
-  function fieldCell(program, fieldName) {
+  function fieldCell(program, fieldName, compact = false) {
     const field = program.fields[fieldName];
     const summary = local(field.summary);
     const title = admitSync.translate(fieldName);
-    const cell = element("td");
+    const cell = compact ? element("div", "compact-field") : element("td");
+    if (compact) cell.append(element("span", "compact-field-label", title));
     const button = element("button", "field-trigger");
     button.append(element("span", "", summary));
     button.setAttribute("aria-label", accessibleLabel(title, summary));
@@ -280,16 +359,24 @@
   function timelinePoint(event, point, position, fallbackTitle) {
     const title = point.title ? local(point.title) : fallbackTitle;
     const date = formatDate(point.date);
+    const { exact } = dateBounds(point.date);
+    const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
+    const timeZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
     const marker = element("button", `timeline-point ${event.kind}`);
     marker.style.left = `${percent(position)}%`;
     marker.setAttribute("aria-label", accessibleLabel(title, date));
-    marker.classList.toggle("is-approximate", !dateBounds(point.date).exact);
+    marker.classList.toggle("is-approximate", !exact);
     return bindSourceButton(marker, {
       title,
       tags: [date],
       description: local(point.description ?? event.description),
       provenance: point.provenance ?? event.provenance,
       sources: point.sources ?? event.sources,
+      countdown: {
+        timestamp: timestampInZone(referenceDate, point.time ?? "00:00", timeZone),
+        timeZone,
+        precision: !exact ? "month" : point.time ? "exact" : "day",
+      },
     });
   }
 
@@ -314,7 +401,10 @@
     windowButton.style.width = `${percent(endPosition) - percent(first.start)}%`;
     windowButton.setAttribute("aria-label", accessibleLabel(title, period));
     windowButton.classList.toggle("is-approximate", !first.exact || !last.exact);
-    windowButton.append(element("span", "bar-caption", local(event.caption ?? event.title)));
+    let caption = local(event.caption ?? event.title);
+    if (compactLayout.matches && event.kind === "application") caption = message("申请", "Apply");
+    if (compactLayout.matches && event.kind === "decision") caption = message("放榜", "Dec.");
+    windowButton.append(element("span", "bar-caption", caption));
     lane.append(bindSourceButton(windowButton, {
       title,
       tags: [period],
@@ -335,6 +425,7 @@
 
   function timelineCell(program) {
     const cell = element("td", "timeline-cell");
+    cell.colSpan = months.length;
     const track = element("div", "timeline-track");
     appendMonthRules(track);
     const today = element("span", "today-rule");
@@ -353,11 +444,30 @@
   }
 
   function officialExcerpt(intro) {
-    const quote = element("figure");
-    const caption = element("figcaption", "", message("中文译自 ", "Official excerpt from "));
-    caption.append(sourceLink(intro.source));
-    quote.append(element("blockquote", "", local(intro.excerpt)), caption);
+    const quote = element("blockquote", "detail-excerpt", local(intro.excerpt));
+    quote.cite = catalog.sources[intro.source].url;
     return quote;
+  }
+
+  function detailSources(program) {
+    const { intro, tracks } = program;
+    const sources = new Map();
+    if (intro.excerpt) sources.set(intro.source, undefined);
+    for (const track of tracks ?? []) {
+      sources.set(track.intro.source, `${local(program.name)} ${local(track.name)}`);
+    }
+
+    const citations = element("p", "detail-sources");
+    if (sources.size) {
+      citations.append(message("中文译自 ", "Official text from "));
+      Array.from(sources).forEach(([id, label], index) => {
+        if (index > 0) citations.append(message("、", ", "));
+        citations.append(sourceLink(id, label));
+      });
+      citations.append(message("。", ". "));
+    }
+    citations.append(message("申请资料见 ", "Application details from "), sourceLink(intro.applicationSource));
+    return citations;
   }
 
   function trackDetails(track) {
@@ -376,10 +486,9 @@
     row.id = `details-${program.id}`;
     row.hidden = !expanded;
     const cell = element("td");
-    cell.colSpan = 8;
+    cell.colSpan = months.length + (compactLayout.matches ? 0 : fieldNames.length + 3);
     const content = element("div", "detail-content");
-    const preparation = element("p", "detail-application", `${local(intro.application)} `);
-    preparation.append(sourceLink(intro.applicationSource));
+    const preparation = element("p", "detail-application", local(intro.application));
     content.append(
       element("h3", "", local(program.fullName)),
       element("p", "", local(intro.overview)),
@@ -391,6 +500,7 @@
       tracks.append(...program.tracks.map(trackDetails));
       content.append(tracks);
     }
+    content.append(detailSources(program));
     cell.append(content);
     row.append(cell);
     return row;
@@ -401,11 +511,10 @@
     const row = element("tr", "program-row");
     row.dataset.program = program.id;
     const details = detailsRow(program, expandedPrograms.has(program.id));
-    const nameCell = element("th", "program-cell");
-    nameCell.scope = "row";
-    const disclosure = element("button", "program-name", name);
+    const identity = element("div", "program-identity");
+    const disclosure = element("button", "program-disclosure");
     disclosure.type = "button";
-    disclosure.setAttribute("aria-label", local(program.fullName));
+    disclosure.setAttribute("aria-label", message(`${name} 项目介绍`, `${name} program details`));
     disclosure.setAttribute("aria-controls", details.id);
     disclosure.setAttribute("aria-expanded", String(!details.hidden));
     disclosure.addEventListener("click", () => {
@@ -414,15 +523,39 @@
       if (details.hidden) expandedPrograms.delete(program.id);
       else expandedPrograms.add(program.id);
     });
-    nameCell.append(disclosure);
+    const application = sourceLink(program.applySource ?? program.intro.applicationSource, name);
+    application.className = "program-name";
+    application.setAttribute("aria-label", message(`${name} 申请入口（新标签页）`, `${name} application portal (opens in a new tab)`));
+    const external = element("span", "program-external-arrow", "↗");
+    external.setAttribute("aria-hidden", "true");
+    application.append(external);
+    identity.append(disclosure, application);
 
+    const flag = makeFlag(program, name);
+    const timeline = timelineCell(program);
+    if (compactLayout.matches) {
+      row.setAttribute("aria-label", local(program.fullName));
+      const summary = element("div", "compact-program");
+      const heading = element("div", "compact-program-heading");
+      heading.append(element("span", "compact-program-index", String(index + 1)), identity, flag);
+      const fields = element("div", "compact-fields");
+      fields.append(...fieldNames.map((field) => fieldCell(program, field, true)));
+      summary.append(heading, fields);
+      timeline.prepend(summary);
+      row.append(timeline);
+      return [row, details];
+    }
+
+    const nameCell = element("th", "program-cell");
+    nameCell.scope = "row";
+    nameCell.append(identity);
     const flagCell = element("td", "flag-cell");
-    flagCell.append(makeFlag(program, name));
+    flagCell.append(flag);
     row.append(
       element("td", "index-cell", String(index + 1)),
       nameCell,
       ...fieldNames.map((field) => fieldCell(program, field)),
-      timelineCell(program),
+      timeline,
       flagCell,
     );
     return [row, details];
@@ -430,11 +563,12 @@
 
   function render() {
     hidePopover();
+    comparison.classList.toggle("is-compact", compactLayout.matches);
     comparison.querySelector("[data-season]").textContent = catalog.year;
     comparison.querySelector("[data-date-range]").textContent = dateSpan(calendarDate(domain.start), calendarDate(domain.end));
     renderMonthAxis();
     tableBody.replaceChildren(...catalog.programs.flatMap(programRows));
-    comparison.querySelector("[data-data-notes]").replaceChildren(...catalog.notes.map((note) => {
+    notes.querySelector("[data-data-notes]").replaceChildren(...catalog.notes.map((note) => {
       const item = element("li");
       const link = sourceLink(note.source);
       link.textContent = local(note.text);
@@ -471,10 +605,9 @@
     }
 
     status.hidden = true;
+    notes.hidden = false;
     comparison.hidden = false;
-    const showScrollHint = () => { scrollHint.hidden = scroller.scrollWidth <= scroller.clientWidth; };
-    showScrollHint();
-    new ResizeObserver(showScrollHint).observe(scroller);
+    compactLayout.addEventListener("change", render);
     window.addEventListener("admitsync:language", render);
     window.addEventListener("focus", syncTodayMarker);
     window.setInterval(syncTodayMarker, 60_000);

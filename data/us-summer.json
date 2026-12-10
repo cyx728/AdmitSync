@@ -1,5 +1,6 @@
 {
   "year": 2027,
+  "timeZone": "America/New_York",
   "sources": {
     "cee-overview": {
       "label": "CEE Research Science Institute",
@@ -11,6 +12,10 @@
         "en-US": "CEE Application guidelines"
       },
       "url": "https://www.cee.org/programs/apply-rsi"
+    },
+    "cee-apply-portal": {
+      "label": "CEE SlideRoom",
+      "url": "https://cee.slideroom.com/"
     },
     "cee-2027": {
       "label": {
@@ -55,6 +60,13 @@
       },
       "url": "https://ssp.org/application/"
     },
+    "ssp-applicant-portal": {
+      "label": {
+        "zh-CN": "SSP International 申请门户",
+        "en-US": "SSP International Applicant Portal"
+      },
+      "url": "https://ssp.org/applicant-portal/"
+    },
     "ssp-bacterial-genomics": {
       "label": "SSP International Bacterial Genomics",
       "url": "https://ssp.org/bacterial-genomics/"
@@ -73,6 +85,7 @@
       "id": "rsi",
       "name": "RSI",
       "fullName": "Research Science Institute (RSI)",
+      "applySource": "cee-apply-portal",
       "intro": {
         "overview": {
           "zh-CN": "CEE 与 MIT、Stanford 合作举办的六周科研项目，录取学员免费参加。首周为密集的 STEM 课程，随后在导师指导下进行五周独立研究。",
@@ -215,6 +228,7 @@
           },
           "end": {
             "date": "2026-12-11",
+            "time": "23:59",
             "title": {
               "zh-CN": "CEE 申请截止",
               "en-US": "CEE application deadline"
@@ -285,6 +299,7 @@
           },
           "caption": "Stanford",
           "lane": 1,
+          "timeZone": "America/Los_Angeles",
           "description": {
             "zh-CN": "Stanford 校区六周活动。",
             "en-US": "Six-week session at Stanford."
@@ -305,6 +320,7 @@
       "id": "ssp",
       "name": "SSP",
       "fullName": "Summer Science Program (SSP)",
+      "applySource": "ssp-applicant-portal",
       "intro": {
         "overview": {
           "zh-CN": "SSP International 的五周住宿科研项目。学员在大学校园内组队研究，并在导师指导下报告研究结果。",
@@ -427,6 +443,7 @@
           ],
           "start": {
             "date": "2027-01-04",
+            "time": "10:00",
             "title": {
               "zh-CN": "申请开放",
               "en-US": "Applications open"
