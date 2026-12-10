@@ -1,6 +1,13 @@
 "use strict";
 
 const admitSync = (() => {
+  const umamiWebsiteId = "19d031b3-4f67-4fec-a6a4-0bfa95752f71";
+  const analyticsEnabled = Boolean(umamiWebsiteId)
+    && location.origin === "https://cyx728.github.io"
+    && location.pathname.startsWith("/AdmitSync/")
+    && navigator.doNotTrack !== "1"
+    && navigator.globalPrivacyControl !== true;
+
   const translations = {
     "zh-CN": {
       navigation: "主导航",
@@ -23,6 +30,9 @@ const admitSync = (() => {
       aboutSourcesHeading: "数据与出处",
       aboutSources: "日期和项目说明来自主办方公布的材料。时间线保留原始日期精度，并在浮窗里提供出处。基于资料整理得出的项目分类或申请难度会标注为推断。",
       aboutProject: "AdmitSync 是可直接托管在 GitHub Pages 的静态站点。项目数据以 JSON 保存，与页面和应用脚本一起维护。",
+      aboutAnalyticsHeading: "访问统计",
+      aboutAnalytics: "正式站点使用 Umami Cloud 统计页面访问和关键操作。点击事件使用项目编号等固定字段，统计脚本不使用 Cookie。",
+      aboutAnalyticsPrivacy: "Umami 隐私政策",
       aboutRepositoryLink: "查看项目仓库",
       aboutContributorsHeading: "贡献者",
       aboutContributorsLoading: "正在读取 GitHub 贡献者名单…",
@@ -84,6 +94,9 @@ const admitSync = (() => {
       aboutSourcesHeading: "Data and sources",
       aboutSources: "Dates and program descriptions come from materials published by the organizers. Timeline points preserve the precision of the published date and link to their sources. Program categories and selectivity ratings inferred from those materials are marked as such.",
       aboutProject: "AdmitSync is a static site that can be hosted directly on GitHub Pages. Program data lives in JSON alongside the pages and scripts.",
+      aboutAnalyticsHeading: "Site analytics",
+      aboutAnalytics: "The public site uses Umami Cloud to count page views and selected interactions. Click events use fixed fields such as program IDs. The tracker does not use cookies.",
+      aboutAnalyticsPrivacy: "Umami privacy policy",
       aboutRepositoryLink: "View the project repository",
       aboutContributorsHeading: "Contributors",
       aboutContributorsLoading: "Loading GitHub contributors…",
@@ -133,6 +146,33 @@ const admitSync = (() => {
     href: link.getAttribute("href"),
   }));
 
+  function loadAnalytics() {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://cloud.umami.is/script.js";
+    script.dataset.websiteId = umamiWebsiteId;
+    script.dataset.excludeSearch = "true";
+    script.dataset.excludeHash = "true";
+    document.head.append(script);
+  }
+
+  async function track(name, data) {
+    if (!analyticsEnabled) return;
+    try {
+      await window.umami?.track(name, data);
+    } catch {
+      // Analytics failures must not affect site interactions.
+    }
+  }
+
+  function trackLink(link, name, data) {
+    if (!analyticsEnabled) return;
+    link.addEventListener("click", () => track(name, data));
+    link.addEventListener("auxclick", (event) => {
+      if (event.button === 1) track(name, data);
+    });
+  }
+
   function readPreference(key) {
     try {
       return localStorage.getItem(key);
@@ -180,6 +220,7 @@ const admitSync = (() => {
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener("click", () => {
       const language = button.dataset.language;
+      const changed = document.documentElement.lang !== language;
       writePreference(languageKey, language);
       if (location.protocol === "file:") {
         const url = new URL(location.href);
@@ -192,11 +233,22 @@ const admitSync = (() => {
         }
       }
       applyLanguage(language);
+      if (changed) track("language-change", { language });
     });
   });
 
   const linkLanguage = new URLSearchParams(location.search).get("lang");
   applyLanguage(supportedLanguage(linkLanguage) || supportedLanguage(readPreference(languageKey)) || defaultLanguage);
 
-  return { readPreference, writePreference, translate };
+  if (analyticsEnabled) {
+    loadAnalytics();
+    for (const { link, href } of siteLinks) {
+      trackLink(link, "site-navigation-click", {
+        destination: new URL(href, location.href).pathname,
+        entry: link.classList.contains("tool-entry") ? "home-card" : "header",
+      });
+    }
+  }
+
+  return { readPreference, writePreference, translate, track, trackLink };
 })();

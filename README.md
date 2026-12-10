@@ -28,6 +28,25 @@ python scripts/serve.py
 
 在仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，将发布源设为 `main` 分支的 `/(root)`。站点使用相对路径，`.nojekyll` 让 GitHub Pages 直接发布仓库里的静态文件。[GitHub Pages 发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
+## 访问与点击统计
+
+Umami Cloud 统计页面浏览量及下表中的操作。统计脚本在 `https://cyx728.github.io/AdmitSync/` 下加载，本地预览、其他站点以及浏览器启用 DNT 或 GPC 时跳过。发送的站内页面地址省略查询参数和片段。点击事件使用固定字段，无需读取用户输入或外链完整地址。[统计配置](scripts/main.js) · [Umami 跟踪配置](https://docs.umami.is/docs/tracker-configuration)
+
+| 事件 | 触发操作 | 属性 |
+| --- | --- | --- |
+| `site-navigation-click` | 点击顶栏导航或首页入口 | `destination`（站内路径）、`entry`（入口位置） |
+| `language-change` | 切换中英文 | `language` |
+| `summer-application-click` | 点击夏校项目名称进入申请页 | `programId`、`sourceId` |
+| `summer-source-click` | 点击项目介绍、资料说明或时间线浮窗中的来源链接 | `sourceId`，链接属于具体项目时附 `programId` |
+| `summer-program-expand` | 展开项目介绍 | `programId` |
+| `summer-flag-change` | 设置或取消项目标记 | `programId`、`flagged`（当前状态） |
+| `summer-filter-apply` | 在表头对话框应用筛选或排序 | `field`（列）、`filtered`（该列是否有筛选）、`order` |
+| `summer-filter-reset` | 重置筛选和排序 | 无 |
+
+在 Umami 中打开 AdmitSync 的 **Realtime** 可查看实时入站事件，打开 **Events** 可按事件和属性查看汇总。发布后可打开正式站点，点击一个夏校申请入口，再核对 `summer-application-click` 的 `programId`。[Umami 事件文档](https://docs.umami.is/docs/track-events)
+
+更换统计站点时，在 `scripts/main.js` 更新 `umamiWebsiteId` 为新站点跟踪代码中的 `data-website-id`。清空该值可关闭统计。[Umami 安装文档](https://docs.umami.is/docs/collect-data)
+
 ## 夏校数据
 
 [`data/us-summer.json`](data/us-summer.json) 包含双语项目字段、官方原文摘录与译文、日期精度和来源。SSP 的四个研究方向共用一行和一条申请时间线，各方向的介绍收录在 `tracks` 内。日期格式为 `YYYY-MM-DD` 或 `YYYY-MM`，月份格式用于官方只公布到月份的事件。
