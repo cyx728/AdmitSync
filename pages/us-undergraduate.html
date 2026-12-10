@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="对照 80 所美国大学和文理学院的 2027 年秋季本科申请轮次、截止日期与放榜时间。" />
     <title data-i18n="undergraduateTitle">美国本科 | AdmitSync</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <script src="../scripts/main.js?v=3bf86cc0d702" defer></script>
+    <link rel="stylesheet" href="../css/style.css?v=1717b490cc11" />
+    <link rel="stylesheet" href="../css/summer.css?v=e7f73d4b6e20" />
+    <script src="../scripts/main.js?v=d3b14c2a02e1" defer></script>
+    <script src="../scripts/summer.js?v=1f43b51c2303" defer></script>
   </head>
-  <body>
+  <body class="summer-page" data-catalog="undergraduate">
     <header class="site-header">
       <div class="topbar">
         <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
@@ -25,9 +28,117 @@
       </div>
     </header>
 
-    <main class="simple-page">
-      <h1 data-i18n="undergraduate">美国本科</h1>
-      <p data-i18n="undergraduateStatus">美国本科申请时间线正在开发中。</p>
+    <main class="summer-main">
+      <header class="summer-intro">
+        <h1 class="summer-heading" data-i18n="undergraduate">美国本科</h1>
+        <p class="summer-context" data-i18n="undergraduateIntro">对照 2027 年秋季本科新生申请。表内收录 2027 QS 世界大学排名中位次最高的 50 所美国院校，以及 2027 U.S. News 文理学院榜单中排名最高的 30 所非军事院校。</p>
+        <ul class="summer-context">
+          <li><strong>EA</strong> <span data-i18n="roundEA">提前行动。提前提交、提前获知结果，录取后可继续比较其他学校的录取与资助。</span></li>
+          <li><strong>REA / SCEA</strong> <span data-i18n="roundREA">限制性提前行动。录取后可自由选择入学，但同期申请其他学校的提前轮次可能受限，例外由各校规定。</span></li>
+          <li><strong>ED / ED I / ED II</strong> <span data-i18n="roundED">提前决定。ED I 和 ED II 是不同批次，录取后须按协议入学并撤回其他申请。</span></li>
+          <li><strong>RD / RA</strong> <span data-i18n="roundRD">常规申请。按学校的常规截止时间提交，多在次年春季放榜。MIT 将常规轮次称为 RA。</span></li>
+          <li data-i18n="roundRolling">滚动录取。材料齐全后陆续审核和通知，每位申请者的放榜日可能不同。</li>
+          <li data-i18n="roundPriority">优先日期。按时提交可获得优先审核、奖学金考虑或明确的放榜时限，具体权益和最终截止日以各校为准。</li>
+          <li data-i18n="roundUC">加州大学统一申请。各校区共用 UC Application 和提交窗口，由各校区分别审理并公布结果。</li>
+        </ul>
+        <p class="summer-controls" data-i18n="universityControls">点按 ▸ 查看各轮截止、放榜及适用条件。点按带 ↗ 的校名打开官方申请页。表头可筛选和排序。</p>
+      </header>
+
+      <p class="catalog-status" role="status" data-catalog-status hidden></p>
+      <noscript><p class="catalog-status" data-i18n="universityNoScript">请启用 JavaScript 查看学校和时间线。</p></noscript>
+
+      <section class="comparison" aria-labelledby="comparison-heading" data-comparison hidden>
+        <div class="comparison-header">
+          <div>
+            <h2 id="comparison-heading"><span data-season></span> <span data-i18n="fallAdmissionsTimeline">秋季入学申请时间线</span></h2>
+            <p class="date-range" data-date-range></p>
+          </div>
+          <div class="comparison-tools">
+            <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
+            <ul class="timeline-legend">
+              <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
+              <li><span class="legend-line decision" aria-hidden="true"></span><span data-i18n="decision">放榜</span></li>
+              <li><span class="legend-line session" aria-hidden="true"></span><span data-i18n="enrollment">确认入学</span></li>
+              <li><span class="legend-line approximate" aria-hidden="true"></span><span data-i18n="approximate">月份或约略日期</span></li>
+              <li data-today-legend hidden><span class="legend-today" aria-hidden="true"></span><span data-i18n="today">今天</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="compact-filters" data-compact-filters hidden></div>
+        <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
+          <colgroup>
+            <col class="col-index" />
+            <col class="col-program" />
+            <col class="col-organizer" />
+            <col class="col-format" />
+            <col class="col-subject" />
+            <col class="col-difficulty" />
+          </colgroup>
+          <colgroup data-month-columns></colgroup>
+          <colgroup>
+            <col class="col-flag" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="index-cell" scope="col" rowspan="2" data-i18n="collegeRank">排名</th>
+              <th class="program-cell" scope="col" rowspan="2" data-filter-column="program"><span data-i18n="university">学校名称</span></th>
+              <th scope="col" rowspan="2" data-filter-column="schoolType"><span data-i18n="schoolType">学校类型</span></th>
+              <th scope="col" rowspan="2" data-filter-column="rounds"><span data-i18n="rounds">申请轮次</span></th>
+              <th scope="col" rowspan="2" data-filter-column="platform"><span data-i18n="platform">申请平台</span></th>
+              <th scope="col" rowspan="2" data-filter-column="region"><span data-i18n="region">州／特区</span></th>
+              <th class="timeline-heading" scope="colgroup" data-timeline-heading data-i18n="timeline">时间线</th>
+              <th class="flag-cell" scope="col" rowspan="2" data-filter-column="flag"><span>Flag</span></th>
+            </tr>
+            <tr data-month-axis></tr>
+          </thead>
+          <tbody data-programs></tbody>
+        </table>
+      </section>
+      <div class="timeline-notes" data-timeline-notes hidden>
+        <p id="timeline-help" data-i18n="universityTimelineHelp">QS 为 2027 世界大学综合排名。U.S. News 为 2027 美国文理学院排名。= 表示并列。约略日期和「最迟」日期沿用官网口径，滚动放榜见展开说明。点按时间节点可查来源及时间差。Flag 保存在当前浏览器。</p>
+        <p data-i18n="universityScope">表内日期适用于所列校区的本科新生。专业补件、作品集、奖助学金和其他特殊申请路径可另设截止日，以招生办和申请门户公告为准。</p>
+        <ul class="data-notes" data-data-notes></ul>
+      </div>
     </main>
+
+    <dialog class="filter-dialog" id="column-filter-dialog" aria-labelledby="column-filter-title">
+      <form method="dialog">
+        <h2 id="column-filter-title"></h2>
+        <fieldset class="filter-labels">
+          <legend data-i18n="filterLabels">要显示的标签</legend>
+          <div class="filter-actions">
+            <button type="button" data-select-labels="all" data-i18n="selectAllLabels">全选</button>
+            <button type="button" data-select-labels="none" data-i18n="selectNoLabels">全不选</button>
+          </div>
+          <div class="filter-options" data-filter-options></div>
+        </fieldset>
+        <label class="filter-sort">
+          <span data-i18n="sortLabel">排序</span>
+          <select name="order"></select>
+        </label>
+        <div class="filter-actions filter-footer">
+          <button type="button" data-filter-cancel data-i18n="filterCancel">取消</button>
+          <button type="submit" class="filter-apply" data-i18n="filterApply">应用</button>
+        </div>
+      </form>
+    </dialog>
+
+    <aside class="source-popover" id="source-popover" aria-labelledby="source-title" hidden>
+      <div class="source-header">
+        <h3 id="source-title"></h3>
+        <button class="source-close" type="button" aria-label="关闭来源详情" data-i18n-label="closeSource">×</button>
+      </div>
+      <div class="source-tags"></div>
+      <div class="source-countdown" hidden>
+        <p class="source-countdown-reading">
+          <span class="source-countdown-direction"></span>
+          <span class="source-countdown-value"></span>
+        </p>
+        <p class="source-countdown-reference"></p>
+        <p class="source-countdown-local"></p>
+      </div>
+      <p class="source-description"></p>
+      <p class="source-provenance"></p>
+    </aside>
   </body>
 </html>

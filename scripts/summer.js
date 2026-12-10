@@ -1,14 +1,15 @@
 "use strict";
 
 (() => {
-  const catalogUrl = "../data/us-summer.json";
-  const flagKey = "admitsync:summer-flags";
-  const filterSettingsKey = "admitsync:summer-filters";
+  const catalogName = document.body.dataset.catalog ?? "summer";
+  const undergraduate = catalogName === "undergraduate";
+  const catalogUrl = `../data/us-${catalogName}.json`;
+  const flagKey = `admitsync:${catalogName}-flags`;
+  const filterSettingsKey = `admitsync:${catalogName}-filters`;
   const flagLabels = {
     flagged: { "zh-CN": "已标记", "en-US": "Flagged" },
     unflagged: { "zh-CN": "未标记", "en-US": "Unflagged" },
   };
-  const fieldNames = ["organizer", "format", "subject", "difficulty"];
   const formatColors = {
     科研型: "#dbf0e6",
     学术深化型: "#dfeafb",
@@ -40,6 +41,12 @@
     极高: "#851e2a",
   };
   const difficultyOrder = ["中低", "中", "中高", "高", "极高"];
+  const roundColors = {
+    EA: "#dfeafb", "EA I": "#dfeafb", "EA II": "#dfeafb", "EA 1": "#dfeafb", "EA 2": "#dfeafb",
+    REA: "#e9e0f8", SCEA: "#e9e0f8",
+    ED: "#f6dee8", "ED I": "#f6dee8", "ED II": "#f6dee8",
+    RD: "#dbf0e6", RA: "#dbf0e6", UC: "#d8f0f1", 滚动: "#fae8d5", 优先: "#f8eec0",
+  };
   const day = 86_400_000;
   const hour = 3_600_000;
   const siteHeader = document.querySelector(".site-header");
@@ -101,8 +108,10 @@
     button.append(header.firstElementChild);
     button.addEventListener("click", () => openColumnFilter(field));
     header.append(button);
-    return { field, header, button };
+    return { field, header, button, label: button.firstElementChild.dataset.i18n };
   });
+  const fieldNames = filterControls.map(({ field }) => field).filter((field) => field !== "program" && field !== "flag");
+  const fieldLabels = new Map(filterControls.map(({ field, label }) => [field, label]));
 
   function summaryLabels(summary) {
     if (typeof summary === "string") return summary.split(" / ");
@@ -154,6 +163,7 @@
     let background;
     if (field === "format") background = formatColors[name];
     if (field === "difficulty") background = difficultyColors[name];
+    if (field === "rounds") background = roundColors[name];
     if (field === "subject") {
       const related = details.map(chineseLabel).find((tag) => tag.endsWith(`: ${name}`) || tag.replace(": ", " ") === name);
       background = subjectColors.get(name) ?? subjectColors.get(related);
@@ -316,7 +326,7 @@
     filterOptions.replaceChildren(...filterTreeOptions(filterTree(entries, field), selected));
     syncFilterGroups();
     filterOptions.scrollTop = 0;
-    filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(field);
+    filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(fieldLabels.get(field));
     showSortOptions(field);
     filterDialog.showModal();
   }
@@ -335,7 +345,7 @@
     saveFilterSettings();
     filterDialog.close();
     renderProgramRows();
-    admitSync.track("summer-filter-apply", {
+    if (!undergraduate) admitSync.track("summer-filter-apply", {
       field: filterField,
       filtered: filters.has(filterField),
       order: sorting?.field === filterField ? sorting.order : "default",
@@ -375,13 +385,13 @@
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
     resetFilters.disabled = !filters.size && !sorting;
-    for (const { field, header, button } of filterControls) {
+    for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
       const order = sorting?.field === field ? sorting.order : undefined;
       const label = field === "flag" ? message("Flag 状态筛选", "Filter by flag status") : message(
-        `${admitSync.translate(field)}筛选和排序`,
-        `Filter and sort by ${admitSync.translate(field)}`,
+        `${admitSync.translate(labelKey)}筛选和排序`,
+        `Filter and sort by ${admitSync.translate(labelKey)}`,
       );
       button.setAttribute("aria-label", label);
       button.toggleAttribute("data-active", filters.has(field) || Boolean(order));
@@ -397,7 +407,7 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     const data = programId ? { sourceId, programId } : { sourceId };
-    admitSync.trackLink(link, application ? "summer-application-click" : "summer-source-click", data);
+    if (!undergraduate) admitSync.trackLink(link, application ? "summer-application-click" : "summer-source-click", data);
     return link;
   }
 
@@ -424,7 +434,7 @@
     button.addEventListener("click", () => {
       if (!flags.delete(program.id)) flags.add(program.id);
       admitSync.writePreference(flagKey, JSON.stringify([...flags]));
-      admitSync.track("summer-flag-change", { programId: program.id, flagged: flags.has(program.id) });
+      if (!undergraduate) admitSync.track("summer-flag-change", { programId: program.id, flagged: flags.has(program.id) });
       if (filters.has("flag")) {
         renderProgramRows();
         filterControls.find(({ field }) => field === "flag").button.focus({ preventScroll: true });
@@ -529,8 +539,9 @@
       const date = new Date(segment.month);
       const month = formatter.format(date);
       const year = date.getUTCFullYear();
+      const shortYear = String(year).slice(-2);
       const showYear = !compactLayout.matches && (index === 0 || date.getUTCMonth() === 0);
-      const label = showYear ? message(`${year}年${month}`, `${month} ’${String(year).slice(2)}`) : month;
+      const label = showYear ? message(`${undergraduate ? shortYear : year}年${month}`, `${month} ’${shortYear}`) : month;
       const column = element("col");
       const share = (percent(segment.end) - percent(segment.start)) / 100;
       const gutters = Number(index === 0) + Number(index === months.length - 1);
@@ -568,10 +579,13 @@
     return `${calendarDate(timestamp, false, timeZone)} ${offset} ${clock.hour}:${clock.minute}`;
   }
 
-  function describeCountdownReference({ timestamp, timeZone, precision }) {
+  function describeCountdownReference({ timestamp, timeZone, precision, applicantTime }) {
     const formatted = formatZonedTime(timestamp, timeZone);
-    const label = message(`项目本地时间 ${formatted}`, `Event local time ${formatted}`);
+    const label = applicantTime
+      ? message(`申请者当地时间 ${formatted}`, `Applicant local time ${formatted}`)
+      : message(`项目本地时间 ${formatted}`, `Event local time ${formatted}`);
     if (precision === "month") {
+      if (undergraduate) return label + message("（约略时间，按图示日期零时计算）", " (approximate, using the chart date at midnight)");
       return label + message("（仅公布月份，按图示日期零时计算）", " (month only, using the chart date at midnight)");
     }
     if (precision === "day") {
@@ -648,6 +662,7 @@
       countdownReference.textContent = describeCountdownReference(info.countdown);
       const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const applicantTime = formatZonedTime(info.countdown.timestamp, localZone);
+      countdownLocalTime.hidden = info.countdown.applicantTime;
       countdownLocalTime.textContent = `${message("申请者当地时间", "Your local time")} ${applicantTime}`;
       refreshCountdown();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
@@ -710,8 +725,8 @@
   function fieldCell(program, fieldName, compact = false) {
     const field = program.fields[fieldName];
     const summary = local(field.summary);
-    const title = admitSync.translate(fieldName);
-    const labeled = fieldName !== "organizer";
+    const title = admitSync.translate(fieldLabels.get(fieldName));
+    const labeled = fieldName !== "organizer" && fieldName !== "schoolType";
     const cell = compact ? element("div", "compact-field") : element("td", labeled ? "field-label-cell" : "");
     if (compact) cell.append(element("span", "compact-field-label", title));
     const button = element("button", "field-trigger");
@@ -740,16 +755,23 @@
     return `${programName}${separator}${eventTitle} (${date})`;
   }
 
+  function pointDate(point) {
+    return point.dateLabel ? local(point.dateLabel) : formatDate(point.date);
+  }
+
   function timelinePoint(programName, event, point, position, fallbackTitle) {
     const nodeTitle = point.title ? local(point.title) : fallbackTitle;
-    const title = timelineTitle(programName, nodeTitle, formatDate(point.date));
+    const title = timelineTitle(programName, nodeTitle, pointDate(point));
     const { exact } = dateBounds(point.date);
+    const approximate = !exact || point.approximate === true;
     const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
-    const timeZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
+    const publishedZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
+    const applicantTime = publishedZone === "applicant";
+    const timeZone = applicantTime ? Intl.DateTimeFormat().resolvedOptions().timeZone : publishedZone;
     const marker = element("button", `timeline-point ${event.kind}`);
     marker.style.left = `${percent(position)}%`;
     marker.setAttribute("aria-label", title);
-    marker.classList.toggle("is-approximate", !exact);
+    marker.classList.toggle("is-approximate", approximate);
     return bindSourceButton(marker, {
       title,
       provenance: point.provenance ?? event.provenance,
@@ -757,7 +779,8 @@
       countdown: {
         timestamp: timestampInZone(referenceDate, point.time ?? "00:00", timeZone),
         timeZone,
-        precision: !exact ? "month" : point.time ? "exact" : "day",
+        precision: approximate ? "month" : point.time ? "exact" : "day",
+        applicantTime,
       },
     });
   }
@@ -771,13 +794,16 @@
     const title = local(event.title);
     const first = dateBounds(event.start.date);
     if (!event.end) {
-      lane.append(timelinePoint(programName, event, event.start, (first.start + first.end) / 2, title));
+      const position = event.start.anchorDay === undefined
+        ? (first.start + first.end) / 2
+        : first.start + (event.start.anchorDay - 1) * day;
+      lane.append(timelinePoint(programName, event, event.start, position, title));
       return;
     }
 
     const last = dateBounds(event.end.date);
     const endPosition = event.end.anchor === "month-center" ? (last.start + last.end) / 2 : last.end;
-    const period = dateSpan(formatDate(event.start.date), formatDate(event.end.date));
+    const period = dateSpan(pointDate(event.start), pointDate(event.end));
     const windowTitle = timelineTitle(programName, title, period);
     const windowButton = element("button", `timeline-window ${event.kind}`);
     windowButton.style.left = `${percent(first.start)}%`;
@@ -854,6 +880,9 @@
       citations.append(message("项目介绍参考 ", "Program overview from "), sourceLink(intro.source, undefined, context), message("。", ". "));
     }
     citations.append(message("申请资料见 ", "Application details from "), sourceLink(intro.applicationSource, undefined, context));
+    for (const id of intro.additionalSources ?? []) {
+      citations.append(message("、", ", "), sourceLink(id, undefined, context));
+    }
     return citations;
   }
 
@@ -885,6 +914,16 @@
       element("p", "", local(intro.overview)),
     );
     if (intro.excerpt) content.append(officialExcerpt(intro));
+    if (undergraduate) {
+      const schedule = element("ul", "detail-application");
+      schedule.setAttribute("aria-label", admitSync.translate("timeline"));
+      for (const event of program.timeline) {
+        const start = pointDate(event.start);
+        const date = event.end ? dateSpan(start, pointDate(event.end)) : start;
+        schedule.append(element("li", "", `${local(event.title)} · ${date}`));
+      }
+      content.append(schedule);
+    }
     content.append(preparation);
     if (program.tracks) {
       const tracks = element("div", "detail-tracks");
@@ -897,6 +936,17 @@
     return row;
   }
 
+  function rankCell(program, index, compact) {
+    const cell = compact ? element("span", "compact-program-index") : element("td", "index-cell");
+    if (!undergraduate) {
+      cell.textContent = index + 1;
+      return cell;
+    }
+    const authority = program.rankSource === "us-news" ? "U.S. News" : "QS";
+    cell.append(element("small", "", authority), element("br"), program.rank);
+    return cell;
+  }
+
   function programRows(program, index) {
     const name = local(program.name);
     const row = element("tr", "program-row");
@@ -905,7 +955,9 @@
     const identity = element("div", "program-identity");
     const disclosure = element("button", "program-disclosure");
     disclosure.type = "button";
-    disclosure.setAttribute("aria-label", message(`${name} 项目介绍`, `${name} program details`));
+    disclosure.setAttribute("aria-label", undergraduate
+      ? message(`${name} 申请详情`, `${name} admissions details`)
+      : message(`${name} 项目介绍`, `${name} program details`));
     disclosure.setAttribute("aria-controls", details.id);
     disclosure.setAttribute("aria-expanded", String(!details.hidden));
     disclosure.addEventListener("click", () => {
@@ -914,13 +966,13 @@
       if (details.hidden) expandedPrograms.delete(program.id);
       else {
         expandedPrograms.add(program.id);
-        admitSync.track("summer-program-expand", { programId: program.id });
+        if (!undergraduate) admitSync.track("summer-program-expand", { programId: program.id });
       }
     });
     const fullName = typeof program.fullName === "string" ? program.fullName : program.fullName["en-US"];
     const acronym = ` (${name})`;
     const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
-    const fullNameSuffix = ` (${englishName})`;
+    const fullNameSuffix = undergraduate && englishName === name ? "" : ` (${englishName})`;
     const displayName = name + fullNameSuffix;
     const application = sourceLink(program.applySource ?? program.intro.applicationSource, "", {
       programId: program.id,
@@ -945,7 +997,7 @@
       row.setAttribute("aria-label", local(program.fullName));
       const summary = element("div", "compact-program");
       const heading = element("div", "compact-program-heading");
-      heading.append(element("span", "compact-program-index", String(index + 1)), identity, flag);
+      heading.append(rankCell(program, index, true), identity, flag);
       const fields = element("div", "compact-fields");
       fields.append(...fieldNames.map((field) => fieldCell(program, field, true)));
       summary.append(heading, fields);
@@ -960,7 +1012,7 @@
     const flagCell = element("td", "flag-cell");
     flagCell.append(flag);
     row.append(
-      element("td", "index-cell", String(index + 1)),
+      rankCell(program, index, false),
       nameCell,
       ...fieldNames.map((field) => fieldCell(program, field)),
       timeline,
@@ -975,7 +1027,7 @@
     const rows = matchingPrograms().flatMap(programRows);
     if (!rows.length) {
       const row = element("tr");
-      const cell = element("td", "filter-empty", admitSync.translate("filterEmpty"));
+      const cell = element("td", "filter-empty", admitSync.translate(undergraduate ? "universityFilterEmpty" : "filterEmpty"));
       cell.colSpan = tableColumnCount();
       row.append(cell);
       rows.push(row);
@@ -1000,8 +1052,9 @@
   }
 
   function setStatus(key) {
-    status.dataset.i18n = key;
-    status.textContent = admitSync.translate(key);
+    const labelKey = undergraduate ? `university${key[0].toUpperCase()}${key.slice(1)}` : key;
+    status.dataset.i18n = labelKey;
+    status.textContent = admitSync.translate(labelKey);
     status.hidden = false;
   }
 
@@ -1014,9 +1067,9 @@
     setStatus("catalogLoading");
     try {
       const response = await fetch(catalogUrl, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`Summer catalog request returned ${response.status}`);
+      if (!response.ok) throw new Error(`Catalog request returned ${response.status}`);
       catalog = await response.json();
-      subjectColors = subjectPalette(catalog.programs);
+      subjectColors = fieldNames.includes("subject") ? subjectPalette(catalog.programs) : new Map();
       domain = timelineDomain(catalog.programs);
       months = monthSegments(domain);
       restoreFilterSettings();
@@ -1042,7 +1095,7 @@
     sorting = undefined;
     saveFilterSettings();
     renderProgramRows();
-    admitSync.track("summer-filter-reset");
+    if (!undergraduate) admitSync.track("summer-filter-reset");
   });
   filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
   filterOptions.addEventListener("change", (event) => {

@@ -4,7 +4,9 @@ AdmitSync 是面向国际申请者的申请信息索引。它把各项目的申�
 
 ## 当前覆盖
 
-[美国夏校](pages/us-summer.html)收录 60 个 2027 年项目，包括科研、数学、创意写作、商科、领导力与大学先修课程。RSI 在同一行展示 MIT 与 Stanford 两个校区的日程。SSP 的四个研究方向共用一行，展开后可分别查看。美国本科板块正在开发中。
+[美国夏校](pages/us-summer.html)收录 60 个 2027 年项目，包括科研、数学、创意写作、商科、领导力与大学先修课程。RSI 在同一行展示 MIT 与 Stanford 两个校区的日程。SSP 的四个研究方向共用一行，展开后可分别查看。
+
+[美国本科](pages/us-undergraduate.html)收录 2027 年秋季本科新生申请数据，包括按 [QS 2027 世界榜](https://www.topuniversities.com/where-to-study/north-america/united-states/ranked-top-100-us-universities)选取的 50 所美国院校和 [U.S. News 2027 文理学院榜单](https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges)中排名最高的 30 所非军事院校。表格逐行标注排名来源，学校类型可按公立、私立或文理筛选。申请日期、日期精度和官方出处保存在 [美国本科数据](data/us-undergraduate.json)。
 
 ## 浏览时间线
 
