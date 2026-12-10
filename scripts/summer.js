@@ -3,6 +3,10 @@
 (() => {
   const catalogUrl = "../data/us-summer.json";
   const flagKey = "admitsync:summer-flags";
+  const flagLabels = {
+    flagged: { "zh-CN": "已标记", "en-US": "Flagged" },
+    unflagged: { "zh-CN": "未标记", "en-US": "Unflagged" },
+  };
   const fieldNames = ["organizer", "format", "subject", "difficulty"];
   const day = 86_400_000;
   const hour = 3_600_000;
@@ -68,6 +72,7 @@
 
   function filterLabels(program, field) {
     if (field === "program") return [program.name];
+    if (field === "flag") return [flags.has(program.id) ? flagLabels.flagged : flagLabels.unflagged];
     const { summary, tags } = program.fields[field];
     if (typeof summary === "string") return [...summary.split(" / "), ...tags];
 
@@ -151,15 +156,16 @@
     filterField = field;
     hidePopover();
     const selected = filters.get(field);
-    const labels = new Map(catalog.programs.flatMap((program) =>
-      filterLabels(program, field).map((label) => [filterLabelKey(label), local(label)])));
+    const labels = field === "flag" ? Object.values(flagLabels) : catalog.programs.flatMap((program) => filterLabels(program, field));
+    const entries = [...new Map(labels.map((label) => [filterLabelKey(label), local(label)]))];
     const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
-    const entries = [...labels].sort((first, second) => collator.compare(first[1], second[1]));
+    if (field !== "flag") entries.sort((first, second) => collator.compare(first[1], second[1]));
 
     filterOptions.replaceChildren(...filterTreeOptions(filterTree(entries, field), selected));
     syncFilterGroups();
     filterOptions.scrollTop = 0;
-    filterDialog.querySelector("h2").textContent = admitSync.translate(field);
+    filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(field);
+    filterOrder.closest("label").hidden = field === "flag";
     filterOrder.value = sorting?.field === field ? sorting.order : "default";
     filterDialog.showModal();
   }
@@ -170,8 +176,10 @@
     if (selected.size === filterOptions.querySelectorAll('input[name="label"]').length) filters.delete(filterField);
     else filters.set(filterField, selected);
 
-    if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
-    else if (sorting?.field === filterField) sorting = undefined;
+    if (filterField !== "flag") {
+      if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
+      else if (sorting?.field === filterField) sorting = undefined;
+    }
     filterDialog.close();
     renderProgramRows();
   }
@@ -197,8 +205,11 @@
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
       const order = sorting?.field === field ? sorting.order : undefined;
-      const label = admitSync.translate(field);
-      button.setAttribute("aria-label", message(`${label}筛选和排序`, `Filter and sort by ${label}`));
+      const label = field === "flag" ? message("Flag 状态筛选", "Filter by flag status") : message(
+        `${admitSync.translate(field)}筛选和排序`,
+        `Filter and sort by ${admitSync.translate(field)}`,
+      );
+      button.setAttribute("aria-label", label);
       button.toggleAttribute("data-active", filters.has(field) || Boolean(order));
       if (order) header.setAttribute("aria-sort", order);
       else header.removeAttribute("aria-sort");
@@ -237,7 +248,12 @@
     button.addEventListener("click", () => {
       if (!flags.delete(program.id)) flags.add(program.id);
       admitSync.writePreference(flagKey, JSON.stringify([...flags]));
-      updateFlag();
+      if (filters.has("flag")) {
+        renderProgramRows();
+        filterControls.find(({ field }) => field === "flag").button.focus({ preventScroll: true });
+      } else {
+        updateFlag();
+      }
     });
     updateFlag();
     return button;
