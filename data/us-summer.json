@@ -2,6 +2,335 @@
   "year": 2027,
   "timeZone": "America/New_York",
   "sources": {
+    "duke-summer-scholars-overview": {
+      "url": "https://summersession.duke.edu/high-school",
+      "label": {
+        "zh-CN": "Duke HSS 项目介绍及日程",
+        "en-US": "Duke HSS Program details and calendar"
+      }
+    },
+    "vanderbilt-vsa-overview": {
+      "url": "https://pty.vanderbilt.edu/for-students/vsa/how-to-apply/",
+      "label": {
+        "zh-CN": "VSA 项目介绍及日程",
+        "en-US": "VSA Program details and calendar"
+      }
+    },
+    "northwestern-ctd-overview": {
+      "url": "https://www.ctd.northwestern.edu/3-week-academic-summer-camps",
+      "label": {
+        "zh-CN": "Northwestern CTD 项目介绍及日程",
+        "en-US": "Northwestern CTD Program details and calendar"
+      }
+    },
+    "emory-precollege-overview": {
+      "url": "https://precollege.emory.edu/",
+      "label": {
+        "zh-CN": "Emory Pre-College 项目介绍及日程",
+        "en-US": "Emory Pre-College Program details and calendar"
+      }
+    },
+    "usc-summer-overview": {
+      "url": "https://studyat.usc.edu/portal/summer_programs%20",
+      "label": {
+        "zh-CN": "USC Summer 项目介绍及日程",
+        "en-US": "USC Summer Program details and calendar"
+      }
+    },
+    "ucsb-rmp-overview": {
+      "url": "https://summer.ucsb.edu/programs/research-mentorship-program/admissions",
+      "label": {
+        "zh-CN": "UCSB RMP 项目介绍及日程",
+        "en-US": "UCSB RMP Program details and calendar"
+      }
+    },
+    "ucsb-sra-overview": {
+      "url": "https://summer.ucsb.edu/programs/summer-research-academies/admissions",
+      "label": {
+        "zh-CN": "UCSB SRA 项目介绍及日程",
+        "en-US": "UCSB SRA Program details and calendar"
+      }
+    },
+    "ttu-clark-overview": {
+      "url": "https://www.depts.ttu.edu/clarkscholars/ApplicationDetails.php",
+      "label": {
+        "zh-CN": "Clark Scholars 项目介绍及日程",
+        "en-US": "Clark Scholars Program details and calendar"
+      }
+    },
+    "cmu-sams-overview": {
+      "url": "https://www.cmu.edu/pre-college/academic-programs/sams.html",
+      "label": {
+        "zh-CN": "CMU SAMS 项目介绍及日程",
+        "en-US": "CMU SAMS Program details and calendar"
+      }
+    },
+    "cmu-sams-apply": {
+      "url": "https://www.cmu.edu/pre-college/admission/index.html",
+      "label": {
+        "zh-CN": "CMU SAMS 申请说明",
+        "en-US": "CMU SAMS Application details"
+      }
+    },
+    "stanford-simr-overview": {
+      "url": "https://simr.stanford.edu/contact-us.html",
+      "label": {
+        "zh-CN": "Stanford SIMR 项目介绍及日程",
+        "en-US": "Stanford SIMR Program details and calendar"
+      }
+    },
+    "stanford-simr-apply": {
+      "url": "https://simr.stanford.edu/applying.html",
+      "label": {
+        "zh-CN": "Stanford SIMR 申请说明",
+        "en-US": "Stanford SIMR Application details"
+      }
+    },
+    "risd-precollege-overview": {
+      "url": "https://precollege.risd.edu/on-campus/application-information",
+      "label": {
+        "zh-CN": "RISD Pre-College 项目介绍及日程",
+        "en-US": "RISD Pre-College Program details and calendar"
+      }
+    },
+    "risd-precollege-session": {
+      "url": "https://precollege.risd.edu/on-campus/program-schedule",
+      "label": {
+        "zh-CN": "RISD Pre-College 活动日程",
+        "en-US": "RISD Pre-College Session calendar"
+      }
+    },
+    "berklee-aspire-overview": {
+      "url": "https://summer.berklee.edu/programs/aspire-five-week-music-performance-intensive",
+      "label": {
+        "zh-CN": "Berklee Aspire 项目介绍及日程",
+        "en-US": "Berklee Aspire Program details and calendar"
+      }
+    },
+    "nyu-tisch-drama-overview": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/drama",
+      "label": {
+        "zh-CN": "Tisch Drama 项目介绍及日程",
+        "en-US": "Tisch Drama Program details and calendar"
+      }
+    },
+    "nyu-tisch-drama-apply": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/tisch-summer-high-school.html",
+      "label": {
+        "zh-CN": "Tisch Drama 申请说明",
+        "en-US": "Tisch Drama Application details"
+      }
+    },
+    "nyu-tisch-drama-dates": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/high-school-programs_info_for_highschool_counselors",
+      "label": {
+        "zh-CN": "Tisch Drama 申请日历",
+        "en-US": "Tisch Drama Application calendar"
+      }
+    },
+    "jhu-eei-overview": {
+      "url": "https://ei.jhu.edu/programs/eei/",
+      "label": {
+        "zh-CN": "JHU EEI 项目介绍及日程",
+        "en-US": "JHU EEI Program details and calendar"
+      }
+    },
+    "jhu-eei-apply": {
+      "url": "https://ei.jhu.edu/admissions/",
+      "label": {
+        "zh-CN": "JHU EEI 申请说明",
+        "en-US": "JHU EEI Application details"
+      }
+    },
+    "jhu-eei-dates": {
+      "url": "https://ei.jhu.edu/admissions/application-dates-and-deadlines/",
+      "label": {
+        "zh-CN": "JHU EEI 申请日历",
+        "en-US": "JHU EEI Application calendar"
+      }
+    },
+    "fte-efl-overview": {
+      "url": "https://fte.org/students/student-programs/",
+      "label": {
+        "zh-CN": "FTE EFL 项目介绍及日程",
+        "en-US": "FTE EFL Program details and calendar"
+      }
+    },
+    "fte-efl-apply": {
+      "url": "https://fte.org/students/",
+      "label": {
+        "zh-CN": "FTE EFL 申请说明",
+        "en-US": "FTE EFL Application details"
+      }
+    },
+    "tufts-mini-med-overview": {
+      "url": "https://universitycollege.tufts.edu/pre-college/browse/mini-med-school",
+      "label": {
+        "zh-CN": "Tufts Mini Med 项目介绍及日程",
+        "en-US": "Tufts Mini Med Program details and calendar"
+      }
+    },
+    "parsons-sis-overview": {
+      "url": "https://cpe.newschool.edu/youth-and-pre-college/parsons-new-york-summer-intensive-studies/",
+      "label": {
+        "zh-CN": "Parsons SIS 项目介绍及日程",
+        "en-US": "Parsons SIS Program details and calendar"
+      }
+    },
+    "rochester-mini-med-overview": {
+      "url": "https://admissions.rochester.edu/pre-college/applying/dates-and-fees/",
+      "label": {
+        "zh-CN": "Rochester Mini Med 项目介绍及日程",
+        "en-US": "Rochester Mini Med Program details and calendar"
+      }
+    },
+    "rochester-mini-med-apply": {
+      "url": "https://admissions.rochester.edu/pre-college-apply/",
+      "label": {
+        "zh-CN": "Rochester Mini Med 申请说明",
+        "en-US": "Rochester Mini Med Application details"
+      }
+    },
+    "awesomemath-overview": {
+      "url": "https://www.awesomemath.org/summer-program/application/deadlines/",
+      "label": {
+        "zh-CN": "AwesomeMath 项目介绍及日程",
+        "en-US": "AwesomeMath Program details and calendar"
+      }
+    },
+    "awesomemath-session": {
+      "url": "https://www.awesomemath.org/summer-program/overview/program-information/",
+      "label": {
+        "zh-CN": "AwesomeMath 活动日程",
+        "en-US": "AwesomeMath Session calendar"
+      }
+    },
+    "michigan-mmss-overview": {
+      "url": "https://sites.lsa.umich.edu/mmss/",
+      "label": {
+        "zh-CN": "Michigan MMSS 项目介绍及日程",
+        "en-US": "Michigan MMSS Program details and calendar"
+      }
+    },
+    "michigan-mmss-apply": {
+      "url": "https://mmss-registration.math.lsa.umich.edu/",
+      "label": {
+        "zh-CN": "Michigan MMSS 申请说明",
+        "en-US": "Michigan MMSS Application details"
+      }
+    },
+    "bc-two-week-overview": {
+      "url": "https://www.bc.edu/bc-web/sites/bc-experience.html",
+      "label": {
+        "zh-CN": "BC Experience 项目介绍及日程",
+        "en-US": "BC Experience Program details and calendar"
+      }
+    },
+    "bc-two-week-apply": {
+      "url": "https://www.bc.edu/content/bc-web/sites/bc-experience/apply/two-week-program-application.html",
+      "label": {
+        "zh-CN": "BC Experience 申请说明",
+        "en-US": "BC Experience Application details"
+      }
+    },
+    "washu-hsss-overview": {
+      "url": "https://precollege.washu.edu/high-school-summer-scholars-program",
+      "label": {
+        "zh-CN": "WashU HSSS 项目介绍及日程",
+        "en-US": "WashU HSSS Program details and calendar"
+      }
+    },
+    "washu-hsss-dates": {
+      "url": "https://precollege.washu.edu/dates-and-deadlines",
+      "label": {
+        "zh-CN": "WashU HSSS 申请日历",
+        "en-US": "WashU HSSS Application calendar"
+      }
+    },
+    "nyu-precollege-overview": {
+      "url": "https://join.nyu.edu/precollege/",
+      "label": {
+        "zh-CN": "NYU Precollege 项目介绍及日程",
+        "en-US": "NYU Precollege Program details and calendar"
+      }
+    },
+    "nyu-precollege-dates": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/high-school-programs_info_for_highschool_counselors",
+      "label": {
+        "zh-CN": "NYU Precollege 申请日历",
+        "en-US": "NYU Precollege Application calendar"
+      }
+    },
+    "penn-mtsi-overview": {
+      "url": "https://fisher.wharton.upenn.edu/management-technology-summer-institute/",
+      "label": {
+        "zh-CN": "Penn M&TSI 项目介绍及日程",
+        "en-US": "Penn M&TSI Program details and calendar"
+      }
+    },
+    "md-anderson-hssp-overview": {
+      "url": "https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/high-school-summer-program.html",
+      "label": {
+        "zh-CN": "MD Anderson HSSP 项目介绍及日程",
+        "en-US": "MD Anderson HSSP Program details and calendar"
+      }
+    },
+    "stanford-shtem-overview": {
+      "url": "https://compression.stanford.edu/outreach/shtem-summer-internships-high-schoolers",
+      "label": {
+        "zh-CN": "Stanford SHTEM 项目介绍及日程",
+        "en-US": "Stanford SHTEM Program details and calendar"
+      }
+    },
+    "rutgers-mock-trial-overview": {
+      "url": "https://precollegesummer.rutgers.edu/academies/dates",
+      "label": {
+        "zh-CN": "Rutgers Mock Trial 项目介绍及日程",
+        "en-US": "Rutgers Mock Trial Program details and calendar"
+      }
+    },
+    "rutgers-mock-trial-apply": {
+      "url": "https://precollegesummer.rutgers.edu/apply",
+      "label": {
+        "zh-CN": "Rutgers Mock Trial 申请说明",
+        "en-US": "Rutgers Mock Trial Application details"
+      }
+    },
+    "iowa-sstp-overview": {
+      "url": "https://belinblank.education.uiowa.edu/students/sstp/",
+      "label": {
+        "zh-CN": "Iowa SSTP 项目介绍及日程",
+        "en-US": "Iowa SSTP Program details and calendar"
+      }
+    },
+    "cmu-ai-scholars-overview": {
+      "url": "https://www.cmu.edu/pre-college/academic-programs/ai_scholars.html",
+      "label": {
+        "zh-CN": "CMU AI Scholars 项目介绍及日程",
+        "en-US": "CMU AI Scholars Program details and calendar"
+      }
+    },
+    "cmu-ai-scholars-apply": {
+      "url": "https://www.cmu.edu/pre-college/admission/index.html",
+      "label": {
+        "zh-CN": "CMU AI Scholars 申请说明",
+        "en-US": "CMU AI Scholars Application details"
+      }
+    },
+    "emory-pre-med-overview": {
+      "url": "https://precollege.emory.edu/programs/index.html",
+      "label": {
+        "zh-CN": "Emory Pre-Med 项目介绍及日程",
+        "en-US": "Emory Pre-Med Program details and calendar"
+      }
+    },
+    "emory-pre-med-apply": {
+      "url": "https://precollege.emory.edu/apply/index.html",
+      "label": {
+        "zh-CN": "Emory Pre-Med 申请说明",
+        "en-US": "Emory Pre-Med Application details"
+      }
+    },
     "harvard-cal": {
       "url": "https://summer.harvard.edu/high-school/calendars/",
       "label": {
@@ -5980,6 +6309,4921 @@
           "caption": {
             "zh-CN": "D 期",
             "en-US": "Session D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "duke-summer-scholars",
+      "name": "Duke HSS",
+      "fullName": "High School Summer Scholars",
+      "applySource": "duke-summer-scholars-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Duke 暑期第二学期修读一门本科课程，可获大学学分。",
+          "en-US": "Take an undergraduate course for Duke credit during the second summer term."
+        },
+        "application": {
+          "zh-CN": "面向升入 11 或 12 年级的高中生，申请前需确认课程先修要求。",
+          "en-US": "Open to rising high school juniors and seniors. Check prerequisites for the course you select."
+        },
+        "source": "duke-summer-scholars-overview",
+        "applicationSource": "duke-summer-scholars-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Duke University",
+          "tags": [
+            "Duke University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Duke University 承办。",
+            "en-US": "Offered by Duke University."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中低",
+            "en-US": "Low–moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中低",
+              "en-US": "Low–moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "学校公布了高中阶段及课程资格，按所选课程的先修要求与名额审核。",
+            "en-US": "Duke publishes grade and course eligibility. Admission depends on the course prerequisites and available places."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ],
+          "start": {
+            "date": "2027-03-01"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-14"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "duke-summer-scholars-overview"
+          ],
+          "start": {
+            "date": "2027-06-28"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-09"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vanderbilt-vsa",
+      "name": "VSA",
+      "fullName": "Vanderbilt Summer Academy",
+      "applySource": "vanderbilt-vsa-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Vanderbilt 住宿，围绕一门选定课程进行集中学习。",
+          "en-US": "Study one selected subject intensively while living on Vanderbilt’s campus."
+        },
+        "application": {
+          "zh-CN": "按年级选择课程。滚动受理阶段是否仍有名额取决于所选课程。",
+          "en-US": "Check the grade range for the course. Availability during rolling review depends on the course."
+        },
+        "source": "vanderbilt-vsa-overview",
+        "applicationSource": "vanderbilt-vsa-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Vanderbilt University",
+          "tags": [
+            "Vanderbilt University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Vanderbilt University 承办。",
+            "en-US": "Offered by Vanderbilt University."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "招生依据学术准备程度及课程名额分配。",
+            "en-US": "Placement considers academic preparation and course availability."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始每周发放结果",
+            "en-US": "Weekly decisions begin"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "start": {
+            "date": "2027-01-05"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "转为按余位受理",
+            "en-US": "Space-available review begins"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "start": {
+            "date": "2027-03-14"
+          },
+          "timeZone": "America/Chicago"
+        }
+      ]
+    },
+    {
+      "id": "northwestern-ctd",
+      "name": "Northwestern CTD",
+      "fullName": "3-Week Academic Summer Camps",
+      "applySource": "northwestern-ctd-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "西北大学人才发展中心的三周暑期强化课程，部分课程涵盖高中荣誉级或 AP 内容。",
+          "en-US": "Northwestern’s Center for Talent Development offers three-week accelerated courses, including some at honors or AP level."
+        },
+        "application": {
+          "zh-CN": "按课程核对适用年级、学术资格和住宿或走读选项。",
+          "en-US": "Check the grade range, academic eligibility and residential or commuter options for each course."
+        },
+        "source": "northwestern-ctd-overview",
+        "applicationSource": "northwestern-ctd-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Northwestern University",
+          "tags": [
+            "Northwestern University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Northwestern University 承办。",
+            "en-US": "Offered by Northwestern University."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第一期",
+            "en-US": "Session 1"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "第一期",
+            "en-US": "Session 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第二期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "northwestern-ctd-overview"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-08-06"
+          },
+          "caption": {
+            "zh-CN": "第二期",
+            "en-US": "Session 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emory-precollege",
+      "name": "Emory Pre-College",
+      "fullName": "Emory Pre-College Program",
+      "applySource": "emory-precollege-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过两周的非学分课程体验大学课堂，可按兴趣选择人文、科学等方向。",
+          "en-US": "Choose a two-week noncredit course in fields including the humanities and sciences."
+        },
+        "application": {
+          "zh-CN": "表中是非学分项目各期日期。各课程的年级、年龄及选课要求见学校页面。",
+          "en-US": "The timeline covers the noncredit sessions. Check the program page for grade, age and course requirements."
+        },
+        "source": "emory-precollege-overview",
+        "applicationSource": "emory-precollege-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Emory University",
+          "tags": [
+            "Emory University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Emory University 承办。",
+            "en-US": "Offered by Emory University."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ],
+          "start": {
+            "date": "2027-05-03"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "A 期",
+            "en-US": "Session A"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ],
+          "start": {
+            "date": "2027-06-13"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-26"
+          },
+          "caption": {
+            "zh-CN": "A 期",
+            "en-US": "Session A"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "B 期",
+            "en-US": "Session B"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-10"
+          },
+          "caption": {
+            "zh-CN": "B 期",
+            "en-US": "Session B"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "C 期",
+            "en-US": "Session C"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "emory-precollege-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-24"
+          },
+          "caption": {
+            "zh-CN": "C 期",
+            "en-US": "Session C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "usc-summer",
+      "name": "USC Summer",
+      "fullName": "USC Summer Programs",
+      "applySource": "usc-summer-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 USC 的四周大学先修课程中专注学习一个学科，课程涵盖工程、商业和创意领域。",
+          "en-US": "Take one four-week college-level course at USC, with options across engineering, business and the creative disciplines."
+        },
+        "application": {
+          "zh-CN": "国际与美国国内申请者适用不同的截止日，具体签证要求见 USC 申请入口。",
+          "en-US": "USC lists separate international and domestic deadlines. Check its application page for visa requirements."
+        },
+        "source": "usc-summer-overview",
+        "applicationSource": "usc-summer-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of Southern California",
+          "tags": [
+            "University of Southern California"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of Southern California 承办。",
+            "en-US": "Offered by University of Southern California."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "国际生申请截止",
+            "en-US": "International deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ],
+          "start": {
+            "date": "2027-03-12",
+            "time": "12:00"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "美国国内申请截止",
+            "en-US": "Domestic deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ],
+          "start": {
+            "date": "2027-05-07",
+            "time": "12:00"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "usc-summer-overview"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ucsb-rmp",
+      "name": "UCSB RMP",
+      "fullName": "Research Mentorship Program",
+      "applySource": "ucsb-rmp-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "高中生与研究导师合作完成个人研究项目，并以学术写作和展示汇报成果。",
+          "en-US": "High school students work with a research mentor on an individual project and communicate their findings in writing and a presentation."
+        },
+        "application": {
+          "zh-CN": "优先截止与最终截止分列。核对年级、成绩和国际申请材料要求。",
+          "en-US": "The priority and final deadlines are shown separately. Check grade, academic and international documentation requirements."
+        },
+        "source": "ucsb-rmp-overview",
+        "applicationSource": "ucsb-rmp-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of California, Santa Barbara",
+          "tags": [
+            "University of California, Santa Barbara"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of California, Santa Barbara 承办。",
+            "en-US": "Offered by University of California, Santa Barbara."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 导师制研究",
+              "en-US": "Multidisciplinary: Faculty-mentored research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及导师制研究。",
+            "en-US": "The published curriculum covers faculty-mentored research."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "采用竞争性申请，并需根据研究兴趣分配有限的导师名额。",
+            "en-US": "Competitive review and mentor availability constrain research placements."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-03-09"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ],
+          "start": {
+            "date": "2027-02-15"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "ucsb-rmp-overview"
+          ],
+          "start": {
+            "date": "2027-06-13"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-07-30"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ucsb-sra",
+      "name": "UCSB SRA",
+      "fullName": "Summer Research Academies",
+      "applySource": "ucsb-sra-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "参加按主题组织的研究方向课程，学习研究方法并与同伴完成课题。",
+          "en-US": "Study research methods in a themed track and collaborate on a project with peers."
+        },
+        "application": {
+          "zh-CN": "按兴趣选择研究方向。提前提交可优先审理，各轮以官方公布的名额为准。",
+          "en-US": "Select a research track. Apply early for priority review and check UCSB’s availability for each round."
+        },
+        "source": "ucsb-sra-overview",
+        "applicationSource": "ucsb-sra-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of California, Santa Barbara",
+          "tags": [
+            "University of California, Santa Barbara"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of California, Santa Barbara 承办。",
+            "en-US": "Offered by University of California, Santa Barbara."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 分方向研究",
+              "en-US": "Multidisciplinary: Track-based research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及分方向研究。",
+            "en-US": "The published curriculum covers track-based research."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "按研究方向审核，申请需要展示学术准备和主题契合度。",
+            "en-US": "Track placement depends on a review of academic preparation and interest."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口（含延迟轮）",
+            "en-US": "Application window through late round"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-03-29"
+          },
+          "caption": {
+            "zh-CN": "申请窗口（含延迟轮）",
+            "en-US": "Application window through late round"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ],
+          "start": {
+            "date": "2027-02-09"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Regular deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ],
+          "start": {
+            "date": "2027-03-02"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "ucsb-sra-overview"
+          ],
+          "start": {
+            "date": "2027-06-25"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ttu-clark",
+      "name": "Clark Scholars",
+      "fullName": "Anson L. Clark Scholars Program",
+      "applySource": "ttu-clark-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Texas Tech 的导师指导下，参与暑期研究并接触大学的科研工作。",
+          "en-US": "Work with a Texas Tech mentor and take part in university research over the summer."
+        },
+        "application": {
+          "zh-CN": "申请材料包括成绩单、标化考试成绩和三封推荐信。申请前核对本届年龄和身份条件。",
+          "en-US": "Application materials include a transcript, standardized test scores and three recommendations. Check current-cycle age and residency rules before applying."
+        },
+        "source": "ttu-clark-overview",
+        "applicationSource": "ttu-clark-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Texas Tech University",
+          "tags": [
+            "Texas Tech University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Texas Tech University 承办。",
+            "en-US": "Offered by Texas Tech University."
+          },
+          "sources": [
+            "ttu-clark-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "ttu-clark-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 导师制研究",
+              "en-US": "Multidisciplinary: Faculty-mentored research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及导师制研究。",
+            "en-US": "The published curriculum covers faculty-mentored research."
+          },
+          "sources": [
+            "ttu-clark-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "项目名额很少，并依据多项学术与推荐材料遴选。",
+            "en-US": "The program has a small cohort and requires multiple academic credentials and recommendations."
+          },
+          "sources": [
+            "ttu-clark-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "ttu-clark-overview"
+          ],
+          "start": {
+            "date": "2027-01-02"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-02-15",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmu-sams",
+      "name": "CMU SAMS",
+      "fullName": "Summer Academy for Math and Science",
+      "applySource": "cmu-sams-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过数学、科学和工程课程及项目，为大学阶段的理工科学习做准备。",
+          "en-US": "Prepare for college-level STEM through mathematics, science and engineering courses and projects."
+        },
+        "application": {
+          "zh-CN": "面向完成 11 年级且符合年龄条件的美国公民或永久居民，需提交与经济需求相关的材料。住宿前有两天必修线上活动。",
+          "en-US": "Rising seniors must meet the age requirement and be U.S. citizens or permanent residents. Financial documentation and an online pre-program are required."
+        },
+        "source": "cmu-sams-overview",
+        "applicationSource": "cmu-sams-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Carnegie Mellon University",
+          "tags": [
+            "Carnegie Mellon University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Carnegie Mellon University 承办。",
+            "en-US": "Offered by Carnegie Mellon University."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 理工科",
+              "en-US": "Multidisciplinary: STEM"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及理工科。",
+            "en-US": "The published curriculum covers stem."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "学术及经济需求材料均纳入综合审查，并有身份和年级门槛。",
+            "en-US": "Holistic review considers academic and financial documentation, with citizenship and grade restrictions."
+          },
+          "sources": [
+            "cmu-sams-overview",
+            "cmu-sams-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ],
+          "start": {
+            "date": "2027-02-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "发放录取结果",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上预备活动",
+            "en-US": "Virtual Jumpstart"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-22"
+          },
+          "caption": {
+            "zh-CN": "线上预备活动",
+            "en-US": "Virtual Jumpstart"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "住宿课程",
+            "en-US": "Residential program"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "cmu-sams-overview"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-07"
+          },
+          "caption": {
+            "zh-CN": "住宿课程",
+            "en-US": "Residential program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stanford-simr",
+      "name": "Stanford SIMR",
+      "fullName": "Stanford Institutes of Medicine Summer Research Program",
+      "applySource": "stanford-simr-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Stanford 医学院所属研究机构参与导师指导的生物医学暑期研究。",
+          "en-US": "Join a mentored biomedical research placement with a Stanford Medicine institute."
+        },
+        "application": {
+          "zh-CN": "面向符合年龄条件、目前在美国居住并就读高中的 11、12 年级学生，且须为美国公民或持绿卡的永久居民。",
+          "en-US": "Applicants must meet the age requirement, live and attend high school in the U.S. in grades 11 or 12, and be U.S. citizens or permanent residents with a green card."
+        },
+        "source": "stanford-simr-overview",
+        "applicationSource": "stanford-simr-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Stanford University",
+          "tags": [
+            "Stanford University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Stanford University 承办。",
+            "en-US": "Offered by Stanford University."
+          },
+          "sources": [
+            "stanford-simr-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "stanford-simr-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "生命科学",
+            "en-US": "Life sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 生物医学研究",
+              "en-US": "Life sciences: Biomedical research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及生物医学研究。",
+            "en-US": "The published curriculum covers biomedical research."
+          },
+          "sources": [
+            "stanford-simr-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "由项目进行研究岗位匹配，有明确的资格条件和有限的导师名额。",
+            "en-US": "Research placements require eligibility screening and matching to available mentors."
+          },
+          "sources": [
+            "stanford-simr-overview",
+            "stanford-simr-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "stanford-simr-overview"
+          ],
+          "start": {
+            "date": "2026-12-18",
+            "time": "17:00"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "stanford-simr-overview"
+          ],
+          "start": {
+            "date": "2027-06-07"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-07-29"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "risd-precollege",
+      "name": "RISD Pre-College",
+      "fullName": "RISD Pre-College On-Campus",
+      "applySource": "risd-precollege-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过工作室制作、作品讲评和成果展，体验 RISD 的艺术与设计教学。",
+          "en-US": "Explore RISD’s approach to art and design through studio work, critiques and an exhibition."
+        },
+        "application": {
+          "zh-CN": "面向符合年级要求的 16 至 18 岁学生，按提交顺序滚动审理。表中活动日期含入住宿舍。",
+          "en-US": "Open to eligible students aged 16–18, with rolling review in order of submission. The session dates include residential check-in."
+        },
+        "source": "risd-precollege-overview",
+        "applicationSource": "risd-precollege-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Rhode Island School of Design",
+          "tags": [
+            "Rhode Island School of Design"
+          ],
+          "description": {
+            "zh-CN": "项目由 Rhode Island School of Design 承办。",
+            "en-US": "Offered by Rhode Island School of Design."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "创作工坊型",
+            "en-US": "Creative workshop"
+          },
+          "tags": [
+            {
+              "zh-CN": "创作工坊型",
+              "en-US": "Creative workshop"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为创作工坊型。",
+            "en-US": "Classified as creative workshop based on the published curriculum and activities."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "艺术",
+            "en-US": "Arts"
+          },
+          "tags": [
+            {
+              "zh-CN": "艺术: 艺术设计",
+              "en-US": "Arts: Art and design"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及艺术设计。",
+            "en-US": "The published curriculum covers art and design."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中低",
+            "en-US": "Low–moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中低",
+              "en-US": "Low–moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "具备基础资格即可申请，学校按提交顺序审核，并根据剩余名额招生。",
+            "en-US": "RISD reviews eligible applicants in submission order, subject to capacity."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ],
+          "start": {
+            "date": "2026-11-04"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始滚动发放录取结果",
+            "en-US": "Rolling decisions begin"
+          },
+          "description": {
+            "zh-CN": "主办方仅公布到月份，具体日期以官方更新为准。",
+            "en-US": "The organizer gives a month only. Check for an updated day."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ],
+          "start": {
+            "date": "2026-12"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "risd-precollege-overview"
+          ],
+          "start": {
+            "date": "2027-01-29"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "risd-precollege-session"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-31"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "berklee-aspire",
+      "name": "Berklee Aspire",
+      "fullName": "Aspire: Five-Week Music Performance Intensive",
+      "applySource": "berklee-aspire-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过五周的合奏、私人指导和表演，强化声乐或器乐演奏。",
+          "en-US": "Develop vocal or instrumental performance through five weeks of ensemble work, individual instruction and performance."
+        },
+        "application": {
+          "zh-CN": "国际学生需另行核对 I-20 与签证要求。课程编组和奖学金评审各有要求。",
+          "en-US": "International students should check I-20 and visa requirements. Placement and scholarship review have their own requirements."
+        },
+        "source": "berklee-aspire-overview",
+        "applicationSource": "berklee-aspire-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Berklee College of Music",
+          "tags": [
+            "Berklee College of Music"
+          ],
+          "description": {
+            "zh-CN": "项目由 Berklee College of Music 承办。",
+            "en-US": "Offered by Berklee College of Music."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "艺术",
+            "en-US": "Arts"
+          },
+          "tags": [
+            {
+              "zh-CN": "艺术: 音乐表演",
+              "en-US": "Arts: Music performance"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及音乐表演。",
+            "en-US": "The published curriculum covers music performance."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中低",
+            "en-US": "Low–moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中低",
+              "en-US": "Low–moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "常规注册依据年龄、音乐经验和名额，申请奖学金需另行提交材料。",
+            "en-US": "Standard registration is based on age, experience and capacity. Scholarships have a separate process."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "注册截止",
+            "en-US": "Registration deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ],
+          "start": {
+            "date": "2027-06-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "berklee-aspire-overview"
+          ],
+          "start": {
+            "date": "2027-07-09"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-13"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyu-tisch-drama",
+      "name": "Tisch Drama",
+      "fullName": "Tisch Summer High School Drama Program",
+      "applySource": "nyu-tisch-drama-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Tisch 的表演工作室学习戏剧技巧及表演实践，学生从不同工作室中选择方向。",
+          "en-US": "Train in theatrical performance in a Tisch studio, with several studio options and approaches to acting."
+        },
+        "application": {
+          "zh-CN": "面向高中 10、11 年级学生，只能申请一个工作室。2027 届申请截止为 2026 年 12 月。",
+          "en-US": "Open to high school sophomores and juniors, with one studio choice per applicant. The 2027 application deadline falls in December 2026."
+        },
+        "source": "nyu-tisch-drama-overview",
+        "applicationSource": "nyu-tisch-drama-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "New York University",
+          "tags": [
+            "New York University"
+          ],
+          "description": {
+            "zh-CN": "项目由 New York University 承办。",
+            "en-US": "Offered by New York University."
+          },
+          "sources": [
+            "nyu-tisch-drama-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "创作工坊型",
+            "en-US": "Creative workshop"
+          },
+          "tags": [
+            {
+              "zh-CN": "创作工坊型",
+              "en-US": "Creative workshop"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为创作工坊型。",
+            "en-US": "Classified as creative workshop based on the published curriculum and activities."
+          },
+          "sources": [
+            "nyu-tisch-drama-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "艺术",
+            "en-US": "Arts"
+          },
+          "tags": [
+            {
+              "zh-CN": "艺术: 戏剧表演",
+              "en-US": "Arts: Theatre and acting"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及戏剧表演。",
+            "en-US": "The published curriculum covers theatre and acting."
+          },
+          "sources": [
+            "nyu-tisch-drama-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "高",
+            "en-US": "High"
+          },
+          "tags": [
+            {
+              "zh-CN": "高",
+              "en-US": "High"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "按工作室审核艺术与学术材料，工作室名额固定。",
+            "en-US": "Studio-specific review considers artistic and academic materials for limited places."
+          },
+          "sources": [
+            "nyu-tisch-drama-overview",
+            "nyu-tisch-drama-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "nyu-tisch-drama-dates"
+          ],
+          "start": {
+            "date": "2026-12-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "nyu-tisch-drama-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-07"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jhu-eei",
+      "name": "JHU EEI",
+      "fullName": "Explore Engineering Innovation",
+      "applySource": "jhu-eei-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过实验和团队设计项目接触多种工程领域。",
+          "en-US": "Explore several engineering disciplines through labs and team design projects."
+        },
+        "application": {
+          "zh-CN": "图中显示 Homewood 校区的四周线下课程日期。线上和其他校区另有安排，申请时需核对先修课程和年龄。",
+          "en-US": "The timeline shows the four-week in-person Homewood class dates. Other sites and online options have different schedules. Check prerequisites and age rules."
+        },
+        "source": "jhu-eei-overview",
+        "applicationSource": "jhu-eei-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Johns Hopkins University",
+          "tags": [
+            "Johns Hopkins University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Johns Hopkins University 承办。",
+            "en-US": "Offered by Johns Hopkins University."
+          },
+          "sources": [
+            "jhu-eei-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "jhu-eei-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "工程",
+            "en-US": "Engineering"
+          },
+          "tags": [
+            {
+              "zh-CN": "工程: 工程设计",
+              "en-US": "Engineering: Engineering design"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及工程设计。",
+            "en-US": "The published curriculum covers engineering design."
+          },
+          "sources": [
+            "jhu-eei-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "有数学和科学先修条件，名额按所选校区与形式分配。",
+            "en-US": "Math and science prerequisites apply, and space depends on site and format."
+          },
+          "sources": [
+            "jhu-eei-overview",
+            "jhu-eei-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "预计 12 月首周开放",
+            "en-US": "Expected in the first week of December"
+          },
+          "description": {
+            "zh-CN": "主办方公布的暂定日期，可能更新。",
+            "en-US": "This is the organizer’s provisional date and may change."
+          },
+          "sources": [
+            "jhu-eei-dates"
+          ],
+          "start": {
+            "date": "2026-12"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前轮截止",
+            "en-US": "Early action deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "jhu-eei-dates"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前轮发放结果",
+            "en-US": "Early action decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "jhu-eei-dates"
+          ],
+          "start": {
+            "date": "2027-02-26",
+            "time": "19:00"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "需 F-1 签证者截止",
+            "en-US": "F-1 visa applicant deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "jhu-eei-dates"
+          ],
+          "start": {
+            "date": "2027-03-12",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "最终申请截止",
+            "en-US": "Final deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "jhu-eei-dates"
+          ],
+          "start": {
+            "date": "2027-05-26",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "Homewood 授课",
+            "en-US": "Homewood classes"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "jhu-eei-overview"
+          ],
+          "start": {
+            "date": "2027-06-29"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "Homewood 授课",
+            "en-US": "Homewood classes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fte-efl",
+      "name": "FTE EFL",
+      "fullName": "Economics for Leaders",
+      "applySource": "fte-efl-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "将经济学分析与领导力训练结合，通过课堂活动和案例练习决策。",
+          "en-US": "Combine economic reasoning with leadership development through class activities and decision-making exercises."
+        },
+        "application": {
+          "zh-CN": "主办方按地点安排活动，已公布申请开放月份。具体地点和截止日期以本届项目列表为准。",
+          "en-US": "FTE schedules sessions by location and has announced the month applications open. Check the current program listing for site-specific dates and deadlines."
+        },
+        "source": "fte-efl-overview",
+        "applicationSource": "fte-efl-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Foundation for Teaching Economics",
+          "tags": [
+            "Foundation for Teaching Economics"
+          ],
+          "description": {
+            "zh-CN": "项目由 Foundation for Teaching Economics 承办。",
+            "en-US": "Offered by Foundation for Teaching Economics."
+          },
+          "sources": [
+            "fte-efl-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "领导力型",
+            "en-US": "Leadership"
+          },
+          "tags": [
+            {
+              "zh-CN": "领导力型",
+              "en-US": "Leadership"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为领导力型。",
+            "en-US": "Classified as leadership based on the published curriculum and activities."
+          },
+          "sources": [
+            "fte-efl-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "社会科学",
+            "en-US": "Social sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "社会科学: 经济学",
+              "en-US": "Social sciences: Economics"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及经济学。",
+            "en-US": "The published curriculum covers economics."
+          },
+          "sources": [
+            "fte-efl-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方按批次与地点审核，学生需要提交材料供项目方评估。",
+            "en-US": "FTE reviews student applications by round and location."
+          },
+          "sources": [
+            "fte-efl-overview",
+            "fte-efl-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "开放申请（月份）",
+            "en-US": "Applications open (month)"
+          },
+          "description": {
+            "zh-CN": "主办方仅公布到月份，具体日期以官方更新为准。",
+            "en-US": "The organizer gives a month only. Check for an updated day."
+          },
+          "sources": [
+            "fte-efl-overview"
+          ],
+          "start": {
+            "date": "2026-12"
+          },
+          "timeZone": "America/New_York"
+        }
+      ]
+    },
+    {
+      "id": "tufts-mini-med",
+      "name": "Tufts Mini Med",
+      "fullName": "Mini Med School",
+      "applySource": "tufts-mini-med-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过解剖、生理学与临床技能活动了解医学学习和职业路径。",
+          "en-US": "Explore medical study and careers through anatomy, physiology and clinical-skills activities."
+        },
+        "application": {
+          "zh-CN": "第一期只提供走读，三期的课时和内容有别。申请时核对各期年龄、住宿及国际生手续。",
+          "en-US": "Session 1 is commuter-only. Length and content vary by session, so check age, housing and international requirements before applying."
+        },
+        "source": "tufts-mini-med-overview",
+        "applicationSource": "tufts-mini-med-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Tufts University",
+          "tags": [
+            "Tufts University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Tufts University 承办。",
+            "en-US": "Offered by Tufts University."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "生命科学",
+            "en-US": "Life sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 医学",
+              "en-US": "Life sciences: Medicine"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及医学。",
+            "en-US": "The published curriculum covers medicine."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ],
+          "start": {
+            "date": "2026-12-14"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 1 期走读",
+            "en-US": "Session 1 commuter"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ],
+          "start": {
+            "date": "2027-06-28"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-02"
+          },
+          "caption": {
+            "zh-CN": "第 1 期走读",
+            "en-US": "Session 1 commuter"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "tufts-mini-med-overview"
+          ],
+          "start": {
+            "date": "2027-07-25"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-30"
+          },
+          "caption": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parsons-sis",
+      "name": "Parsons SIS",
+      "fullName": "Parsons New York Summer Intensive Studies (Pre-College)",
+      "applySource": "parsons-sis-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "为期三周的艺术设计工作室课程，在纽约校区完成，可获三学分。",
+          "en-US": "Take a three-week art and design studio course in New York for three college credits."
+        },
+        "application": {
+          "zh-CN": "面向 16 至 18 岁学生。需签证的国际学生适用更早的截止日。",
+          "en-US": "Open to ages 16–18, with an earlier deadline for international students who require a visa."
+        },
+        "source": "parsons-sis-overview",
+        "applicationSource": "parsons-sis-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "The New School",
+          "tags": [
+            "The New School"
+          ],
+          "description": {
+            "zh-CN": "项目由 The New School 承办。",
+            "en-US": "Offered by The New School."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "艺术",
+            "en-US": "Arts"
+          },
+          "tags": [
+            {
+              "zh-CN": "艺术: 艺术设计",
+              "en-US": "Arts: Art and design"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及艺术设计。",
+            "en-US": "The published curriculum covers art and design."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中低",
+            "en-US": "Low–moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中低",
+              "en-US": "Low–moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "项目面向不同艺术基础的适龄学生，采取滚动审核。",
+            "en-US": "The program considers eligible applicants across skill levels on a rolling basis."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ],
+          "start": {
+            "date": "2026-11-01"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-05-01"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "需签证者申请截止",
+            "en-US": "Visa-required applicant deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "parsons-sis-overview"
+          ],
+          "start": {
+            "date": "2027-06-28"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rochester-mini-med",
+      "name": "Rochester Mini Med",
+      "fullName": "Mini Medical School",
+      "applySource": "rochester-mini-med-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "Rochester 的三周住宿医学强化课程，面向希望探索医学的高中生。",
+          "en-US": "This three-week residential intensive introduces high school students to the study of medicine."
+        },
+        "application": {
+          "zh-CN": "图中仅显示 Rochester 的 Mini Medical School。申请时选择对应专题并核对住宿要求。",
+          "en-US": "The dates are specific to Rochester’s Mini Medical School. Select that intensive when applying and check residential requirements."
+        },
+        "source": "rochester-mini-med-overview",
+        "applicationSource": "rochester-mini-med-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of Rochester",
+          "tags": [
+            "University of Rochester"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of Rochester 承办。",
+            "en-US": "Offered by University of Rochester."
+          },
+          "sources": [
+            "rochester-mini-med-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "rochester-mini-med-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "生命科学",
+            "en-US": "Life sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 医学",
+              "en-US": "Life sciences: Medicine"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及医学。",
+            "en-US": "The published curriculum covers medicine."
+          },
+          "sources": [
+            "rochester-mini-med-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "三周住宿强化项目单列招生并设置专门截止日，按所选专题审核。",
+            "en-US": "The residential intensive has a separate application deadline and reviews applicants for the selected subject."
+          },
+          "sources": [
+            "rochester-mini-med-overview",
+            "rochester-mini-med-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "rochester-mini-med-overview"
+          ],
+          "start": {
+            "date": "2027-02-28"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "rochester-mini-med-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-31"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "awesomemath",
+      "name": "AwesomeMath",
+      "fullName": "AwesomeMath Summer Program",
+      "applySource": "awesomemath-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在线上学习竞赛数学和证明技巧，课程涵盖代数、组合、几何与数论。",
+          "en-US": "Study contest mathematics and proof techniques online, with courses in algebra, combinatorics, geometry and number theory."
+        },
+        "application": {
+          "zh-CN": "主办方设提前、常规和两轮补录。每轮有对应的入学测试，申请截止为美国中部时间 17:00。",
+          "en-US": "There are early, regular and two late rounds. Each has an admissions test and a 5 p.m. Central application cutoff."
+        },
+        "source": "awesomemath-overview",
+        "applicationSource": "awesomemath-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "AwesomeMath",
+          "tags": [
+            "AwesomeMath"
+          ],
+          "description": {
+            "zh-CN": "项目由 AwesomeMath 承办。",
+            "en-US": "Offered by AwesomeMath."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "数学",
+            "en-US": "Mathematics"
+          },
+          "tags": [
+            {
+              "zh-CN": "数学: 竞赛数学",
+              "en-US": "Mathematics: Competition mathematics"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及竞赛数学。",
+            "en-US": "The published curriculum covers competition mathematics."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "需要完成对应轮次的入学测试，招生会评估数学解题准备。",
+            "en-US": "Applicants take a round-specific admissions test to demonstrate mathematical preparation."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前轮截止",
+            "en-US": "Early deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-01-20",
+            "time": "17:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规轮截止",
+            "en-US": "Regular deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-03-17",
+            "time": "17:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "补录第一轮截止",
+            "en-US": "Late round 1 deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-04-21",
+            "time": "17:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "补录第二轮截止",
+            "en-US": "Late round 2 deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-05-26",
+            "time": "17:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "awesomemath-session"
+          ],
+          "start": {
+            "date": "2027-06-07"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-06-25"
+          },
+          "caption": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "awesomemath-session"
+          ],
+          "start": {
+            "date": "2027-06-28"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "awesomemath-session"
+          ],
+          "start": {
+            "date": "2027-07-19"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-08-06"
+          },
+          "caption": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "michigan-mmss",
+      "name": "Michigan MMSS",
+      "fullName": "Michigan Math and Science Scholars",
+      "applySource": "michigan-mmss-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "选修为期两周的专题课程，借助实验、数学推导或编程探索具体的理工科问题。",
+          "en-US": "Explore a STEM topic in a two-week course through activities such as experiments, mathematical reasoning or programming."
+        },
+        "application": {
+          "zh-CN": "三期分别选课，题目及适用条件以各期目录为准。所列日期含入住。",
+          "en-US": "Choose courses by session and check the catalog for subject-specific expectations. Dates include arrival."
+        },
+        "source": "michigan-mmss-overview",
+        "applicationSource": "michigan-mmss-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of Michigan",
+          "tags": [
+            "University of Michigan"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of Michigan 承办。",
+            "en-US": "Offered by University of Michigan."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 理工科",
+              "en-US": "Multidisciplinary: STEM"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及理工科。",
+            "en-US": "The published curriculum covers stem."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "按申请材料和课程名额安排，各专题所需的数学或科学准备有别。",
+            "en-US": "Placement depends on application materials, course space and subject preparation."
+          },
+          "sources": [
+            "michigan-mmss-overview",
+            "michigan-mmss-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "michigan-mmss-apply"
+          ],
+          "start": {
+            "date": "2027-01-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ],
+          "start": {
+            "date": "2027-06-20"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-02",
+            "time": "12:00"
+          },
+          "caption": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ],
+          "start": {
+            "date": "2027-07-04"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16",
+            "time": "12:00"
+          },
+          "caption": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "michigan-mmss-overview"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-30",
+            "time": "12:00"
+          },
+          "caption": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc-two-week",
+      "name": "BC Experience",
+      "fullName": "Boston College Experience Two-Week Non-Credit Program",
+      "applySource": "bc-two-week-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Boston College 参加两周非学分课程，并按所选学科完成课堂与实践活动。",
+          "en-US": "Take a two-week noncredit class at Boston College with activities in a chosen subject."
+        },
+        "application": {
+          "zh-CN": "面向升入 10 至 12 年级的学生，按开课期选择课程。",
+          "en-US": "Open to rising sophomores, juniors and seniors, with course choices tied to each session."
+        },
+        "source": "bc-two-week-overview",
+        "applicationSource": "bc-two-week-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Boston College",
+          "tags": [
+            "Boston College"
+          ],
+          "description": {
+            "zh-CN": "项目由 Boston College 承办。",
+            "en-US": "Offered by Boston College."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学术深化型。",
+            "en-US": "Classified as academic enrichment based on the published curriculum and activities."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中低",
+            "en-US": "Low–moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中低",
+              "en-US": "Low–moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "开放范围包括多个高中年级，录取和选课需符合项目条件及名额。",
+            "en-US": "Several high school grades can apply, subject to program eligibility and available places."
+          },
+          "sources": [
+            "bc-two-week-overview",
+            "bc-two-week-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ],
+          "start": {
+            "date": "2026-12-16"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ],
+          "start": {
+            "date": "2027-06-28"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-09"
+          },
+          "caption": {
+            "zh-CN": "第 1 期",
+            "en-US": "Session 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ],
+          "start": {
+            "date": "2027-07-12"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "第 2 期",
+            "en-US": "Session 2"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "bc-two-week-overview"
+          ],
+          "start": {
+            "date": "2027-07-26"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-06"
+          },
+          "caption": {
+            "zh-CN": "第 3 期",
+            "en-US": "Session 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "washu-hsss",
+      "name": "WashU HSSS",
+      "fullName": "High School Summer Scholars Program",
+      "applySource": "washu-hsss-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "高中生参加 WashU 的学分课程，并通过项目活动了解大学阶段的学习和生活。",
+          "en-US": "High school students take WashU courses for credit and explore college academics and campus life through program activities."
+        },
+        "application": {
+          "zh-CN": "提前轮与最终申请截止均以美国中部时间为准。核对课程适用年级和学业资格。",
+          "en-US": "The early and final deadlines use Central Time. Check grade and academic eligibility before choosing courses."
+        },
+        "source": "washu-hsss-overview",
+        "applicationSource": "washu-hsss-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Washington University in St. Louis",
+          "tags": [
+            "Washington University in St. Louis"
+          ],
+          "description": {
+            "zh-CN": "项目由 Washington University in St. Louis 承办。",
+            "en-US": "Offered by Washington University in St. Louis."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "项目审查学业准备，学分课和住宿受名额限制。",
+            "en-US": "The program evaluates academic preparation, and credit courses and housing are capacity-limited."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "washu-hsss-dates"
+          ],
+          "start": {
+            "date": "2026-12-01"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-04-01",
+            "time": "16:00"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前申请截止",
+            "en-US": "Early deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "washu-hsss-dates"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "16:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前轮放榜",
+            "en-US": "Early decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ],
+          "start": {
+            "date": "2027-03-05"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "发放录取结果",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "washu-hsss-dates"
+          ],
+          "start": {
+            "date": "2027-04-08"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "五周住宿项目。",
+            "en-US": "Five-week residential program."
+          },
+          "sources": [
+            "washu-hsss-overview"
+          ],
+          "start": {
+            "date": "2027-06-13"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-07-17"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyu-precollege",
+      "name": "NYU Precollege",
+      "fullName": "NYU Precollege",
+      "applySource": "nyu-precollege-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "高中生可以参加 NYU 本科课程并获得学分，课程目录涵盖多个学科。",
+          "en-US": "High school students can earn credit in NYU undergraduate courses across several disciplines."
+        },
+        "application": {
+          "zh-CN": "以 NYU Precollege 的申请和选课规则为准。Tisch 高中住宿项目另行申请。",
+          "en-US": "Follow NYU Precollege’s own admissions and course rules. The Tisch residential program has a separate application."
+        },
+        "source": "nyu-precollege-overview",
+        "applicationSource": "nyu-precollege-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "New York University",
+          "tags": [
+            "New York University"
+          ],
+          "description": {
+            "zh-CN": "项目由 New York University 承办。",
+            "en-US": "Offered by New York University."
+          },
+          "sources": [
+            "nyu-precollege-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "nyu-precollege-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 大学通识",
+              "en-US": "Multidisciplinary: College courses"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及大学通识。",
+            "en-US": "The published curriculum covers college courses."
+          },
+          "sources": [
+            "nyu-precollege-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "nyu-precollege-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "开放时间见主办方日历。",
+            "en-US": "See the organizer’s calendar for the opening date."
+          },
+          "sources": [
+            "nyu-precollege-dates"
+          ],
+          "start": {
+            "date": "2027-01-15"
+          },
+          "timeZone": "America/New_York"
+        }
+      ]
+    },
+    {
+      "id": "penn-mtsi",
+      "name": "Penn M&TSI",
+      "fullName": "Management & Technology Summer Institute",
+      "applySource": "penn-mtsi-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "将工程和商业结合，通过产品原型、市场分析及团队展示体验技术创业。",
+          "en-US": "Explore technical entrepreneurship through team prototyping, market analysis and a final presentation."
+        },
+        "application": {
+          "zh-CN": "面向升入 12 年级的学生，须满足官网所列数学、科学与考试材料要求。",
+          "en-US": "Rising seniors must meet the published mathematics, science and test documentation requirements."
+        },
+        "source": "penn-mtsi-overview",
+        "applicationSource": "penn-mtsi-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of Pennsylvania",
+          "tags": [
+            "University of Pennsylvania"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of Pennsylvania 承办。",
+            "en-US": "Offered by University of Pennsylvania."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "大学学分型",
+            "en-US": "College credit"
+          },
+          "tags": [
+            {
+              "zh-CN": "大学学分型",
+              "en-US": "College credit"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为大学学分型。",
+            "en-US": "Classified as college credit based on the published curriculum and activities."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "跨学科",
+            "en-US": "Interdisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "跨学科: 工程与商科",
+              "en-US": "Interdisciplinary: Engineering and business"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及工程与商科。",
+            "en-US": "The published curriculum covers engineering and business."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "要求满足多项学术先修条件及标化成绩要求，按有限名额遴选。",
+            "en-US": "Applicants must meet several academic and testing prerequisites and compete for a limited cohort."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ],
+          "start": {
+            "date": "2026-11-02"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-01-27"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "penn-mtsi-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-31"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "md-anderson-hssp",
+      "name": "MD Anderson HSSP",
+      "fullName": "High School Summer Program",
+      "applySource": "md-anderson-hssp-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 MD Anderson 接触癌症研究与相关健康科学，通过研究训练和教学活动了解职业路径。",
+          "en-US": "Explore cancer research and health sciences at MD Anderson through research training and educational activities."
+        },
+        "application": {
+          "zh-CN": "仅限符合项目资格的德州高中毕业年级学生，开营前须年满 18 岁，并核对美国工作资格。部分较晚毕业的学生于 6 月 14 日开始。",
+          "en-US": "Restricted to eligible Texas high school seniors who are 18 by the start and meet U.S. work eligibility rules. Some later graduates start on June 14."
+        },
+        "source": "md-anderson-hssp-overview",
+        "applicationSource": "md-anderson-hssp-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "The University of Texas MD Anderson Cancer Center",
+          "tags": [
+            "The University of Texas MD Anderson Cancer Center"
+          ],
+          "description": {
+            "zh-CN": "项目由 The University of Texas MD Anderson Cancer Center 承办。",
+            "en-US": "Offered by The University of Texas MD Anderson Cancer Center."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "生命科学",
+            "en-US": "Life sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 癌症研究",
+              "en-US": "Life sciences: Cancer research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及癌症研究。",
+            "en-US": "The published curriculum covers cancer research."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "受地区、年龄及工作资格限制，录取还需经过研究项目的材料筛选。",
+            "en-US": "Applicants face location, age and work authorization requirements and competitive application review."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ],
+          "start": {
+            "date": "2026-11-16"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-01-13"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ],
+          "start": {
+            "date": "2027-06-07"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-08-13"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "较晚毕业学生开营",
+            "en-US": "Start for later graduates"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ],
+          "start": {
+            "date": "2027-06-14"
+          },
+          "timeZone": "America/Chicago",
+          "lane": 1
+        }
+      ]
+    },
+    {
+      "id": "stanford-shtem",
+      "name": "Stanford SHTEM",
+      "fullName": "SHTEM Summer Internships for High Schoolers",
+      "applySource": "stanford-shtem-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Stanford Compression Forum 参与团队项目，研究主题可以跨越工程、科学与人文。",
+          "en-US": "Work in a Stanford Compression Forum team on a project that can span engineering, science and the humanities."
+        },
+        "application": {
+          "zh-CN": "高中 11 或 12 年级且符合年龄条件的美国公民或永久居民可申请。项目预计线下举行，住宿需自行安排。",
+          "en-US": "Open to eligible U.S. citizens or permanent residents in grades 11 or 12. In-person participation is expected and housing is self-arranged."
+        },
+        "source": "stanford-shtem-overview",
+        "applicationSource": "stanford-shtem-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Stanford University",
+          "tags": [
+            "Stanford University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Stanford University 承办。",
+            "en-US": "Offered by Stanford University."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "跨学科",
+            "en-US": "Interdisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "跨学科: 人文与理工",
+              "en-US": "Interdisciplinary: Humanities and STEM"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及人文与理工。",
+            "en-US": "The published curriculum covers humanities and stem."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "高",
+            "en-US": "High"
+          },
+          "tags": [
+            {
+              "zh-CN": "高",
+              "en-US": "High"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "按团队研究方向遴选，申请人须符合身份和在读年级条件。",
+            "en-US": "Selection considers team research fit as well as citizenship and grade eligibility."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "预计开放申请",
+            "en-US": "Expected opening"
+          },
+          "description": {
+            "zh-CN": "主办方公布的暂定日期，可能更新。",
+            "en-US": "This is the organizer’s provisional date and may change."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ],
+          "start": {
+            "date": "2026-12-09"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "预计申请截止",
+            "en-US": "Expected deadline"
+          },
+          "description": {
+            "zh-CN": "主办方公布的暂定日期，可能更新。",
+            "en-US": "This is the organizer’s provisional date and may change."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ],
+          "start": {
+            "date": "2027-02-21"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "stanford-shtem-overview"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-08-06"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rutgers-mock-trial",
+      "name": "Rutgers Mock Trial",
+      "fullName": "Pre-Law & Mock Trial Summer Academy",
+      "applySource": "rutgers-mock-trial-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "通过民事或刑事案件的模拟庭审，练习法律论证、证据使用与表达。",
+          "en-US": "Practice legal argument, use of evidence and public speaking in a civil or criminal mock trial."
+        },
+        "application": {
+          "zh-CN": "两期分别模拟民事和刑事案件。申请截止日区分国际及美国国内申请者。",
+          "en-US": "The two sessions cover a civil and a criminal case respectively. Rutgers lists separate deadlines for international and domestic applicants."
+        },
+        "source": "rutgers-mock-trial-overview",
+        "applicationSource": "rutgers-mock-trial-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Rutgers University–New Brunswick",
+          "tags": [
+            "Rutgers University–New Brunswick"
+          ],
+          "description": {
+            "zh-CN": "项目由 Rutgers University–New Brunswick 承办。",
+            "en-US": "Offered by Rutgers University–New Brunswick."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "社会科学",
+            "en-US": "Social sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "社会科学: 法律",
+              "en-US": "Social sciences: Law"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及法律。",
+            "en-US": "The published curriculum covers law."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中",
+            "en-US": "Moderate"
+          },
+          "tags": [
+            {
+              "zh-CN": "中",
+              "en-US": "Moderate"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据公布的年级、学业资格和材料要求估计申请难度。",
+            "en-US": "Estimated from the published grade, academic eligibility and application requirements."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview",
+            "rutgers-mock-trial-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ],
+          "start": {
+            "date": "2027-01-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-05-14"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "国际生申请截止",
+            "en-US": "International deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ],
+          "start": {
+            "date": "2027-04-02"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "民事庭审",
+            "en-US": "Civil case"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "民事庭审",
+            "en-US": "Civil case"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "刑事庭审",
+            "en-US": "Criminal case"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "rutgers-mock-trial-overview"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "刑事庭审",
+            "en-US": "Criminal case"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iowa-sstp",
+      "name": "Iowa SSTP",
+      "fullName": "Secondary Student Training Program",
+      "applySource": "iowa-sstp-overview",
+      "intro": {
+        "overview": {
+          "zh-CN": "在 Iowa 大学的研究团队参与项目，可在完成研究与课程要求后获得大学学分。",
+          "en-US": "Join a University of Iowa research team and earn college credit upon completing the research and course requirements."
+        },
+        "application": {
+          "zh-CN": "面向 10、11 年级学生，申请需要两封推荐信。国际生获录取后需按要求提供英语能力证明。",
+          "en-US": "Applicants in grades 10 and 11 submit two recommendations. Admitted international students must document English proficiency as specified by the program."
+        },
+        "source": "iowa-sstp-overview",
+        "applicationSource": "iowa-sstp-overview"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "University of Iowa",
+          "tags": [
+            "University of Iowa"
+          ],
+          "description": {
+            "zh-CN": "项目由 University of Iowa 承办。",
+            "en-US": "Offered by University of Iowa."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "科研型",
+            "en-US": "Research"
+          },
+          "tags": [
+            {
+              "zh-CN": "科研型",
+              "en-US": "Research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为科研型。",
+            "en-US": "Classified as research based on the published curriculum and activities."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "多学科",
+            "en-US": "Multidisciplinary"
+          },
+          "tags": [
+            {
+              "zh-CN": "多学科: 导师制研究",
+              "en-US": "Multidisciplinary: Faculty-mentored research"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及导师制研究。",
+            "en-US": "The published curriculum covers faculty-mentored research."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "高",
+            "en-US": "High"
+          },
+          "tags": [
+            {
+              "zh-CN": "高",
+              "en-US": "High"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方明确实行竞争性筛选，研究职位受到可用导师和方向限制。",
+            "en-US": "The organizer describes competitive admissions and research placements depend on available projects and mentors."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
+            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-02-16",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ],
+          "start": {
+            "date": "2027-06-16"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmu-ai-scholars",
+      "name": "CMU AI Scholars",
+      "fullName": "AI Scholars",
+      "applySource": "cmu-ai-scholars-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "结合机器学习课程、编程练习与团队项目，探索人工智能及其社会应用。",
+          "en-US": "Explore AI and its applications through machine-learning classes, programming practice and a team project."
+        },
+        "application": {
+          "zh-CN": "须为符合年龄条件的升 12 年级学生，且为美国公民或持绿卡的永久居民。项目实行住宿制。",
+          "en-US": "Applicants must be eligible rising seniors and U.S. citizens or permanent residents with a green card. The program is residential."
+        },
+        "source": "cmu-ai-scholars-overview",
+        "applicationSource": "cmu-ai-scholars-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Carnegie Mellon University",
+          "tags": [
+            "Carnegie Mellon University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Carnegie Mellon University 承办。",
+            "en-US": "Offered by Carnegie Mellon University."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "信息科学",
+            "en-US": "Computing"
+          },
+          "tags": [
+            {
+              "zh-CN": "信息科学: 人工智能",
+              "en-US": "Computing: Artificial intelligence"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及人工智能。",
+            "en-US": "The published curriculum covers artificial intelligence."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "极高",
+            "en-US": "Very high"
+          },
+          "tags": [
+            {
+              "zh-CN": "极高",
+              "en-US": "Very high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "经综合评估遴选，设置年龄、年级、身份及经济需求材料要求。",
+            "en-US": "Holistic review includes age, grade, citizenship and financial documentation requirements."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview",
+            "cmu-ai-scholars-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ],
+          "start": {
+            "date": "2027-02-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "发放录取结果",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "cmu-ai-scholars-overview"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-24"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emory-pre-med",
+      "name": "Emory Pre-Med",
+      "fullName": "Emory Pre-Med Institute: From Science to Medicine",
+      "applySource": "emory-pre-med-apply",
+      "intro": {
+        "overview": {
+          "zh-CN": "Emory 的三周医学专题，围绕基础科学如何用于医学开展集中学习。",
+          "en-US": "This three-week Emory intensive examines how foundational science is applied in medicine."
+        },
+        "application": {
+          "zh-CN": "这是独立的三周非学分专题，和两周 Emory Pre-College 课期不同。申请时选 Pre-Med Institute。",
+          "en-US": "Choose Pre-Med Institute when applying for this three-week noncredit program. It has its own session dates."
+        },
+        "source": "emory-pre-med-overview",
+        "applicationSource": "emory-pre-med-apply"
+      },
+      "fields": {
+        "organizer": {
+          "summary": "Emory University",
+          "tags": [
+            "Emory University"
+          ],
+          "description": {
+            "zh-CN": "项目由 Emory University 承办。",
+            "en-US": "Offered by Emory University."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "根据官方课程和活动安排归类为学科强化型。",
+            "en-US": "Classified as subject intensive based on the published curriculum and activities."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "生命科学",
+            "en-US": "Life sciences"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 医学",
+              "en-US": "Life sciences: Medicine"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "主办方公布的课程内容涉及医学。",
+            "en-US": "The published curriculum covers medicine."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "中高",
+            "en-US": "Moderate–high"
+          },
+          "tags": [
+            {
+              "zh-CN": "中高",
+              "en-US": "Moderate–high"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "该专题有单列的课程及适用资格，申请需通过 Emory 的材料审核。",
+            "en-US": "The intensive has its own curriculum and eligibility and requires Emory’s application review."
+          },
+          "sources": [
+            "emory-pre-med-overview",
+            "emory-pre-med-apply"
+          ]
+        }
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "以主办方所列日期及对应资格为准。",
+            "en-US": "Check the organizer’s date and the requirements for this deadline."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ],
+          "start": {
+            "date": "2027-02-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "发放录取结果",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "结果公布时间以主办方通知为准。",
+            "en-US": "Check the organizer’s announcement for decision timing."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ],
+          "start": {
+            "date": "2027-02-09"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "活动日期与场次以主办方日历为准。",
+            "en-US": "See the organizer’s calendar for dates and session details."
+          },
+          "sources": [
+            "emory-pre-med-overview"
+          ],
+          "start": {
+            "date": "2027-06-13"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-03"
+          },
+          "caption": {
+            "zh-CN": "活动窗口",
+            "en-US": "Program"
           }
         }
       ]
