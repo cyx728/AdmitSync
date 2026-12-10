@@ -39,6 +39,7 @@
     高: "#8f3825",
     极高: "#851e2a",
   };
+  const difficultyOrder = ["中低", "中", "中高", "高", "极高"];
   const day = 86_400_000;
   const hour = 3_600_000;
   const siteHeader = document.querySelector(".site-header");
@@ -278,6 +279,27 @@
     }
   }
 
+  function showSortOptions(field) {
+    filterOrder.closest("label").hidden = field === "flag";
+    if (field === "flag") return;
+
+    const choices = [["default", "sortDefault"]];
+    if (sorting && sorting.field !== field) choices.unshift(["keep", "sortKeep"]);
+
+    let labels = ["sortAscending", "sortDescending"];
+    if (field === "subject") labels = ["sortSubjectAscending", "sortSubjectDescending"];
+    if (field === "difficulty") labels = ["sortDifficultyAscending", "sortDifficultyDescending"];
+    choices.push(["ascending", labels[0]], ["descending", labels[1]]);
+
+    filterOrder.replaceChildren(...choices.map(([value, key]) => new Option(admitSync.translate(key), value)));
+    filterOrder.value = sorting?.field === field ? sorting.order : sorting ? "keep" : "default";
+  }
+
+  function difficultyRank(label, direction = 1) {
+    const index = difficultyOrder.indexOf(label);
+    return index < 0 ? difficultyOrder.length : direction * index;
+  }
+
   function openColumnFilter(field) {
     filterField = field;
     filterDialog.classList.toggle("subject-filter", field === "subject");
@@ -285,14 +307,17 @@
     const selected = filters.get(field);
     const entries = [...filterEntries(field)];
     const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
-    if (field !== "flag") entries.sort((first, second) => collator.compare(first[1], second[1]));
+    if (field === "difficulty") {
+      entries.sort(([first], [second]) => difficultyRank(JSON.parse(first)[0]) - difficultyRank(JSON.parse(second)[0]));
+    } else if (field !== "flag") {
+      entries.sort((first, second) => collator.compare(first[1], second[1]));
+    }
 
     filterOptions.replaceChildren(...filterTreeOptions(filterTree(entries, field), selected));
     syncFilterGroups();
     filterOptions.scrollTop = 0;
     filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(field);
-    filterOrder.closest("label").hidden = field === "flag";
-    filterOrder.value = sorting?.field === field ? sorting.order : "default";
+    showSortOptions(field);
     filterDialog.showModal();
   }
 
@@ -303,8 +328,9 @@
     else filters.set(filterField, selected);
 
     if (filterField !== "flag") {
-      if (filterOrder.value !== "default") sorting = { field: filterField, order: filterOrder.value };
-      else if (sorting?.field === filterField) sorting = undefined;
+      const order = filterOrder.value;
+      if (order === "default") sorting = undefined;
+      if (order === "ascending" || order === "descending") sorting = { field: filterField, order };
     }
     saveFilterSettings();
     filterDialog.close();
@@ -316,6 +342,15 @@
     });
   }
 
+  function primarySubject(program) {
+    const { summary, tags } = program.fields.subject;
+    const label = summaryLabels(summary)[0];
+    const name = chineseLabel(label);
+    const related = tags.find((tag) => chineseLabel(tag).endsWith(`: ${name}`));
+    if (name === "跨学科 STEM") return message("跨学科", "Interdisciplinary");
+    return local(related ?? label).split(": ")[0];
+  }
+
   function matchingPrograms() {
     const activeFilters = [...filters];
     const programs = catalog.programs.filter((program) => activeFilters.every(([field, selected]) =>
@@ -324,9 +359,15 @@
     if (sorting) {
       const { field, order } = sorting;
       const direction = order === "ascending" ? 1 : -1;
-      const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
-      const value = (program) => local(field === "program" ? program.name : program.fields[field].summary);
-      programs.sort((first, second) => direction * collator.compare(value(first), value(second)));
+      if (field === "difficulty") {
+        const rank = (program) => difficultyRank(chineseLabel(program.fields.difficulty.summary), direction);
+        programs.sort((first, second) => rank(first) - rank(second));
+      } else {
+        const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
+        const value = field === "subject" ? primarySubject
+          : (program) => local(field === "program" ? program.name : program.fields[field].summary);
+        programs.sort((first, second) => direction * collator.compare(value(first), value(second)));
+      }
     }
     return programs;
   }
