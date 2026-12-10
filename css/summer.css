@@ -499,7 +499,6 @@
 }
 
 .detail-content {
-  width: min(850px, 100cqi);
   padding: 19px clamp(16px, 3vw, 48px) 21px;
   font-size: 13px;
 }
@@ -533,8 +532,7 @@
 
 .detail-tracks {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 22px;
+  gap: 12px;
   margin-top: 13px;
   padding-top: 12px;
   border-top: 1px solid #e2e2e2;
@@ -547,8 +545,7 @@
 }
 
 .detail-content a,
-.timeline-notes a,
-.source-links a {
+.timeline-notes a {
   text-underline-offset: 3px;
 }
 
@@ -699,14 +696,6 @@
   text-underline-offset: 3px;
 }
 
-.source-links {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .catalog-status {
   margin: 0;
   padding: 16px 20px;
@@ -792,10 +781,6 @@
   .timeline-legend {
     gap: 6px 11px;
     font-size: 11px;
-  }
-
-  .detail-tracks {
-    grid-template-columns: 1fr;
   }
 }
 

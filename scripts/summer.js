@@ -25,7 +25,6 @@
   const countdownLocalTime = popoverCountdown.querySelector(".source-countdown-local");
   const popoverDescription = popover.querySelector(".source-description");
   const popoverProvenance = popover.querySelector(".source-provenance");
-  const popoverLinks = popover.querySelector(".source-links");
   const expandedPrograms = new Set();
   const flags = readFlags();
 
@@ -286,7 +285,7 @@
     openSource = { button, pinned, countdown: info.countdown };
     button.setAttribute("aria-expanded", "true");
     popoverTitle.textContent = info.title;
-    popoverTags.replaceChildren(...info.tags.map((tag) => element("span", "source-tag", tag)));
+    popoverTags.replaceChildren(...(info.tags ?? []).map((tag) => element("span", "source-tag", tag)));
     popoverCountdown.hidden = !info.countdown;
     if (info.countdown) {
       countdownReference.textContent = describeCountdownReference(info.countdown);
@@ -296,29 +295,17 @@
       refreshCountdown();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
     }
-    popoverDescription.hidden = Boolean(info.countdown);
+    popoverDescription.hidden = !info.description;
     popoverDescription.textContent = info.description ?? "";
     const provenance = info.provenance === "inferred"
       ? message("推断", "Inferred")
-      : message("官方直接写明", "Stated by the organizer");
-    const links = info.sources.map((id) => sourceLink(id));
-    popoverLinks.hidden = Boolean(info.countdown);
-    if (info.countdown) {
-      popoverLinks.replaceChildren();
-      popoverProvenance.replaceChildren(message("来源：", "Sources: "));
-      links.forEach((link, index) => {
-        if (index > 0) popoverProvenance.append(message("、", ", "));
-        popoverProvenance.append(link);
-      });
-      popoverProvenance.append(message("，", ", "), provenance);
-    } else {
-      popoverProvenance.textContent = provenance;
-      popoverLinks.replaceChildren(...links.map((link) => {
-        const item = element("li");
-        item.append(link);
-        return item;
-      }));
-    }
+      : message("直接写明", "Stated by the organizer");
+    popoverProvenance.replaceChildren(message("来源：", "Sources: "));
+    info.sources.forEach((id, index) => {
+      if (index > 0) popoverProvenance.append(message("、", ", "));
+      popoverProvenance.append(sourceLink(id));
+    });
+    popoverProvenance.append(message("，", ", "), provenance);
     popover.hidden = false;
     popover.scrollTop = 0;
     placePopover();
@@ -387,11 +374,14 @@
     return cell;
   }
 
+  function timelineTitle(programName, eventTitle, date) {
+    const separator = language() === "zh-CN" && !/^[A-Za-z]/.test(eventTitle) ? "" : " ";
+    return `${programName}${separator}${eventTitle} (${date})`;
+  }
+
   function timelinePoint(programName, event, point, position, fallbackTitle) {
     const nodeTitle = point.title ? local(point.title) : fallbackTitle;
-    const date = formatDate(point.date);
-    const separator = language() === "zh-CN" && !/^[A-Za-z]/.test(nodeTitle) ? "" : " ";
-    const title = `${programName}${separator}${nodeTitle} (${date})`;
+    const title = timelineTitle(programName, nodeTitle, formatDate(point.date));
     const { exact } = dateBounds(point.date);
     const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
     const timeZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
@@ -401,7 +391,6 @@
     marker.classList.toggle("is-approximate", !exact);
     return bindSourceButton(marker, {
       title,
-      tags: [],
       provenance: point.provenance ?? event.provenance,
       sources: point.sources ?? event.sources,
       countdown: {
@@ -428,18 +417,18 @@
     const last = dateBounds(event.end.date);
     const endPosition = event.end.anchor === "month-center" ? (last.start + last.end) / 2 : last.end;
     const period = dateSpan(formatDate(event.start.date), formatDate(event.end.date));
+    const windowTitle = timelineTitle(programName, title, period);
     const windowButton = element("button", `timeline-window ${event.kind}`);
     windowButton.style.left = `${percent(first.start)}%`;
     windowButton.style.width = `${percent(endPosition) - percent(first.start)}%`;
-    windowButton.setAttribute("aria-label", accessibleLabel(title, period));
+    windowButton.setAttribute("aria-label", windowTitle);
     windowButton.classList.toggle("is-approximate", !first.exact || !last.exact);
     let caption = local(event.caption ?? event.title);
     if (compactLayout.matches && event.kind === "application") caption = message("申请", "Apply");
     if (compactLayout.matches && event.kind === "decision") caption = message("放榜", "Dec.");
     windowButton.append(element("span", "bar-caption", caption));
     lane.append(bindSourceButton(windowButton, {
-      title,
-      tags: [period],
+      title: windowTitle,
       description: local(event.description),
       provenance: event.provenance,
       sources: event.sources,
