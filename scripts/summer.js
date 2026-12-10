@@ -73,6 +73,8 @@
   const countdownValue = popoverCountdown.querySelector(".source-countdown-value");
   const countdownReference = popoverCountdown.querySelector(".source-countdown-reference");
   const countdownLocalTime = popoverCountdown.querySelector(".source-countdown-local");
+  const countdownPin = popoverCountdown.querySelector(".countdown-pin");
+  const countdownPinFeedback = popoverCountdown.querySelector(".countdown-pin-feedback");
   const popoverDescription = popover.querySelector(".source-description");
   const popoverProvenance = popover.querySelector(".source-provenance");
   const expandedPrograms = new Set();
@@ -89,7 +91,7 @@
   let subjectColors;
 
   const language = () => document.documentElement.lang;
-  const local = (value) => typeof value === "string" ? value : value[language()];
+  const local = (value, locale = language()) => typeof value === "string" ? value : value[locale];
   const message = (zh, en) => language() === "zh-CN" ? zh : en;
 
   function element(tag, className, value) {
@@ -481,14 +483,14 @@
     return (timestamp - domain.start) / Math.max(day, domain.end - domain.start) * 100;
   }
 
-  function calendarDate(timestamp, monthOnly = false, timeZone = "UTC") {
+  function calendarDate(timestamp, monthOnly = false, timeZone = "UTC", locale = language()) {
     const options = monthOnly ? { year: "numeric", month: "long" } : { dateStyle: "medium" };
-    return new Intl.DateTimeFormat(language(), { ...options, timeZone }).format(timestamp);
+    return new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(timestamp);
   }
 
-  function formatDate(iso) {
+  function formatDate(iso, locale = language()) {
     const bounds = dateBounds(iso);
-    return calendarDate(bounds.start, !bounds.exact);
+    return calendarDate(bounds.start, !bounds.exact, "UTC", locale);
   }
 
   function timestampInZone(date, time, timeZone) {
@@ -607,6 +609,22 @@
     popoverCountdown.dataset.urgency = difference < 3 * day ? "red" : difference < 7 * day ? "yellow" : "normal";
   }
 
+  function refreshCountdownPin() {
+    const reference = openSource?.countdown;
+    if (!reference) return;
+    const pins = admitCountdowns.read();
+    const selected = pins.some((pin) => pin.id === reference.pinId);
+    const full = !selected && pins.length >= admitCountdowns.limit;
+    countdownPin.textContent = selected ? message("取消固定", "Unpin from home") : message("固定到主页", "Pin to home");
+    countdownPin.dataset.selected = String(selected);
+    countdownPin.disabled = full;
+    countdownPinFeedback.hidden = !full;
+    countdownPinFeedback.textContent = full ? message(
+      `最多可固定 ${admitCountdowns.limit} 个倒计时。取消一个后可继续添加。`,
+      `You can pin up to ${admitCountdowns.limit} countdowns. Unpin one to add another.`,
+    ) : "";
+  }
+
   function placePopover() {
     if (!openSource) return;
     const rect = openSource.button.getBoundingClientRect();
@@ -665,6 +683,7 @@
       countdownLocalTime.hidden = info.countdown.applicantTime;
       countdownLocalTime.textContent = `${message("申请者当地时间", "Your local time")} ${applicantTime}`;
       refreshCountdown();
+      refreshCountdownPin();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
     }
     popoverDescription.hidden = !info.description;
@@ -713,7 +732,10 @@
         return;
       }
       showPopover(button, info, true);
-      if (event.detail === 0 && !popover.hidden) popover.querySelector("a")?.focus({ preventScroll: true });
+      if (event.detail === 0 && !popover.hidden) {
+        const target = info.countdown && !countdownPin.disabled ? countdownPin : popover.querySelector("a");
+        target?.focus({ preventScroll: true });
+      }
     });
     return button;
   }
@@ -750,24 +772,32 @@
     return cell;
   }
 
-  function timelineTitle(programName, eventTitle, date) {
-    const separator = language() === "zh-CN" && !/^[A-Za-z]/.test(eventTitle) ? "" : " ";
+  function timelineTitle(programName, eventTitle, date, locale = language()) {
+    const separator = locale === "zh-CN" && !/^[A-Za-z]/.test(eventTitle) ? "" : " ";
     return `${programName}${separator}${eventTitle} (${date})`;
   }
 
-  function pointDate(point) {
-    return point.dateLabel ? local(point.dateLabel) : formatDate(point.date);
+  function pointDate(point, locale = language()) {
+    return point.dateLabel ? local(point.dateLabel, locale) : formatDate(point.date, locale);
   }
 
-  function timelinePoint(programName, event, point, position, fallbackTitle) {
-    const nodeTitle = point.title ? local(point.title) : fallbackTitle;
-    const title = timelineTitle(programName, nodeTitle, pointDate(point));
+  function timelinePoint(program, event, point, position, boundary) {
     const { exact } = dateBounds(point.date);
+    function nodeTitle(locale) {
+      if (point.title) return local(point.title, locale);
+      const eventTitle = local(event.title, locale);
+      return boundary ? intervalBoundary(eventTitle, exact, boundary, locale) : eventTitle;
+    }
+    const titleIn = (locale) => timelineTitle(local(program.name, locale), nodeTitle(locale), pointDate(point, locale), locale);
+    const title = titleIn(language());
     const approximate = !exact || point.approximate === true;
     const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
     const publishedZone = point.timeZone ?? event.timeZone ?? catalog.timeZone ?? "America/New_York";
     const applicantTime = publishedZone === "applicant";
     const timeZone = applicantTime ? Intl.DateTimeFormat().resolvedOptions().timeZone : publishedZone;
+    const timestamp = timestampInZone(referenceDate, point.time ?? "00:00", timeZone);
+    const precision = approximate ? "month" : point.time ? "exact" : "day";
+    const pinId = JSON.stringify([catalogName, program.id, event.kind, nodeTitle("en-US"), referenceDate, point.time, publishedZone]);
     const marker = element("button", `timeline-point ${event.kind}`);
     marker.style.left = `${percent(position)}%`;
     marker.setAttribute("aria-label", title);
@@ -777,34 +807,39 @@
       provenance: point.provenance ?? event.provenance,
       sources: point.sources ?? event.sources,
       countdown: {
-        timestamp: timestampInZone(referenceDate, point.time ?? "00:00", timeZone),
+        timestamp,
         timeZone,
-        precision: approximate ? "month" : point.time ? "exact" : "day",
+        precision,
         applicantTime,
+        pinId,
+        asPin: () => ({ id: pinId, timestamp, precision, title: { "zh-CN": titleIn("zh-CN"), "en-US": titleIn("en-US") } }),
       },
     });
   }
 
-  function intervalBoundary(title, bounds, start) {
-    if (bounds.exact) return message(`${title}${start ? "开始" : "结束"}`, accessibleLabel(title, start ? "start" : "end"));
-    return accessibleLabel(title, start ? message("起始月份", "first month") : message("结束月份", "last month"));
+  function intervalBoundary(title, exact, boundary, locale) {
+    const start = boundary === "start";
+    if (locale === "zh-CN") {
+      return exact ? title + (start ? "开始" : "结束") : `${title}（${start ? "起始月份" : "结束月份"}）`;
+    }
+    return `${title} (${exact ? boundary : start ? "first month" : "last month"})`;
   }
 
-  function renderEvent(programName, event, lane) {
+  function renderEvent(program, event, lane) {
     const title = local(event.title);
     const first = dateBounds(event.start.date);
     if (!event.end) {
       const position = event.start.anchorDay === undefined
         ? (first.start + first.end) / 2
         : first.start + (event.start.anchorDay - 1) * day;
-      lane.append(timelinePoint(programName, event, event.start, position, title));
+      lane.append(timelinePoint(program, event, event.start, position));
       return;
     }
 
     const last = dateBounds(event.end.date);
     const endPosition = event.end.anchor === "month-center" ? (last.start + last.end) / 2 : last.end;
     const period = dateSpan(pointDate(event.start), pointDate(event.end));
-    const windowTitle = timelineTitle(programName, title, period);
+    const windowTitle = timelineTitle(local(program.name), title, period);
     const windowButton = element("button", `timeline-window ${event.kind}`);
     windowButton.style.left = `${percent(first.start)}%`;
     windowButton.style.width = `${percent(endPosition) - percent(first.start)}%`;
@@ -820,15 +855,15 @@
       provenance: event.provenance,
       sources: event.sources,
     }));
-    lane.append(timelinePoint(programName, event, event.start, first.start, intervalBoundary(title, first, true)));
+    lane.append(timelinePoint(program, event, event.start, first.start, "start"));
 
     for (const point of event.milestones ?? []) {
       const bounds = dateBounds(point.date);
-      const marker = timelinePoint(programName, event, point, (bounds.start + bounds.end) / 2, title);
+      const marker = timelinePoint(program, event, point, (bounds.start + bounds.end) / 2);
       marker.classList.add("is-milestone");
       lane.append(marker);
     }
-    lane.append(timelinePoint(programName, event, event.end, endPosition, intervalBoundary(title, last, false)));
+    lane.append(timelinePoint(program, event, event.end, endPosition, "end"));
   }
 
   function timelineCell(program) {
@@ -840,12 +875,11 @@
     today.setAttribute("aria-hidden", "true");
     track.append(today);
 
-    const programName = local(program.name);
     const laneCount = Math.max(...program.timeline.map((event) => event.lane ?? 0)) + 1;
     if (laneCount === 2) track.classList.add("has-two-lanes");
     for (let index = 0; index < laneCount; index += 1) {
       const lane = element("div", "timeline-lane");
-      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(programName, event, lane));
+      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(program, event, lane));
       track.append(lane);
     }
     cell.append(track);
@@ -1119,6 +1153,13 @@
   popover.addEventListener("pointerleave", schedulePopoverHide);
   popover.addEventListener("focusout", schedulePopoverHide);
   popover.querySelector(".source-close").addEventListener("click", () => hidePopover(true));
+  countdownPin.addEventListener("click", () => {
+    if (openSource?.countdown) admitCountdowns.toggle(openSource.countdown.asPin());
+  });
+  admitCountdowns.subscribe(() => {
+    refreshCountdownPin();
+    if (!popover.hidden) placePopover();
+  });
   document.addEventListener("pointerdown", (event) => {
     if (openSource && !popover.contains(event.target) && !openSource.button.contains(event.target)) hidePopover();
   });

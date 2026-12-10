@@ -6,7 +6,9 @@
     <meta name="description" content="AdmitSync 汇集美国本科和夏校的申请时间线。" />
     <title>AdmitSync</title>
     <link rel="stylesheet" href="css/style.css?v=1717b490cc11" />
+    <link rel="stylesheet" href="css/countdowns.css?v=639158781dd2" />
     <script src="scripts/main.js?v=d3b14c2a02e1" defer></script>
+    <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -29,8 +31,12 @@
     <main class="home-main" aria-labelledby="home-title">
       <div class="home-content">
         <div class="home-copy">
-          <h1 id="home-title">AdmitSync</h1>
+          <h1 id="home-title" tabindex="-1">AdmitSync</h1>
         </div>
+        <aside class="pinned-countdowns" aria-labelledby="pinned-countdowns-title" data-pinned-countdowns hidden>
+          <h2 id="pinned-countdowns-title">固定倒计时</h2>
+          <ul></ul>
+        </aside>
         <div class="home-actions">
           <a class="tool-entry" href="pages/us-undergraduate.html" data-site-link>
             <strong data-i18n="undergraduate">美国本科</strong>
