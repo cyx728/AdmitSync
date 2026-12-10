@@ -39,14 +39,13 @@
 
 .comparison {
   --index-width: 36px;
-  --program-width: clamp(126px, 10vw, 178px);
+  --program-width: clamp(136px, 10vw, 178px);
   --organizer-width: clamp(73px, 5.8vw, 103px);
   --format-width: clamp(57px, 4.5vw, 80px);
   --subject-width: clamp(72px, 5.7vw, 101px);
   --difficulty-width: clamp(60px, 4.7vw, 85px);
   --flag-width: 43px;
-  --row-height: 45px;
-  --paired-lane-height: 22.5px;
+  --row-height: 50px;
   --track-gutter: 13px;
   --timeline-heading-height: 29px;
   --month-heading-height: 30px;
@@ -275,6 +274,10 @@
   background: var(--row-bg);
 }
 
+.program-row > .program-cell {
+  padding-inline: 5px;
+}
+
 .program-table .index-cell {
   padding: 0 3px;
   text-align: center;
@@ -329,12 +332,20 @@
 
 .program-name-text {
   min-width: 0;
+}
+
+.program-short-name {
+  display: block;
   overflow-wrap: anywhere;
 }
 
 .program-full-name {
+  display: block;
+  overflow: hidden;
   font-size: 10.5px;
   font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .program-name:hover {
@@ -343,6 +354,7 @@
 }
 
 .program-external-arrow {
+  flex: 0 0 auto;
   font-weight: 500;
 }
 
@@ -395,18 +407,23 @@
 
 .field-trigger.field-labels {
   display: flex;
+  max-height: var(--row-height);
   flex-wrap: wrap;
   align-items: center;
   gap: 2px;
+  overflow: hidden;
 }
 
 .field-label {
   max-width: 100%;
+  min-width: 0;
   padding: 1px 4px;
   border-radius: 999px;
+  overflow: hidden;
   font-size: 10.5px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .field-label.format {
@@ -480,7 +497,7 @@
 }
 
 .has-two-lanes .timeline-lane {
-  height: var(--paired-lane-height);
+  height: calc(var(--row-height) / 2);
 }
 
 .timeline-window,
@@ -944,6 +961,7 @@
 }
 
 .compact-program-heading {
+  height: 29px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -967,6 +985,7 @@
 .compact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 30px 18px;
   gap: 3px 10px;
   margin-top: 3px;
 }
@@ -986,6 +1005,10 @@
 
 .compact-field .field-trigger {
   min-width: 0;
+}
+
+.compact-field .field-labels {
+  flex-wrap: nowrap;
 }
 
 .is-compact .bar-caption {

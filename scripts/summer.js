@@ -737,9 +737,13 @@
     const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
     const displayName = `${name} （${englishName}）`;
     const application = sourceLink(program.applySource ?? program.intro.applicationSource, "");
-    const nameText = element("span", "program-name-text", name);
-    nameText.append(element("span", "program-full-name", ` （${englishName}）`));
+    const nameText = element("span", "program-name-text");
+    nameText.append(
+      element("span", "program-short-name", name),
+      element("span", "program-full-name", ` （${englishName}）`),
+    );
     application.className = "program-name";
+    application.title = displayName;
     application.setAttribute("aria-label", message(`${displayName} 申请入口（新标签页）`, `${displayName} application portal (opens in a new tab)`));
     const external = element("span", "program-external-arrow", "↗");
     external.setAttribute("aria-hidden", "true");
