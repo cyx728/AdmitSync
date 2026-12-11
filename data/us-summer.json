@@ -1422,6 +1422,17 @@
         "en-US": "Applications"
       }
     },
+    "scip-visa": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "需签证的 SCIP 申请窗口",
+        "en-US": "SCIP application for applicants requiring a visa"
+      },
+      "caption": {
+        "zh-CN": "需签证",
+        "en-US": "Visa required"
+      }
+    },
     "scip-no-visa": {
       "kind": "application",
       "title": {
@@ -7606,12 +7617,18 @@
             "zh-CN": "SCIP 申请开放",
             "en-US": "SCIP applications open"
           },
+          "description": {
+            "zh-CN": "需签证和无需签证的申请者均可从这天开始提交申请。",
+            "en-US": "Applicants can start submitting on this date whether they need a visa or not."
+          },
           "start": {
             "date": "2027-02-17",
             "periods": [
+              "scip-visa",
               "scip-no-visa"
             ]
           },
+          "timeZone": "America/Los_Angeles",
           "provenance": "official",
           "sources": [
             "ucla-scip-overview"
@@ -7620,29 +7637,26 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "开申至需签证者截止",
-            "en-US": "Opening to visa-applicant deadline"
+            "zh-CN": "需签证者申请截止",
+            "en-US": "Application deadline for applicants requiring a visa"
           },
           "description": {
-            "zh-CN": "开申至需签证者截止。日期与适用范围见所列来源。",
-            "en-US": "Opening to visa-applicant deadline. See the cited source for the dates and scope."
+            "zh-CN": "适用于参加 SCIP 需要学生签证的国际申请者。",
+            "en-US": "For international applicants who need a student visa to attend SCIP."
           },
           "sources": [
             "ucla-scip-overview",
             "ucla-cal"
           ],
           "start": {
-            "date": "2027-02-17"
+            "date": "2027-04-01",
+            "time": "17:00",
+            "periods": [
+              "scip-visa"
+            ]
           },
           "timeZone": "America/Los_Angeles",
-          "end": {
-            "date": "2027-04-01",
-            "time": "17:00"
-          },
-          "caption": {
-            "zh-CN": "申请窗口",
-            "en-US": "Applications"
-          },
+          "provenance": "official",
           "audience": "international"
         },
         {
