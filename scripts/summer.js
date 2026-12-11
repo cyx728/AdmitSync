@@ -70,6 +70,14 @@
   const todayLegend = comparison.querySelector("[data-today-legend]");
   const compactFilters = comparison.querySelector("[data-compact-filters]");
   const resetFilters = comparison.querySelector("[data-reset-filters]");
+  const applicantSelect = comparison.querySelector("[data-applicant-filter]");
+  const applicantKey = "admitsync:applicant-status";
+  const applicantLabels = {
+    both: { "zh-CN": "均可申请", "en-US": "Both" },
+    us: { "zh-CN": "限美国身份", "en-US": "U.S. only" },
+    international: { "zh-CN": "限国际申请", "en-US": "International only" },
+    check: { "zh-CN": "待核对", "en-US": "Verify" },
+  };
   const filterDialog = document.getElementById("column-filter-dialog");
   const filterForm = filterDialog.querySelector("form");
   const filterOptions = filterForm.querySelector("[data-filter-options]");
@@ -124,6 +132,63 @@
   });
   const fieldNames = filterControls.map(({ field }) => field).filter((field) => field !== "program" && field !== "flag");
   const fieldLabels = new Map(filterControls.map(({ field, label }) => [field, label]));
+  const rowFieldNames = applicantSelect ? [...fieldNames, "applicants"] : fieldNames;
+  fieldLabels.set("applicants", "applicantIdentity");
+
+  function restoreApplicantStatus() {
+    if (!applicantSelect) return;
+    const saved = admitSync.readPreference(applicantKey);
+    applicantSelect.value = saved === "us" || saved === "international" ? saved : "all";
+  }
+
+  function applicantGroup(program) {
+    return program.eligibility?.group ?? (summer ? "check" : "both");
+  }
+
+  function applicantField(program) {
+    const eligibility = program.eligibility;
+    const group = applicantGroup(program);
+    const summary = applicantLabels[group];
+    const descriptions = {
+      both: {
+        "zh-CN": "美国公民、永久居民和国际申请者均可申请。签证、就读地和其他要求以主办方为准。",
+        "en-US": "U.S. citizens, permanent residents, and international applicants can apply. Check the organizer’s visa, school location, and other requirements.",
+      },
+      us: {
+        "zh-CN": "主办方要求具有美国公民或永久居民身份。其他要求见官方申请说明。",
+        "en-US": "The organizer requires U.S. citizenship or permanent residency. See the official application information for other requirements.",
+      },
+      international: {
+        "zh-CN": "此条目对应国际申请通道。以主办方公布的身份要求为准。",
+        "en-US": "This entry covers the international application route. Check the organizer’s eligibility rules.",
+      },
+      check: {
+        "zh-CN": "国际申请资格尚待核对，请向主办方确认。此项目仅在「全部」中显示。",
+        "en-US": "International eligibility still needs verification with the organizer. This program is shown under All.",
+      },
+    };
+    return {
+      summary,
+      tags: [summary],
+      description: eligibility?.description ?? descriptions[group],
+      provenance: eligibility && group !== "check" ? "official" : "inferred",
+      sources: eligibility?.sources ?? [program.intro.applicationSource],
+    };
+  }
+
+  function appliesToApplicant(audience) {
+    return !applicantSelect || applicantSelect.value === "all" || !audience || audience === applicantSelect.value;
+  }
+
+  function applicantTimeline(program) {
+    if (!applicantSelect || applicantSelect.value === "all") return program.timeline;
+    return program.timeline.filter((event) => appliesToApplicant(event.audience)).map((event) => {
+      if (!event.end) return event;
+      const candidates = (event.milestones ?? []).filter((point) => appliesToApplicant(point.audience));
+      const end = appliesToApplicant(event.end.audience) ? event.end : candidates.find((point) => point.alternateEnd);
+      return { ...event, end, milestones: candidates.filter((point) => point !== end) };
+    });
+  }
 
   function summaryLabels(summary) {
     if (typeof summary === "string") return summary.split(" / ");
@@ -375,8 +440,12 @@
 
   function matchingPrograms() {
     const activeFilters = [...filters];
-    const programs = catalog.programs.filter((program) => activeFilters.every(([field, selected]) =>
-      filterLabels(program, field).some((label) => selected.has(filterLabelKey(label)))));
+    const programs = catalog.programs.filter((program) => {
+      const group = applicantSelect ? applicantGroup(program) : "both";
+      if (group !== "both" && !appliesToApplicant(group)) return false;
+      return activeFilters.every(([field, selected]) =>
+        filterLabels(program, field).some((label) => selected.has(filterLabelKey(label))));
+    });
 
     if (sorting) {
       const { field, order } = sorting;
@@ -396,7 +465,7 @@
 
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
-    resetFilters.disabled = !filters.size && !sorting;
+    resetFilters.disabled = !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
@@ -778,7 +847,7 @@
   }
 
   function fieldCell(program, fieldName, compact = false) {
-    const field = program.fields[fieldName];
+    const field = fieldName === "applicants" ? applicantField(program) : program.fields[fieldName];
     const summary = local(field.summary);
     const title = admitSync.translate(fieldLabels.get(fieldName));
     const labeled = fieldName !== "organizer" && fieldName !== "schoolType";
@@ -917,11 +986,18 @@
     today.setAttribute("aria-hidden", "true");
     track.append(today);
 
-    const laneCount = Math.max(...program.timeline.map((event) => event.lane ?? 0)) + 1;
+    const events = applicantTimeline(program);
+    if (!events.length) {
+      track.append(element("span", "timeline-identity-empty", admitSync.translate("applicantNoDates")));
+      cell.append(track);
+      return cell;
+    }
+
+    const laneCount = Math.max(...events.map((event) => event.lane ?? 0)) + 1;
     if (laneCount === 2) track.classList.add("has-two-lanes");
     for (let index = 0; index < laneCount; index += 1) {
       const lane = element("div", "timeline-lane");
-      program.timeline.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(program, event, lane));
+      events.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(program, event, lane));
       track.append(lane);
     }
     cell.append(track);
@@ -1015,7 +1091,7 @@
   }
 
   function tableColumnCount() {
-    return months.length + (compactLayout.matches ? 0 : fieldNames.length + 3);
+    return months.length + (compactLayout.matches ? 0 : rowFieldNames.length + 3);
   }
 
   function detailsRow(program, expanded) {
@@ -1035,7 +1111,7 @@
     if (programCatalog(program) !== "summer") {
       const schedule = element("ul", "detail-application");
       schedule.setAttribute("aria-label", admitSync.translate("timeline"));
-      for (const event of program.timeline) {
+      for (const event of applicantTimeline(program)) {
         const start = pointDate(event.start);
         const date = event.end ? dateSpan(start, pointDate(event.end)) : start;
         schedule.append(element("li", "", `${local(event.title)} · ${date}`));
@@ -1129,7 +1205,7 @@
       const heading = element("div", "compact-program-heading");
       heading.append(rankCell(program, index, true), identity, flag);
       const fields = element("div", "compact-fields");
-      fields.append(...fieldNames.map((field) => fieldCell(program, field, true)));
+      fields.append(...rowFieldNames.map((field) => fieldCell(program, field, true)));
       summary.append(heading, fields);
       timeline.prepend(summary);
       row.append(timeline);
@@ -1144,7 +1220,7 @@
     row.append(
       rankCell(program, index, false),
       nameCell,
-      ...fieldNames.map((field) => fieldCell(program, field)),
+      ...rowFieldNames.map((field) => fieldCell(program, field)),
       timeline,
       flagCell,
     );
@@ -1255,6 +1331,7 @@
         months = monthSegments(domain);
       }
       restoreFilterSettings();
+      restoreApplicantStatus();
       render();
     } catch (error) {
       console.error(error);
@@ -1266,16 +1343,35 @@
 
     compactLayout.addEventListener("change", render);
     window.addEventListener("admitsync:language", render);
-    window.addEventListener("storage", ({ key }) => refreshFlags(catalogNames.filter((name) => key === null || key === flagKey(name))));
-    window.addEventListener("pageshow", ({ persisted }) => { if (persisted) refreshFlags(catalogNames); });
+    window.addEventListener("storage", ({ key }) => {
+      if (applicantSelect && (key === applicantKey || key === null)) {
+        restoreApplicantStatus();
+        if (key === applicantKey) renderProgramRows();
+      }
+      refreshFlags(catalogNames.filter((name) => key === null || key === flagKey(name)));
+    });
+    window.addEventListener("pageshow", ({ persisted }) => {
+      if (persisted) {
+        restoreApplicantStatus();
+        refreshFlags(catalogNames);
+      }
+    });
     window.addEventListener("focus", syncTodayMarker);
     window.setInterval(syncTodayMarker, 60_000);
   }
 
   filterForm.addEventListener("submit", applyColumnFilter);
+  applicantSelect?.addEventListener("change", () => {
+    admitSync.writePreference(applicantKey, applicantSelect.value);
+    renderProgramRows();
+  });
   resetFilters.addEventListener("click", () => {
     filters.clear();
     sorting = undefined;
+    if (applicantSelect) {
+      applicantSelect.value = "all";
+      admitSync.writePreference(applicantKey, "all");
+    }
     saveFilterSettings();
     renderProgramRows();
     if (summer) admitSync.track("summer-filter-reset");

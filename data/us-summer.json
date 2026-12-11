@@ -2,6 +2,139 @@
   "year": 2027,
   "timeZone": "America/New_York",
   "sources": {
+    "yygs-eligibility": {
+      "url": "https://globalscholars.yale.edu/eligibility",
+      "label": {
+        "zh-CN": "YYGS 申请资格",
+        "en-US": "YYGS applicant eligibility"
+      }
+    },
+    "stanford-sumac-international": {
+      "url": "https://sumac.spcs.stanford.edu/sumac-questions-international-applicants",
+      "label": {
+        "zh-CN": "Stanford SUMaC 申请资格",
+        "en-US": "Stanford SUMaC applicant eligibility"
+      }
+    },
+    "stanford-shi-international": {
+      "url": "https://summerhumanities.spcs.stanford.edu/shi-questions-international-applicants",
+      "label": {
+        "zh-CN": "Stanford SHI 申请资格",
+        "en-US": "Stanford SHI applicant eligibility"
+      }
+    },
+    "promys-international": {
+      "url": "https://promys.org/programs/promys/for-students/for-international-students/",
+      "label": {
+        "zh-CN": "PROMYS 申请资格",
+        "en-US": "PROMYS applicant eligibility"
+      }
+    },
+    "interlochen-international": {
+      "url": "https://www.interlochen.org/camp-students-and-families/preparing-for-camp/camp-international-faqs",
+      "label": {
+        "zh-CN": "Interlochen Writing 申请资格",
+        "en-US": "Interlochen Writing applicant eligibility"
+      }
+    },
+    "uchicago-immersion-international": {
+      "url": "https://summer.uchicago.edu/pre-college/admitted-students/residential-programs/",
+      "label": {
+        "zh-CN": "UChicago Immersion 申请资格",
+        "en-US": "UChicago Immersion applicant eligibility"
+      }
+    },
+    "bu-summer-challenge-international": {
+      "url": "https://www.bu.edu/summer/high-school-programs/summer-challenge/information-for-international-students/",
+      "label": {
+        "zh-CN": "BU Summer Challenge 申请资格",
+        "en-US": "BU Summer Challenge applicant eligibility"
+      }
+    },
+    "vanderbilt-vsa-international": {
+      "url": "https://pty.vanderbilt.edu/for-students/vsa/international-students/",
+      "label": {
+        "zh-CN": "VSA 申请资格",
+        "en-US": "VSA applicant eligibility"
+      }
+    },
+    "northwestern-ctd-international": {
+      "url": "https://www.ctd.northwestern.edu/international-student-information",
+      "label": {
+        "zh-CN": "Northwestern CTD 申请资格",
+        "en-US": "Northwestern CTD applicant eligibility"
+      }
+    },
+    "berklee-summer-i20": {
+      "url": "https://help.summer.berklee.edu/f-1-visa/1572444-how-to-request-an-i-20",
+      "label": {
+        "zh-CN": "Berklee Aspire 申请资格",
+        "en-US": "Berklee Aspire applicant eligibility"
+      }
+    },
+    "nyu-tisch-international": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/summer-high-school-residential-program-admitted-student-informat.html",
+      "label": {
+        "zh-CN": "Tisch Drama 申请资格",
+        "en-US": "Tisch Drama applicant eligibility"
+      }
+    },
+    "fte-efl-international": {
+      "url": "https://fte.org/students/international-students/",
+      "label": {
+        "zh-CN": "FTE EFL 申请资格",
+        "en-US": "FTE EFL applicant eligibility"
+      }
+    },
+    "rochester-precollege-international": {
+      "url": "https://admissions.rochester.edu/pre-college/international-students/",
+      "label": {
+        "zh-CN": "Rochester Mini Med 申请资格",
+        "en-US": "Rochester Mini Med applicant eligibility"
+      }
+    },
+    "michigan-mmss-eligibility": {
+      "url": "https://sites.lsa.umich.edu/mmss/apply-to-the-mmss-program/guidelines-for-applying/",
+      "label": {
+        "zh-CN": "Michigan MMSS 申请资格",
+        "en-US": "Michigan MMSS applicant eligibility"
+      }
+    },
+    "bc-experience-eligibility": {
+      "url": "https://www.bc.edu/content/bc-web/sites/bc-experience/apply.html",
+      "label": {
+        "zh-CN": "BC Experience 申请资格",
+        "en-US": "BC Experience applicant eligibility"
+      }
+    },
+    "duke-high-school-faq": {
+      "url": "https://summersession.duke.edu/faq-%E2%80%93-high-school-students",
+      "label": {
+        "zh-CN": "Duke HSS 申请资格",
+        "en-US": "Duke HSS applicant eligibility"
+      }
+    },
+    "mites-summer-eligibility": {
+      "url": "https://mites.mit.edu/discover-mites/faq-for-prospective-students/faqs-mites-semester-and-mites-summer/",
+      "label": {
+        "zh-CN": "MITES Summer 申请资格",
+        "en-US": "MITES Summer applicant eligibility"
+      }
+    },
+    "ttu-clark-eligibility": {
+      "url": "https://www.depts.ttu.edu/clarkscholars/ProgramDetails.php",
+      "label": {
+        "zh-CN": "Clark Scholars 申请资格",
+        "en-US": "Clark Scholars applicant eligibility"
+      }
+    },
+    "rockefeller-ssrp-faq": {
+      "url": "https://www.rockefeller.edu/outreach/ssrp/faqs/",
+      "label": {
+        "zh-CN": "Rockefeller SSRP 申请资格",
+        "en-US": "Rockefeller SSRP applicant eligibility"
+      }
+    },
     "duke-summer-scholars-overview": {
       "url": "https://summersession.duke.edu/high-school",
       "label": {
@@ -946,6 +1079,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "cee-application"
+        ],
+        "description": {
+          "zh-CN": "美国公民及永久居民可直接向 CEE 申请。国际申请者须来自参与国或地区，并按各地选拔程序和日期申请。",
+          "en-US": "U.S. citizens and permanent residents apply directly to CEE. International applicants must be from a participating country or region and follow its own selection process and schedule."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -993,7 +1136,8 @@
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
+          },
+          "audience": "us"
         },
         {
           "kind": "decision",
@@ -1017,7 +1161,8 @@
           "caption": {
             "zh-CN": "放榜窗口",
             "en-US": "Decisions"
-          }
+          },
+          "audience": "us"
         },
         {
           "kind": "session",
@@ -1175,6 +1320,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "ssp-application"
+        ],
+        "description": {
+          "zh-CN": "接受美国本土与国际申请者。两个类别的截止月份不同。",
+          "en-US": "SSP accepts domestic and international applicants, with different deadline months."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -1218,7 +1373,8 @@
             },
             "sources": [
               "ssp-astrophysics"
-            ]
+            ],
+            "audience": "us"
           },
           "milestones": [
             {
@@ -1233,7 +1389,10 @@
               },
               "sources": [
                 "ssp-astrophysics"
-              ]
+              ],
+              "audience": "international",
+              "alternateEnd": true,
+              "anchor": "month-center"
             }
           ],
           "caption": {
@@ -1463,6 +1622,12 @@
             "yygs-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "yygs-eligibility"
+        ]
       },
       "timeline": [
         {
@@ -1715,6 +1880,12 @@
             "harvard-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "harvard-apply"
+        ]
       },
       "timeline": [
         {
@@ -2004,6 +2175,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "harvard-apply"
+        ],
+        "description": {
+          "zh-CN": "接受美国及国际申请者。需要 I-20 的线下学生须遵守所列常规截止日。",
+          "en-US": "Harvard accepts U.S. and international applicants. In-person students who need an I-20 must meet the regular deadline shown."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -2248,6 +2429,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "brown-apply"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -2424,6 +2611,12 @@
             "brown-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "brown-apply"
+        ]
       },
       "timeline": [
         {
@@ -2626,6 +2819,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "stanford-sumac-international"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -2794,6 +2993,12 @@
             "stanford-shi-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "stanford-shi-international"
+        ]
       },
       "timeline": [
         {
@@ -2989,6 +3194,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "nd-leadership-apply"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -3161,6 +3372,12 @@
             "nd-summer-scholars-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "nd-summer-scholars-apply"
+        ]
       },
       "timeline": [
         {
@@ -3338,6 +3555,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "bu-rise-apply"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -3487,6 +3710,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "mites-summer-eligibility"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -3602,6 +3831,12 @@
             "simons-srp-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "simons-srp-overview"
+        ]
       },
       "timeline": [
         {
@@ -3800,6 +4035,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "rockefeller-ssrp-faq"
+        ],
+        "description": {
+          "zh-CN": "项目为通勤制，主办方不协助办理签证。国际申请资格请直接向项目方确认。",
+          "en-US": "This is a commuter program and the organizer cannot assist with visas. Confirm international eligibility with the program."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -3957,6 +4202,12 @@
             "promys-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "promys-international"
+        ]
       },
       "timeline": [
         {
@@ -4117,6 +4368,16 @@
             "mit-wtp-overview",
             "mit-wtp-apply"
           ]
+        }
+      },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "mit-wtp-apply"
+        ],
+        "description": {
+          "zh-CN": "官网要求家庭永久住址在美国。非公民或无绿卡但满足美国住址要求者，可向项目方核对适用资格。",
+          "en-US": "The program requires a permanent family address in the U.S. Applicants without U.S. citizenship or a green card who meet that requirement should confirm eligibility with the program."
         }
       },
       "timeline": [
@@ -4281,6 +4542,12 @@
             "iowa-young-writers-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "iowa-young-writers-overview"
+        ]
       },
       "timeline": [
         {
@@ -4516,6 +4783,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "kenyon-young-writers-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -4704,6 +4977,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "interlochen-international"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -4872,6 +5151,12 @@
             "sewanee-young-writers-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "sewanee-young-writers-apply"
+        ]
       },
       "timeline": [
         {
@@ -5058,6 +5343,12 @@
             "wharton-lbw-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "wharton-lbw-overview"
+        ]
       },
       "timeline": [
         {
@@ -5267,6 +5558,12 @@
             "wharton-finance-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "wharton-finance-overview"
+        ]
       },
       "timeline": [
         {
@@ -5494,6 +5791,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "gt-ir-dates"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -5679,6 +5982,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "jhu-cty-residential-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "session",
@@ -5834,6 +6143,12 @@
             "uchicago-immersion-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "uchicago-immersion-international"
+        ]
       },
       "timeline": [
         {
@@ -6067,6 +6382,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "columbia-nyc-residential-apply"
+        ]
+      },
       "timeline": [
         {
           "kind": "decision",
@@ -6261,6 +6582,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "ucla-scip-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -6287,7 +6614,27 @@
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
+          },
+          "audience": "international"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "无需签证者申请截止（校历）",
+            "en-US": "Application deadline for applicants not needing a visa (calendar)"
+          },
+          "description": {
+            "zh-CN": "UCLA 夏季校历列 4 月 30 日，项目页另一段列 5 月 1 日。请按较早日期准备并向项目方确认。",
+            "en-US": "The UCLA summer calendar lists April 30, while another section of the program page lists May 1. Plan for the earlier date and confirm with the program."
+          },
+          "sources": [
+            "ucla-cal",
+            "ucla-scip-overview"
+          ],
+          "start": {
+            "date": "2027-04-30"
+          },
+          "timeZone": "America/Los_Angeles"
         },
         {
           "kind": "session",
@@ -6409,6 +6756,12 @@
             "bu-summer-challenge-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "bu-summer-challenge-international"
+        ]
       },
       "timeline": [
         {
@@ -6598,6 +6951,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "berkeley-residential-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -6642,7 +7001,8 @@
           "start": {
             "date": "2027-05-14"
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "audience": "international"
         },
         {
           "kind": "application",
@@ -6660,7 +7020,8 @@
           "start": {
             "date": "2027-05-28"
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "audience": "international"
         },
         {
           "kind": "session",
@@ -6807,6 +7168,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "duke-high-school-faq"
+        ],
+        "description": {
+          "zh-CN": "本地学生可申请走读。Duke 的高中生 FAQ 说明国际高中生可申请线上学分课程。",
+          "en-US": "Local students can apply as commuters. Duke’s high school FAQ confirms that international high school students can apply for online credit courses."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -6950,6 +7321,16 @@
           "sources": [
             "vanderbilt-vsa-overview"
           ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "vanderbilt-vsa-international"
+        ],
+        "description": {
+          "zh-CN": "美国公民、永久居民和国际学生均可申请。国际学生需完成额外文件步骤。",
+          "en-US": "VSA accepts U.S. citizens, permanent residents and international students. International students must complete additional documentation steps."
         }
       },
       "timeline": [
@@ -7101,6 +7482,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "northwestern-ctd-international"
+        ]
+      },
       "timeline": [
         {
           "kind": "session",
@@ -7245,6 +7632,12 @@
             "emory-precollege-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "emory-pre-med-apply"
+        ]
       },
       "timeline": [
         {
@@ -7434,6 +7827,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "usc-summer-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -7452,7 +7851,8 @@
             "date": "2027-03-12",
             "time": "12:00"
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "audience": "international"
         },
         {
           "kind": "application",
@@ -7471,7 +7871,8 @@
             "date": "2027-05-07",
             "time": "12:00"
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "audience": "us"
         },
         {
           "kind": "session",
@@ -7591,6 +7992,12 @@
             "ucsb-rmp-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "ucsb-rmp-overview"
+        ]
       },
       "timeline": [
         {
@@ -7754,6 +8161,12 @@
             "ucsb-sra-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "ucsb-sra-overview"
+        ]
       },
       "timeline": [
         {
@@ -7936,6 +8349,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "ttu-clark-eligibility"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -8057,6 +8476,12 @@
             "cmu-sams-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "cmu-sams-overview"
+        ]
       },
       "timeline": [
         {
@@ -8240,6 +8665,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "stanford-simr-apply"
+        ],
+        "description": {
+          "zh-CN": "须为美国公民或永久居民，且目前在美国居住并读高中。",
+          "en-US": "Applicants must be U.S. citizens or permanent residents and currently live and attend high school in the United States."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -8378,6 +8813,12 @@
             "risd-precollege-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "risd-precollege-overview"
+        ]
       },
       "timeline": [
         {
@@ -8553,6 +8994,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "berklee-summer-i20"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -8691,6 +9138,12 @@
             "nyu-tisch-drama-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "nyu-tisch-international"
+        ]
       },
       "timeline": [
         {
@@ -8831,6 +9284,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "jhu-eei-dates"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -8905,7 +9364,8 @@
             "date": "2027-03-12",
             "time": "23:59"
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "audience": "international"
         },
         {
           "kind": "application",
@@ -9046,6 +9506,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "fte-efl-international"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -9157,6 +9623,16 @@
           "sources": [
             "tufts-mini-med-overview"
           ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "tufts-mini-med-overview"
+        ],
+        "description": {
+          "zh-CN": "两类申请者均可申请。Mini Med School 不提供签证担保，第一期走读另有住宿和接送条件。",
+          "en-US": "Both groups can apply. Mini Med School does not sponsor visas, and the first commuter session has separate housing and transportation conditions."
         }
       },
       "timeline": [
@@ -9347,6 +9823,16 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "parsons-sis-overview"
+        ],
+        "description": {
+          "zh-CN": "接受美国及国际申请者。需要签证的国际申请者有更早的截止日。",
+          "en-US": "Parsons accepts U.S. and international applicants. A separate, earlier deadline applies to international applicants who need a visa."
+        }
+      },
       "timeline": [
         {
           "kind": "application",
@@ -9389,7 +9875,8 @@
           "start": {
             "date": "2027-04-01"
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "audience": "international"
         },
         {
           "kind": "session",
@@ -9509,6 +9996,16 @@
             "rochester-mini-med-overview",
             "rochester-mini-med-apply"
           ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "rochester-precollege-international"
+        ],
+        "description": {
+          "zh-CN": "国际生可申请。Mini Medical School 有单独的 2 月截止日，优先按该项目专门日程核对。",
+          "en-US": "International applicants may apply. Mini Medical School has a separate February deadline, so use its program-specific calendar."
         }
       },
       "timeline": [
@@ -9648,6 +10145,12 @@
             "awesomemath-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "awesomemath-session"
+        ]
       },
       "timeline": [
         {
@@ -9914,6 +10417,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "michigan-mmss-eligibility"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -10106,6 +10615,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "bc-experience-eligibility"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -10293,6 +10808,12 @@
             "washu-hsss-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "washu-hsss-overview"
+        ]
       },
       "timeline": [
         {
@@ -10495,6 +11016,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "nyu-precollege-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -10607,6 +11134,12 @@
             "penn-mtsi-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "check",
+        "sources": [
+          "penn-mtsi-overview"
+        ]
       },
       "timeline": [
         {
@@ -10751,6 +11284,16 @@
           "sources": [
             "md-anderson-hssp-overview"
           ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "md-anderson-hssp-overview"
+        ],
+        "description": {
+          "zh-CN": "仅面向符合条件的德州高中毕业年级学生。接受美国公民、永久居民及持有可在美国工作的签证者。",
+          "en-US": "Limited to eligible Texas high school seniors. The program accepts U.S. citizens, permanent residents and holders of a work-eligible visa."
         }
       },
       "timeline": [
@@ -10917,6 +11460,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "stanford-shtem-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -11074,6 +11623,12 @@
           ]
         }
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "rutgers-mock-trial-overview"
+        ]
+      },
       "timeline": [
         {
           "kind": "application",
@@ -11093,30 +11648,35 @@
           },
           "timeZone": "America/New_York",
           "end": {
-            "date": "2027-05-14"
+            "date": "2027-05-14",
+            "audience": "us",
+            "title": {
+              "zh-CN": "美国国内申请截止",
+              "en-US": "Domestic application deadline"
+            }
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "国际生申请截止",
-            "en-US": "International deadline"
           },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "rutgers-mock-trial-overview"
-          ],
-          "start": {
-            "date": "2027-04-02"
-          },
-          "timeZone": "America/New_York"
+          "milestones": [
+            {
+              "date": "2027-04-02",
+              "title": {
+                "zh-CN": "国际生申请截止",
+                "en-US": "International deadline"
+              },
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "sources": [
+                "rutgers-mock-trial-overview"
+              ],
+              "audience": "international",
+              "alternateEnd": true
+            }
+          ]
         },
         {
           "kind": "session",
@@ -11261,6 +11821,12 @@
             "iowa-sstp-overview"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "iowa-sstp-overview"
+        ]
       },
       "timeline": [
         {
@@ -11408,6 +11974,12 @@
             "cmu-ai-scholars-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "us",
+        "sources": [
+          "cmu-ai-scholars-overview"
+        ]
       },
       "timeline": [
         {
@@ -11565,6 +12137,12 @@
             "emory-pre-med-apply"
           ]
         }
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "emory-pre-med-apply"
+        ]
       },
       "timeline": [
         {

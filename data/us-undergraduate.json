@@ -1605,6 +1605,16 @@
         "applicationSource": "georgia-tech-admission",
         "additionalSources": []
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "georgia-tech-admission"
+        ],
+        "description": {
+          "zh-CN": "两类申请者均可申请。EA 1 和 EA 2 按就读州及佐治亚州居民资格划分。符合州内条件者使用 EA 1，其余使用 EA 2。",
+          "en-US": "Both groups can apply. EA 1 and EA 2 depend on high school location and Georgia residency. Applicants who qualify as Georgia students use EA 1. Other applicants use EA 2."
+        }
+      },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["georgia-tech-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 1 申请截止","en-US":"EA 1 application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["georgia-tech-admission","common-app-grid"]},
@@ -1708,6 +1718,16 @@
         "application": {"zh-CN":"EA 按居住身份分批通知。国际申请者通常使用州外通知日期。","en-US":"EA decisions are split by residency. International applicants generally follow the nonresident schedule."},
         "applicationSource": "unc-admission",
         "additionalSources": []
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "unc-admission"
+        ],
+        "description": {
+          "zh-CN": "两类申请者均可申请。EA 放榜按州内、州外及国际身份分批。",
+          "en-US": "Both groups can apply. EA decision dates are split between North Carolina residents and nonresidents or international applicants."
+        }
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["unc-admission","common-app-grid"]},
@@ -1813,11 +1833,88 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["tamu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["tamu-admission","common-app-grid"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"国际新生补充材料截止","en-US":"International first-year additional documents deadline"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["tamu-admission"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"}},"provenance":"official","sources":["tamu-admission"]},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["tamu-admission"]}
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Application opens"
+          },
+          "start": {
+            "date": "2026-08-01"
+          },
+          "provenance": "official",
+          "sources": [
+            "tamu-admission"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "RD 申请截止",
+            "en-US": "RD application deadline"
+          },
+          "start": {
+            "date": "2026-12-01"
+          },
+          "provenance": "official",
+          "sources": [
+            "tamu-admission",
+            "common-app-grid"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "国际新生补充材料截止",
+            "en-US": "International first-year additional documents deadline"
+          },
+          "start": {
+            "date": "2026-12-15"
+          },
+          "provenance": "official",
+          "sources": [
+            "tamu-admission"
+          ],
+          "audience": "international"
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "RD 放榜",
+            "en-US": "RD decision"
+          },
+          "start": {
+            "date": "2027-03",
+            "anchorDay": 25,
+            "dateLabel": {
+              "zh-CN": "最迟 2027年3月下旬",
+              "en-US": "By late March 2027"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "tamu-admission"
+          ]
+        },
+        {
+          "kind": "session",
+          "lane": 0,
+          "title": {
+            "zh-CN": "RD 确认入学",
+            "en-US": "RD reply deadline"
+          },
+          "start": {
+            "date": "2027-05-01"
+          },
+          "provenance": "official",
+          "sources": [
+            "tamu-admission"
+          ]
+        }
       ]
     },
     {
@@ -2054,6 +2151,16 @@
         "application": {"zh-CN":"本行适用于哥伦布校区。EA 依州居民身份与 Stamps Eminence 资格分批通知。","en-US":"This row covers Columbus. EA notification dates depend on Ohio residency and Stamps Eminence status."},
         "applicationSource": "ohio-state-apply",
         "additionalSources": ["ohio-state-admission"]
+      },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "ohio-state-admission"
+        ],
+        "description": {
+          "zh-CN": "两类申请者均可申请。EA 放榜分批处理俄亥俄州居民、Stamps Eminence 申请者，以及州外和国际申请者。",
+          "en-US": "Both groups can apply. EA decision dates distinguish Ohio residents and Stamps Eminence applicants from nonresidents and international applicants."
+        }
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["ohio-state-admission","common-app-grid"]},
@@ -2556,9 +2663,53 @@
         "applicationSource": "pitt-apply",
         "additionalSources": ["pitt-admission","pitt-international"]
       },
+      "eligibility": {
+        "group": "both",
+        "sources": [
+          "pitt-international"
+        ],
+        "description": {
+          "zh-CN": "两类申请者均可申请。本行已收录的日期是国际新生奖学金节点。",
+          "en-US": "Both groups can apply. The dates listed here are for international first-year scholarship consideration."
+        }
+      },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"国际新生奖学金审核截止","en-US":"International first-year scholarship consideration deadline"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["pitt-international"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"国际新生奖学金获选通知","en-US":"International first-year scholarship notification"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["pitt-international"]}
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "国际新生奖学金审核截止",
+            "en-US": "International first-year scholarship consideration deadline"
+          },
+          "start": {
+            "date": "2027-02-01"
+          },
+          "provenance": "official",
+          "sources": [
+            "pitt-international"
+          ],
+          "audience": "international"
+        },
+        {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "国际新生奖学金获选通知",
+            "en-US": "International first-year scholarship notification"
+          },
+          "start": {
+            "date": "2027-04-01",
+            "dateLabel": {
+              "zh-CN": "最迟 2027年4月1日",
+              "en-US": "By April 1, 2027"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "pitt-international"
+          ],
+          "audience": "international"
+        }
       ]
     },
     {

@@ -7,11 +7,11 @@
     <title data-i18n="summerTitle">美国夏校 | AdmitSync</title>
     <!-- Update these revisions when the corresponding assets change so Pages cannot mix cached versions. -->
     <link rel="stylesheet" href="../css/style.css?v=4b2d8a259efc" />
-    <link rel="stylesheet" href="../css/summer.css?v=5b439b916592" />
+    <link rel="stylesheet" href="../css/summer.css?v=472c88560d26" />
     <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
-    <script src="../scripts/main.js?v=ef62f561a145" defer></script>
+    <script src="../scripts/main.js?v=fb4e8037a8f0" defer></script>
     <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
-    <script src="../scripts/summer.js?v=2794f1738667" defer></script>
+    <script src="../scripts/summer.js?v=b632e530af42" defer></script>
   </head>
   <body class="summer-page">
     <header class="site-header">
@@ -51,6 +51,14 @@
             <p class="date-range" data-date-range></p>
           </div>
           <div class="comparison-tools">
+            <label class="applicant-filter">
+              <span data-i18n="applicantIdentity">申请身份</span>
+              <select data-applicant-filter>
+                <option value="all" data-i18n="applicantAll">全部</option>
+                <option value="us" data-i18n="applicantUS">美国公民／绿卡</option>
+                <option value="international" data-i18n="applicantInternational">国际申请者</option>
+              </select>
+            </label>
             <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
             <ul class="timeline-legend">
               <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
@@ -70,6 +78,7 @@
             <col class="col-format" />
             <col class="col-subject" />
             <col class="col-difficulty" />
+            <col class="col-applicants" />
           </colgroup>
           <colgroup data-month-columns></colgroup>
           <colgroup>
@@ -83,6 +92,7 @@
               <th scope="col" rowspan="2" data-filter-column="format"><span data-i18n="format">项目类型</span></th>
               <th scope="col" rowspan="2" data-filter-column="subject"><span data-i18n="subject">学科类型</span></th>
               <th scope="col" rowspan="2" data-filter-column="difficulty"><span data-i18n="difficulty">申请难度</span></th>
+              <th class="applicant-heading" scope="col" rowspan="2" data-i18n="applicantIdentity">申请身份</th>
               <th class="timeline-heading" scope="colgroup" data-timeline-heading data-i18n="timeline">时间线</th>
               <th class="flag-cell" scope="col" rowspan="2" data-filter-column="flag"><span>Flag</span></th>
             </tr>
@@ -93,6 +103,7 @@
       </section>
       <div class="timeline-notes" data-timeline-notes hidden>
         <p id="timeline-help" data-i18n="timelineHelp">悬停或点按可查看出处，时间节点同时显示时间差。Flag 标记保存在本浏览器。</p>
+        <p data-i18n="applicantScope">学校可能另按签证、就读地或居住地划分资格及截止日期。身份待核对的项目只在「全部」中显示。</p>
         <ul class="data-notes" data-data-notes></ul>
       </div>
     </main>

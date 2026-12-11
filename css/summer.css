@@ -6,6 +6,10 @@
   background: var(--background);
 }
 
+.summer-page:has([data-applicant-filter]) {
+  min-width: 0;
+}
+
 .summer-main {
   width: min(calc(100% - 2 * var(--site-edge)), 1660px);
   margin: 0 auto;
@@ -44,6 +48,7 @@
   --format-width: clamp(57px, 4.5vw, 80px);
   --subject-width: clamp(72px, 5.7vw, 101px);
   --difficulty-width: clamp(60px, 4.7vw, 85px);
+  --applicant-width: 0px;
   --flag-width: 49px;
   --row-height: 50px;
   --program-name-lines: 3;
@@ -91,6 +96,36 @@
   justify-content: flex-end;
   gap: 10px;
   margin-inline-start: auto;
+}
+
+.comparison:has([data-applicant-filter]) {
+  --applicant-width: clamp(75px, 5.2vw, 88px);
+}
+
+.comparison-tools:has(.applicant-filter) {
+  flex-wrap: wrap;
+}
+
+.applicant-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.applicant-filter select {
+  min-width: 0;
+  width: clamp(144px, 19vw, 178px);
+  min-height: 26px;
+  padding: 3px 5px;
+  border: 1px solid #dedede;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
 }
 
 .filter-reset {
@@ -157,7 +192,7 @@
 }
 
 .program-table {
-  --information-width: calc(var(--index-width) + var(--program-width) + var(--organizer-width) + var(--format-width) + var(--subject-width) + var(--difficulty-width));
+  --information-width: calc(var(--index-width) + var(--program-width) + var(--organizer-width) + var(--format-width) + var(--subject-width) + var(--difficulty-width) + var(--applicant-width));
   --timeline-width: calc(100cqi - var(--information-width) - var(--flag-width) - 2 * var(--track-gutter));
   width: 100%;
   border-collapse: separate;
@@ -197,6 +232,10 @@
   width: var(--difficulty-width);
 }
 
+.col-applicants {
+  width: var(--applicant-width);
+}
+
 .col-flag {
   width: var(--flag-width);
 }
@@ -219,6 +258,10 @@
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.program-table thead .applicant-heading {
+  white-space: normal;
 }
 
 .program-table th[data-filter-column] {
@@ -518,6 +561,16 @@
 .timeline-lane {
   position: relative;
   height: var(--row-height);
+}
+
+.timeline-identity-empty {
+  position: relative;
+  display: flex;
+  min-height: var(--row-height);
+  align-items: center;
+  padding-inline: 4px;
+  color: var(--secondary-text);
+  font-size: 11px;
 }
 
 .has-two-lanes .timeline-lane {
@@ -1063,6 +1116,10 @@
   grid-template-rows: 30px 18px;
   gap: 3px 10px;
   margin-top: 3px;
+}
+
+.is-compact:has([data-applicant-filter]) .compact-fields {
+  grid-auto-rows: 18px;
 }
 
 .compact-field {
