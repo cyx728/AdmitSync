@@ -170,9 +170,15 @@ button {
   background: #626262;
 }
 
+.home-page {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
 .home-main {
-  min-height: calc(100vh - var(--header-height));
   flex: 1;
+  display: flex;
+  flex-direction: column;
   background-color: var(--background);
   background-image: url("../assets/images/university-constellation.svg?v=1796925549");
   background-position: center;
@@ -187,13 +193,12 @@ button {
 }
 
 .home-content {
-  min-height: calc(100vh - var(--header-height));
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
   gap: 36px;
-  padding: clamp(78px, 12vh, 144px) 0 52px;
+  padding: clamp(78px, 12vh, 144px) 0 max(16px, env(safe-area-inset-bottom));
 }
 
 .home-copy h1 {
@@ -204,34 +209,88 @@ button {
 }
 
 .home-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1.1vw, 14px);
   width: 100%;
+  margin-top: auto;
 }
 
 .tool-entry {
-  width: min(100%, 280px);
-  min-height: 88px;
-  padding: 19px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border: 1px solid rgba(20, 20, 20, 0.76);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px);
+  --glass-rest: 0.74;
+  --glass-hover: 0.85;
+  --glass-pressed: 0.92;
+  display: grid;
+  min-width: 0;
+  min-height: clamp(3.25rem, 6vw, 4.5rem);
+  place-items: center;
+  padding: 0.45em clamp(2px, 0.8vw, 12px);
+  border: 1px solid rgb(72 58 38 / 14%);
+  border-top-color: rgb(255 255 255 / 88%);
+  border-radius: clamp(15px, 2.1vw, 24px);
+  background-color: rgb(255 255 255 / var(--glass-rest));
+  background-image:
+    radial-gradient(ellipse at 38% -65%, rgb(255 255 255 / 76%), transparent 75%),
+    linear-gradient(156deg, rgb(255 255 255 / 24%), transparent 48%, rgb(255 255 255 / 12%));
+  box-shadow:
+    0 5px 15px rgb(77 60 35 / 12%),
+    inset 0 1px 1px rgb(255 255 255 / 80%),
+    inset 0 -2px 5px rgb(255 255 255 / 42%);
+  font-size: clamp(0.63rem, 1.43vw, 1.125rem);
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+  text-align: center;
   text-decoration: none;
-  transition: background 160ms ease, transform 160ms ease;
+  text-shadow: 0 0 7px rgb(255 255 255 / 80%);
+  transition: background-color 140ms ease-out, transform 170ms ease-out;
 }
 
-.tool-entry:hover {
-  background: rgba(255, 255, 255, 0.92);
-  transform: translateY(-2px);
+.tool-entry-short {
+  display: none;
 }
 
-.tool-entry strong {
-  font-size: 19px;
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .tool-entry {
+    --glass-rest: 0.2;
+    --glass-hover: 0.34;
+    --glass-pressed: 0.47;
+    -webkit-backdrop-filter: blur(6px) saturate(145%);
+    backdrop-filter: blur(6px) saturate(145%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-entry:hover {
+    background-color: rgb(255 255 255 / var(--glass-hover));
+    transform: translateY(-2px);
+  }
+}
+
+.tool-entry:active {
+  background-color: rgb(255 255 255 / var(--glass-pressed));
+  transform: scale(0.975);
+  transition-duration: 65ms;
+}
+
+@media (max-width: 760px) {
+  :lang(en) .tool-entry-label {
+    display: none;
+  }
+
+  :lang(en) .tool-entry-short {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .tool-entry {
+    --glass-rest: 0.96;
+    --glass-hover: 1;
+    --glass-pressed: 0.9;
+    border-color: var(--secondary-text);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .entry-status {
@@ -351,11 +410,6 @@ button {
   .site-tools {
     gap: 12px;
   }
-
-  .tool-entry {
-    width: min(100%, 260px);
-    padding-inline: 16px;
-  }
 }
 
 @media (max-width: 620px) {
@@ -388,16 +442,10 @@ button {
 
   .home-content {
     padding-top: 68px;
-    padding-bottom: 30px;
   }
 
   .home-copy h1 {
     font-size: clamp(40px, 13.6vw, 59px);
-  }
-
-  .tool-entry {
-    width: min(100%, 242px);
-    padding-inline: 12px;
   }
 }
 
@@ -412,6 +460,10 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tool-entry:is(:hover, :active) {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
