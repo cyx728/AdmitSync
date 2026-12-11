@@ -5,6 +5,7 @@ const campusData = (() => {
     us: { file: "us-undergraduate", label: "undergraduate" },
     hk: { file: "hk-undergraduate", label: "hkUndergraduate" },
     uk: { file: "uk-undergraduate", label: "ukUndergraduate" },
+    overseas: { file: "overseas-undergraduate", label: "overseasUndergraduate" },
   };
   let mapRequest;
   const catalogRequests = new Map();

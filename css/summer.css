@@ -254,6 +254,16 @@
   width: var(--difficulty-width);
 }
 
+[data-catalog="overseas-undergraduate"] .program-table {
+  --index-width: 56px;
+  --country-width: clamp(64px, 6vw, 104px);
+  --timeline-width: calc(100cqi - var(--information-width) - var(--country-width) - var(--flag-width) - 2 * var(--track-gutter));
+}
+
+.col-country {
+  width: var(--country-width);
+}
+
 .col-applicants {
   width: var(--applicant-width);
 }
@@ -356,6 +366,18 @@
   box-shadow: inset 1px 0 #dedede;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+@container (max-width: 720px) {
+  [data-month-axis]:has(.month-heading:nth-child(13)) .month-heading:nth-child(even) .month-caption {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 1100px) {
+  .comparison:not(.is-compact) [data-month-axis]:has(.month-heading:nth-child(13)) .month-heading:nth-child(even) .month-caption {
+    visibility: hidden;
+  }
 }
 
 .program-row {
@@ -1182,7 +1204,8 @@
   margin-top: 3px;
 }
 
-.is-compact:has([data-applicant-filter]) .compact-fields {
+.is-compact:has([data-applicant-filter]) .compact-fields,
+[data-catalog="overseas-undergraduate"] .is-compact .compact-fields {
   grid-auto-rows: 18px;
 }
 

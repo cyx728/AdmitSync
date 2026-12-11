@@ -1,0 +1,162 @@
+.outcomes-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 12px;
+}
+
+.outcomes-controls label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-weight: 650;
+}
+
+.outcomes-controls input,
+.outcomes-controls select {
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 7px;
+  border: 1px solid #cfcfcf;
+  border-radius: 5px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.outcomes-ranking > summary,
+.outcomes-more > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.outcomes-ranking > summary {
+  min-height: 30px;
+  line-height: 30px;
+}
+
+.outcomes-rank-table {
+  display: block;
+  max-height: 20rem;
+  width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.outcomes-rank-table th,
+.outcomes-rank-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: start;
+}
+
+.outcomes-rank-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface, #fff);
+}
+
+.outcomes-rank-table td:last-child {
+  white-space: nowrap;
+}
+
+.university-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 14px;
+}
+
+.outcomes-host {
+  margin: 14px 0 -7px;
+  font-size: 13px;
+}
+
+.outcomes-block {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.outcomes-block h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.outcomes-block p {
+  margin: 5px 0;
+}
+
+.outcomes-block ul {
+  margin: 5px 0;
+  padding-inline-start: 18px;
+}
+
+.outcomes-salary {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.outcomes-scope {
+  margin: 4px 0;
+  color: var(--secondary-text, #545454);
+}
+
+.outcomes-scope:empty {
+  display: none;
+}
+
+.comparison:has([data-applicant-filter]) .program-table,
+[data-catalog="flags"] .program-table {
+  --index-width: 48px;
+}
+
+.ranking-line {
+  display: block;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.ranking-line small {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 8px;
+}
+
+.ranking-line + .comparison:has([data-applicant-filter]) .program-table,
+[data-catalog="flags"] .program-table {
+  --index-width: 48px;
+}
+
+.ranking-line {
+  margin-top: 3px;
+}
+
+.compact-program-heading:has(.ranking-cell .ranking-line + .ranking-line) {
+  min-height: 49px;
+}
+
+.subject-match {
+  margin: 3px 0;
+  color: #1a5269;
+  font-size: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 660px) {
+  .outcomes-controls,
+  .university-outcomes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -6,11 +6,13 @@
     undergraduate: { file: "us-undergraduate", label: "undergraduate" },
     "hk-undergraduate": { file: "hk-undergraduate", label: "hkUndergraduate" },
     "uk-undergraduate": { file: "uk-undergraduate", label: "ukUndergraduate" },
+    "overseas-undergraduate": { file: "overseas-undergraduate", label: "overseasUndergraduate" },
     summer: { file: "us-summer", supplement: "us-summer-supplement", label: "summer" },
   };
   const summer = catalogName === "summer";
   const compareFlags = catalogName === "flags";
   const catalogNames = compareFlags ? Object.keys(catalogEntries) : [catalogName];
+  const flagCatalogNames = catalogName === "overseas-undergraduate" ? [...catalogNames, "uk-undergraduate"] : catalogNames;
   const flagKey = (name) => `admitsync:${name}-flags`;
   const filterSettingsKey = `admitsync:${catalogName}-filters`;
   const flagLabels = {
@@ -100,7 +102,7 @@
   const popoverDescription = popover.querySelector(".source-description");
   const popoverProvenance = popover.querySelector(".source-provenance");
   const expandedPrograms = new Set();
-  const flags = new Map(catalogNames.map((name) => [name, readFlags(name)]));
+  const flags = new Map(flagCatalogNames.map((name) => [name, readFlags(name)]));
   const loadedCatalogs = new Map();
   const filters = new Map();
   const searchablePrograms = new Map();
@@ -116,6 +118,8 @@
   let subjectColors;
   let usRoundPlans;
   let simulation;
+  let outcomes;
+  let outcomesFilters;
 
   const language = () => document.documentElement.lang;
   const local = (value, locale = language()) => typeof value === "string" ? value : value[locale];
@@ -211,7 +215,7 @@
 
   function filterLabels(program, field) {
     if (field === "program") return [program.name];
-    if (field === "flag") return [flags.get(programCatalog(program)).has(program.id) ? flagLabels.flagged : flagLabels.unflagged];
+    if (field === "flag") return [flags.get(flagCatalog(program)).has(program.id) ? flagLabels.flagged : flagLabels.unflagged];
     const { summary, tags } = program.fields[field];
     return [...summaryLabels(summary), ...tags];
   }
@@ -461,10 +465,15 @@
       .map((label) => searchWords(label).join(""));
   }
 
+  function outcomesId(program) {
+    return programCatalog(program) === "summer" ? outcomes?.summerHosts[program.id] : program.id;
+  }
+
   function matchingPrograms() {
     const activeFilters = [...filters];
     const keywords = searchWords(searchInput?.value ?? "");
     const programs = catalog.programs.filter((program) => {
+      if (outcomesFilters?.matches && !outcomesFilters.ranks(outcomesId(program)).length) return false;
       const group = applicantSelect ? applicantGroup(program) : "both";
       if (group !== "both" && !appliesToApplicant(group)) return false;
       if (!keywords.every((word) => searchablePrograms.get(program.id).some((label) => label.includes(word)))) return false;
@@ -484,6 +493,9 @@
           : (program) => local(field === "program" ? program.name : program.fields[field].summary);
         programs.sort((first, second) => direction * collator.compare(value(first), value(second)));
       }
+    } else if (outcomesFilters?.matches) {
+      const rank = (program) => outcomesFilters.ranks(outcomesId(program))[0];
+      programs.sort((first, second) => universityOutcomes.compareRankings(rank(first), rank(second)));
     }
     return programs;
   }
@@ -491,7 +503,7 @@
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
     if (searchInput) searchInput.placeholder = admitSync.translate("summerSearchHint");
-    resetFilters.disabled = !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
+    resetFilters.disabled = !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
@@ -519,6 +531,10 @@
     return program?.catalogId ?? catalogName;
   }
 
+  function flagCatalog(program) {
+    return program.flagCatalog ?? programCatalog(program);
+  }
+
   function programKey(program) {
     return compareFlags ? `${programCatalog(program)}-${program.id}` : program.id;
   }
@@ -543,7 +559,7 @@
   }
 
   function makeFlag(program, name) {
-    const owner = programCatalog(program);
+    const owner = flagCatalog(program);
     const button = element("button", "flag-button");
     button.type = "button";
     button.setAttribute("aria-label", message(`标记 ${name}`, `Flag ${name}`));
@@ -686,7 +702,8 @@
       column.style.width = `calc(var(--timeline-width) * ${share} + var(--track-gutter) * ${gutters})`;
       monthColumns.append(column);
 
-      const heading = element("th", "month-heading", label);
+      const heading = element("th", "month-heading");
+      heading.append(element("span", "month-caption", label));
       heading.scope = "col";
       heading.setAttribute("aria-label", calendarDate(segment.month, true));
       axis.append(heading);
@@ -1307,6 +1324,14 @@
       tracks.append(...program.tracks.map((track) => trackDetails(track, program)));
       content.append(tracks);
     }
+    const profileId = outcomesId(program);
+    if (outcomes && profileId) {
+      const host = outcomes.institutions[profileId]?.name;
+      if (programCatalog(program) === "summer" && host) {
+        content.append(element("h4", "outcomes-host", message(`相关院校 · ${local(host)}`, `Associated institution · ${local(host)}`)));
+      }
+      content.append(universityOutcomes.profile(outcomes, profileId, outcomesFilters?.matches));
+    }
     content.append(detailSources(program));
     cell.append(content);
     row.append(cell);
@@ -1319,14 +1344,33 @@
       cell.textContent = compareFlags ? "—" : index + 1;
       return cell;
     }
-    const authority = program.rankSource === "us-news" ? "U.S. News" : "QS";
-    if (!program.rank) {
-      cell.textContent = "—";
-      cell.setAttribute("aria-label", message("未列入 QS 综合榜", "Not listed in the QS overall ranking"));
-      return cell;
+    const qsRank = program.rankSource === "us-news" ? program.qsRank : program.rank;
+    const qsSource = program.qsRankSource ?? (program.rankSource === "us-news" ? "qs-us" : program.rankSource);
+    const rankings = [["QS", qsRank, qsSource, "2027"]];
+    if (programCatalog(program) === "undergraduate") {
+      const news = program.usNews;
+      const category = news?.category === "liberal-arts"
+        ? message("文理学院", "National Liberal Arts Colleges")
+        : message("综合性大学", "National Universities");
+      rankings.push(["U.S. News", news?.rank, news?.source, `2027 · ${category}`]);
     }
-    cell.append(element("small", "", authority), element("br"), program.rank);
+    cell.classList.add("ranking-cell");
+    for (const [publisher, rank, source, edition] of rankings) {
+      const line = element("span", "ranking-line");
+      const title = `${publisher} ${edition} · ${rank ?? message("未列榜", "Rank unavailable")}`;
+      const value = rank && source ? sourceLink(source, rank, { program }) : element("span", "", rank ?? "—");
+      value.title = title;
+      value.setAttribute("aria-label", title);
+      line.append(element("small", "", publisher), value);
+      cell.append(line);
+    }
     return cell;
+  }
+
+  function appendSubjectMatch(parent, program) {
+    const ranked = outcomesFilters?.ranks(outcomesId(program)) ?? [];
+    if (!ranked.length) return;
+    parent.append(element("p", "subject-match", ranked.slice(0, 2).map((rank) => universityOutcomes.subjectText(outcomes, rank)).join(" · ")));
   }
 
   function programRows(program, index) {
@@ -1388,7 +1432,9 @@
       heading.append(rankCell(program, index, true), identity, flag);
       const fields = element("div", "compact-fields");
       fields.append(...rowFieldNames.map((field) => fieldCell(program, field, true)));
-      summary.append(heading, fields);
+      summary.append(heading);
+      appendSubjectMatch(summary, program);
+      summary.append(fields);
       timeline.prepend(summary);
       row.append(timeline);
       return [row, details];
@@ -1397,6 +1443,7 @@
     const nameCell = element("th", "program-cell");
     nameCell.scope = "row";
     nameCell.append(identity);
+    appendSubjectMatch(nameCell, program);
     const flagCell = element("td", "flag-cell");
     flagCell.append(flag);
     row.append(
@@ -1416,13 +1463,18 @@
     hidePopover();
     renderFilterControls();
     const matching = matchingPrograms();
+    if (outcomesFilters?.matches) outcomesFilters.updateStatus(new Set(matching.map(outcomesId)).size);
+    else outcomesFilters?.updateStatus(0);
     if (searchStatus) searchStatus.textContent = admitSync.translate("summerSearchResults").replace("{count}", matching.length);
     const rows = matching.flatMap(programRows);
     if (!rows.length) {
       const row = element("tr");
       const key = compareFlags ? "flagFilterEmpty"
         : summer ? (searchInput.value.trim() ? "summerSearchEmpty" : "filterEmpty") : "universityFilterEmpty";
-      const cell = element("td", "filter-empty", admitSync.translate(key));
+      const empty = outcomesFilters?.matches
+        ? message("当前学科和筛选条件没有匹配的院校。", "No institutions match this subject and the current filters.")
+        : admitSync.translate(key);
+      const cell = element("td", "filter-empty", empty);
       cell.colSpan = tableColumnCount();
       row.append(cell);
       rows.push(row);
@@ -1436,7 +1488,7 @@
     return catalogNames.flatMap((name) => {
       const { label } = catalogEntries[name];
       const summary = { "zh-CN": admitSync.translate(label, "zh-CN"), "en-US": admitSync.translate(label, "en-US") };
-      return (loadedCatalogs.get(name)?.programs ?? []).filter((program) => flags.get(name).has(program.id)).map((program) => ({
+      return (loadedCatalogs.get(name)?.programs ?? []).filter((program) => !program.flagCatalog && flags.get(name).has(program.id)).map((program) => ({
         ...program,
         catalogId: name,
         fields: {
@@ -1469,6 +1521,7 @@
     const season = comparison.querySelector("[data-season]");
     if (season) season.textContent = catalog.year;
     comparison.querySelector("[data-date-range]").textContent = dateSpan(calendarDate(domain.start), calendarDate(domain.end));
+    outcomesFilters?.renderLanguage();
     renderMonthAxis();
     renderProgramRows();
     notes.querySelector("[data-data-notes]").replaceChildren(...catalog.notes.map((note) => {
@@ -1509,6 +1562,10 @@
     }
 
     setStatus(statusKey("Loading"));
+    const outcomeRequest = universityOutcomes.load().catch((error) => {
+      console.error(error);
+      return undefined;
+    });
     try {
       const requests = catalogNames.map(async (name) => {
         const { file, supplement } = catalogEntries[name];
@@ -1524,7 +1581,7 @@
       const results = await Promise.allSettled(requests);
       for (const result of results) if (result.status === "rejected") console.error(result.reason);
       if (!loadedCatalogs.size) throw new Error("No catalogs loaded");
-      for (const name of catalogNames) flags.set(name, readFlags(name));
+      for (const name of flagCatalogNames) flags.set(name, readFlags(name));
       catalog = compareFlags ? { programs: flaggedPrograms(), notes: [] } : loadedCatalogs.get(catalogName);
       if (searchInput) {
         for (const program of catalog.programs) searchablePrograms.set(program.id, programSearchText(program));
@@ -1540,6 +1597,11 @@
       if (!compareFlags) {
         domain = timelineDomain(catalog.programs);
         months = monthSegments(domain);
+      }
+      outcomes = await outcomeRequest;
+      if (outcomes && !summer) {
+        outcomesFilters = universityOutcomes.createFilters(outcomes, renderProgramRows);
+        compactFilters.before(outcomesFilters.root);
       }
       restoreFilterSettings();
       restoreApplicantStatus();
@@ -1559,12 +1621,12 @@
         restoreApplicantStatus();
         if (key === applicantKey) renderProgramRows();
       }
-      refreshFlags(catalogNames.filter((name) => key === null || key === flagKey(name)));
+      refreshFlags(flagCatalogNames.filter((name) => key === null || key === flagKey(name)));
     });
     window.addEventListener("pageshow", ({ persisted }) => {
       if (persisted) {
         restoreApplicantStatus();
-        refreshFlags(catalogNames);
+        refreshFlags(flagCatalogNames);
       }
     });
     window.addEventListener("focus", syncTodayMarker);
@@ -1582,6 +1644,7 @@
   });
   resetFilters.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
+    outcomesFilters?.reset();
     filters.clear();
     sorting = undefined;
     if (applicantSelect) {

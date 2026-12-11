@@ -28,6 +28,8 @@
   let school;
   let program;
   let catalog;
+  let outcomes;
+  const profile = document.querySelector("#campus-timeline-profile");
   let state = "loading";
   const t = () => copy[document.documentElement.lang];
 
@@ -78,7 +80,9 @@
     const name = document.documentElement.lang === "zh-CN" ? school.names.zh : school.names.en;
     heading.textContent = `${name} · ${t().title}`;
     document.title = `${name} · ${t().title} | AdmitSync`;
-    meta.textContent = [local(school.location), program ? t().year(catalog.year) : local(school.admissions?.scope)].filter(Boolean).join(" · ");
+    const scope = school.catalog === "overseas" ? local(program?.intake)
+      : program ? t().year(catalog.year) : local(school.admissions?.scope);
+    meta.textContent = [local(school.location), scope].filter(Boolean).join(" · ");
     const source = catalog?.sources[program?.applySource];
     const official = school.admissions?.url ?? source?.url ?? school.admissionsUrl;
     links.replaceChildren();
@@ -92,7 +96,8 @@
     const sources = program ? catalog.sources : official ? { official: { url: official, label: t().official } } : {};
     events.replaceChildren(...dates.map((event) => eventRow(event, sources)));
     events.hidden = !dates.length;
-    const guidance = local(school.admissions?.note);
+    const guidance = local(program?.timelineStatus ?? school.admissions?.note);
+    if (outcomes) profile.replaceChildren(universityOutcomes.profile(outcomes, program?.id ?? school.id));
     status.textContent = guidance || (!dates.length ? t().noDates : "");
     status.hidden = !status.textContent;
   }
@@ -101,6 +106,7 @@
   async function start() {
     if (location.protocol === "file:") { state = "fileError"; render(); return; }
     render();
+    const outcomeRequest = universityOutcomes.load().catch((error) => console.error(error));
     try {
       const data = await getMap();
       school = data.universities.find((school) => school.id === params.get("school"));
@@ -117,6 +123,7 @@
       console.error(error);
       state = "loadError";
     }
+    outcomes = await outcomeRequest;
     render();
   }
 
