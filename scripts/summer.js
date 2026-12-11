@@ -111,6 +111,7 @@
   let filterField;
   let sorting;
   let subjectColors;
+  let simulation;
 
   const language = () => document.documentElement.lang;
   const local = (value, locale = language()) => typeof value === "string" ? value : value[locale];
@@ -1060,14 +1061,22 @@
     today.setAttribute("aria-hidden", "true");
     track.append(today);
 
-    if (!items.length) {
-      track.append(element("span", "timeline-identity-empty", admitSync.translate("applicantNoDates")));
-      cell.append(track);
-      return cell;
-    }
-    const lanes = [];
-    // A fading deadline draws its line and date marker in the same button.
     const placedMarks = new Set(items.filter(item => item.unknownStart).map(item => item.marks[0]));
+    if (simulation?.active) {
+      simulation.drawTracks(program, items, track, (group, parent, ownsMark) => {
+        drawTimelineLanes(program, group, parent, placedMarks, ownsMark);
+      });
+    } else if (items.length) {
+      drawTimelineLanes(program, items, track, placedMarks);
+    } else {
+      track.append(element("span", "timeline-identity-empty", admitSync.translate("applicantNoDates")));
+    }
+    cell.append(track);
+    return cell;
+  }
+
+  function drawTimelineLanes(program, items, track, placedMarks, ownsMark = () => true) {
+    const lanes = [];
     for (const item of items) {
       const first = item.marks[0], last = item.marks.at(-1);
       // Keep adjacent phases in the same lane when they share a boundary.
@@ -1083,7 +1092,7 @@
       } else {
         if (item.marks.length > 1) renderWindow(program, item, row.element);
         for (const mark of item.marks) {
-          if (placedMarks.has(mark)) continue;
+          if (placedMarks.has(mark) || !ownsMark(mark)) continue;
           placedMarks.add(mark);
           const marker = timelinePoint(program, mark);
           marker.classList.toggle("is-milestone", mark !== first && mark !== last);
@@ -1093,8 +1102,6 @@
       row.last = last;
     }
     track.classList.toggle("has-multiple-lanes", lanes.length > 1);
-    cell.append(track);
-    return cell;
   }
 
   function officialExcerpt(intro, program) {
@@ -1348,6 +1355,7 @@
       rows.push(row);
     }
     tableBody.replaceChildren(...rows);
+    simulation?.refresh();
     syncTodayMarker();
   }
 
@@ -1433,6 +1441,9 @@
       if (!loadedCatalogs.size) throw new Error("No catalogs loaded");
       for (const name of catalogNames) flags.set(name, readFlags(name));
       catalog = compareFlags ? { programs: flaggedPrograms(), notes: [] } : loadedCatalogs.get(catalogName);
+      if (catalogName === "undergraduate" && typeof usSimulation !== "undefined") {
+        simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
+      }
       subjectColors = fieldNames.includes("subject") ? subjectPalette(catalog.programs) : new Map();
       if (!compareFlags) {
         domain = timelineDomain(catalog.programs);

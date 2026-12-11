@@ -7,10 +7,12 @@
     <title data-i18n="undergraduateTitle">美国本科 | AdmitSync</title>
     <link rel="stylesheet" href="../css/style.css?v=f6b82824ed98" />
     <link rel="stylesheet" href="../css/summer.css?v=4ba049032d40" />
+    <link rel="stylesheet" href="../css/us-simulation.css?v=61910e7b9dc3" />
     <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
     <script src="../scripts/main.js?v=810d2088d1d0" defer></script>
     <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
-    <script src="../scripts/summer.js?v=d928abb6e315" defer></script>
+    <script src="../scripts/us-simulation.js?v=a1eed57aacd1" defer></script>
+    <script src="../scripts/summer.js?v=2af841cf00ec" defer></script>
   </head>
   <body class="summer-page" data-catalog="undergraduate">
     <header class="site-header">
@@ -67,6 +69,7 @@
                 <option value="international" data-i18n="applicantInternational">国际申请者</option>
               </select>
             </label>
+            <button class="filter-reset simulation-toggle" type="button" data-simulation-toggle aria-pressed="false" aria-controls="simulation-panel">模拟选择</button>
             <button class="filter-reset" type="button" data-reset-filters data-i18n="filterReset" disabled>重置筛选</button>
             <ul class="timeline-legend">
               <li><span class="legend-line application" aria-hidden="true"></span><span data-i18n="application">申请</span></li>
@@ -78,6 +81,14 @@
             </ul>
           </div>
         </div>
+        <div class="simulation-panel" id="simulation-panel" hidden>
+          <p data-simulation-help></p>
+          <details data-simulation-choices hidden>
+            <summary></summary>
+            <ul></ul>
+          </details>
+        </div>
+        <p class="simulation-announcement" role="status" data-simulation-announcement></p>
         <div class="compact-filters" data-compact-filters hidden></div>
         <table class="program-table" aria-labelledby="comparison-heading" aria-describedby="timeline-help">
           <colgroup>

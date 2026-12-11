@@ -1,0 +1,159 @@
+{
+  "entryYear": 2027,
+  "checkedOn": "2026-12-11",
+  "general": {
+    "sources": [
+      "https://admission.richmond.edu/forms/pdf/commonapp-early-decision-contract.pdf",
+      "https://www.nacacnet.org/wp-content/uploads/NACAC-Guide-to-Ethical-Practice-in-College-Admission.pdf#page=14"
+    ],
+    "note": {
+      "zh-CN": "同一时间只能有一份待审的绑定 ED。等待结果时可提交其他非绑定申请，双方学校的提前申请限制都须满足。收到绑定录取后须撤回其他申请，已申请助学金者可等资助结果。后续轮次须在原协议解除且对方仍接受申请时提交。",
+      "en-US": "Only one binding ED application may be pending at a time. Other nonbinding applications may remain active if both schools permit them. A binding offer requires withdrawal of other applications. Aid applicants may wait for their award. Another binding application requires release from the first agreement and an open deadline."
+    }
+  },
+  "schools": {
+    "stanford": {
+      "round": "rea",
+      "blocksPrivateEarly": true,
+      "ed2": "afterDeferralOrDenial",
+      "allowsRequiredProgram": true,
+      "sources": ["https://admission.stanford.edu/apply/first-year/decision_process.html"],
+      "note": {
+        "zh-CN": "REA 限制其他美国私校的 EA、REA、ED 及提前通知，也限制公立校的绑定提前轮。公立非绑定提前轮及非绑定滚动录取可并行。若奖学金或特定学术项目要求提前提交，非绑定申请可获例外。收到延期或拒绝后可申他校 ED II。",
+        "en-US": "REA restricts other U.S. private early plans, including early notification, and binding public early plans. Nonbinding public early plans and nonbinding rolling admission are allowed. A nonbinding early application may qualify if required for a scholarship or academic program. ED II elsewhere is permitted after deferral or denial."
+      }
+    },
+    "harvard": {
+      "round": "rea",
+      "blocksPrivateEarly": true,
+      "ed2": "afterNotification",
+      "privateRollingAfterNotification": true,
+      "allowsRequiredProgram": true,
+      "sources": [
+        "https://college.harvard.edu/resources/faq/if-i-apply-restrictive-early-action-harvard-may-i-apply-another-colleges-early",
+        "https://college.harvard.edu/resources/faq",
+        "https://college.harvard.edu/admissions/apply/first-year-applicants"
+      ],
+      "note": {
+        "zh-CN": "在哈佛 REA 放榜前，可申公立校非绑定提前轮和普通 RD。美国私校的提前及滚动申请、各校绑定 ED 均受限。奖学金或特定学术项目若要求提前提交，可采用非绑定例外。收到哈佛结果后，录取、延期或拒绝者均可申仍开放的 ED II。",
+        "en-US": "Before Harvard replies, public nonbinding early plans and ordinary RD are allowed. U.S. private early and rolling plans and binding ED are restricted. A required nonbinding scholarship or academic program deadline may qualify for an exception. Once Harvard notifies you, any outcome permits an ED II application that is still open."
+      }
+    },
+    "caltech": {
+      "round": "rea",
+      "blocksPrivateEarly": true,
+      "ed2": "afterDeferral",
+      "allowsRequiredProgram": true,
+      "sources": ["https://www.admissions.caltech.edu/apply/first-year-applicants/deadlines"],
+      "note": {
+        "zh-CN": "REA 限制其他 EA 和 ED。美国公立校秋季截止的非绑定申请、非绑定滚动录取，以及奖学金或特定学术项目要求的非绑定提前申请，均属例外。延期至 RD 后可申他校 ED II。收到对方绑定录取后须撤回加州理工申请。",
+        "en-US": "REA restricts other EA and ED plans. Exceptions include nonbinding public plans with a fall deadline, nonbinding rolling admission, and nonbinding early applications required for a scholarship or special academic program. A deferral permits ED II elsewhere. A binding ED II offer requires withdrawal from Caltech."
+      }
+    },
+    "yale": {
+      "round": "scea",
+      "blocksPrivateEarly": true,
+      "ed2": "laterNotification",
+      "laterNotificationAfter": "2027-01-01",
+      "allowsRequiredProgram": false,
+      "sources": [
+        "https://admissions.yale.edu/timelines",
+        "https://admissions.yale.edu/posts/episode-37"
+      ],
+      "note": {
+        "zh-CN": "SCEA 允许公立校非绑定提前轮和非绑定滚动录取。其他学校的 EA 或 ED 若在 2027 年 1 月 1 日之后放榜，也可同时申请。判断依据是对方轮次的放榜时间，许多 ED II 及部分私校 EA 符合这一条件。",
+        "en-US": "SCEA allows nonbinding public early plans and nonbinding rolling admission. Another EA or ED plan is also allowed if it notifies applicants after January 1, 2027. The other plan’s notification date determines eligibility, so many ED II plans and some private EA plans qualify."
+      }
+    },
+    "princeton": {
+      "round": "scea",
+      "blocksPrivateEarly": true,
+      "ed2": "restricted",
+      "allowsRequiredProgram": false,
+      "sources": [
+        "https://admission.princeton.edu/apply/first-year-application-dates-deadlines",
+        "https://admission.princeton.edu/faqs?combine=Early+Decision"
+      ],
+      "note": {
+        "zh-CN": "SCEA 限制其他美国私校提前轮。可申公立校非绑定提前轮及非绑定滚动录取。普林斯顿的 FAQ 明确限制他校 ED，公布的例外未列出延期后可申 ED II。若收到校方就个人情况作出的解除确认，可按其指示处理。",
+        "en-US": "SCEA restricts early programs at other U.S. private schools. Nonbinding public early plans and nonbinding rolling admission are allowed. Princeton’s FAQ bars ED elsewhere and lists no ED II exception for a deferred applicant. Follow any individual release confirmed by Princeton."
+      }
+    },
+    "georgetown": {
+      "round": "ea",
+      "blocksPrivateEarly": false,
+      "ed2": "afterDeferral",
+      "allowsRequiredProgram": false,
+      "sources": ["https://uadmissions.georgetown.edu/early-action-program/"],
+      "note": {
+        "zh-CN": "乔治城 EA 可与其他学校允许并申的非绑定 EA 或 RD 搭配，待审时不能另申绑定 ED。该校 EA 只会录取或延期。延期后可申他校 ED II。EA 已录取者仍不能申他校 ED II。",
+        "en-US": "Georgetown EA permits other compatible nonbinding EA and RD applications. Concurrent binding ED is prohibited. Georgetown either admits or defers its EA applicants. Only deferred students may subsequently apply ED II elsewhere."
+      }
+    }
+  },
+  "bindingOffers": {
+    "usc": {
+      "round": "ed",
+      "sources": ["https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/"],
+      "note": {
+        "zh-CN": "USC 若通过 ED 录取到第一志愿以外的专业，校方明确豁免绑定条款。收到这种通知时可选择「校方已明确解除限制」。",
+        "en-US": "USC waives the binding terms of ED when it admits you to a major other than your first choice. For that offer, select “Explicitly released by the college.”"
+      }
+    }
+  },
+  "exceptions": [
+    {
+      "school": "usc",
+      "round": "ea",
+      "sources": [
+        "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/",
+        "https://www.admissionblog.usc.edu/p/early-action-and-early-decision-application",
+        "https://admission.stanford.edu/apply/first-year/decision_process.html"
+      ],
+      "note": {
+        "zh-CN": "我申请的南加州大学专业要求在 11 月 1 日前递交非绑定 EA，以参加 USC Merit Scholarships 评选，或申请 Marshall 的 World Bachelor in Business。舞蹈、戏剧及音乐表演专业通过 12 月 1 日的 RD 申请。",
+        "en-US": "I am applying under nonbinding USC EA by November 1 because my major requires it for USC Merit Scholarship consideration, or because I am applying to Marshall’s World Bachelor in Business. Dance, Dramatic Arts and Music use the December 1 RD deadline."
+      }
+    }
+  ],
+  "priorityNotifications": {
+    "rochester": {
+      "round": "priority",
+      "applicationPlan": "rd",
+      "restrictedBy": ["harvard", "stanford"],
+      "confirmWith": ["princeton"],
+      "sources": [
+        "https://admissions.rochester.edu/applying/dates-and-deadlines/",
+        "https://www.rochester.edu/bulletin/college/admissions.html",
+        "https://college.harvard.edu/resources/faq",
+        "https://admission.stanford.edu/apply/first-year/decision_process.html",
+        "https://admission.princeton.edu/apply/first-year-application-dates-deadlines"
+      ],
+      "note": {
+        "zh-CN": "罗切斯特将 12 月 1 日的奖学金优先日期列在 RD 项下。这一非绑定选项会在 2 月下旬提前放榜，各轮申请人均可获奖学金考虑。哈佛待审时对普通 RD 的许可限于无提前考虑的申请，斯坦福明列限制私校提前通知。普林斯顿限制私校提前项目，未说明如何归类这种带提前通知的 RD，须向该校确认。",
+        "en-US": "Rochester lists the December 1 priority scholarship deadline under RD. This nonbinding option gives a late-February admission decision. All plans receive merit consideration. Harvard’s ordinary RD allowance requires no early consideration. Stanford explicitly restricts private early notification. Princeton restricts private early programs and does not specify how it classifies this RD option. Confirm with Princeton."
+      }
+    }
+  },
+  "scholarshipDeadlines": {
+    "washu": {
+      "requiresEA": false,
+      "sources": [
+        "https://admissions.washu.edu/whats-new-at-washu/",
+        "https://scholars.washu.edu/about/scholar-program-faq/"
+      ],
+      "note": {
+        "zh-CN": "Signature Scholar Programs 和 Nemerov Writing Scholars 的优先日期是 12 月 16 日。RD 申请人同样可以提前交表，奖学金资格无需选择 11 月 2 日截止的 EA。",
+        "en-US": "The priority date for Signature Scholar and Nemerov Writing Scholar consideration is December 16. RD applicants can submit early as well. Eligibility does not require the November 2 EA plan."
+      }
+    },
+    "richmond": {
+      "requiresEA": false,
+      "sources": ["https://financialaid.richmond.edu/types-of-aid/merit-based/scholarships.html"],
+      "note": {
+        "zh-CN": "各轮申请人只要在 12 月 1 日前递交申请，即可参加 Richmond Scholars 评选。该奖学金无需选择 11 月 1 日截止的 EA。",
+        "en-US": "Applicants from any plan can qualify for Richmond Scholars by submitting the admission application by December 1. The scholarship does not require the November 1 EA plan."
+      }
+    }
+  }
+}
