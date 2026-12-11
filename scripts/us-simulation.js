@@ -10,6 +10,7 @@ const usSimulation = (() => {
   };
 
   function eventRound(event, periods) {
+    if (event.supplementFor) return;
     if (event.round) return event.round;
     // Only endpoints establish ownership. A supplement can fall inside any primary round.
     for (const point of [event.start, event.end]) {
@@ -17,6 +18,22 @@ const usSimulation = (() => {
         if (periods[key]?.round) return periods[key].round;
       }
     }
+  }
+
+  function supplementRound(event, periods) {
+    if (event.supplementFor) return event.supplementFor;
+    const parents = new Set();
+    for (const point of [event.start, event.end]) {
+      for (const key of point?.periods ?? []) {
+        const parent = periods[key]?.supplementFor;
+        if (parent) parents.add(parent);
+      }
+      for (const key of point?.withinPeriods ?? []) {
+        const parent = periods[key]?.supplementFor ?? periods[key]?.round;
+        if (parent) parents.add(parent);
+      }
+    }
+    if (parents.size === 1) return parents.values().next().value;
   }
 
   function dateRange(point) {
@@ -34,6 +51,7 @@ const usSimulation = (() => {
       function planFor(round) {
         if (!plans.has(round)) plans.set(round, {
           program, round, key: program.id + "/" + round, binding: bindingRounds.has(round),
+          label: program.roundLabels?.[round] ?? roundNames[round] ?? round.replaceAll("-", " ").toUpperCase(),
           publicSchool: program.fields.schoolType.summary["en-US"] === "Public",
           source: catalog.sources[program.intro.applicationSource].url,
         });
@@ -60,9 +78,49 @@ const usSimulation = (() => {
         }
       }
       for (const round of program.undatedRounds ?? []) planFor(round);
-      bySchool.set(program.id, plans);
+      // Sort by filing deadline, then notification. Stable ties retain the catalog order.
+      // An undated rolling round follows the rounds with published filing deadlines.
+      const ordered = [...plans.values()].sort((a, b) => compareDate(a.filing?.last, b.filing?.last) ||
+        compareDate(a.notice?.first, b.notice?.first));
+      bySchool.set(program.id, new Map(ordered.map(plan => [plan.round, plan])));
     }
     return bySchool;
+  }
+
+  function compareDate(a, b) {
+    if (a === b) return 0;
+    if (!a) return 1;
+    if (!b) return -1;
+    return a < b ? -1 : 1;
+  }
+
+  function roundTracks(plans, periods, items) {
+    const track = () => ({ items: [], marks: new Set() });
+    const rounds = new Map(Array.from(plans, ([key, plan]) => [key, { plan, main: track(), supplements: track() }]));
+    const shared = track();
+    const placed = new Set();
+    const crossTrackMarks = new Map();
+    function trackFor(event) {
+      const round = rounds.get(eventRound(event, periods));
+      if (round) return round.main;
+      const parent = supplementRound(event, periods);
+      return rounds.get(parent)?.supplements ?? shared;
+    }
+    for (const item of items) {
+      const group = trackFor(item.event);
+      group.items.push(item);
+      for (const mark of item.marks) {
+        const owner = trackFor(mark.event);
+        owner.marks.add(mark);
+        if (group === owner) placed.add(mark);
+        else crossTrackMarks.set(mark, owner);
+      }
+    }
+    // Give an interior-only milestone its own row if its connecting bar belongs to another track.
+    for (const [mark, owner] of crossTrackMarks) {
+      if (!placed.has(mark)) owner.items.push({ event: mark.event, marks: [mark] });
+    }
+    return { rounds: [...rounds.values()], shared };
   }
 
   const issue = (code, owner, sources = [], condition) => ({ code, owner, sources, condition });
@@ -153,11 +211,10 @@ const usSimulation = (() => {
     const panel = comparison.querySelector("#simulation-panel");
     const choices = panel.querySelector("details");
     const announcement = comparison.querySelector("[data-simulation-announcement]");
-    const plans = buildPlans(catalog);
     const sourceLabels = new Map(Object.values(catalog.sources).map(source => [source.url, source.label]));
     const selected = new Map(), confirmed = new Set(), visible = new Map();
     let policies, loading = false, active = false, loadError = false, detailKey, outcomeError;
-    const roundLabel = plan => local(plan.program.roundLabels?.[plan.round] ?? roundNames[plan.round] ?? plan.round.replaceAll("-", " ").toUpperCase());
+    const roundLabel = plan => local(plan.label);
     const name = plan => local(plan.program.name) + " " + roundLabel(plan);
     const pending = plan => ({ plan, outcome: "pending" });
     const isCommitted = entry => entry.plan.binding && entry.outcome === "admitted";
@@ -200,56 +257,21 @@ const usSimulation = (() => {
       return [message(...messages[problem.code]), ...(problem.note || ruleNote ? [local(problem.note ?? ruleNote)] : [])].join(" ");
     }
 
-    function drawTracks(program, items, track, draw) {
-      const groups = new Map();
-      const auxiliary = [], auxiliaryMarks = new Set();
-      for (const item of items) {
-        const round = eventRound(item.event, catalog.periods);
-        if (round) {
-          if (!groups.has(round)) groups.set(round, []);
-          groups.get(round).push(item);
-        } else {
-          auxiliary.push(item);
-          for (const mark of item.marks) auxiliaryMarks.add(mark);
-        }
-      }
-      // Preserve source access for a supplement which was only an interior milestone of a main track.
-      for (const item of items) {
-        for (const mark of item.marks) {
-          if (!eventRound(mark.event, catalog.periods) && !auxiliaryMarks.has(mark)) {
-            auxiliaryMarks.add(mark);
-            auxiliary.push({ event: mark.event, marks: [mark] });
-          }
-        }
-      }
-      for (const plan of plans.get(program.id).values()) {
-        const group = groups.get(plan.round) ?? [];
-        if (!group.length && !program.undatedRounds?.includes(plan.round)) continue;
-        const lane = element("div", "simulation-track");
-        lane.dataset.round = plan.round;
-        const button = element("button", "simulation-hit");
-        button.type = "button";
-        const badge = element("span", "simulation-round-label");
-        button.append(badge);
-        const art = element("div", "simulation-art");
-        art.inert = true;
-        art.setAttribute("aria-hidden", "true");
-        if (group.length) draw(group, art, mark => eventRound(mark.event, catalog.periods) === plan.round);
-        else art.append(element("span", "simulation-undated", message("滚动审理，无统一放榜日", "Rolling review · individual decisions")));
-        const detail = element("div", "simulation-detail");
-        detail.hidden = true;
-        detail.id = "simulation-detail-" + program.id + "-" + plan.round;
-        button.setAttribute("aria-controls", detail.id);
-        lane.append(art, button);
-        track.append(lane, detail);
-        visible.set(plan.key, { plan, lane, button, badge, detail });
-        button.addEventListener("click", () => choose(plan));
-      }
-      if (auxiliary.length) {
-        const extra = element("div", "simulation-auxiliary");
-        draw(auxiliary, extra, mark => !eventRound(mark.event, catalog.periods));
-        track.append(extra);
-      }
+    function enableTrack(plan, lane, art, badge) {
+      lane.classList.add("simulation-track");
+      art.inert = true;
+      art.setAttribute("aria-hidden", "true");
+      const button = element("button", "simulation-hit");
+      button.type = "button";
+      button.append(badge);
+      lane.append(button);
+      const detail = element("div", "simulation-detail");
+      detail.hidden = true;
+      detail.id = "simulation-detail-" + plan.program.id + "-" + plan.round;
+      button.setAttribute("aria-controls", detail.id);
+      visible.set(plan.key, { plan, lane, button, badge, detail });
+      button.addEventListener("click", () => choose(plan));
+      return detail;
     }
 
     function select(plan) {
@@ -450,10 +472,10 @@ const usSimulation = (() => {
       outcomeError = undefined;
       renderProgramRows();
     });
-    return { get active() { return active; }, drawTracks, refresh };
+    return { get active() { return active; }, enableTrack, refresh };
   }
 
-  return { create, buildPlans, pairIssues };
+  return { create, buildPlans, roundTracks, pairIssues };
 })();
 
 if (typeof module === "object" && module.exports) module.exports = usSimulation;

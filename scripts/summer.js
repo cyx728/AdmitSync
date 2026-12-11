@@ -111,6 +111,7 @@
   let filterField;
   let sorting;
   let subjectColors;
+  let usRoundPlans;
   let simulation;
 
   const language = () => document.documentElement.lang;
@@ -1014,12 +1015,15 @@
       const unknownStart = mark.event.unknownStart && !knownWindowEnds.has(mark);
       if (unknownStart || !connected.has(mark)) items.push({ event: mark.event, marks: [mark], unknownStart });
     }
-    return items.sort((a, b) => windowLeft(a) - windowLeft(b) ||
-      a.marks.at(-1).position - b.marks.at(-1).position);
+    return items.sort(compareTimelineItems);
   }
 
   function windowLeft({ marks, unknownStart }) {
     return marks[0].position - (unknownStart ? unknownStartSpan : 0);
+  }
+
+  function compareTimelineItems(a, b) {
+    return windowLeft(a) - windowLeft(b) || a.marks.at(-1).position - b.marks.at(-1).position;
   }
 
   function renderWindow(program, { event, marks, grouped }, lane) {
@@ -1062,10 +1066,8 @@
     track.append(today);
 
     const placedMarks = new Set(items.filter(item => item.unknownStart).map(item => item.marks[0]));
-    if (simulation?.active) {
-      simulation.drawTracks(program, items, track, (group, parent, ownsMark) => {
-        drawTimelineLanes(program, group, parent, placedMarks, ownsMark);
-      });
+    if (programCatalog(program) === "undergraduate" && usRoundPlans && (items.length || program.undatedRounds?.length)) {
+      drawUsRoundTracks(program, items, track, placedMarks);
     } else if (items.length) {
       drawTimelineLanes(program, items, track, placedMarks);
     } else {
@@ -1073,6 +1075,48 @@
     }
     cell.append(track);
     return cell;
+  }
+
+  function drawUsRoundTracks(program, items, track, placedMarks) {
+    const { periods } = loadedCatalogs.get("undergraduate");
+    const { rounds, shared } = usSimulation.roundTracks(usRoundPlans.get(program.id), periods, items);
+    function draw(group, parent) {
+      drawTimelineLanes(program, group.items.sort(compareTimelineItems), parent, placedMarks, mark => group.marks.has(mark));
+    }
+    function addSupplements(group, parent, plan) {
+      if (!group.items.length) return;
+      const section = element("div", "round-supplements");
+      section.dataset.supplementFor = plan?.round ?? "shared";
+      section.classList.toggle("simulation-auxiliary", Boolean(simulation?.active));
+      section.setAttribute("role", "group");
+      const label = plan
+        ? message(`${local(plan.label)} 补充事项`, `${local(plan.label)} supplements`)
+        : message("跨轮次事项", "Shared across rounds");
+      section.setAttribute("aria-label", label);
+      if (!plan) section.append(element("span", "shared-round-label", label));
+      draw(group, section);
+      parent.append(section);
+    }
+    for (const { plan, main, supplements } of rounds) {
+      const undated = program.undatedRounds?.includes(plan.round);
+      if (!main.items.length && !undated && !supplements.items.length) continue;
+      const group = element("div", "admission-round-group");
+      group.dataset.roundGroup = plan.round;
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", local(plan.label));
+      const lane = element("div", "admission-round-track");
+      lane.dataset.round = plan.round;
+      const badge = element("span", "admission-round-label", local(plan.label));
+      const art = element("div", "admission-round-art");
+      if (main.items.length) draw(main, art);
+      else if (undated) art.append(element("span", "undated-round", message("滚动审理，无统一放榜日", "Rolling review · individual decisions")));
+      lane.append(badge, art);
+      group.append(lane);
+      addSupplements(supplements, group, plan);
+      if (simulation?.active && (main.items.length || undated)) group.append(simulation.enableTrack(plan, lane, art, badge));
+      track.append(group);
+    }
+    addSupplements(shared, track);
   }
 
   function drawTimelineLanes(program, items, track, placedMarks, ownsMark = () => true) {
@@ -1441,8 +1485,12 @@
       if (!loadedCatalogs.size) throw new Error("No catalogs loaded");
       for (const name of catalogNames) flags.set(name, readFlags(name));
       catalog = compareFlags ? { programs: flaggedPrograms(), notes: [] } : loadedCatalogs.get(catalogName);
-      if (catalogName === "undergraduate" && typeof usSimulation !== "undefined") {
-        simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
+      const usCatalog = loadedCatalogs.get("undergraduate");
+      if (usCatalog && typeof usSimulation !== "undefined") {
+        usRoundPlans = usSimulation.buildPlans(usCatalog);
+        if (catalogName === "undergraduate") {
+          simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
+        }
       }
       subjectColors = fieldNames.includes("subject") ? subjectPalette(catalog.programs) : new Map();
       if (!compareFlags) {

@@ -66,7 +66,7 @@
   clip-path: inset(50%);
 }
 
-.simulation-track {
+.admission-round-track {
   position: relative;
   isolation: isolate;
   min-height: 35px;
@@ -74,7 +74,8 @@
   border-radius: 3px;
 }
 
-.simulation-track + .simulation-detail + .simulation-track {
+.admission-round-group + .admission-round-group,
+.round-supplements[data-supplement-for="shared"] {
   border-top: 1px solid #e3e8e4;
 }
 
@@ -97,14 +98,42 @@
     repeating-linear-gradient(-45deg, transparent 0 6px, #8a8c8e35 6px 7px);
 }
 
-.simulation-art {
+.admission-round-art {
   position: relative;
+}
+
+.simulation-track .admission-round-art {
   pointer-events: none;
 }
 
-.simulation-art .timeline-lane,
-.simulation-auxiliary .timeline-lane {
+.admission-round-art .timeline-lane,
+.round-supplements .timeline-lane {
   height: 23px;
+}
+
+.round-supplements {
+  position: relative;
+}
+
+.round-supplements:not([data-supplement-for="shared"])::before {
+  position: absolute;
+  inset: 2px auto 5px -6px;
+  width: 4px;
+  border-inline-start: 1px solid #a9b6af;
+  border-bottom: 1px solid #a9b6af;
+  content: "";
+  pointer-events: none;
+}
+
+.shared-round-label {
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding: 2px 3px 0;
+  background: var(--row-bg);
+  color: var(--secondary-text);
+  font-size: 10px;
+  text-align: start;
 }
 
 .simulation-hit {
@@ -126,26 +155,28 @@
   box-shadow: inset 0 0 0 1px #42705b;
 }
 
-.simulation-round-label {
+.admission-round-label {
   position: absolute;
   top: 2px;
   inset-inline-start: 3px;
   padding-inline: 3px;
   background: var(--row-bg);
+  color: #505e57;
   font-size: 10px;
   font-weight: 700;
   line-height: 13px;
+  pointer-events: none;
 }
 
-[data-state="selected"] .simulation-round-label {
+[data-state="selected"] .admission-round-label {
   color: #175337;
 }
 
-[data-state="blocked"] .simulation-round-label {
+[data-state="blocked"] .admission-round-label {
   color: #515355;
 }
 
-.simulation-undated {
+.undated-round {
   display: block;
   padding: 2px 6px 4px;
   color: var(--secondary-text);
@@ -190,5 +221,5 @@
 }
 
 @media (pointer: coarse) {
-  .simulation-track { min-height: 44px; }
+  .admission-round-track { min-height: 44px; }
 }
