@@ -1679,8 +1679,8 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "提前批开放（非本地、非内地）",
+            "en-US": "Early round opens for non-local, non-mainland applicants"
           },
           "start": {
             "date": "2026-10-02",
@@ -1690,7 +1690,29 @@
               "en-US": "2 October 2026 at 12:00 Hong Kong time"
             },
             "periods": [
-              "early-other",
+              "early-other"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批开放（香港本地及内地直申）",
+            "en-US": "Main round opens for local and mainland direct applicants"
+          },
+          "start": {
+            "date": "2026-10-02",
+            "time": "12:00",
+            "dateLabel": {
+              "zh-CN": "2026年10月2日 12:00 香港时间",
+              "en-US": "2 October 2026 at 12:00 Hong Kong time"
+            },
+            "periods": [
               "main-local"
             ]
           },

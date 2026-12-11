@@ -695,13 +695,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -1461,13 +1478,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收符合资格的 1 月批申请",
+            "en-US": "UCAS begins accepting eligible January-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "cambridge-jan"
             ]
           },
@@ -1911,13 +1945,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -2331,13 +2382,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -2752,13 +2820,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -3173,13 +3258,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -3598,13 +3700,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -4788,13 +4907,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -5209,13 +5345,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -5631,13 +5784,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -6053,13 +6223,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -6858,13 +7045,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -7279,13 +7483,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -7699,13 +7920,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -8118,13 +8356,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -8927,13 +9182,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -9348,13 +9620,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -9770,13 +10059,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -10190,13 +10496,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -10609,13 +10932,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -11029,13 +11369,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -11453,13 +11810,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -13025,13 +13399,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -13444,13 +13835,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -13863,13 +14271,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -14282,13 +14707,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -15469,13 +15911,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -16272,13 +16731,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -16691,13 +17167,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -17494,13 +17987,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -17916,13 +18426,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },
@@ -18720,13 +19247,30 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "UCAS 开始接收已完成申请",
-            "en-US": "UCAS starts accepting completed submissions"
+            "zh-CN": "UCAS 开始接收 10 月批申请",
+            "en-US": "UCAS begins accepting October-round submissions"
           },
           "start": {
             "date": "2026-09-01",
             "periods": [
-              "october",
+              "october"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 开始接收常规批申请",
+            "en-US": "UCAS begins accepting main-round submissions"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "periods": [
               "regular"
             ]
           },

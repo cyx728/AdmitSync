@@ -7113,8 +7113,8 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "优先批申请开放",
+            "en-US": "Priority round opens"
           },
           "start": {
             "date": "2026-12",
@@ -7123,7 +7123,28 @@
               "en-US": "December 2026"
             },
             "periods": [
-              "uchicago-immersion-apply-1",
+              "uchicago-immersion-apply-1"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "uchicago-immersion-application-opening"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批申请开放",
+            "en-US": "Regular round opens"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "2026年12月",
+              "en-US": "December 2026"
+            },
+            "periods": [
               "uchicago-immersion-apply-2"
             ]
           },
