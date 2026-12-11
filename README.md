@@ -16,6 +16,12 @@ AdmitSync 是面向国际申请者的申请信息索引。它把各项目的申�
 - 使用 Flag 可以标记感兴趣的项目。标记保存在当前浏览器，Flag 表头可单独筛选已标记或未标记的项目。
 - 表头可筛选并排序。展开学科父类可单独选择子类。申请难度从中低到极高，按主办方公开的资格、审阅流程和名额等信息估计。未公布的日期留空，暂定或有冲突的日期在出处中标明。
 
+## 院校地图
+
+[院校地图](pages/university-map.html)收录 159 所院校，覆盖美国、香港和英国本科目录的全部 138 所院校及 21 所补充院校。可按中英文校名、当地名称或常用缩写搜索。附近结果从 127 个国际机场和 313 个主要城市点位中按 150 公里直线距离筛选，并同时展示机场的 IATA 与 ICAO 代码。缩放地图可分开密集区域的标注。院校弹窗的申请时间线在新标签页打开，并复用相应本科申请表的日程。
+
+点位和补充申请日程保存在 [university-map.json](data/university-map.json)。院校坐标逐项保留出处，机场坐标来自 [OurAirports](https://ourairports.com/data/)，取与所列校区相关的客运机场。主要城市来自 [Natural Earth 1:10m Populated Places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)，按五万以上人口或行政首府筛选。地图使用 [OpenStreetMap](https://www.openstreetmap.org/copyright) 底图和 [Leaflet](https://leafletjs.com/)，弹窗附校园照片署名与许可。
+
 ## 本地预览
 
 Windows 双击 [`start.bat`](start.bat)，macOS 双击 [`start.command`](start.command)。脚本优先使用可用的 Python 3，也可自动使用 Node.js。它会启动本地静态服务器并打开默认浏览器。关闭启动窗口可停止预览。

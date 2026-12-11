@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="在 OpenStreetMap 上查找院校，并查看 150 公里内的国际机场和主要城市。" />
+    <title data-i18n="campusMapTitle">院校地图 | AdmitSync</title>
+    <link rel="stylesheet" href="../css/style.css?v=f6b82824ed98" />
+    <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="../css/university-map.css?v=1" />
+    <script src="../scripts/main.js?v=8b5aaf9dc6c0" defer></script>
+    <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+    <script src="../scripts/campus-data.js?v=1" defer></script>
+    <script src="../scripts/university-map.js?v=1" defer></script>
+  </head>
+  <body class="university-map-page">
+    <header class="site-header">
+      <div class="topbar">
+        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
+          <a href="../index.html" data-site-link data-i18n="home">主页</a>
+          <a href="us-undergraduate.html" data-site-link data-i18n="undergraduate">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="hkUndergraduate">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
+          <a href="flags.html" data-site-link data-i18n="flagComparison">Flag 对比</a>
+          <a href="university-map.html" aria-current="page" data-site-link data-i18n="campusMap">院校地图</a>
+        </nav>
+        <div class="site-tools">
+          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
+            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+          </div>
+          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="map-stage" aria-labelledby="map-title">
+      <h1 class="map-visually-hidden" id="map-title" data-i18n="campusMap">院校地图</h1>
+      <div class="campus-map" id="campus-map" data-map-label="mapLabel" role="region" aria-label="院校交互地图"></div>
+
+      <div class="map-toolbar">
+        <form class="map-search" role="search" id="school-search" aria-label="搜索院校" data-map-label="searchLabel">
+          <svg class="map-search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4" stroke-linecap="round"/></svg>
+          <input id="school-query" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="school-suggestions" aria-expanded="false" aria-label="搜索院校" data-map-label="searchLabel" placeholder="搜索院校名称，例如 MIT" disabled />
+          <button type="submit" class="map-primary" data-map-text="search" disabled>搜索</button>
+        </form>
+        <ul class="map-suggestions" id="school-suggestions" role="listbox" aria-label="匹配院校" data-map-label="suggestions" hidden></ul>
+        <p class="map-search-status" id="school-search-status" role="status" hidden></p>
+      </div>
+
+      <aside class="map-nearby" id="school-nearby" aria-labelledby="nearby-title" hidden>
+        <div class="map-nearby-header">
+          <div>
+            <h2 id="nearby-title"></h2>
+            <p id="nearby-location"></p>
+          </div>
+          <button type="button" class="map-close" id="nearby-close" aria-label="关闭附近信息" data-map-label="closeNearby">×</button>
+        </div>
+        <div class="map-nearby-content" id="nearby-content"></div>
+      </aside>
+
+      <div class="map-key" aria-label="地图图例" data-map-label="legend">
+        <span><i class="map-key-dot map-key-school" aria-hidden="true"></i><span data-map-text="school">院校</span></span>
+        <span><i class="map-key-dot map-key-airport" aria-hidden="true"></i><span data-map-text="airport">国际机场</span></span>
+        <button type="button" id="map-overview" data-map-text="overview" disabled>总览</button>
+      </div>
+      <p class="map-tile-status" id="map-tile-status" role="status" data-map-text="tileError" hidden>底图暂时无法加载，仍可搜索并查看院校点位。</p>
+      <noscript><p class="map-tile-status">请启用 JavaScript 后查看交互地图与院校点位。</p></noscript>
+    </main>
+  </body>
+</html>

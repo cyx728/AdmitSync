@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="查看院校的申请截止、放榜与官方招生来源。" />
+    <title data-i18n="campusTimelineTitle">院校申请时间线 | AdmitSync</title>
+    <link rel="stylesheet" href="../css/style.css?v=f6b82824ed98" />
+    <link rel="stylesheet" href="../css/university-map.css?v=1" />
+    <script src="../scripts/main.js?v=8b5aaf9dc6c0" defer></script>
+    <script src="../scripts/campus-data.js?v=1" defer></script>
+    <script src="../scripts/university-timeline.js?v=1" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar">
+        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
+          <a href="../index.html" data-site-link data-i18n="home">主页</a>
+          <a href="us-undergraduate.html" data-site-link data-i18n="undergraduate">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="hkUndergraduate">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
+          <a href="flags.html" data-site-link data-i18n="flagComparison">Flag 对比</a>
+          <a href="university-map.html" aria-current="page" data-site-link data-i18n="campusMap">院校地图</a>
+        </nav>
+        <div class="site-tools">
+          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
+            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+          </div>
+          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="simple-page campus-timeline" id="campus-timeline" aria-labelledby="campus-timeline-heading">
+      <a class="campus-timeline-back" id="timeline-map-link" href="university-map.html">← 返回院校地图</a>
+      <h1 id="campus-timeline-heading">院校申请时间线</h1>
+      <p class="campus-timeline-meta" id="campus-timeline-meta"></p>
+      <p id="campus-timeline-status" role="status">正在读取申请时间线…</p>
+      <ol id="campus-timeline-events" class="campus-timeline-events" hidden></ol>
+      <div id="campus-timeline-links" class="campus-timeline-links"></div>
+      <noscript><p>请启用 JavaScript 后查看各校申请时间线。</p></noscript>
+    </main>
+  </body>
+</html>
