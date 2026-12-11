@@ -1002,6 +1002,436 @@
         "en-US": "Sewanee 2027 application form"
       },
       "url": "https://engage.sewanee.edu/register/?id=b83b20d2-3905-49eb-b88b-d42269aa8dcc"
+    },
+    "mites-faq": {
+      "url": "https://mites.mit.edu/discover-mites/faq-for-prospective-students/faqs-mites-semester-and-mites-summer/",
+      "label": {
+        "zh-CN": "MITES 推荐信与放榜时间",
+        "en-US": "MITES recommendations and decision timing"
+      }
+    },
+    "promys-application-opening": {
+      "url": "https://promys.org/programs/promys/for-students/application/",
+      "label": {
+        "zh-CN": "PROMYS申请开放来源",
+        "en-US": "Program in Mathematics for Young Scientists application opening"
+      }
+    },
+    "uchicago-immersion-application-opening": {
+      "url": "https://summer.uchicago.edu/pre-college/application-instructions/",
+      "label": {
+        "zh-CN": "UChicago Immersion申请开放来源",
+        "en-US": "University of Chicago Summer Immersion application opening"
+      }
+    }
+  },
+  "periods": {
+    "docs": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "申请截止至补充材料期限",
+        "en-US": "Application deadline to supporting materials deadline"
+      },
+      "caption": {
+        "zh-CN": "补充材料",
+        "en-US": "Documents"
+      }
+    },
+    "expected-filing": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "预计开放至最终申请截止",
+        "en-US": "Expected opening to final application deadline"
+      },
+      "caption": {
+        "zh-CN": "递交窗口",
+        "en-US": "Filing"
+      }
+    },
+    "expected-period": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "预计开放至预计申请截止",
+        "en-US": "Expected application opening to expected deadline"
+      },
+      "caption": {
+        "zh-CN": "预计申请期",
+        "en-US": "Expected filing"
+      }
+    },
+    "expected-review": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "预计截止至预计放榜",
+        "en-US": "Expected deadline to expected decisions"
+      },
+      "caption": {
+        "zh-CN": "预计审理",
+        "en-US": "Expected decision"
+      }
+    },
+    "late-space": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "常规轮截止至有名额时的延后申请截止",
+        "en-US": "Regular deadline to conditional late deadline"
+      },
+      "caption": {
+        "zh-CN": "有余位延后申请",
+        "en-US": "Space-available filing"
+      }
+    },
+    "math-0": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "开放至提前轮截止",
+        "en-US": "Opening to early deadline"
+      },
+      "caption": {
+        "zh-CN": "提前轮",
+        "en-US": "Early"
+      }
+    },
+    "math-1": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "提前轮截止至常规轮截止",
+        "en-US": "Early to regular deadline"
+      },
+      "caption": {
+        "zh-CN": "常规轮",
+        "en-US": "Regular"
+      }
+    },
+    "math-2": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "常规轮截止至延后第一轮截止",
+        "en-US": "Regular to first late deadline"
+      },
+      "caption": {
+        "zh-CN": "延后一轮",
+        "en-US": "Late 1"
+      }
+    },
+    "math-3": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "两次延后轮次的截止日",
+        "en-US": "First to second late deadline"
+      },
+      "caption": {
+        "zh-CN": "延后二轮",
+        "en-US": "Late 2"
+      }
+    },
+    "open-scholar": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "开放申请至奖学金截止",
+        "en-US": "Applications open to scholarship deadline"
+      },
+      "caption": {
+        "zh-CN": "奖学金申请",
+        "en-US": "Scholarship filing"
+      }
+    },
+    "open-to-rolling": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "申请开放至首批每周通知",
+        "en-US": "Applications open to first weekly notifications"
+      },
+      "caption": {
+        "zh-CN": "首批通知",
+        "en-US": "First notifications"
+      }
+    },
+    "priority-regular": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "优先截止至常规申请截止",
+        "en-US": "Priority deadline to regular application deadline"
+      },
+      "caption": {
+        "zh-CN": "常规截止",
+        "en-US": "Regular deadline"
+      }
+    },
+    "reply-in-person": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "线下录取 通知至答复截止",
+        "en-US": "In-person admission notification to reply deadline"
+      },
+      "caption": {
+        "zh-CN": "线下录取 答复",
+        "en-US": "In-person admission reply"
+      }
+    },
+    "review-early": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "提前轮 截止至通知",
+        "en-US": "Early round deadline to notification"
+      },
+      "caption": {
+        "zh-CN": "提前轮 待放榜",
+        "en-US": "Early round to decision"
+      }
+    },
+    "review-priority": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "优先轮 截止至通知",
+        "en-US": "Priority round deadline to notification"
+      },
+      "caption": {
+        "zh-CN": "优先轮 待放榜",
+        "en-US": "Priority round to decision"
+      }
+    },
+    "review-regular": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "常规轮 截止至通知",
+        "en-US": "Regular round deadline to notification"
+      },
+      "caption": {
+        "zh-CN": "常规轮 待放榜",
+        "en-US": "Regular round to decision"
+      }
+    },
+    "review-standard": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "申请 截止至通知",
+        "en-US": "Application deadline to notification"
+      },
+      "caption": {
+        "zh-CN": "等候通知",
+        "en-US": "Await decision"
+      }
+    },
+    "rolling-until-space": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "每周通知开始至转为有余位审理",
+        "en-US": "First weekly decisions to start of space-available review"
+      },
+      "caption": {
+        "zh-CN": "每周通知",
+        "en-US": "Weekly decisions"
+      }
+    },
+    "early-final": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "提前轮截止至最终申请截止",
+        "en-US": "Early deadline to final application deadline"
+      },
+      "caption": {
+        "zh-CN": "最终截止",
+        "en-US": "Final deadline"
+      }
+    },
+    "reg-final": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "提前登记截止至最终申请截止",
+        "en-US": "Early registration deadline to final application deadline"
+      },
+      "caption": {
+        "zh-CN": "最终截止",
+        "en-US": "Final deadline"
+      }
+    },
+    "visa-c": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "C 场 I-20 截止至该场开课",
+        "en-US": "Session C I-20 deadline to start of classes"
+      },
+      "caption": {
+        "zh-CN": "C 场开课",
+        "en-US": "Session C start"
+      }
+    },
+    "visa-d": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "D 场 I-20 截止至该场开课",
+        "en-US": "Session D I-20 deadline to start of classes"
+      },
+      "caption": {
+        "zh-CN": "D 场开课",
+        "en-US": "Session D start"
+      }
+    },
+    "deadline-to-start-international": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "国际申请截止至开课",
+        "en-US": "International application deadline to program start"
+      },
+      "caption": {
+        "zh-CN": "国际截止至开课",
+        "en-US": "International deadline to start"
+      }
+    },
+    "deadline-to-start-domestic": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "美国本土申请截止至开课",
+        "en-US": "Domestic application deadline to program start"
+      },
+      "caption": {
+        "zh-CN": "美国本土截止至开课",
+        "en-US": "Domestic deadline to start"
+      }
+    },
+    "open-rolling": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "开放申请至开始滚动通知",
+        "en-US": "Application opening to first rolling decisions"
+      },
+      "caption": {
+        "zh-CN": "开始滚动通知",
+        "en-US": "Rolling notices begin"
+      }
+    },
+    "registration-to-start": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "注册截止至项目开始",
+        "en-US": "Registration deadline to program start"
+      },
+      "caption": {
+        "zh-CN": "截止至开课",
+        "en-US": "Deadline to start"
+      }
+    },
+    "deadline-to-start": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "申请截止至本期项目开始",
+        "en-US": "Application deadline to program start"
+      },
+      "caption": {
+        "zh-CN": "截止至开课",
+        "en-US": "Deadline to start"
+      }
+    },
+    "later-graduates": {
+      "kind": "session",
+      "title": {
+        "zh-CN": "6 月 6 日及以后毕业者的项目期",
+        "en-US": "Session for students graduating June 6 or later"
+      },
+      "caption": {
+        "zh-CN": "6 月 6 日起毕业",
+        "en-US": "Graduating June 6 or later"
+      }
+    },
+    "hssp-review": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "申请截止至录取邮件",
+        "en-US": "Application deadline to award notification"
+      },
+      "caption": {
+        "zh-CN": "录取通知",
+        "en-US": "Award notification"
+      }
+    },
+    "mtsi-notices": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "申请截止至开始滚动通知",
+        "en-US": "Application deadline to first rolling decisions"
+      },
+      "caption": {
+        "zh-CN": "首批通知",
+        "en-US": "First notice"
+      }
+    },
+    "sywc-notice": {
+      "kind": "decision",
+      "title": {
+        "zh-CN": "推荐信截止至邮件放榜",
+        "en-US": "Recommendation deadline to decision email"
+      },
+      "caption": {
+        "zh-CN": "推荐截止至放榜",
+        "en-US": "References to notice"
+      }
+    },
+    "promys-apply-1": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "预计申请窗口",
+        "en-US": "Expected application window"
+      },
+      "caption": {
+        "zh-CN": "申请窗口",
+        "en-US": "Applications"
+      }
+    },
+    "uchicago-immersion-apply-1": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "优先轮申请窗口",
+        "en-US": "Priority application window"
+      },
+      "caption": {
+        "zh-CN": "优先轮",
+        "en-US": "Priority round"
+      }
+    },
+    "uchicago-immersion-apply-2": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "常规轮申请窗口",
+        "en-US": "Regular application window"
+      },
+      "caption": {
+        "zh-CN": "常规轮",
+        "en-US": "Regular round"
+      }
+    },
+    "mit-wtp-apply-1": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "申请窗口",
+        "en-US": "Application window"
+      },
+      "caption": {
+        "zh-CN": "申请",
+        "en-US": "Applications"
+      }
+    },
+    "sewanee-young-writers-apply-1": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "开放申请至校方列出的截止日期",
+        "en-US": "Opening to the published deadlines"
+      },
+      "caption": {
+        "zh-CN": "申请",
+        "en-US": "Applications"
+      }
+    },
+    "scip-no-visa": {
+      "kind": "application",
+      "title": {
+        "zh-CN": "无需签证的 SCIP 申请窗口",
+        "en-US": "SCIP application without a sponsored visa"
+      },
+      "caption": {
+        "zh-CN": "无需签证",
+        "en-US": "No visa required"
+      }
     }
   },
   "programs": [
@@ -1691,30 +2121,35 @@
           },
           "end": {
             "date": "2027-01-06",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-regular"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "早申截止",
-            "en-US": "Early Action deadline"
           },
-          "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
-          },
-          "sources": [
-            "yygs-apply"
-          ],
-          "start": {
-            "date": "2026-10-15",
-            "time": "23:59"
-          }
+          "milestones": [
+            {
+              "date": "2026-10-15",
+              "time": "23:59",
+              "title": {
+                "zh-CN": "早申截止",
+                "en-US": "Early Action deadline"
+              },
+              "sources": [
+                "yygs-apply"
+              ],
+              "description": {
+                "zh-CN": "申请截止的日期见所列来源。",
+                "en-US": "See the cited source for the application deadline dates."
+              },
+              "periods": [
+                "review-early"
+              ]
+            }
+          ]
         },
         {
           "kind": "decision",
@@ -1731,7 +2166,15 @@
           ],
           "start": {
             "date": "2026-12-11",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-early"
+            ]
+          },
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
           }
         },
         {
@@ -1749,7 +2192,15 @@
           ],
           "start": {
             "date": "2027-03-10",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-regular"
+            ]
+          },
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
           }
         },
         {
@@ -1949,31 +2400,37 @@
           },
           "end": {
             "date": "2027-02-10",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-regular",
+              "late-space"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "早申和优先助学金截止",
-            "en-US": "Early application and priority aid deadline"
           },
-          "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
-          },
-          "sources": [
-            "harvard-cal",
-            "harvard-apply"
-          ],
-          "start": {
-            "date": "2027-01-13",
-            "time": "23:59"
-          }
+          "milestones": [
+            {
+              "date": "2027-01-13",
+              "time": "23:59",
+              "title": {
+                "zh-CN": "早申和优先助学金截止",
+                "en-US": "Early application and priority aid deadline"
+              },
+              "sources": [
+                "harvard-cal",
+                "harvard-apply"
+              ],
+              "description": {
+                "zh-CN": "申请截止的日期见所列来源。",
+                "en-US": "See the cited source for the application deadline dates."
+              },
+              "periods": [
+                "review-early"
+              ]
+            }
+          ]
         },
         {
           "kind": "decision",
@@ -1995,10 +2452,18 @@
             "dateLabel": {
               "zh-CN": "2027 年 2 月 24 日美东时间 17:00 前",
               "en-US": "By 5 p.m. ET on February 24, 2027"
-            }
+            },
+            "periods": [
+              "review-early"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
         },
         {
           "kind": "decision",
@@ -2020,10 +2485,18 @@
             "dateLabel": {
               "zh-CN": "2027 年 3 月 10 日美东时间 17:00 前",
               "en-US": "By 5 p.m. ET on March 10, 2027"
-            }
+            },
+            "periods": [
+              "review-regular"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
         },
         {
           "kind": "application",
@@ -2041,10 +2514,18 @@
           ],
           "start": {
             "date": "2027-03-31",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "late-space"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -2255,31 +2736,37 @@
             "description": {
               "zh-CN": "需要 I-20 办理学生签证的七周住宿或走读学生须在2月10日前完成申请。线上学生及已持允许修读学分课程的美国签证者可使用延后批。",
               "en-US": "Seven-week residential and commuting applicants who need an I-20 for a student visa must apply by February 10. Online applicants and holders of a U.S. visa permitting for-credit study may use the late deadline."
-            }
+            },
+            "periods": [
+              "review-regular",
+              "late-space"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "早申和优先助学金截止",
-            "en-US": "Early application and priority aid deadline"
           },
-          "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
-          },
-          "sources": [
-            "harvard-cal",
-            "harvard-apply"
-          ],
-          "start": {
-            "date": "2027-01-13",
-            "time": "23:59"
-          }
+          "milestones": [
+            {
+              "date": "2027-01-13",
+              "time": "23:59",
+              "title": {
+                "zh-CN": "早申和优先助学金截止",
+                "en-US": "Early application and priority aid deadline"
+              },
+              "sources": [
+                "harvard-cal",
+                "harvard-apply"
+              ],
+              "description": {
+                "zh-CN": "申请截止的日期见所列来源。",
+                "en-US": "See the cited source for the application deadline dates."
+              },
+              "periods": [
+                "review-early"
+              ]
+            }
+          ]
         },
         {
           "kind": "decision",
@@ -2301,10 +2788,18 @@
             "dateLabel": {
               "zh-CN": "2027 年 2 月 24 日美东时间 17:00 前",
               "en-US": "By 5 p.m. ET on February 24, 2027"
-            }
+            },
+            "periods": [
+              "review-early"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
         },
         {
           "kind": "decision",
@@ -2326,10 +2821,18 @@
             "dateLabel": {
               "zh-CN": "2027 年 3 月 10 日美东时间 17:00 前",
               "en-US": "By 5 p.m. ET on March 10, 2027"
-            }
+            },
+            "periods": [
+              "review-regular"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "unknownStart": true,
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
         },
         {
           "kind": "application",
@@ -2347,10 +2850,18 @@
           ],
           "start": {
             "date": "2027-03-31",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "late-space"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -2884,9 +3395,17 @@
           ],
           "start": {
             "date": "2027-01-07",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-standard"
+            ]
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -2907,7 +3426,10 @@
             "dateLabel": {
               "zh-CN": "2027年4月上旬",
               "en-US": "Early April 2027"
-            }
+            },
+            "periods": [
+              "review-standard"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/Los_Angeles"
@@ -3058,10 +3580,18 @@
           ],
           "start": {
             "date": "2027-02-01",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "review-standard"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -3082,7 +3612,10 @@
             "dateLabel": {
               "zh-CN": "2027年4月上旬",
               "en-US": "Early April 2027"
-            }
+            },
+            "periods": [
+              "review-standard"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/Los_Angeles"
@@ -3773,7 +4306,71 @@
             "mit-cal"
           ],
           "start": {
-            "date": "2027-02-01"
+            "date": "2027-02-01",
+            "periods": [
+              "docs",
+              "review-standard"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "推荐信截止（按项目 FAQ）",
+            "en-US": "Recommendation deadline per program FAQ"
+          },
+          "start": {
+            "date": "2027-02-15",
+            "periods": [
+              "docs"
+            ],
+            "withinPeriods": [
+              "review-standard"
+            ]
+          },
+          "provenance": "inferred",
+          "sources": [
+            "mites-faq"
+          ],
+          "description": {
+            "zh-CN": "按项目 FAQ 公布的年度 2 月 15 日推荐信期限整理。",
+            "en-US": "Based on the annual February 15 recommendation deadline in the program FAQ."
+          },
+          "caption": {
+            "zh-CN": "补件",
+            "en-US": "Documents"
+          },
+          "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "预计四月中下旬邮件放榜",
+            "en-US": "Expected email decisions in mid-to-late April"
+          },
+          "start": {
+            "date": "2027-04",
+            "anchorDay": 20,
+            "dateLabel": {
+              "zh-CN": "预计 2027 年 4 月中下旬",
+              "en-US": "Expected in mid-to-late April 2027"
+            },
+            "periods": [
+              "review-standard"
+            ]
+          },
+          "provenance": "inferred",
+          "sources": [
+            "mites-faq"
+          ],
+          "description": {
+            "zh-CN": "项目 FAQ 给出四月中下旬的通知安排。",
+            "en-US": "The program FAQ gives mid-to-late April as the notification period."
           }
         }
       ]
@@ -3900,29 +4497,32 @@
           },
           "end": {
             "date": "2027-02-05",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "docs",
+              "review-standard"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "学校提名截止",
-            "en-US": "School nomination deadline"
           },
-          "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
-          },
-          "sources": [
-            "simons-srp-overview"
-          ],
-          "start": {
-            "date": "2027-01-29"
-          }
+          "milestones": [
+            {
+              "date": "2027-01-29",
+              "title": {
+                "zh-CN": "学校提名截止",
+                "en-US": "School nomination deadline"
+              },
+              "sources": [
+                "simons-srp-overview"
+              ],
+              "description": {
+                "zh-CN": "申请截止的日期见所列来源。",
+                "en-US": "See the cited source for the application deadline dates."
+              }
+            }
+          ]
         },
         {
           "kind": "application",
@@ -3938,8 +4538,19 @@
             "simons-srp-overview"
           ],
           "start": {
-            "date": "2027-02-12"
-          }
+            "date": "2027-02-12",
+            "periods": [
+              "docs"
+            ],
+            "withinPeriods": [
+              "review-standard"
+            ]
+          },
+          "caption": {
+            "zh-CN": "补件",
+            "en-US": "Documents"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -3955,7 +4566,10 @@
             "simons-srp-overview"
           ],
           "start": {
-            "date": "2027-04"
+            "date": "2027-04",
+            "periods": [
+              "review-standard"
+            ]
           }
         },
         {
@@ -4121,6 +4735,9 @@
           "end": {
             "date": "2027-01-04",
             "time": "17:00",
+            "periods": [
+              "review-standard"
+            ],
             "title": {
               "zh-CN": "申请及推荐信截止",
               "en-US": "Application and reference deadline"
@@ -4149,7 +4766,10 @@
             "rockefeller-ssrp-overview"
           ],
           "start": {
-            "date": "2027-04"
+            "date": "2027-04",
+            "periods": [
+              "review-standard"
+            ]
           }
         },
         {
@@ -4283,6 +4903,28 @@
       "timeline": [
         {
           "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2027-01",
+            "dateLabel": {
+              "zh-CN": "2027年1月",
+              "en-US": "January 2027"
+            },
+            "periods": [
+              "promys-apply-1"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "promys-application-opening"
+          ]
+        },
+        {
+          "kind": "application",
           "title": {
             "zh-CN": "预计二月末申请截止",
             "en-US": "Tentative deadline in late February"
@@ -4295,8 +4937,17 @@
             "promys-overview"
           ],
           "start": {
-            "date": "2027-02"
-          }
+            "date": "2027-02",
+            "periods": [
+              "expected-review",
+              "promys-apply-1"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -4312,7 +4963,10 @@
             "promys-overview"
           ],
           "start": {
-            "date": "2027-04"
+            "date": "2027-04",
+            "periods": [
+              "expected-review"
+            ]
           }
         },
         {
@@ -4473,7 +5127,10 @@
             "dateLabel": {
               "zh-CN": "2026年10月中旬",
               "en-US": "Mid-October 2026"
-            }
+            },
+            "periods": [
+              "mit-wtp-apply-1"
+            ]
           }
         },
         {
@@ -4492,8 +5149,17 @@
             "mit-wtp-apply"
           ],
           "start": {
-            "date": "2026-12-21"
-          }
+            "date": "2026-12-21",
+            "periods": [
+              "review-standard",
+              "mit-wtp-apply-1"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -4527,7 +5193,12 @@
           ],
           "start": {
             "date": "2027-01-20"
-          }
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -4548,7 +5219,10 @@
             "dateLabel": {
               "zh-CN": "2027年3月中下旬",
               "en-US": "Mid-to-late March 2027"
-            }
+            },
+            "periods": [
+              "review-standard"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/New_York"
@@ -4704,7 +5378,11 @@
           "timeZone": "America/Chicago",
           "end": {
             "date": "2027-02-07",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "docs",
+              "review-standard"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
@@ -4726,10 +5404,21 @@
           ],
           "start": {
             "date": "2027-02-12",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "docs"
+            ],
+            "withinPeriods": [
+              "review-standard"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "补件",
+            "en-US": "Documents"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -4745,7 +5434,11 @@
             "iowa-young-writers-overview"
           ],
           "start": {
-            "date": "2027-04-09"
+            "date": "2027-04-09",
+            "periods": [
+              "review-standard",
+              "reply-in-person"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/Chicago"
@@ -4764,10 +5457,18 @@
             "iowa-young-writers-overview"
           ],
           "start": {
-            "date": "2027-05-16"
+            "date": "2027-05-16",
+            "periods": [
+              "reply-in-person"
+            ]
           },
           "provenance": "official",
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -4941,7 +5642,10 @@
             "date": "2027-01-23"
           },
           "end": {
-            "date": "2027-02-22"
+            "date": "2027-02-22",
+            "periods": [
+              "review-standard"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
@@ -4962,7 +5666,10 @@
             "kenyon-young-writers-overview"
           ],
           "start": {
-            "date": "2027-03"
+            "date": "2027-03",
+            "periods": [
+              "review-standard"
+            ]
           }
         },
         {
@@ -5133,7 +5840,12 @@
           ],
           "start": {
             "date": "2027-01-15"
-          }
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -5315,7 +6027,10 @@
             "sewanee-faq"
           ],
           "start": {
-            "date": "2026-12-01"
+            "date": "2026-12-01",
+            "periods": [
+              "sewanee-young-writers-apply-1"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -5339,10 +6054,18 @@
             "dateLabel": {
               "zh-CN": "2027年3月，FAQ 列1日，项目页列15日",
               "en-US": "March 2027 (FAQ gives March 1, program page gives March 15)"
-            }
+            },
+            "periods": [
+              "sewanee-young-writers-apply-1"
+            ]
           },
           "timeZone": "America/Chicago",
-          "provenance": "inferred"
+          "provenance": "inferred",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -5358,8 +6081,16 @@
             "sewanee-faq"
           ],
           "start": {
-            "date": "2027-03-12"
-          }
+            "date": "2027-03-12",
+            "periods": [
+              "sywc-notice"
+            ]
+          },
+          "caption": {
+            "zh-CN": "补件",
+            "en-US": "Documents"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -5376,7 +6107,10 @@
             "sewanee-faq"
           ],
           "start": {
-            "date": "2027-04-05"
+            "date": "2027-04-05",
+            "periods": [
+              "sywc-notice"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -5524,8 +6258,16 @@
             "wharton-lbw-overview"
           ],
           "start": {
-            "date": "2027-01-27"
-          }
+            "date": "2027-01-27",
+            "periods": [
+              "priority-regular"
+            ]
+          },
+          "caption": {
+            "zh-CN": "优先轮",
+            "en-US": "Priority round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -5541,8 +6283,16 @@
             "wharton-lbw-overview"
           ],
           "start": {
-            "date": "2027-03-19"
-          }
+            "date": "2027-03-19",
+            "periods": [
+              "priority-regular"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -5739,8 +6489,16 @@
             "wharton-finance-overview"
           ],
           "start": {
-            "date": "2027-01-27"
-          }
+            "date": "2027-01-27",
+            "periods": [
+              "priority-regular"
+            ]
+          },
+          "caption": {
+            "zh-CN": "优先轮",
+            "en-US": "Priority round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -5756,8 +6514,16 @@
             "wharton-finance-overview"
           ],
           "start": {
-            "date": "2027-03-19"
-          }
+            "date": "2027-03-19",
+            "periods": [
+              "priority-regular"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -5971,9 +6737,17 @@
             "gt-ir-dates"
           ],
           "start": {
-            "date": "2027-03-01"
+            "date": "2027-03-01",
+            "periods": [
+              "early-final"
+            ]
           },
-          "provenance": "official"
+          "provenance": "official",
+          "caption": {
+            "zh-CN": "提前轮",
+            "en-US": "Early round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -5989,9 +6763,17 @@
             "gt-ir-dates"
           ],
           "start": {
-            "date": "2027-05-01"
+            "date": "2027-05-01",
+            "periods": [
+              "early-final"
+            ]
           },
-          "provenance": "official"
+          "provenance": "official",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -6318,6 +7100,29 @@
       "timeline": [
         {
           "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "start": {
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "2026年12月",
+              "en-US": "December 2026"
+            },
+            "periods": [
+              "uchicago-immersion-apply-1",
+              "uchicago-immersion-apply-2"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "uchicago-immersion-application-opening"
+          ]
+        },
+        {
+          "kind": "application",
           "title": {
             "zh-CN": "优先申请截止",
             "en-US": "Priority deadline"
@@ -6331,9 +7136,18 @@
             "uchicago-immersion-apply"
           ],
           "start": {
-            "date": "2027-01-13"
+            "date": "2027-01-13",
+            "periods": [
+              "review-priority",
+              "uchicago-immersion-apply-1"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "优先轮",
+            "en-US": "Priority round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -6350,9 +7164,18 @@
             "uchicago-immersion-apply"
           ],
           "start": {
-            "date": "2027-03-03"
+            "date": "2027-03-03",
+            "periods": [
+              "review-regular",
+              "uchicago-immersion-apply-2"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -6373,7 +7196,10 @@
             "dateLabel": {
               "zh-CN": "2027年3月中旬",
               "en-US": "Mid-March 2027"
-            }
+            },
+            "periods": [
+              "review-priority"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/Chicago"
@@ -6397,7 +7223,10 @@
             "dateLabel": {
               "zh-CN": "2027年4月中旬",
               "en-US": "Mid-April 2027"
-            }
+            },
+            "periods": [
+              "review-regular"
+            ]
           },
           "provenance": "official",
           "timeZone": "America/Chicago"
@@ -6585,8 +7414,16 @@
             "columbia-cal"
           ],
           "start": {
-            "date": "2027-02-01"
-          }
+            "date": "2027-02-01",
+            "periods": [
+              "reg-final"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -6602,8 +7439,16 @@
             "columbia-cal"
           ],
           "start": {
-            "date": "2027-03-01"
-          }
+            "date": "2027-03-01",
+            "periods": [
+              "reg-final"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -6756,6 +7601,24 @@
       "timeline": [
         {
           "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "SCIP 申请开放",
+            "en-US": "SCIP applications open"
+          },
+          "start": {
+            "date": "2027-02-17",
+            "periods": [
+              "scip-no-visa"
+            ]
+          },
+          "provenance": "official",
+          "sources": [
+            "ucla-scip-overview"
+          ]
+        },
+        {
+          "kind": "application",
           "title": {
             "zh-CN": "开申至需签证者截止",
             "en-US": "Opening to visa-applicant deadline"
@@ -6797,9 +7660,17 @@
             "ucla-scip-overview"
           ],
           "start": {
-            "date": "2027-04-30"
+            "date": "2027-04-30",
+            "periods": [
+              "scip-no-visa"
+            ]
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "caption": {
+            "zh-CN": "国际生",
+            "en-US": "International"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -7164,10 +8035,18 @@
             "berkeley-residential-overview"
           ],
           "start": {
-            "date": "2027-05-14"
+            "date": "2027-05-14",
+            "periods": [
+              "visa-c"
+            ]
           },
           "timeZone": "America/Los_Angeles",
-          "audience": "international"
+          "audience": "international",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -7183,10 +8062,18 @@
             "berkeley-residential-overview"
           ],
           "start": {
-            "date": "2027-05-28"
+            "date": "2027-05-28",
+            "periods": [
+              "visa-d"
+            ]
           },
           "timeZone": "America/Los_Angeles",
-          "audience": "international"
+          "audience": "international",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -7202,7 +8089,10 @@
             "berkeley-residential-overview"
           ],
           "start": {
-            "date": "2027-06-21"
+            "date": "2027-06-21",
+            "periods": [
+              "visa-c"
+            ]
           },
           "timeZone": "America/Los_Angeles",
           "end": {
@@ -7227,7 +8117,10 @@
             "berkeley-residential-overview"
           ],
           "start": {
-            "date": "2027-07-06"
+            "date": "2027-07-06",
+            "periods": [
+              "visa-d"
+            ]
           },
           "timeZone": "America/Los_Angeles",
           "end": {
@@ -7513,7 +8406,10 @@
             "vanderbilt-vsa-overview"
           ],
           "start": {
-            "date": "2026-12-15"
+            "date": "2026-12-15",
+            "periods": [
+              "open-to-rolling"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -7531,7 +8427,11 @@
             "vanderbilt-vsa-overview"
           ],
           "start": {
-            "date": "2027-01-05"
+            "date": "2027-01-05",
+            "periods": [
+              "open-to-rolling",
+              "rolling-until-space"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -7549,8 +8449,167 @@
             "vanderbilt-vsa-overview"
           ],
           "start": {
-            "date": "2027-03-14"
+            "date": "2027-03-14",
+            "periods": [
+              "rolling-until-space"
+            ]
           },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 7–8 年级）",
+            "en-US": "One-week session (rising grades 7–8)"
+          },
+          "caption": {
+            "zh-CN": "升 7–8 年级",
+            "en-US": "rising grades 7–8"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-06-13"
+          },
+          "end": {
+            "date": "2027-06-18"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 11–12 年级）",
+            "en-US": "One-week session (rising grades 11–12)"
+          },
+          "caption": {
+            "zh-CN": "升 11–12 年级",
+            "en-US": "rising grades 11–12"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-06-13"
+          },
+          "end": {
+            "date": "2027-06-19"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 9–12 年级）",
+            "en-US": "One-week session (rising grades 9–12)"
+          },
+          "caption": {
+            "zh-CN": "升 9–12 年级",
+            "en-US": "rising grades 9–12"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-06-20"
+          },
+          "end": {
+            "date": "2027-06-26"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 9–12 年级）",
+            "en-US": "One-week session (rising grades 9–12)"
+          },
+          "caption": {
+            "zh-CN": "升 9–12 年级",
+            "en-US": "rising grades 9–12"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-06-27"
+          },
+          "end": {
+            "date": "2027-07-03"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 9–12 年级）",
+            "en-US": "One-week session (rising grades 9–12)"
+          },
+          "caption": {
+            "zh-CN": "升 9–12 年级",
+            "en-US": "rising grades 9–12"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-07-11"
+          },
+          "end": {
+            "date": "2027-07-17"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "一周项目（升 9–12 年级）",
+            "en-US": "One-week session (rising grades 9–12)"
+          },
+          "caption": {
+            "zh-CN": "升 9–12 年级",
+            "en-US": "rising grades 9–12"
+          },
+          "description": {
+            "zh-CN": "按所选课程及相应年级参加此场次，校方说明日程可能调整。",
+            "en-US": "This session is for eligible courses in the listed grades. Vanderbilt marks the schedule as subject to change."
+          },
+          "start": {
+            "date": "2027-07-18"
+          },
+          "end": {
+            "date": "2027-07-24"
+          },
+          "sources": [
+            "vanderbilt-vsa-overview"
+          ],
+          "provenance": "official",
           "timeZone": "America/Chicago"
         }
       ]
@@ -7821,7 +8880,12 @@
           "start": {
             "date": "2027-05-03"
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -8014,10 +9078,18 @@
           ],
           "start": {
             "date": "2027-03-12",
-            "time": "12:00"
+            "time": "12:00",
+            "periods": [
+              "deadline-to-start-international"
+            ]
           },
           "timeZone": "America/Los_Angeles",
-          "audience": "international"
+          "audience": "international",
+          "caption": {
+            "zh-CN": "国际生",
+            "en-US": "International"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -8034,10 +9106,18 @@
           ],
           "start": {
             "date": "2027-05-07",
-            "time": "12:00"
+            "time": "12:00",
+            "periods": [
+              "deadline-to-start-domestic"
+            ]
           },
           "timeZone": "America/Los_Angeles",
-          "audience": "us"
+          "audience": "us",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -8053,7 +9133,11 @@
             "usc-summer-overview"
           ],
           "start": {
-            "date": "2027-06-21"
+            "date": "2027-06-21",
+            "periods": [
+              "deadline-to-start-international",
+              "deadline-to-start-domestic"
+            ]
           },
           "timeZone": "America/Los_Angeles",
           "end": {
@@ -8188,25 +9272,24 @@
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "优先申请截止",
-            "en-US": "Priority deadline"
           },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "ucsb-rmp-overview"
-          ],
-          "start": {
-            "date": "2027-02-15"
-          },
-          "timeZone": "America/Los_Angeles"
+          "milestones": [
+            {
+              "date": "2027-02-15",
+              "title": {
+                "zh-CN": "优先申请截止",
+                "en-US": "Priority deadline"
+              },
+              "sources": [
+                "ucsb-rmp-overview"
+              ],
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "timeZone": "America/Los_Angeles"
+            }
+          ]
         },
         {
           "kind": "session",
@@ -8357,43 +9440,39 @@
           "caption": {
             "zh-CN": "申请窗口（含延迟轮）",
             "en-US": "Application window through late round"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "优先申请截止",
-            "en-US": "Priority deadline"
           },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "ucsb-sra-overview"
-          ],
-          "start": {
-            "date": "2027-02-09"
-          },
-          "timeZone": "America/Los_Angeles"
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "常规申请截止",
-            "en-US": "Regular deadline"
-          },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "ucsb-sra-overview"
-          ],
-          "start": {
-            "date": "2027-03-02"
-          },
-          "timeZone": "America/Los_Angeles"
+          "milestones": [
+            {
+              "date": "2027-02-09",
+              "title": {
+                "zh-CN": "优先申请截止",
+                "en-US": "Priority deadline"
+              },
+              "sources": [
+                "ucsb-sra-overview"
+              ],
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "timeZone": "America/Los_Angeles"
+            },
+            {
+              "date": "2027-03-02",
+              "title": {
+                "zh-CN": "常规申请截止",
+                "en-US": "Regular deadline"
+              },
+              "sources": [
+                "ucsb-sra-overview"
+              ],
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "timeZone": "America/Los_Angeles"
+            }
+          ]
         },
         {
           "kind": "session",
@@ -8663,9 +9742,17 @@
             "cmu-sams-overview"
           ],
           "start": {
-            "date": "2027-02-01"
+            "date": "2027-02-01",
+            "periods": [
+              "review-standard"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -8681,7 +9768,10 @@
             "cmu-sams-overview"
           ],
           "start": {
-            "date": "2027-04-01"
+            "date": "2027-04-01",
+            "periods": [
+              "review-standard"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -9000,7 +10090,11 @@
             "risd-precollege-overview"
           ],
           "start": {
-            "date": "2026-11-04"
+            "date": "2026-11-04",
+            "periods": [
+              "open-scholar",
+              "open-rolling"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -9018,7 +10112,10 @@
             "risd-precollege-overview"
           ],
           "start": {
-            "date": "2026-12"
+            "date": "2026-12",
+            "periods": [
+              "open-rolling"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -9036,9 +10133,17 @@
             "risd-precollege-overview"
           ],
           "start": {
-            "date": "2027-01-29"
+            "date": "2027-01-29",
+            "periods": [
+              "open-scholar"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "奖学金",
+            "en-US": "Scholarship"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -9180,9 +10285,17 @@
             "berklee-aspire-overview"
           ],
           "start": {
-            "date": "2027-06-01"
+            "date": "2027-06-01",
+            "periods": [
+              "registration-to-start"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -9198,7 +10311,10 @@
             "berklee-aspire-overview"
           ],
           "start": {
-            "date": "2027-07-09"
+            "date": "2027-07-09",
+            "periods": [
+              "registration-to-start"
+            ]
           },
           "timeZone": "America/New_York",
           "end": {
@@ -9325,9 +10441,17 @@
             "nyu-tisch-drama-dates"
           ],
           "start": {
-            "date": "2026-12-01"
+            "date": "2026-12-01",
+            "periods": [
+              "deadline-to-start"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -9343,7 +10467,10 @@
             "nyu-tisch-drama-overview"
           ],
           "start": {
-            "date": "2027-07-11"
+            "date": "2027-07-11",
+            "periods": [
+              "deadline-to-start"
+            ]
           },
           "timeZone": "America/New_York",
           "end": {
@@ -9470,7 +10597,10 @@
             "jhu-eei-dates"
           ],
           "start": {
-            "date": "2026-12"
+            "date": "2026-12",
+            "periods": [
+              "expected-filing"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -9489,9 +10619,20 @@
           ],
           "start": {
             "date": "2027-02-01",
-            "time": "23:59"
+            "time": "23:59",
+            "withinPeriods": [
+              "expected-filing"
+            ],
+            "periods": [
+              "review-early"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "提前轮",
+            "en-US": "Early round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -9508,7 +10649,10 @@
           ],
           "start": {
             "date": "2027-02-26",
-            "time": "19:00"
+            "time": "19:00",
+            "periods": [
+              "review-early"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -9527,10 +10671,18 @@
           ],
           "start": {
             "date": "2027-03-12",
-            "time": "23:59"
+            "time": "23:59",
+            "withinPeriods": [
+              "expected-filing"
+            ]
           },
           "timeZone": "America/New_York",
-          "audience": "international"
+          "audience": "international",
+          "caption": {
+            "zh-CN": "国际生",
+            "en-US": "International"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -9547,9 +10699,17 @@
           ],
           "start": {
             "date": "2027-05-26",
-            "time": "23:59"
+            "time": "23:59",
+            "periods": [
+              "expected-filing"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -10022,26 +11182,25 @@
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "需签证者申请截止",
-            "en-US": "Visa-required applicant deadline"
           },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "parsons-sis-overview"
-          ],
-          "start": {
-            "date": "2027-04-01"
-          },
-          "timeZone": "America/New_York",
-          "audience": "international"
+          "milestones": [
+            {
+              "date": "2027-04-01",
+              "title": {
+                "zh-CN": "需签证者申请截止",
+                "en-US": "Visa-required applicant deadline"
+              },
+              "sources": [
+                "parsons-sis-overview"
+              ],
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "audience": "international",
+              "timeZone": "America/New_York"
+            }
+          ]
         },
         {
           "kind": "session",
@@ -10188,9 +11347,17 @@
             "rochester-mini-med-overview"
           ],
           "start": {
-            "date": "2027-02-28"
+            "date": "2027-02-28",
+            "periods": [
+              "deadline-to-start"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -10206,7 +11373,10 @@
             "rochester-mini-med-overview"
           ],
           "start": {
-            "date": "2027-07-11"
+            "date": "2027-07-11",
+            "periods": [
+              "deadline-to-start"
+            ]
           },
           "timeZone": "America/New_York",
           "end": {
@@ -10332,7 +11502,10 @@
             "awesomemath-overview"
           ],
           "start": {
-            "date": "2026-12-15"
+            "date": "2026-12-15",
+            "periods": [
+              "math-0"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -10351,9 +11524,18 @@
           ],
           "start": {
             "date": "2027-01-20",
-            "time": "17:00"
+            "time": "17:00",
+            "periods": [
+              "math-0",
+              "math-1"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "提前轮",
+            "en-US": "Early round"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -10370,9 +11552,18 @@
           ],
           "start": {
             "date": "2027-03-17",
-            "time": "17:00"
+            "time": "17:00",
+            "periods": [
+              "math-1",
+              "math-2"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -10389,9 +11580,18 @@
           ],
           "start": {
             "date": "2027-04-21",
-            "time": "17:00"
+            "time": "17:00",
+            "periods": [
+              "math-2",
+              "math-3"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "application",
@@ -10408,9 +11608,17 @@
           ],
           "start": {
             "date": "2027-05-26",
-            "time": "17:00"
+            "time": "17:00",
+            "periods": [
+              "math-3"
+            ]
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -11000,31 +12208,36 @@
           "timeZone": "America/Chicago",
           "end": {
             "date": "2027-04-01",
-            "time": "16:00"
+            "time": "16:00",
+            "periods": [
+              "review-regular"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
-          }
-        },
-        {
-          "kind": "application",
-          "title": {
-            "zh-CN": "提前申请截止",
-            "en-US": "Early deadline"
           },
-          "description": {
-            "zh-CN": "以主办方所列日期及对应资格为准。",
-            "en-US": "Check the organizer’s date and the requirements for this deadline."
-          },
-          "sources": [
-            "washu-hsss-dates"
-          ],
-          "start": {
-            "date": "2027-03-01",
-            "time": "16:00"
-          },
-          "timeZone": "America/Chicago"
+          "milestones": [
+            {
+              "date": "2027-03-01",
+              "time": "16:00",
+              "title": {
+                "zh-CN": "提前申请截止",
+                "en-US": "Early deadline"
+              },
+              "sources": [
+                "washu-hsss-dates"
+              ],
+              "description": {
+                "zh-CN": "以主办方所列日期及对应资格为准。",
+                "en-US": "Check the organizer’s date and the requirements for this deadline."
+              },
+              "timeZone": "America/Chicago",
+              "periods": [
+                "review-early"
+              ]
+            }
+          ]
         },
         {
           "kind": "decision",
@@ -11040,7 +12253,10 @@
             "washu-hsss-overview"
           ],
           "start": {
-            "date": "2027-03-05"
+            "date": "2027-03-05",
+            "periods": [
+              "review-early"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -11058,7 +12274,10 @@
             "washu-hsss-dates"
           ],
           "start": {
-            "date": "2027-04-08"
+            "date": "2027-04-08",
+            "periods": [
+              "review-regular"
+            ]
           },
           "timeZone": "America/Chicago"
         },
@@ -11342,7 +12561,10 @@
           "timeZone": "America/New_York",
           "end": {
             "date": "2027-01-27",
-            "time": "17:00"
+            "time": "17:00",
+            "periods": [
+              "mtsi-notices"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
@@ -11364,7 +12586,10 @@
             "penn-mtsi-2027-deadlines"
           ],
           "start": {
-            "date": "2027-03-24"
+            "date": "2027-03-24",
+            "periods": [
+              "mtsi-notices"
+            ]
           }
         },
         {
@@ -11515,11 +12740,35 @@
           },
           "timeZone": "America/Chicago",
           "end": {
-            "date": "2027-01-13"
+            "date": "2027-01-13",
+            "periods": [
+              "hssp-review"
+            ]
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "发送录取通知邮件",
+            "en-US": "Award notification emails sent"
+          },
+          "start": {
+            "date": "2027-02-23",
+            "periods": [
+              "hssp-review"
+            ]
+          },
+          "sources": [
+            "md-anderson-hssp-overview"
+          ],
+          "provenance": "official",
+          "description": {
+            "zh-CN": "项目日历将通知邮件列在 2 月 23 日。",
+            "en-US": "The program calendar lists February 23 for its award notification email."
           }
         },
         {
@@ -11529,8 +12778,8 @@
             "en-US": "Program session"
           },
           "description": {
-            "zh-CN": "活动日期与场次以主办方日历为准。",
-            "en-US": "See the organizer’s calendar for dates and session details."
+            "zh-CN": "6 月 5 日及以前毕业者从 6 月 7 日开始。6 月 6 日及以后毕业者从 6 月 14 日开始，两组均于 8 月 13 日结束。",
+            "en-US": "Students graduating by June 5 start June 7. Those graduating June 6 or later start June 14. Both groups finish August 13."
           },
           "sources": [
             "md-anderson-hssp-overview"
@@ -11540,11 +12789,14 @@
           },
           "timeZone": "America/Chicago",
           "end": {
-            "date": "2027-08-13"
+            "date": "2027-08-13",
+            "periods": [
+              "later-graduates"
+            ]
           },
           "caption": {
-            "zh-CN": "活动窗口",
-            "en-US": "Program"
+            "zh-CN": "6 月 5 日及以前毕业",
+            "en-US": "Graduating by June 5"
           }
         },
         {
@@ -11561,7 +12813,10 @@
             "md-anderson-hssp-overview"
           ],
           "start": {
-            "date": "2027-06-14"
+            "date": "2027-06-14",
+            "periods": [
+              "later-graduates"
+            ]
           },
           "timeZone": "America/Chicago",
           "lane": 1
@@ -11681,7 +12936,10 @@
             "stanford-shtem-overview"
           ],
           "start": {
-            "date": "2026-12-09"
+            "date": "2026-12-09",
+            "periods": [
+              "expected-period"
+            ]
           },
           "timeZone": "America/Los_Angeles"
         },
@@ -11699,9 +12957,17 @@
             "stanford-shtem-overview"
           ],
           "start": {
-            "date": "2027-02-21"
+            "date": "2027-02-21",
+            "periods": [
+              "expected-period"
+            ]
           },
-          "timeZone": "America/Los_Angeles"
+          "timeZone": "America/Los_Angeles",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "session",
@@ -12196,9 +13462,17 @@
             "cmu-ai-scholars-overview"
           ],
           "start": {
-            "date": "2027-02-01"
+            "date": "2027-02-01",
+            "periods": [
+              "review-standard"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -12214,7 +13488,10 @@
             "cmu-ai-scholars-overview"
           ],
           "start": {
-            "date": "2027-04-01"
+            "date": "2027-04-01",
+            "periods": [
+              "review-standard"
+            ]
           },
           "timeZone": "America/New_York"
         },
@@ -12359,9 +13636,17 @@
             "emory-pre-med-overview"
           ],
           "start": {
-            "date": "2027-02-01"
+            "date": "2027-02-01",
+            "periods": [
+              "review-standard"
+            ]
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "unknownStart": true
         },
         {
           "kind": "decision",
@@ -12377,7 +13662,10 @@
             "emory-pre-med-overview"
           ],
           "start": {
-            "date": "2027-02-09"
+            "date": "2027-02-09",
+            "periods": [
+              "review-standard"
+            ]
           },
           "timeZone": "America/New_York"
         },

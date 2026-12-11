@@ -58,6 +58,9 @@
   };
   const day = 86_400_000;
   const hour = 3_600_000;
+  const unknownStartSpan = 42 * day;
+  const calendarFormatters = new Map();
+  const clockFormatters = new Map();
   const siteHeader = document.querySelector(".site-header");
   const notes = document.querySelector("[data-timeline-notes]");
   const comparison = document.querySelector("[data-comparison]");
@@ -101,6 +104,7 @@
 
   let catalog;
   let domain;
+  let markerGap = 0;
   let months;
   let openSource;
   let hideTimer;
@@ -563,9 +567,11 @@
       ...(event.end ? [event.end] : []),
       ...(event.milestones ?? []),
     ])).map((point) => dateBounds(point.date));
+    const unknownStarts = rows.flatMap((program) =>
+      timelineItems(program, program.timeline).filter((item) => item.unknownStart).map(windowLeft));
     const last = new Date(Math.max(...dates.map((bounds) => bounds.end)));
     return {
-      start: Math.min(...dates.map((bounds) => bounds.start)),
+      start: Math.min(...dates.map((bounds) => bounds.start), ...unknownStarts),
       end: Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 1, 0),
     };
   }
@@ -587,8 +593,12 @@
   }
 
   function calendarDate(timestamp, monthOnly = false, timeZone = "UTC", locale = language()) {
-    const options = monthOnly ? { year: "numeric", month: "long" } : { dateStyle: "medium" };
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(timestamp);
+    const key = `${locale}/${timeZone}/${monthOnly}`;
+    if (!calendarFormatters.has(key)) {
+      const options = monthOnly ? { year: "numeric", month: "long" } : { dateStyle: "medium" };
+      calendarFormatters.set(key, new Intl.DateTimeFormat(locale, { ...options, timeZone }));
+    }
+    return calendarFormatters.get(key).format(timestamp);
   }
 
   function formatDate(iso, locale = language()) {
@@ -598,16 +608,13 @@
 
   function timestampInZone(date, time, timeZone) {
     const wallTime = Date.parse(`${date}T${time}Z`);
-    const formatter = new Intl.DateTimeFormat("en-GB", {
-      timeZone,
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-      hourCycle: "h23",
-    });
+    if (!clockFormatters.has(timeZone)) {
+      clockFormatters.set(timeZone, new Intl.DateTimeFormat("en-GB", {
+        timeZone, year: "numeric", month: "numeric", day: "numeric",
+        hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23",
+      }));
+    }
+    const formatter = clockFormatters.get(timeZone);
 
     function offsetAt(instant) {
       const parts = Object.fromEntries(formatter.formatToParts(instant)
@@ -791,7 +798,9 @@
     }
     popoverDescription.hidden = !info.description;
     popoverDescription.textContent = info.description ?? "";
-    const provenance = info.provenance === "inferred"
+    const provenance = info.grouped
+      ? message("按节点日期连接", "Based on the listed milestones")
+      : info.provenance === "inferred"
       ? message("推断", "Inferred")
       : message("直接写明", "Stated by the organizer");
     popoverProvenance.replaceChildren(message("来源：", "Sources: "));
@@ -906,7 +915,7 @@
     const timestamp = timestampInZone(referenceDate, point.time ?? "00:00", timeZone);
     const precision = approximate ? "month" : point.time ? "exact" : "day";
     const pinId = JSON.stringify([owner, program.id, event.kind, nodeTitle("en-US"), referenceDate, point.time, publishedZone]);
-    const marker = element("button", `timeline-point ${event.kind}`);
+    const marker = element("button", `timeline-point ${point.kind ?? event.kind}`);
     marker.style.left = `${percent(position)}%`;
     marker.setAttribute("aria-label", title);
     marker.classList.toggle("is-approximate", approximate);
@@ -935,49 +944,106 @@
     return `${title} (${exact ? boundary : start ? "first month" : "last month"})`;
   }
 
-  function renderEvent(program, event, lane) {
-    const title = local(event.title);
-    const first = dateBounds(event.start.date);
-    if (!event.end) {
-      const position = event.start.anchorDay === undefined
-        ? (first.start + first.end) / 2
-        : first.start + (event.start.anchorDay - 1) * day;
-      lane.append(timelinePoint(program, event, event.start, position));
-      return;
-    }
-
-    const last = dateBounds(event.end.date);
-    const endPosition = event.end.anchor === "month-center" ? (last.start + last.end) / 2 : last.end;
-    const period = dateSpan(pointDate(event.start), pointDate(event.end));
-    const windowTitle = timelineTitle(local(program.name), title, period);
-    const windowButton = element("button", `timeline-window ${event.kind}`);
-    windowButton.style.left = `${percent(first.start)}%`;
-    windowButton.style.width = `${percent(endPosition) - percent(first.start)}%`;
-    windowButton.setAttribute("aria-label", windowTitle);
-    windowButton.classList.toggle("is-approximate", !first.exact || !last.exact);
-    let caption = local(event.caption ?? event.title);
-    if (compactLayout.matches && event.kind === "application") caption = message("申请", "Apply");
-    if (compactLayout.matches && event.kind === "decision") caption = message("放榜", "Dec.");
-    windowButton.append(element("span", "bar-caption", caption));
-    lane.append(bindSourceButton(windowButton, {
-      program,
-      title: windowTitle,
-      description: local(event.description ?? ""),
-      provenance: event.provenance,
-      sources: event.sources,
-    }));
-    lane.append(timelinePoint(program, event, event.start, first.start, "start"));
-
-    for (const point of event.milestones ?? []) {
-      const bounds = dateBounds(point.date);
-      const marker = timelinePoint(program, event, point, (bounds.start + bounds.end) / 2);
-      marker.classList.add("is-milestone");
-      lane.append(marker);
-    }
-    lane.append(timelinePoint(program, event, event.end, endPosition, "end"));
+  function timelineMark(event, point, boundary) {
+    const bounds = dateBounds(point.date);
+    let position = (bounds.start + bounds.end) / 2;
+    if (point.anchorDay) position = bounds.start + (point.anchorDay - 1) * day;
+    else if (boundary === "start") position = bounds.start;
+    else if (boundary === "end" && point.anchor !== "month-center") position = bounds.end;
+    return { event, point, boundary, position };
   }
 
-  function timelineCell(program) {
+  function markTitle({ event, point, boundary }) {
+    if (point.title) return local(point.title);
+    const title = local(event.title);
+    return boundary ? intervalBoundary(title, dateBounds(point.date).exact, boundary, language()) : title;
+  }
+
+  function timelineItems(program, events) {
+    // Two visible date points define a period. Interior milestones alone cannot set its bounds.
+    const definitions = loadedCatalogs.get(programCatalog(program)).periods ?? {};
+    const groups = new Map();
+    const items = [];
+    const singletons = [];
+    for (const event of events) {
+      const marks = [timelineMark(event, event.start, event.end ? "start" : undefined)];
+      if (event.end) {
+        for (const point of event.milestones ?? []) marks.push(timelineMark(event, point));
+        marks.push(timelineMark(event, event.end, "end"));
+        items.push({ event, marks });
+      } else {
+        singletons.push(marks[0]);
+      }
+      for (const mark of marks) {
+        for (const field of ["periods", "withinPeriods"]) {
+          for (const key of mark.point[field] ?? []) {
+            if (!definitions[key]) continue;
+            if (!groups.has(key)) groups.set(key, { periods: [], withinPeriods: [] });
+            groups.get(key)[field].push(mark);
+          }
+        }
+      }
+    }
+
+    const connected = new Set();
+    const knownWindowEnds = new Set();
+    for (const [key, group] of groups) {
+      if (group.periods.length !== 2) continue;
+      const [first, last] = group.periods.sort((a, b) => a.position - b.position);
+      if (first.position === last.position) continue;
+      const inside = group.withinPeriods.filter(mark => first.position < mark.position && mark.position < last.position);
+      const marks = [first, ...inside.sort((a, b) => a.position - b.position), last];
+      for (const mark of marks) connected.add(mark);
+      const sources = [...new Set(marks.flatMap(({ event, point }) => point.sources ?? event.sources))];
+      items.push({ event: { ...definitions[key], sources }, marks, grouped: true });
+      if (definitions[key].kind === last.event.kind) knownWindowEnds.add(last);
+    }
+    for (const mark of singletons) {
+      const unknownStart = mark.event.unknownStart && !knownWindowEnds.has(mark);
+      if (unknownStart || !connected.has(mark)) items.push({ event: mark.event, marks: [mark], unknownStart });
+    }
+    return items.sort((a, b) => windowLeft(a) - windowLeft(b) ||
+      a.marks.at(-1).position - b.marks.at(-1).position);
+  }
+
+  function windowLeft({ marks, unknownStart }) {
+    return marks[0].position - (unknownStart ? unknownStartSpan : 0);
+  }
+
+  function renderWindow(program, item, lane) {
+    const { event, marks, grouped, unknownStart } = item;
+    const first = marks[0], last = marks.at(-1);
+    const period = unknownStart ? pointDate(last.point) : dateSpan(pointDate(first.point), pointDate(last.point));
+    const windowTitle = timelineTitle(local(program.name), local(event.title), period);
+    const button = element("button", `timeline-window ${event.kind}`);
+    const left = percent(Math.max(domain.start, windowLeft(item)));
+    button.style.left = `${left}%`;
+    button.style.width = `${percent(last.position) - left}%`;
+    button.setAttribute("aria-label", windowTitle);
+    button.classList.toggle("has-unknown-start", Boolean(unknownStart));
+    button.classList.toggle("is-approximate", [first, last].some(({ point }) =>
+      !dateBounds(point.date).exact || point.approximate));
+    const firstKind = first.point.kind ?? first.event.kind;
+    const lastKind = last.point.kind ?? last.event.kind;
+    if (programCatalog(program) !== "summer" && !unknownStart && firstKind !== lastKind) {
+      button.classList.add("has-phase-transition");
+      button.style.setProperty("--phase-start-color", `var(--${firstKind})`);
+      button.style.setProperty("--phase-end-color", `var(--${lastKind})`);
+    }
+    button.append(element("span", "bar-caption", local(event.caption ?? event.title)));
+    const labels = grouped ? marks.map(mark => `${markTitle(mark)} · ${pointDate(mark.point)}`) : [];
+    if (unknownStart) labels.push(admitSync.translate("unknownWindowStartDetail"));
+    lane.append(bindSourceButton(button, {
+      program,
+      title: windowTitle,
+      description: [local(event.description ?? ""), ...labels].filter(Boolean).join("\n"),
+      provenance: event.provenance,
+      grouped,
+      sources: event.sources,
+    }));
+  }
+
+  function timelineCell(program, items) {
     const cell = element("td", "timeline-cell");
     cell.colSpan = months.length;
     const track = element("div", "timeline-track");
@@ -986,20 +1052,32 @@
     today.setAttribute("aria-hidden", "true");
     track.append(today);
 
-    const events = applicantTimeline(program);
-    if (!events.length) {
+    if (!items.length) {
       track.append(element("span", "timeline-identity-empty", admitSync.translate("applicantNoDates")));
       cell.append(track);
       return cell;
     }
-
-    const laneCount = Math.max(...events.map((event) => event.lane ?? 0)) + 1;
-    if (laneCount === 2) track.classList.add("has-two-lanes");
-    for (let index = 0; index < laneCount; index += 1) {
-      const lane = element("div", "timeline-lane");
-      events.filter((event) => (event.lane ?? 0) === index).forEach((event) => renderEvent(program, event, lane));
-      track.append(lane);
+    const lanes = [];
+    for (const item of items) {
+      const first = item.marks[0], last = item.marks.at(-1);
+      // Adjacent phases share the original marker, source popover and countdown.
+      let row = item.unknownStart ? undefined : lanes.find(row => row.last === first);
+      row ??= lanes.find(row => row.last.position + markerGap < windowLeft(item));
+      if (!row) {
+        row = { element: element("div", "timeline-lane"), last: null };
+        lanes.push(row);
+        track.append(row.element);
+      }
+      if (item.marks.length > 1 || item.unknownStart) renderWindow(program, item, row.element);
+      for (const mark of item.marks) {
+        if (row.last === mark) continue;
+        const marker = timelinePoint(program, mark.event, mark.point, mark.position, mark.boundary);
+        marker.classList.toggle("is-milestone", mark !== first && mark !== last);
+        row.element.append(marker);
+      }
+      row.last = last;
     }
+    track.classList.toggle("has-multiple-lanes", lanes.length > 1);
     cell.append(track);
     return cell;
   }
@@ -1094,7 +1172,7 @@
     return months.length + (compactLayout.matches ? 0 : rowFieldNames.length + 3);
   }
 
-  function detailsRow(program, expanded) {
+  function detailsRow(program, expanded, items) {
     const { intro } = program;
     const row = element("tr", "program-details");
     row.id = `details-${programKey(program)}`;
@@ -1108,13 +1186,24 @@
     ];
     const application = [];
     if (intro.excerpt) application.push(officialExcerpt(intro, program));
-    if (programCatalog(program) !== "summer") {
-      const schedule = element("ul", "detail-application");
+    if (items.length) {
+      const schedule = element("ul", "detail-application timeline-schedule");
       schedule.setAttribute("aria-label", admitSync.translate("timeline"));
-      for (const event of applicantTimeline(program)) {
-        const start = pointDate(event.start);
-        const date = event.end ? dateSpan(start, pointDate(event.end)) : start;
-        schedule.append(element("li", "", `${local(event.title)} · ${date}`));
+      for (const { event, marks } of items) {
+        const first = marks[0], last = marks.at(-1);
+        const dates = dateSpan(pointDate(first.point), pointDate(last.point));
+        const label = `${local(event.title)} · ${dates}`;
+        const entry = element("li");
+        if (marks.length === 1) entry.textContent = label;
+        else {
+          const interval = element("details");
+          interval.append(element("summary", "", label));
+          const points = element("ul");
+          for (const mark of marks) points.append(element("li", "", `${markTitle(mark)} · ${pointDate(mark.point)}`));
+          interval.append(points);
+          entry.append(interval);
+        }
+        schedule.append(entry);
       }
       application.push(schedule);
     }
@@ -1155,7 +1244,8 @@
     const row = element("tr", "program-row");
     row.dataset.program = program.id;
     row.dataset.catalogId = programCatalog(program);
-    const details = detailsRow(program, expandedPrograms.has(key));
+    const items = timelineItems(program, applicantTimeline(program));
+    const details = detailsRow(program, expandedPrograms.has(key), items);
     const identity = element("div", "program-identity");
     const disclosure = element("button", "program-disclosure");
     disclosure.type = "button";
@@ -1198,7 +1288,7 @@
     identity.append(disclosure, application);
 
     const flag = makeFlag(program, name);
-    const timeline = timelineCell(program);
+    const timeline = timelineCell(program, items);
     if (compactLayout.matches) {
       row.setAttribute("aria-label", local(program.fullName));
       const summary = element("div", "compact-program");
@@ -1228,6 +1318,9 @@
   }
 
   function renderProgramRows() {
+    const gutter = parseFloat(getComputedStyle(timelineHeading).getPropertyValue("--track-gutter")) || 0;
+    const trackWidth = Math.max(1, timelineHeading.getBoundingClientRect().width - 2 * gutter);
+    markerGap = (domain.end - domain.start) * 18 / trackWidth;
     hidePopover();
     renderFilterControls();
     const rows = matchingPrograms().flatMap(programRows);
