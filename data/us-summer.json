@@ -2,6 +2,48 @@
   "year": 2027,
   "timeZone": "America/New_York",
   "sources": {
+    "rockefeller-ssrp-2027-checklist": {
+      "url": "https://sopstudentapplication.rockefeller.edu/forms/RURequirementsProceduresFirstTime.pdf",
+      "label": {
+        "zh-CN": "Rockefeller SSRP 2027 申请清单",
+        "en-US": "Rockefeller SSRP 2027 Application Checklist"
+      }
+    },
+    "jhu-cty-international": {
+      "url": "https://help.cty.jhu.edu/support/solutions/articles/43000739740-what-is-the-visa-process-for-international-participants-of-cty-on-campus-programs-",
+      "label": {
+        "zh-CN": "JHU CTY 线下项目国际学员说明",
+        "en-US": "JHU CTY Information for International On-Campus Participants"
+      }
+    },
+    "nyu-precollege-international": {
+      "url": "https://journalism.nyu.edu/about-us/summer/",
+      "label": {
+        "zh-CN": "NYU Journalism 对 NYU Precollege 国际申请的说明",
+        "en-US": "NYU Journalism FAQ on International Eligibility for NYU Precollege"
+      }
+    },
+    "nyu-precollege-official": {
+      "url": "https://www.nyu.edu/admissions/high-school-and-middle-school-programs/high-school-programs/nyu-precollege.html",
+      "label": {
+        "zh-CN": "NYU Precollege 官方招生页",
+        "en-US": "NYU Precollege Admissions"
+      }
+    },
+    "penn-mtsi-faq": {
+      "url": "https://fisher.wharton.upenn.edu/management-technology-summer-institute/faqs/",
+      "label": {
+        "zh-CN": "Penn M&TSI 国际生资格 FAQ",
+        "en-US": "Penn M&TSI International Applicant FAQ"
+      }
+    },
+    "penn-mtsi-2027-deadlines": {
+      "url": "https://globalyouth.wharton.upenn.edu/application-information/",
+      "label": {
+        "zh-CN": "Wharton Global Youth 2027 申请日历",
+        "en-US": "Wharton Global Youth 2027 Application Calendar"
+      }
+    },
     "yygs-eligibility": {
       "url": "https://globalscholars.yale.edu/eligibility",
       "label": {
@@ -4038,30 +4080,59 @@
       "eligibility": {
         "group": "check",
         "sources": [
-          "rockefeller-ssrp-faq"
+          "rockefeller-ssrp-faq",
+          "rockefeller-ssrp-2027-checklist"
         ],
         "description": {
-          "zh-CN": "项目为通勤制，主办方不协助办理签证。国际申请资格请直接向项目方确认。",
-          "en-US": "This is a commuter program and the organizer cannot assist with visas. Confirm international eligibility with the program."
+          "zh-CN": "官网确认纽约通勤制和统一的申请日期。项目欢迎纽约三州地区以外的学生，但不协助安排住宿或签证，也未明确说明国际学生能否申请。",
+          "en-US": "The organizer confirms a commuter format and one published application schedule. It welcomes applicants from outside the tri-state area. It does not arrange housing or assist with visas, and does not state whether international students may apply."
         }
       },
       "timeline": [
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "官方公布一套申请日程，国际生资格仍待确认。申请材料和推荐信同于截止日 17:00（美国东部时间）提交。",
+            "en-US": "The organizer publishes one schedule. International eligibility remains unconfirmed. Applications and references are due at 5 p.m. Eastern time on the closing date."
           },
           "sources": [
-            "rockefeller-ssrp-overview"
+            "rockefeller-ssrp-overview",
+            "rockefeller-ssrp-faq",
+            "rockefeller-ssrp-2027-checklist"
           ],
           "start": {
+            "date": "2026-10-12",
+            "title": {
+              "zh-CN": "申请开放",
+              "en-US": "Applications open"
+            },
+            "sources": [
+              "rockefeller-ssrp-faq"
+            ]
+          },
+          "caption": {
+            "zh-CN": "申请",
+            "en-US": "Apply"
+          },
+          "end": {
             "date": "2027-01-04",
-            "time": "17:00"
+            "time": "17:00",
+            "title": {
+              "zh-CN": "申请及推荐信截止",
+              "en-US": "Application and reference deadline"
+            },
+            "description": {
+              "zh-CN": "申请材料与推荐信均须在美国东部时间 17:00 前提交。",
+              "en-US": "Applications and references are due by 5 p.m. Eastern time."
+            },
+            "sources": [
+              "rockefeller-ssrp-faq",
+              "rockefeller-ssrp-2027-checklist"
+            ]
           }
         },
         {
@@ -4371,16 +4442,40 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
-          "mit-wtp-apply"
+          "mit-wtp-apply",
+          "wtp-dates"
         ],
         "description": {
-          "zh-CN": "官网要求家庭永久住址在美国。非公民或无绿卡但满足美国住址要求者，可向项目方核对适用资格。",
-          "en-US": "The program requires a permanent family address in the U.S. Applicants without U.S. citizenship or a green card who meet that requirement should confirm eligibility with the program."
+          "zh-CN": "MIT 按家庭永久住址审核资格。家庭永久住址须在美国，即使学生在美国上学，家庭住址在海外也不符合条件。家庭住址在美国、在海外读寄宿学校并在假期回美国的学生可申请。符合居住条件者共用同一申请日程。",
+          "en-US": "MIT uses the permanent family address to determine eligibility. Families must have their permanent home in the U.S. Attending school in the U.S. does not qualify applicants whose family home is abroad. Boarding students overseas may apply if their family home is in the U.S. and they return for school breaks. The program publishes one schedule for eligible applicants."
         }
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放（10 月中旬）",
+            "en-US": "Applications open in mid-October"
+          },
+          "description": {
+            "zh-CN": "官方公布在 10 月中旬开放申请，具体日期未列出。与申请者国籍无关，申请资格按家庭永久住址核对。",
+            "en-US": "The published opening is mid-October. Check the permanent family address requirement when applying."
+          },
+          "sources": [
+            "mit-wtp-apply",
+            "wtp-dates"
+          ],
+          "start": {
+            "date": "2026-10",
+            "anchorDay": 15,
+            "dateLabel": {
+              "zh-CN": "2026年10月中旬",
+              "en-US": "Mid-October 2026"
+            }
+          }
+        },
         {
           "kind": "application",
           "title": {
@@ -4388,15 +4483,50 @@
             "en-US": "Application deadline"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "同一截止日适用于所有符合美国永久家庭住址条件的申请者。教师评估表另有提交安排。",
+            "en-US": "The same deadline applies to all applicants who meet the U.S. permanent family address requirement. Teacher evaluations have their own schedule."
           },
           "sources": [
             "mit-cal",
-            "wtp-dates"
+            "wtp-dates",
+            "mit-wtp-apply"
           ],
           "start": {
             "date": "2026-12-21"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "建议提交教师评估表",
+            "en-US": "Requested date for teacher evaluations"
+          },
+          "description": {
+            "zh-CN": "MIT 建议两位教师在这一天前提交线上评估表，最晚可补交至 1 月 20 日。",
+            "en-US": "MIT asks both teachers to submit their online evaluations by this date. Late evaluations are accepted through January 20."
+          },
+          "sources": [
+            "wtp-dates"
+          ],
+          "start": {
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "教师评估表最晚补交",
+            "en-US": "Last day for late teacher evaluations"
+          },
+          "description": {
+            "zh-CN": "迟交的评估表可能延迟审核。申请表仍须在 12 月 21 日前提交。",
+            "en-US": "Late evaluations may delay review. The application itself is still due December 21."
+          },
+          "sources": [
+            "wtp-dates"
+          ],
+          "start": {
+            "date": "2027-01-20"
           }
         },
         {
@@ -4544,10 +4674,14 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
           "iowa-young-writers-overview"
-        ]
+        ],
+        "description": {
+          "zh-CN": "住宿项目明确欢迎在美国境外的学生申请。两类申请者共用 1 月 25 日至 2 月 7 日的线上申请窗口，推荐信同于 2 月 12 日截止。",
+          "en-US": "The residential program explicitly welcomes students outside the U.S. Both groups use the January 25–February 7 online application window and the February 12 recommendation deadline."
+        }
       },
       "timeline": [
         {
@@ -4557,8 +4691,8 @@
             "en-US": "Application window"
           },
           "description": {
-            "zh-CN": "申请者须提交写作样本和个人陈述，推荐人另行上传推荐信。",
-            "en-US": "Applicants submit their writing sample and statement of purpose. The recommender uploads the letter separately."
+            "zh-CN": "两类申请者通过同一个 Submittable 窗口提交，起止时间均为美国中部时间。推荐信可提交至 2 月 12 日。",
+            "en-US": "Both groups apply through the same Submittable window. Opening and closing times use U.S. Central time. Recommendations are due February 12."
           },
           "sources": [
             "iowa-young-writers-overview"
@@ -4584,8 +4718,8 @@
             "en-US": "Recommendation letter due"
           },
           "description": {
-            "zh-CN": "推荐人可从 1 月 11 日起在 Submittable 上传推荐信，2 月 12 日美国中部时间 23:59 截止。",
-            "en-US": "The recommender can upload the letter in Submittable from January 11 through February 12 at 11:59 p.m. Central time."
+            "zh-CN": "所有申请者的推荐人可于 1 月 11 日起上传推荐信，须在 2 月 12 日 23:59（美国中部时间）前提交。",
+            "en-US": "Recommenders for all applicants may upload a letter starting January 11. The final cutoff is February 12 at 11:59 p.m. Central time."
           },
           "sources": [
             "iowa-young-writers-overview"
@@ -5153,10 +5287,16 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
-          "sewanee-young-writers-apply"
-        ]
+          "sewanee-application",
+          "sewanee-faq",
+          "sewanee-young-writers-overview"
+        ],
+        "description": {
+          "zh-CN": "2027 申请表直接列有「International」身份选项。官方只公布一套申请日程，但两页的主截止日有冲突，FAQ 列 3 月 1 日，项目页列 3 月 15 日。",
+          "en-US": "The 2027 application form has an International applicant option. The organizer publishes one schedule, but its pages disagree on the main deadline: March 1 in the FAQ and March 15 on the program page."
+        }
       },
       "timeline": [
         {
@@ -5166,11 +5306,13 @@
             "en-US": "Application opens"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "同一申请入口供两类申请者使用。项目页列出 12 月 1 日开放。",
+            "en-US": "Both groups use the same application form. The program page lists a December 1 opening."
           },
           "sources": [
-            "sewanee-young-writers-overview"
+            "sewanee-young-writers-overview",
+            "sewanee-application",
+            "sewanee-faq"
           ],
           "start": {
             "date": "2026-12-01"
@@ -5180,17 +5322,17 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "三月申请截止（官网日期不一致）",
-            "en-US": "March deadline (official pages disagree)"
+            "zh-CN": "申请截止（官方日期冲突）",
+            "en-US": "Application deadline (official dates differ)"
           },
           "description": {
-            "zh-CN": "FAQ 与项目介绍给出不同的截止日。公开申请表未注明最终日期。",
-            "en-US": "The FAQ and the program page list different deadlines. The public application form does not specify which date controls."
+            "zh-CN": "FAQ 列 2027 年 3 月 1 日，项目介绍页列 3 月 15 日。两日期未按身份区分。可按较早日期准备并向项目方核对。",
+            "en-US": "The FAQ lists March 1, 2027, and the program page lists March 15. Neither date is designated for a separate applicant group. Plan around the earlier date and confirm with the organizer."
           },
           "sources": [
-            "sewanee-young-writers-overview",
+            "sewanee-application",
             "sewanee-faq",
-            "sewanee-application"
+            "sewanee-young-writers-overview"
           ],
           "start": {
             "date": "2027-03",
@@ -5203,21 +5345,38 @@
           "provenance": "inferred"
         },
         {
-          "kind": "decision",
+          "kind": "application",
           "title": {
-            "zh-CN": "四月初放榜",
-            "en-US": "Decisions in early April"
+            "zh-CN": "推荐信截止（FAQ）",
+            "en-US": "Recommendation deadline (FAQ)"
           },
           "description": {
-            "zh-CN": "放榜的日期见所列来源。",
-            "en-US": "See the cited source for the decisions dates."
+            "zh-CN": "Sewanee 的 FAQ 为所有申请者列出这一推荐信截止日。",
+            "en-US": "Sewanee’s FAQ lists this recommendation deadline for all applicants."
+          },
+          "sources": [
+            "sewanee-faq"
+          ],
+          "start": {
+            "date": "2027-03-12"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "邮件通知录取结果",
+            "en-US": "Decisions emailed"
+          },
+          "description": {
+            "zh-CN": "FAQ 列 4 月 5 日通过电子邮件发放，适用于两类申请者。",
+            "en-US": "The FAQ lists April 5 for decisions sent by email, for both applicant groups."
           },
           "sources": [
             "sewanee-young-writers-overview",
             "sewanee-faq"
           ],
           "start": {
-            "date": "2027-04"
+            "date": "2027-04-05"
           },
           "timeZone": "America/Chicago"
         },
@@ -5983,10 +6142,16 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
-          "jhu-cty-residential-overview"
-        ]
+          "jhu-cty-residential-overview",
+          "jhu-cty-international",
+          "jhu-cty-cal"
+        ],
+        "description": {
+          "zh-CN": "CTY 线下项目接受国际学员，但不提供签证担保。住宿日历公布两期活动核心日期，报名截止日须按校址和课程核对。",
+          "en-US": "CTY accepts international participants in its on-campus programs but does not sponsor visas. The residential calendar gives two core session periods. Check the site and course for registration deadlines."
+        }
       },
       "timeline": [
         {
@@ -5996,8 +6161,8 @@
             "en-US": "Session"
           },
           "description": {
-            "zh-CN": "活动窗口的日期见所列来源。",
-            "en-US": "See the cited source for the session dates."
+            "zh-CN": "活动窗口的日期见所列来源。活动核心日期适用于符合课程及校址条件的两类学员。",
+            "en-US": "See the cited source for the session dates. The core dates apply to eligible students in both groups, subject to the course and site."
           },
           "sources": [
             "jhu-cty-cal"
@@ -6020,8 +6185,8 @@
             "en-US": "Session"
           },
           "description": {
-            "zh-CN": "活动窗口的日期见所列来源。",
-            "en-US": "See the cited source for the session dates."
+            "zh-CN": "活动窗口的日期见所列来源。活动核心日期适用于符合课程及校址条件的两类学员。",
+            "en-US": "See the cited source for the session dates. The core dates apply to eligible students in both groups, subject to the course and site."
           },
           "sources": [
             "jhu-cty-cal"
@@ -11017,10 +11182,16 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
-          "nyu-precollege-overview"
-        ]
+          "nyu-precollege-international",
+          "nyu-precollege-dates",
+          "nyu-precollege-official"
+        ],
+        "description": {
+          "zh-CN": "NYU 校方确认国际学生可以申请 Precollege，并需核对英语证明与签证要求。夏季申请于 1 月 15 日开放，线下国际申请及线上课程的具体截止日期以 NYU Precollege 本届公告为准。",
+          "en-US": "NYU confirms that international students can apply for Precollege and should check English-proficiency and visa requirements. The summer application opens January 15. Check the current NYU Precollege notice for the closing dates for international on-campus and online study."
+        }
       },
       "timeline": [
         {
@@ -11030,11 +11201,13 @@
             "en-US": "Applications open"
           },
           "description": {
-            "zh-CN": "开放时间见主办方日历。",
-            "en-US": "See the organizer’s calendar for the opening date."
+            "zh-CN": "校方公布 2027 夏季申请于 1 月 15 日开放。国际申请者应按所选线上或到校形式核对截止日。",
+            "en-US": "NYU lists January 15 as the opening date for summer 2027. International applicants should check deadlines for their online or on-campus option."
           },
           "sources": [
-            "nyu-precollege-dates"
+            "nyu-precollege-international",
+            "nyu-precollege-dates",
+            "nyu-precollege-official"
           ],
           "start": {
             "date": "2027-01-15"
@@ -11136,10 +11309,16 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
-          "penn-mtsi-overview"
-        ]
+          "penn-mtsi-overview",
+          "penn-mtsi-faq",
+          "penn-mtsi-2027-deadlines"
+        ],
+        "description": {
+          "zh-CN": "项目明确接受国际生，录取后有校方协助办理 F-1 的流程。2027 年两类申请者共用截至 1 月 27 日 17:00（美国东部时间）的窗口。",
+          "en-US": "The institute explicitly accepts international applicants and offers F-1 support to admitted international students. For 2027 both groups use the same window, which closes January 27 at 5 p.m. Eastern time."
+        }
       },
       "timeline": [
         {
@@ -11149,22 +11328,43 @@
             "en-US": "Application window"
           },
           "description": {
-            "zh-CN": "起止日期由主办方公布。不同资格可能适用独立截止日。",
-            "en-US": "The organizer publishes these dates. Some applicants may have separate deadlines."
+            "zh-CN": "两类申请者适用同一申请截止时间 1 月 27 日 17:00（美国东部时间）。",
+            "en-US": "Both groups have the same deadline: January 27 at 5 p.m. Eastern time."
           },
           "sources": [
-            "penn-mtsi-overview"
+            "penn-mtsi-overview",
+            "penn-mtsi-faq",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2026-11-02"
           },
           "timeZone": "America/New_York",
           "end": {
-            "date": "2027-01-27"
+            "date": "2027-01-27",
+            "time": "17:00"
           },
           "caption": {
             "zh-CN": "申请窗口",
             "en-US": "Applications"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始滚动放榜",
+            "en-US": "Rolling decisions begin"
+          },
+          "description": {
+            "zh-CN": "两类申请者的录取结果均自 3 月 24 日开始陆续发出。",
+            "en-US": "Decisions for both applicant groups are released starting March 24, with additional decisions on a rolling basis."
+          },
+          "sources": [
+            "penn-mtsi-overview",
+            "penn-mtsi-2027-deadlines"
+          ],
+          "start": {
+            "date": "2027-03-24"
           }
         },
         {
@@ -11174,8 +11374,8 @@
             "en-US": "Program session"
           },
           "description": {
-            "zh-CN": "活动日期与场次以主办方日历为准。",
-            "en-US": "See the organizer’s calendar for dates and session details."
+            "zh-CN": "活动日期与场次以主办方日历为准。适用两类符合资格的申请者。",
+            "en-US": "See the organizer’s calendar for dates and session details. The dates apply to eligible applicants in both groups."
           },
           "sources": [
             "penn-mtsi-overview"
