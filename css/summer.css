@@ -597,6 +597,7 @@
 }
 
 .timeline-window {
+  --timeline-stroke-width: 1px;
   z-index: 2;
   transform: translateY(-50%);
 }
@@ -604,7 +605,7 @@
 .timeline-window::before {
   position: absolute;
   inset: 50% 0 auto;
-  border-top: 1px solid currentColor;
+  border-top: var(--timeline-stroke-width) solid currentColor;
   content: "";
   transform: translateY(-50%);
 }
@@ -614,7 +615,7 @@
 }
 
 .timeline-window:is(.has-unknown-start, .has-phase-transition)::before {
-  height: 2px;
+  height: var(--timeline-stroke-width);
   border: 0;
 }
 
