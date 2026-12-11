@@ -1016,6 +1016,41 @@
         "en-US": "Harvard high school program calendars"
       }
     },
+    "sciencespo-reims-program": {
+      "url": "https://www.sciencespo.fr/summer-school/en/pre-college-programmes/on-campus-programme",
+      "label": {
+        "zh-CN": "法国 · 巴黎政治大学兰斯先修官网",
+        "en-US": "Sciences Po Pre-College On-Campus Programme (France) official program page"
+      }
+    },
+    "sciencespo-reims-reference": {
+      "url": "https://www.sciencespo.fr/summer-school/en/pre-college-programmes/key-information/how-to-apply/",
+      "label": {
+        "zh-CN": "巴黎政治大学先修申请日期",
+        "en-US": "Sciences Po Pre-College application dates"
+      }
+    },
+    "sciencespo-climate-program": {
+      "url": "https://www.sciencespo.fr/summer-school/en/pre-college-programmes/online-programme/risks-regulations-artificial-intelligence-new-technologies-bootcamp/",
+      "label": {
+        "zh-CN": "法国 · 巴黎政治大学线上气候谈判官网",
+        "en-US": "Sciences Po World Climate Negotiations Bootcamp (Online, France) official program page"
+      }
+    },
+    "ceu-dental-program": {
+      "url": "https://www.ceuasia.org/en/dental-summer-camp",
+      "label": {
+        "zh-CN": "西班牙 · CEU 牙医体验营官网",
+        "en-US": "CEU Dental Summer Camp (Spain) official program page"
+      }
+    },
+    "ceu-health-exploration-program": {
+      "url": "https://www.ceuasia.org/en/cn/contactus",
+      "label": {
+        "zh-CN": "CEU 亚太代表处联系方式",
+        "en-US": "CEU Asia office contact"
+      }
+    },
     "stanford-institutes-admission": {
       "url": "https://summerinstitutes.spcs.stanford.edu/admissions",
       "label": {
@@ -20346,6 +20381,595 @@
         "Harvard SSP 4-Week",
         "Harvard 4-Week Secondary School Program",
         "哈佛学分"
+      ]
+    },
+    {
+      "id": "sciencespo-reims",
+      "name": {
+        "zh-CN": "法国 · 巴黎政治大学兰斯先修",
+        "en-US": "Sciences Po Reims"
+      },
+      "fullName": {
+        "zh-CN": "法国 · 巴黎政治大学兰斯先修",
+        "en-US": "Sciences Po Pre-College On-Campus Programme (France)"
+      },
+      "applySource": "sciencespo-reims-program",
+      "intro": {
+        "overview": {
+          "zh-CN": "在法国兰斯校区学习国际关系与政治学等社科课程，并参加研究方法训练。",
+          "en-US": "Study international relations, political science and other social sciences in Reims, France, with academic methods workshops."
+        },
+        "application": {
+          "zh-CN": "2027 年秋季仍须在读中学，非英语母语者按官网提交英语水平证明。录取后须在 4 月 14 日前完成注册。",
+          "en-US": "Applicants must still attend secondary school in fall 2027. Non-native English speakers should follow the proficiency policy. Admitted students must finish registration by April 14."
+        },
+        "applicationSource": "sciencespo-reims-program",
+        "additionalSources": [
+          "sciencespo-reims-reference"
+        ]
+      },
+      "fields": {
+        "organizer": {
+          "summary": {
+            "zh-CN": "巴黎政治大学 · 法国",
+            "en-US": "Sciences Po · France"
+          },
+          "tags": [
+            {
+              "zh-CN": "巴黎政治大学 · 法国",
+              "en-US": "Sciences Po · France"
+            }
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "巴黎政治大学 · 法国",
+            "en-US": "Sciences Po · France"
+          },
+          "sources": [
+            "sciencespo-reims-program"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学术深化型",
+            "en-US": "Academic enrichment"
+          },
+          "tags": [
+            {
+              "zh-CN": "学术深化型",
+              "en-US": "Academic enrichment"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "在法国兰斯校区学习国际关系与政治学等社科课程，并参加研究方法训练。",
+            "en-US": "Study international relations, political science and other social sciences in Reims, France, with academic methods workshops."
+          },
+          "sources": [
+            "sciencespo-reims-program"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "公共事务",
+            "en-US": "Public affairs"
+          },
+          "tags": [
+            {
+              "zh-CN": "社会科学: 公共事务",
+              "en-US": "Social sciences: Public affairs"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "在法国兰斯校区学习国际关系与政治学等社科课程，并参加研究方法训练。",
+            "en-US": "Study international relations, political science and other social sciences in Reims, France, with academic methods workshops."
+          },
+          "sources": [
+            "sciencespo-reims-program"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "暂无可核实数据",
+            "en-US": "Unreported"
+          },
+          "tags": [
+            {
+              "zh-CN": "暂无可核实数据",
+              "en-US": "Unreported"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "暂无足够的官方数据判断录取难度。",
+            "en-US": "Available official data does not establish an admissions selectivity rating."
+          },
+          "sources": [
+            "sciencespo-reims-program"
+          ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "description": {
+          "zh-CN": "面向各国中学生，须在 2027 年秋季仍在中学就读并满足项目的年龄、语言及其他条件。",
+          "en-US": "Open internationally to students still in secondary school in fall 2027 who meet the program’s age, language and other requirements."
+        },
+        "sources": [
+          "sciencespo-reims-program",
+          "sciencespo-reims-reference"
+        ]
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "sources": [
+            "sciencespo-reims-program",
+            "sciencespo-reims-reference"
+          ],
+          "start": {
+            "date": "2027-03-15",
+            "time": "23:59"
+          },
+          "timeZone": "Europe/Paris"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "sciencespo-reims-program",
+            "sciencespo-reims-reference"
+          ],
+          "start": {
+            "date": "2027-07-03"
+          },
+          "timeZone": "Europe/Paris",
+          "end": {
+            "date": "2027-07-20"
+          },
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
+      "searchTerms": [
+        "Sciences Po Reims",
+        "巴黎政治大学",
+        "巴黎政大",
+        "法国"
+      ]
+    },
+    {
+      "id": "sciencespo-climate",
+      "name": {
+        "zh-CN": "法国 · 巴黎政治大学线上气候谈判",
+        "en-US": "Sciences Po Online"
+      },
+      "fullName": {
+        "zh-CN": "法国 · 巴黎政治大学线上气候谈判",
+        "en-US": "Sciences Po World Climate Negotiations Bootcamp (Online, France)"
+      },
+      "applySource": "sciencespo-climate-program",
+      "intro": {
+        "overview": {
+          "zh-CN": "由巴黎政治大学举办的在线气候谈判训练，通过案例和角色模拟讨论气候政策。",
+          "en-US": "Online Sciences Po course in climate policy and negotiation using case study and role play."
+        },
+        "application": {
+          "zh-CN": "线上项目的开课日期以官网最终日程为准。",
+          "en-US": "Check Sciences Po for final online session dates."
+        },
+        "applicationSource": "sciencespo-climate-program",
+        "additionalSources": [
+          "sciencespo-reims-reference"
+        ]
+      },
+      "fields": {
+        "organizer": {
+          "summary": {
+            "zh-CN": "巴黎政治大学 · 法国",
+            "en-US": "Sciences Po · France"
+          },
+          "tags": [
+            {
+              "zh-CN": "巴黎政治大学 · 法国",
+              "en-US": "Sciences Po · France"
+            }
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "巴黎政治大学 · 法国",
+            "en-US": "Sciences Po · France"
+          },
+          "sources": [
+            "sciencespo-climate-program"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "由巴黎政治大学举办的在线气候谈判训练，通过案例和角色模拟讨论气候政策。",
+            "en-US": "Online Sciences Po course in climate policy and negotiation using case study and role play."
+          },
+          "sources": [
+            "sciencespo-climate-program"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "公共事务",
+            "en-US": "Public affairs"
+          },
+          "tags": [
+            {
+              "zh-CN": "社会科学: 公共事务",
+              "en-US": "Social sciences: Public affairs"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "由巴黎政治大学举办的在线气候谈判训练，通过案例和角色模拟讨论气候政策。",
+            "en-US": "Online Sciences Po course in climate policy and negotiation using case study and role play."
+          },
+          "sources": [
+            "sciencespo-climate-program"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "暂无可核实数据",
+            "en-US": "Unreported"
+          },
+          "tags": [
+            {
+              "zh-CN": "暂无可核实数据",
+              "en-US": "Unreported"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "暂无足够的官方数据判断录取难度。",
+            "en-US": "Available official data does not establish an admissions selectivity rating."
+          },
+          "sources": [
+            "sciencespo-climate-program"
+          ]
+        }
+      },
+      "eligibility": {
+        "group": "both",
+        "description": {
+          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
+          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+        },
+        "sources": [
+          "sciencespo-climate-program",
+          "sciencespo-reims-reference"
+        ]
+      },
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "sources": [
+            "sciencespo-climate-program",
+            "sciencespo-reims-reference"
+          ],
+          "start": {
+            "date": "2027-04-14"
+          },
+          "timeZone": "Europe/Paris"
+        }
+      ],
+      "searchTerms": [
+        "Sciences Po Online",
+        "巴黎政治大学",
+        "气候谈判",
+        "法国"
+      ]
+    },
+    {
+      "id": "ceu-dental",
+      "name": {
+        "zh-CN": "西班牙 · CEU 牙医体验营",
+        "en-US": "CEU Dental"
+      },
+      "fullName": {
+        "zh-CN": "西班牙 · CEU 牙医体验营",
+        "en-US": "CEU Dental Summer Camp (Spain)"
+      },
+      "applySource": "ceu-dental-program",
+      "intro": {
+        "overview": {
+          "zh-CN": "在西班牙瓦伦西亚和马德里学习牙科知识，并参加教学实践及校园参访。",
+          "en-US": "Dentistry workshops and campus visits in Valencia and Madrid, Spain."
+        },
+        "application": {
+          "zh-CN": "CEU 亚太代表处公开列出这期日期，适合对牙科或医学感兴趣的高中生及大一学生。具体地区、年龄和报名条件向代表处确认。",
+          "en-US": "The CEU Asia office publishes these dates for high schoolers and first-year university students interested in dentistry or medicine. Confirm geographic, age and registration requirements with the office."
+        },
+        "applicationSource": "ceu-dental-program"
+      },
+      "fields": {
+        "organizer": {
+          "summary": {
+            "zh-CN": "西班牙 CEU 大学",
+            "en-US": "CEU Universities · Spain"
+          },
+          "tags": [
+            {
+              "zh-CN": "西班牙 CEU 大学",
+              "en-US": "CEU Universities · Spain"
+            }
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "西班牙 CEU 大学",
+            "en-US": "CEU Universities · Spain"
+          },
+          "sources": [
+            "ceu-dental-program"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "在西班牙瓦伦西亚和马德里学习牙科知识，并参加教学实践及校园参访。",
+            "en-US": "Dentistry workshops and campus visits in Valencia and Madrid, Spain."
+          },
+          "sources": [
+            "ceu-dental-program"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "医学",
+            "en-US": "Medicine"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 医学",
+              "en-US": "Life sciences: Medicine"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "在西班牙瓦伦西亚和马德里学习牙科知识，并参加教学实践及校园参访。",
+            "en-US": "Dentistry workshops and campus visits in Valencia and Madrid, Spain."
+          },
+          "sources": [
+            "ceu-dental-program"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "暂无可核实数据",
+            "en-US": "Unreported"
+          },
+          "tags": [
+            {
+              "zh-CN": "暂无可核实数据",
+              "en-US": "Unreported"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "暂无足够的官方数据判断录取难度。",
+            "en-US": "Available official data does not establish an admissions selectivity rating."
+          },
+          "sources": [
+            "ceu-dental-program"
+          ]
+        }
+      },
+      "eligibility": {
+        "group": "check",
+        "description": {
+          "zh-CN": "本届申请身份待向主办方核对。",
+          "en-US": "Confirm eligibility for this cycle with the organizer."
+        },
+        "sources": [
+          "ceu-dental-program"
+        ]
+      },
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "ceu-dental-program"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "Europe/Madrid",
+          "end": {
+            "date": "2027-07-19"
+          },
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
+      "searchTerms": [
+        "CEU Dental",
+        "CEU UCH",
+        "西班牙",
+        "牙医"
+      ]
+    },
+    {
+      "id": "ceu-health-exploration",
+      "name": {
+        "zh-CN": "西班牙 · CEU 欧洲健康职业探索（待确认）",
+        "en-US": "CEU Health"
+      },
+      "fullName": {
+        "zh-CN": "西班牙 · CEU 欧洲健康职业探索（待确认）",
+        "en-US": "CEU European Health Careers Exploration (Spain, unconfirmed)"
+      },
+      "applySource": "ceu-health-exploration-program",
+      "intro": {
+        "overview": {
+          "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
+          "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+        },
+        "application": {
+          "zh-CN": "现有公开材料只确认了另列的 CEU 牙医体验营。此方向的 2027 招生、日期及费用请直接向 CEU 亚太代表处核对。",
+          "en-US": "The CEU Asia office has published the separate dental camp. Confirm 2027 availability, dates and fees for the health careers option directly with the office."
+        },
+        "applicationSource": "ceu-health-exploration-program"
+      },
+      "fields": {
+        "organizer": {
+          "summary": {
+            "zh-CN": "西班牙 CEU 大学",
+            "en-US": "CEU Universities · Spain"
+          },
+          "tags": [
+            {
+              "zh-CN": "西班牙 CEU 大学",
+              "en-US": "CEU Universities · Spain"
+            }
+          ],
+          "provenance": "direct",
+          "description": {
+            "zh-CN": "西班牙 CEU 大学",
+            "en-US": "CEU Universities · Spain"
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ]
+        },
+        "format": {
+          "summary": {
+            "zh-CN": "学科强化型",
+            "en-US": "Subject intensive"
+          },
+          "tags": [
+            {
+              "zh-CN": "学科强化型",
+              "en-US": "Subject intensive"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
+            "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ]
+        },
+        "subject": {
+          "summary": {
+            "zh-CN": "医学",
+            "en-US": "Medicine"
+          },
+          "tags": [
+            {
+              "zh-CN": "生命科学: 医学",
+              "en-US": "Life sciences: Medicine"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
+            "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ]
+        },
+        "difficulty": {
+          "summary": {
+            "zh-CN": "暂无可核实数据",
+            "en-US": "Unreported"
+          },
+          "tags": [
+            {
+              "zh-CN": "暂无可核实数据",
+              "en-US": "Unreported"
+            }
+          ],
+          "provenance": "inferred",
+          "description": {
+            "zh-CN": "暂无足够的官方数据判断录取难度。",
+            "en-US": "Available official data does not establish an admissions selectivity rating."
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ]
+        }
+      },
+      "eligibility": {
+        "group": "check",
+        "description": {
+          "zh-CN": "本届申请身份待向主办方核对。",
+          "en-US": "Confirm eligibility for this cycle with the organizer."
+        },
+        "sources": [
+          "ceu-health-exploration-program"
+        ]
+      },
+      "timeline": [],
+      "searchTerms": [
+        "CEU Health",
+        "欧洲健康职业",
+        "生命科学",
+        "西班牙"
       ]
     }
   ],

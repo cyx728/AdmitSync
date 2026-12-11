@@ -240,13 +240,6 @@
         "en-US": "Stanford SIMR Program details and calendar"
       }
     },
-    "stanford-simr-apply": {
-      "url": "https://simr.stanford.edu/applying.html",
-      "label": {
-        "zh-CN": "Stanford SIMR 申请说明",
-        "en-US": "Stanford SIMR Application details"
-      }
-    },
     "risd-precollege-overview": {
       "url": "https://precollege.risd.edu/on-campus/application-information",
       "label": {
@@ -385,13 +378,6 @@
       "label": {
         "zh-CN": "BC Experience 项目介绍及日程",
         "en-US": "BC Experience Program details and calendar"
-      }
-    },
-    "bc-two-week-apply": {
-      "url": "https://www.bc.edu/content/bc-web/sites/bc-experience/apply/two-week-program-application.html",
-      "label": {
-        "zh-CN": "BC Experience 申请说明",
-        "en-US": "BC Experience Application details"
       }
     },
     "washu-hsss-overview": {
@@ -10151,8 +10137,7 @@
             "en-US": "Research placements require eligibility screening and matching to available mentors."
           },
           "sources": [
-            "stanford-simr-overview",
-            "stanford-simr-apply"
+            "stanford-simr-overview"
           ]
         }
       },
@@ -12180,7 +12165,7 @@
       "id": "bc-two-week",
       "name": "BC Experience",
       "fullName": "Boston College Experience Two-Week Non-Credit Program",
-      "applySource": "bc-two-week-apply",
+      "applySource": "bc-experience-eligibility",
       "intro": {
         "overview": {
           "zh-CN": "在 Boston College 参加两周非学分课程，并按所选学科完成课堂与实践活动。",
@@ -12191,7 +12176,7 @@
           "en-US": "Open to rising sophomores, juniors and seniors, with course choices tied to each session."
         },
         "source": "bc-two-week-overview",
-        "applicationSource": "bc-two-week-apply"
+        "applicationSource": "bc-experience-eligibility"
       },
       "fields": {
         "organizer": {
@@ -12265,7 +12250,7 @@
           },
           "sources": [
             "bc-two-week-overview",
-            "bc-two-week-apply"
+            "bc-experience-eligibility"
           ]
         }
       },
