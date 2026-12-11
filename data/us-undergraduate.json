@@ -2,9 +2,12 @@
   "year": 2027,
   "sources": {
     "qs-us": {"url":"https://www.topuniversities.com/where-to-study/north-america/united-states/ranked-top-100-us-universities","label":{"zh-CN":"QS 2027 美国院校榜单","en-US":"QS 2027 U.S. institutions"}},
+    "qs-results": {"url":"https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel","label":{"zh-CN":"QS 2027 世界排名原表","en-US":"QS 2027 world rankings results table"}},
+    "qs-minnesota": {"url":"https://www.topuniversities.com/universities/university-minnesota-system","label":{"zh-CN":"QS 明尼苏达大学系统排名","en-US":"QS ranking for the University of Minnesota System"}},
     "us-news": {"url":"https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges","label":{"zh-CN":"U.S. News 2027 文理学院排名","en-US":"U.S. News 2027 National Liberal Arts Colleges"}},
     "us-news-table": {"url":"https://www.collegekickstart.com/blog/item/u-s-news-world-report-posts-2027-college-rankings","label":{"zh-CN":"2027 文理学院名次对照","en-US":"2027 liberal arts ranking reference table"}},
     "nacac": {"url":"https://www.nacacnet.org/useful-college-admission-terms/","label":{"zh-CN":"NACAC 申请术语","en-US":"NACAC admission terminology"}},
+    "common-app-grid": {"url":"https://content.commonapp.org/Files/ReqGrid.pdf","label":{"zh-CN":"Common App 本科新生各轮截止日对照表","en-US":"Common App first-year requirements grid"}},
     "uc-dates": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/dates-and-deadlines.html","label":{"zh-CN":"加州大学 2027 申请日程","en-US":"University of California fall 2027 dates"}},
     "uc-decisions": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/after-you-apply/admissions-decisions.html","label":{"zh-CN":"加州大学放榜与入学确认","en-US":"University of California decision and reply dates"}},
     "mit-ea": {"url":"https://mitadmissions.org/blogs/entry/mit-ea-decisions-2026/","label":{"zh-CN":"MIT 2026 EA 放榜公告","en-US":"MIT's December 2026 EA decision announcement"}},
@@ -42,6 +45,10 @@
     "berkeley-admission": {"url":"https://www.admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/","label":{"zh-CN":"加州大学伯克利分校招生时间","en-US":"UC Berkeley first-year admissions dates"}},
     "berkeley-apply": {"url":"https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants/","label":{"zh-CN":"加州大学伯克利分校本科申请","en-US":"UC Berkeley first-year application"}},
     "uchicago-admission": {"url":"https://collegeadmissions.uchicago.edu/apply/application/","label":{"zh-CN":"芝加哥大学招生时间","en-US":"UChicago first-year admissions dates"}},
+    "uchicago-ssen": {"url":"https://summer.uchicago.edu/pre-college/admitted-students/ssen/","label":{"zh-CN":"芝加哥大学 SSEN（ED0）资格、申请步骤与通知期限","en-US":"UChicago SSEN (ED0) eligibility, application and notification"}},
+    "uchicago-partners": {"url":"https://summer.uchicago.edu/pre-college/pre-college/partner-programs/","label":{"zh-CN":"芝加哥大学指定合作项目","en-US":"UChicago partner programs eligible for SSEN"}},
+    "uchicago-account": {"url":"https://collegeadmissions.uchicago.edu/account/","label":{"zh-CN":"芝加哥大学申请账户与常规轮次截止时刻","en-US":"UChicago Account and standard plan deadline times"}},
+    "uchicago-cps": {"url":"https://collegeadmissions.uchicago.edu/apply/application/chicago-public-schools/","label":{"zh-CN":"芝加哥公立及指定特许高中提前通知","en-US":"UChicago early notification for qualifying Chicago high schools"}},
     "princeton-admission": {"url":"https://admission.princeton.edu/apply/first-year-application-dates-deadlines","label":{"zh-CN":"普林斯顿大学招生时间","en-US":"Princeton first-year admissions dates"}},
     "columbia-admission": {"url":"https://undergrad.admissions.columbia.edu/apply/first-year","label":{"zh-CN":"哥伦比亚大学招生时间","en-US":"Columbia first-year admissions dates"}},
     "northwestern-admission": {"url":"https://admissions.northwestern.edu/apply/application-deadlines.html","label":{"zh-CN":"西北大学招生时间","en-US":"Northwestern first-year admissions dates"}},
@@ -105,7 +112,8 @@
     "vassar-admission": {"url":"https://www.vassar.edu/admission/apply/requirements/","label":{"zh-CN":"瓦萨学院招生时间","en-US":"Vassar first-year admissions dates"}},
     "washington-lee-admission": {"url":"https://www.wlu.edu/admissions/apply","label":{"zh-CN":"华盛顿与李大学招生时间","en-US":"Washington and Lee first-year admissions dates"}},
     "hamilton-admission": {"url":"https://www.hamilton.edu/admission/apply","label":{"zh-CN":"汉密尔顿学院招生时间","en-US":"Hamilton first-year admissions dates"}},
-    "wesleyan-admission": {"url":"https://www.wesleyan.edu/admission/application-process.html","label":{"zh-CN":"卫斯理大学招生时间","en-US":"Wesleyan first-year admissions dates"}},
+    "wesleyan-admission": {"url":"https://www.wesleyan.edu/admission/undergraduate-admission/first-year.html","label":{"zh-CN":"卫斯理大学新生申请与资助截止日","en-US":"Wesleyan first-year admission and financial aid deadlines"}},
+    "wesleyan-process": {"url":"https://www.wesleyan.edu/admission/application-process.html","label":{"zh-CN":"卫斯理大学申请流程与截止日","en-US":"Wesleyan application process and deadlines"}},
     "carleton-admission": {"url":"https://www.carleton.edu/admissions/apply/steps/","label":{"zh-CN":"卡尔顿学院招生时间","en-US":"Carleton first-year admissions dates"}},
     "davidson-admission": {"url":"https://www.davidson.edu/admission-and-financial-aid/admission-aid-timeline","label":{"zh-CN":"戴维森学院招生时间","en-US":"Davidson first-year admissions dates"}},
     "davidson-apply": {"url":"https://www.davidson.edu/admission-and-financial-aid/apply/first-year-applicants","label":{"zh-CN":"戴维森学院本科申请","en-US":"Davidson first-year application"}},
@@ -131,9 +139,11 @@
   },
   "notes": [
     {"source":"qs-us","text":{"zh-CN":"2027 QS 世界大学排名（美国院校）","en-US":"2027 QS World University Rankings for U.S. institutions"}},
+    {"source":"qs-results","text":{"zh-CN":"表中 50 所美国综合大学的 QS 名次已按 2027 年版原表核对。明尼苏达大学的名次适用于整个大学系统。","en-US":"Ranks for the 50 U.S. universities were checked against the 2027 QS results table. Minnesota’s rank applies to its university system."}},
     {"source":"us-news","text":{"zh-CN":"2027 U.S. News 美国文理学院排名","en-US":"2027 U.S. News National Liberal Arts Colleges"}},
     {"source":"us-news-table","text":{"zh-CN":"文理学院名次对照","en-US":"Liberal arts ranking reference table"}},
     {"source":"nacac","text":{"zh-CN":"NACAC 招生轮次术语","en-US":"NACAC admission terminology"}},
+    {"source":"common-app-grid","text":{"zh-CN":"2026 年 12 月 11 日按 12 月 4 日版要求表核对了 73 所成员院校的常规本科新生轮次及申请截止日。卫斯理大学的 ED II 和 RD 日期与校方页面有出入，时间线保留了双方日期。","en-US":"Standard plans and first-year filing deadlines for 73 member colleges were checked on December 11, 2026 against the December 4 grid. Wesleyan’s timeline shows both published dates where its ED II and RD deadlines differ from the grid."}},
     {"source":"uc-dates","text":{"zh-CN":"UC 系统官方新生日期","en-US":"UC system first-year dates"}}
   ],
   "programs": [
@@ -227,10 +237,10 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"REA 艺术作品集申请截止","en-US":"REA application with arts portfolio"},"start":{"date":"2026-10-15","dateLabel":{"zh-CN":"2026年10月15日 23:59（申请者当地时间）","en-US":"October 15, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 艺术作品集申请截止","en-US":"RD application with arts portfolio"},"start":{"date":"2026-12-05","dateLabel":{"zh-CN":"2026年12月5日 23:59（申请者当地时间）","en-US":"December 5, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"REA 放榜","en-US":"REA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["stanford-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["stanford-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04","anchorDay":5,"dateLabel":{"zh-CN":"最迟 2027年4月上旬","en-US":"By early April 2027"}},"provenance":"official","sources":["stanford-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"REA / RD 确认入学","en-US":"REA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["stanford-admission"]}
       ]
@@ -277,9 +287,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["harvard-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["harvard-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["harvard-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"REA 放榜","en-US":"REA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["harvard-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["harvard-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["harvard-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"}},"provenance":"official","sources":["harvard-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"REA / RD 确认入学","en-US":"REA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["harvard-admission"]}
       ]
@@ -325,10 +335,10 @@
         "additionalSources": ["caltech-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["caltech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["caltech-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"REA 补充材料截止","en-US":"REA supporting materials due"},"start":{"date":"2026-11-06"},"provenance":"official","sources":["caltech-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"REA 放榜","en-US":"REA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["caltech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["caltech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["caltech-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["caltech-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"REA / RD 确认入学","en-US":"REA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["caltech-admission"]}
       ]
@@ -374,9 +384,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["penn-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["penn-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12"},"provenance":"official","sources":["penn-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["penn-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["penn-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04"},"provenance":"official","sources":["penn-admission"]}
       ]
     },
@@ -421,9 +431,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["cornell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["cornell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["cornell-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["cornell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["cornell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["cornell-admission"]}
       ]
     },
@@ -468,9 +478,9 @@
         "additionalSources": ["yale-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"SCEA 申请截止","en-US":"SCEA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["yale-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"SCEA 申请截止","en-US":"SCEA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["yale-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"SCEA 放榜","en-US":"SCEA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["yale-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["yale-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["yale-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["yale-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"SCEA / RD 确认入学","en-US":"SCEA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["yale-admission"]}
       ]
@@ -516,9 +526,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["hopkins-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["hopkins-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-11"},"provenance":"official","sources":["hopkins-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["hopkins-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-02"},"provenance":"official","sources":["hopkins-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["hopkins-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-12"},"provenance":"official","sources":["hopkins-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02-26"},"provenance":"official","sources":["hopkins-admission"]},
@@ -583,7 +593,7 @@
       "applySource": "uchicago-admission",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"私立","en-US":"Private"},"tags":[],"description":{"zh-CN":"芝加哥大学（私立）。QS 24。","en-US":"University of Chicago (Private). QS 24."},"provenance":"official","sources":["qs-us","uchicago-admission"]},
-        "rounds": {"summary":{"zh-CN":"EA / ED I / ED II / RD","en-US":"EA / ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"EA / ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"EA / ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["uchicago-admission"]},
+        "rounds": {"summary":{"zh-CN":"ED0（指定项目） / EA / ED I / ED II / RD","en-US":"ED0 (eligible programs) / EA / ED I / ED II / RD"},"tags":["ED","SSEN"],"description":{"zh-CN":"ED0 是 ED I 下具有入学约束力的夏校生提前通知选项（SSEN）。高中毕业年级学生须在高中某个暑期完成芝大住宿或线上 Pre-College Summer Session，或自2026年起完成校方指定的合作项目。","en-US":"ED0 is the binding Summer Student Early Notification (SSEN) option under ED I. It is open to final-year high school students who completed a residential or online UChicago Pre-College Summer Session during high school, or a designated partner program beginning in 2026."},"provenance":"official","sources":["uchicago-ssen","uchicago-partners","uchicago-admission"]},
         "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["uchicago-admission"]},
         "region": {"summary":{"zh-CN":"伊利诺伊州","en-US":"IL"},"tags":[],"description":{"zh-CN":"本行对应校区位于伊利诺伊州芝加哥。","en-US":"This row covers the campus in Chicago, Illinois."},"provenance":"official","sources":["uchicago-admission"]}
       },
@@ -609,14 +619,15 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
           }
         },
-        "application": {"zh-CN":"EA 与 ED I 同日截止，ED II 与 RD 同日截止。两个 ED 轮次均需签署提前决定协议。","en-US":"EA and ED I share a deadline, as do ED II and RD. Both ED rounds require an Early Decision agreement."},
+        "application": {"zh-CN":"申请 ED0（SSEN）的合资格学生须在芝大账户和 Common App 或 Coalition（Scoir）中选择 EA，再向芝大提交 SSEN 意向表及有约束力的 ED 协议。完整申请提交后三周内收到结果，最晚在11月1日之前。芝加哥公立及指定特许高中的新生申请者另有 CPS 提前通知通道，同一时段通过 ED I 申请。","en-US":"Eligible SSEN applicants select EA in both their UChicago Account and Common App or Coalition (Scoir), then submit the SSEN interest form and binding ED agreement to UChicago. Decisions arrive within three weeks of a complete application and before November 1. First-year applicants from qualifying Chicago public and charter high schools can request CPS early notification through ED I during the same window."},
         "applicationSource": "uchicago-admission",
-        "additionalSources": []
+        "additionalSources": ["uchicago-ssen","uchicago-partners","uchicago-account","uchicago-cps"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA / ED I 申请截止","en-US":"EA / ED I application deadline"},"start":{"date":"2026-11-02","dateLabel":{"zh-CN":"2026年11月2日 23:59（申请者当地时间）","en-US":"November 2, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["uchicago-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED0（SSEN）指定项目学生申请窗口","en-US":"ED0 (SSEN) application window for eligible program participants"},"start":{"date":"2026-09-01"},"end":{"date":"2026-10-15"},"caption":{"zh-CN":"ED0","en-US":"ED0"},"description":{"zh-CN":"面向完成指定项目的高中毕业年级学生。材料齐全后三周内通知，最晚在11月1日之前。须签署 ED 协议。","en-US":"Final-year high school students who completed an eligible program must submit a binding ED agreement. Each applicant hears within three weeks of completing their file and before November 1."},"provenance":"official","sources":["uchicago-ssen","uchicago-partners"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA / ED I 申请截止","en-US":"EA / ED I application deadline"},"start":{"date":"2026-11-02","dateLabel":{"zh-CN":"2026年11月2日 23:59（申请者当地时间）","en-US":"November 2, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["uchicago-admission","uchicago-account","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA / ED I 放榜","en-US":"EA / ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["uchicago-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04","dateLabel":{"zh-CN":"2027年1月4日 23:59（申请者当地时间）","en-US":"January 4, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["uchicago-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04","dateLabel":{"zh-CN":"2027年1月4日 23:59（申请者当地时间）","en-US":"January 4, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["uchicago-admission","uchicago-account","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01","anchorDay":15,"dateLabel":{"zh-CN":"2027年1月中旬","en-US":"Mid-January 2027"}},"provenance":"official","sources":["uchicago-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["uchicago-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["uchicago-admission"]},
@@ -666,9 +677,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08","anchorDay":15,"dateLabel":{"zh-CN":"2026年8月中旬","en-US":"Mid-August 2026"}},"provenance":"official","sources":["princeton-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"SCEA 申请截止","en-US":"SCEA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["princeton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"SCEA 申请截止","en-US":"SCEA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["princeton-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"SCEA 放榜","en-US":"SCEA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["princeton-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["princeton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["princeton-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["princeton-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"SCEA / RD 确认入学","en-US":"SCEA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["princeton-admission"]}
       ]
@@ -714,9 +725,9 @@
         "additionalSources": ["columbia-cds","columbia-common"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["columbia-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["columbia-cds"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["columbia-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["columbia-cds"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["columbia-admission"]}
       ]
@@ -762,9 +773,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["northwestern-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["northwestern-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["northwestern-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04","dateLabel":{"zh-CN":"2027年1月4日 23:59（申请者当地时间）","en-US":"January 4, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["northwestern-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04","dateLabel":{"zh-CN":"2027年1月4日 23:59（申请者当地时间）","en-US":"January 4, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["northwestern-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["northwestern-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["northwestern-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["northwestern-admission"]}
@@ -827,7 +838,7 @@
       "applySource": "michigan-admission",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"密歇根大学安娜堡分校（公立）。QS 51。","en-US":"University of Michigan-Ann Arbor (Public). QS 51."},"provenance":"official","sources":["qs-us","michigan-admission"]},
-        "rounds": {"summary":{"zh-CN":"ED / EA / RD","en-US":"ED / EA / RD"},"tags":[],"description":{"zh-CN":"ED / EA / RD。展开学校行可查看各轮对应日期。","en-US":"ED / EA / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["michigan-admission"]},
+        "rounds": {"summary":{"zh-CN":"ED / EA / RD","en-US":"ED / EA / RD"},"tags":[],"description":{"zh-CN":"多数学院接受 ED、EA 和 RD。音乐、戏剧与舞蹈学院仅接受 RD，须在12月1日前申请。传统双学位和 Preferred Admission 项目须走 EA 或 RD，商工联合双学位（IBE）也接受 ED。","en-US":"Most schools offer ED, EA and RD. Music, Theatre & Dance accepts RD applications only, due December 1. Traditional dual-degree and preferred admission applicants use EA or RD. The Integrated Business and Engineering dual degree also accepts ED."},"provenance":"official","sources":["michigan-admission"]},
         "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["michigan-admission"]},
         "region": {"summary":{"zh-CN":"密歇根州","en-US":"MI"},"tags":[],"description":{"zh-CN":"本行对应校区位于密歇根州安娜堡。","en-US":"This row covers the campus in Ann Arbor, Michigan."},"provenance":"official","sources":["michigan-admission"]}
       },
@@ -853,17 +864,17 @@
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
           }
         },
-        "application": {"zh-CN":"密歇根大学提供 ED、EA、RD。音乐、戏剧与舞蹈学院使用单独的 RD 截止日。","en-US":"Michigan offers ED, EA, and RD. The School of Music, Theatre & Dance has a separate RD deadline."},
+        "application": {"zh-CN":"多数学院接受 ED、EA 和 RD。音乐、戏剧与舞蹈学院仅接受 RD，须在12月1日前申请。传统双学位和 Preferred Admission 项目须走 EA 或 RD，商工联合双学位（IBE）也接受 ED。","en-US":"Most schools offer ED, EA and RD. Music, Theatre & Dance accepts RD applications only, due December 1. Traditional dual-degree and preferred admission applicants use EA or RD. The Integrated Business and Engineering dual degree also accepts ED."},
         "applicationSource": "michigan-admission",
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["michigan-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["michigan-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"音乐、戏剧与舞蹈学院 RD 截止","en-US":"School of Music, Theatre & Dance RD deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["michigan-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-24","dateLabel":{"zh-CN":"最迟 2026年12月24日","en-US":"By December 24, 2026"}},"provenance":"official","sources":["michigan-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01-06"},"provenance":"official","sources":["michigan-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-29","dateLabel":{"zh-CN":"最迟 2027年1月29日","en-US":"By January 29, 2027"}},"provenance":"official","sources":["michigan-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["michigan-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["michigan-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-02","dateLabel":{"zh-CN":"最迟 2027年4月2日","en-US":"By April 2, 2027"}},"provenance":"official","sources":["michigan-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["michigan-admission"]}
       ]
@@ -909,10 +920,10 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["cmu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["cmu-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"戏剧与音乐 RD 截止","en-US":"Drama and Music RD deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["cmu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["cmu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["cmu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["cmu-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["cmu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["cmu-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["cmu-admission"]}
@@ -960,10 +971,10 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["nyu-deadlines"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["nyu-deadlines"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["nyu-deadlines","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["nyu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["nyu-deadlines"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["nyu-deadlines"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["nyu-deadlines","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["nyu-deadlines","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15"},"provenance":"official","sources":["nyu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["nyu-admission"]}
       ]
@@ -1009,9 +1020,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["brown-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["brown-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["brown-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["brown-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["brown-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["brown-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["brown-admission"]}
       ]
@@ -1058,9 +1069,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08","anchorDay":5,"dateLabel":{"zh-CN":"2026年8月上旬","en-US":"Early August 2026"}},"provenance":"official","sources":["duke-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["duke-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["duke-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["duke-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["duke-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["duke-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["duke-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["duke-admission"]}
       ]
@@ -1107,8 +1118,8 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["ut-austin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["ut-austin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-07"},"provenance":"official","sources":["ut-austin-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["ut-austin-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-07"},"provenance":"official","sources":["ut-austin-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"美术学院试演类补充材料截止","en-US":"Fine Arts audition supplemental materials deadline"},"start":{"date":"2026-12-10"},"provenance":"official","sources":["ut-austin-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 补充材料截止","en-US":"RD supplemental materials deadline"},"start":{"date":"2026-12-14"},"provenance":"official","sources":["ut-austin-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-15","dateLabel":{"zh-CN":"最迟 2027年1月15日","en-US":"By January 15, 2027"}},"provenance":"official","sources":["ut-decisions"]},
@@ -1156,9 +1167,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59 CT","en-US":"November 1, 2026 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59 CT","en-US":"November 1, 2026 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 支持材料截止","en-US":"EA supporting materials deadline"},"start":{"date":"2026-11-07","dateLabel":{"zh-CN":"2026年11月7日 23:59 CT","en-US":"November 7, 2026 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59 CT","en-US":"January 5, 2027 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59 CT","en-US":"January 5, 2027 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 支持材料截止","en-US":"RD supporting materials deadline"},"start":{"date":"2027-01-11","dateLabel":{"zh-CN":"2027年1月11日 23:59 CT","en-US":"January 11, 2027 23:59 CT"},"time":"23:59"},"provenance":"official","sources":["uiuc-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-29"},"provenance":"official","sources":["uiuc-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-02-26"},"provenance":"official","sources":["uiuc-admission"]},
@@ -1222,7 +1233,7 @@
       "applySource": "penn-state-admission",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"宾夕法尼亚州立大学（公立）。QS =92。","en-US":"Pennsylvania State University (University Park) (Public). QS =92."},"provenance":"official","sources":["qs-us","penn-state-admission"]},
-        "rounds": {"summary":{"zh-CN":"EA / 滚动","en-US":"EA / Rolling"},"tags":[],"description":{"zh-CN":"EA / 滚动。滚动轮次按个案通知。","en-US":"EA / Rolling. Rolling rounds notify applicants individually."},"provenance":"official","sources":["penn-state-admission"]},
+        "rounds": {"summary":{"zh-CN":"EA / 滚动","en-US":"EA / Rolling"},"tags":[],"description":{"zh-CN":"EA / 滚动。滚动轮次按个案通知。","en-US":"EA / Rolling. Rolling rounds notify applicants individually."},"provenance":"official","sources":["penn-state-admission","common-app-grid"]},
         "platform": {"summary":{"zh-CN":"Common App / MyPennState","en-US":"Common App / MyPennState"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / MyPennState。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / MyPennState. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["penn-state-admission"]},
         "region": {"summary":{"zh-CN":"宾夕法尼亚州","en-US":"PA"},"tags":[],"description":{"zh-CN":"本行对应校区位于宾夕法尼亚州大学公园。","en-US":"This row covers the campus in University Park, Pennsylvania."},"provenance":"official","sources":["penn-state-admission"]}
       },
@@ -1254,7 +1265,7 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["pennstate-schedule"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["penn-state-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["penn-state-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-24","dateLabel":{"zh-CN":"最迟 2026年12月24日","en-US":"By December 24, 2026"}},"provenance":"official","sources":["pennstate-faq"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA 确认入学","en-US":"EA reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["pennstate-faq"]}
       ]
@@ -1301,7 +1312,7 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-15"},"provenance":"official","sources":["uw-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["uw-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["uw-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"STARS 成绩记录截止","en-US":"STARS record deadline"},"start":{"date":"2026-12-08"},"provenance":"official","sources":["uw-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜窗口","en-US":"RD decision window"},"start":{"date":"2027-03-01"},"provenance":"official","sources":["uw-admission"],"end":{"date":"2027-03-15"},"caption":{"zh-CN":"放榜","en-US":"Decisions"},"description":{"zh-CN":"校方在该时间窗内发布结果。","en-US":"The admissions office releases decisions within this window."}}
       ]
@@ -1347,9 +1358,9 @@
         "additionalSources": ["bu-faq"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["bu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["bu-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-14"},"provenance":"official","sources":["bu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["bu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["bu-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01","anchorDay":10,"dateLabel":{"zh-CN":"2027年1月上旬至中旬","en-US":"Early to mid January 2027"}},"provenance":"official","sources":["bu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-08"},"provenance":"official","sources":["bu-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02","anchorDay":25,"dateLabel":{"zh-CN":"2027年2月下旬","en-US":"Late February 2027"}},"provenance":"official","sources":["bu-admission"]},
@@ -1398,8 +1409,8 @@
         "additionalSources": ["purdue-admission","purdue-counselor"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["purdue-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["purdue-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["purdue-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["purdue-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["purdue-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜窗口","en-US":"RD decision window"},"start":{"date":"2027-01-15","title":{"zh-CN":"EA 放榜与 RD 放榜窗口开始","en-US":"EA release and start of the RD decision window"}},"provenance":"official","sources":["purdue-admission"],"end":{"date":"2027-03-31"},"caption":{"zh-CN":"放榜","en-US":"Decisions"},"description":{"zh-CN":"校方在该时间窗内发布结果。","en-US":"The admissions office releases decisions within this window."}},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["purdue-counselor"]}
@@ -1446,10 +1457,10 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["rice-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["rice-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["rice-admission"]},
         {"kind":"session","lane":1,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["rice-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["rice-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["rice-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-01","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年1月下旬","en-US":"By late January 2027"}},"provenance":"official","sources":["rice-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01"},"provenance":"official","sources":["rice-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["rice-admission"]},
@@ -1498,9 +1509,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["wisconsin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["wisconsin-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["wisconsin-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 材料截止","en-US":"EA materials deadline"},"start":{"date":"2026-11-09"},"provenance":"official","sources":["wisconsin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["wisconsin-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["wisconsin-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 材料截止","en-US":"RD materials deadline"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["wisconsin-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-31","dateLabel":{"zh-CN":"最迟 2027年1月31日","en-US":"By January 31, 2027"}},"provenance":"official","sources":["wisconsin-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-31","dateLabel":{"zh-CN":"最迟 2027年3月31日","en-US":"By March 31, 2027"}},"provenance":"official","sources":["wisconsin-admission"]},
@@ -1596,13 +1607,14 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["georgia-tech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 1 申请截止","en-US":"EA 1 application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["georgia-tech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 1 申请截止","en-US":"EA 1 application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["georgia-tech-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 1 补充材料截止","en-US":"EA 1 document deadline"},"start":{"date":"2026-10-30"},"provenance":"official","sources":["georgia-tech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 2 申请截止","en-US":"EA 2 application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["georgia-tech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 2 补充材料截止","en-US":"EA 2 document deadline"},"start":{"date":"2026-11-16"},"provenance":"official","sources":["georgia-tech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 2 申请截止","en-US":"EA 2 application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["georgia-tech-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 1 自报考试成绩 / EA 2 补充材料截止","en-US":"EA 1 test scores / EA 2 documents due"},"start":{"date":"2026-11-16"},"provenance":"official","sources":["georgia-tech-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 1 放榜","en-US":"EA 1 decision"},"start":{"date":"2026-12-04"},"provenance":"official","sources":["georgia-tech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-06"},"provenance":"official","sources":["georgia-tech-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 补充材料截止","en-US":"RD document deadline"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["georgia-tech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 2 自报考试成绩截止","en-US":"EA 2 self-reported test scores due"},"start":{"date":"2026-12-08"},"provenance":"official","sources":["georgia-tech-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-06"},"provenance":"official","sources":["georgia-tech-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 补充材料及自报考试成绩截止","en-US":"RD documents and self-reported test scores due"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["georgia-tech-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 2 放榜","en-US":"EA 2 decision"},"start":{"date":"2027-02"},"provenance":"official","sources":["georgia-tech-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["georgia-tech-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA 1 / EA 2 / RD 确认入学","en-US":"EA 1 / EA 2 / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["georgia-tech-admission"]}
@@ -1649,10 +1661,10 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["usc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["usc-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"表演艺术专业 RD 截止","en-US":"Performing arts RD deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["usc-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["usc-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["usc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["usc-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01","anchorDay":25,"dateLabel":{"zh-CN":"2027年1月下旬","en-US":"Late January 2027"}},"provenance":"official","sources":["usc-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["usc-admission"]}
       ]
@@ -1698,9 +1710,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["unc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["unc-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 北卡州居民放榜","en-US":"EA decision for North Carolina residents"},"start":{"date":"2026-12-20","dateLabel":{"zh-CN":"最迟 2026年12月20日","en-US":"By December 20, 2026"}},"provenance":"official","sources":["unc-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["unc-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["unc-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 州外及国际生放榜","en-US":"EA decision for nonresidents and international applicants"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["unc-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-31"},"provenance":"official","sources":["unc-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["unc-admission"]}
@@ -1748,13 +1760,15 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["washu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA / ED I 申请截止","en-US":"EA / ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["washu-admission"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-11"},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA / ED I 申请截止","en-US":"EA / ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["washu-admission","common-app-grid"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-11","dateLabel":{"zh-CN":"最迟2026年12月11日","en-US":"By December 11, 2026"}},"provenance":"official","sources":["washu-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"指定学者项目优先申请日期","en-US":"Priority date for designated scholar programs"},"start":{"date":"2026-12-16"},"provenance":"official","sources":["washu-scholars"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-23"},"provenance":"official","sources":["washu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["washu-admission"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-12"},"provenance":"official","sources":["washu-admission"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-23","dateLabel":{"zh-CN":"最迟2026年12月23日","en-US":"By December 23, 2026"}},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["washu-admission","common-app-grid"]},
+        {"kind":"session","lane":1,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-12","dateLabel":{"zh-CN":"最迟2027年2月12日","en-US":"By February 12, 2027"}},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01"},"provenance":"official","sources":["washu-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["washu-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["washu-admission"]}
       ]
     },
@@ -1800,7 +1814,7 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["tamu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["tamu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["tamu-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"国际新生补充材料截止","en-US":"International first-year additional documents deadline"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["tamu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"}},"provenance":"official","sources":["tamu-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["tamu-admission"]}
@@ -1816,7 +1830,7 @@
       "applySource": "asu-admission",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"亚利桑那州立大学（公立）。QS 172。","en-US":"Arizona State University (Tempe) (Public). QS 172."},"provenance":"official","sources":["qs-us","asu-admission"]},
-        "rounds": {"summary":{"zh-CN":"滚动 / 优先","en-US":"Rolling / Priority"},"tags":[],"description":{"zh-CN":"滚动 / 优先。滚动轮次按个案通知。","en-US":"Rolling / Priority. Rolling rounds notify applicants individually."},"provenance":"official","sources":["asu-admission"]},
+        "rounds": {"summary":{"zh-CN":"滚动 / 优先","en-US":"Rolling / Priority"},"tags":[],"description":{"zh-CN":"滚动 / 优先。滚动轮次按个案通知。","en-US":"Rolling / Priority. Rolling rounds notify applicants individually."},"provenance":"official","sources":["asu-admission","common-app-grid"]},
         "platform": {"summary":{"zh-CN":"Common App / ASU 申请系统","en-US":"Common App / ASU Application"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / ASU 申请系统。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / ASU Application. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["asu-admission"]},
         "region": {"summary":{"zh-CN":"亚利桑那州","en-US":"AZ"},"tags":[],"description":{"zh-CN":"本行对应校区位于亚利桑那州坦佩。","en-US":"This row covers the campus in Tempe, Arizona."},"provenance":"official","sources":["asu-admission"]}
       },
@@ -1940,11 +1954,11 @@
         "additionalSources": ["msu-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59 ET","en-US":"November 1, 2026 23:59 ET"},"time":"23:59"},"provenance":"official","sources":["msu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59 ET","en-US":"November 1, 2026 23:59 ET"},"time":"23:59"},"provenance":"official","sources":["msu-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-15","dateLabel":{"zh-CN":"最迟 2027年1月15日","en-US":"By January 15, 2027"}},"provenance":"official","sources":["msu-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"优先申请日期","en-US":"Priority application date"},"start":{"date":"2027-02-01","dateLabel":{"zh-CN":"2027年2月1日 23:59 ET","en-US":"February 1, 2027 23:59 ET"},"time":"23:59"},"provenance":"official","sources":["msu-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"优先放榜","en-US":"Priority decision"},"start":{"date":"2027-03-31","dateLabel":{"zh-CN":"最迟 2027年3月31日","en-US":"By March 31, 2027"}},"provenance":"official","sources":["msu-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["msu-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["msu-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["msu-admission"]}
       ]
     },
@@ -1989,10 +2003,10 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["emory-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["emory-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"校级学者项目申请截止","en-US":"Emory Scholar Programs application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["emory-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["emory-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["emory-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["emory-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["emory-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["emory-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01"},"provenance":"official","sources":["emory-admission"]},
@@ -2042,9 +2056,9 @@
         "additionalSources": ["ohio-state-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["ohio-state-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["ohio-state-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 俄亥俄州居民及 Stamps Eminence 申请者放榜","en-US":"EA decision for Ohio residents and Stamps Eminence applicants"},"start":{"date":"2026-12-11"},"provenance":"official","sources":["ohio-state-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["ohio-state-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["ohio-state-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 州外及国际生放榜","en-US":"EA decision for nonresidents and international applicants"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["ohio-state-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-05"},"provenance":"official","sources":["ohio-state-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["ohio-state-admission"]}
@@ -2091,13 +2105,13 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["florida-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-10-15"},"provenance":"official","sources":["florida-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"ED 材料截止","en-US":"ED materials deadline"},"start":{"date":"2026-10-22"},"provenance":"official","sources":["florida-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["florida-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["florida-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 材料截止","en-US":"EA materials deadline"},"start":{"date":"2026-11-08"},"provenance":"official","sources":["florida-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-11"},"provenance":"official","sources":["florida-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["florida-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["florida-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["florida-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 材料截止","en-US":"RD materials deadline"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["florida-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-22"},"provenance":"official","sources":["florida-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-19"},"provenance":"official","sources":["florida-admission"]},
@@ -2145,10 +2159,10 @@
         "additionalSources": ["rochester-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["rochester-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["rochester-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"优先申请日期","en-US":"Priority application date"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["rochester-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["rochester-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["rochester-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["rochester-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":5,"dateLabel":{"zh-CN":"2027年2月上旬","en-US":"Early February 2027"}},"provenance":"official","sources":["rochester-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"优先放榜","en-US":"Priority decision"},"start":{"date":"2027-02","anchorDay":25,"dateLabel":{"zh-CN":"2027年2月下旬","en-US":"Late February 2027"}},"provenance":"official","sources":["rochester-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["rochester-admission"]},
@@ -2243,8 +2257,8 @@
         "additionalSources": ["maryland-admission"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["maryland-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-20"},"provenance":"official","sources":["maryland-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["maryland-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-20"},"provenance":"official","sources":["maryland-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-02-01","dateLabel":{"zh-CN":"最迟 2027年2月1日","en-US":"By February 1, 2027"}},"provenance":"official","sources":["maryland-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["maryland-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["maryland-admission"]}
@@ -2253,19 +2267,19 @@
     {
       "id": "minnesota",
       "rank": "=255",
-      "rankSource": "qs-us",
+      "rankSource": "qs-minnesota",
       "name": {"zh-CN":"明尼苏达大学双城分校","en-US":"Minnesota Twin Cities"},
       "fullName": {"zh-CN":"明尼苏达大学双城分校","en-US":"University of Minnesota Twin Cities"},
       "timeZone": "America/Chicago",
       "applySource": "minnesota-admission",
       "fields": {
-        "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"明尼苏达大学双城分校（公立）。QS =255。","en-US":"University of Minnesota Twin Cities (Public). QS =255."},"provenance":"official","sources":["qs-us","minnesota-admission"]},
+        "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"双城分校属于公立的明尼苏达大学系统。QS 2027 将该系统列为世界并列第 255 名。","en-US":"Twin Cities is part of the public University of Minnesota System, which QS ranks joint 255th worldwide in 2027."},"provenance":"official","sources":["qs-minnesota","minnesota-admission"]},
         "rounds": {"summary":{"zh-CN":"EA I / EA II / RD","en-US":"EA I / EA II / RD"},"tags":["EA"],"description":{"zh-CN":"EA I / EA II / RD。展开学校行可查看各轮对应日期。","en-US":"EA I / EA II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["minnesota-admission"]},
         "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["minnesota-admission"]},
         "region": {"summary":{"zh-CN":"明尼苏达州","en-US":"MN"},"tags":[],"description":{"zh-CN":"本行对应校区位于明尼苏达州明尼阿波利斯与圣保罗。","en-US":"This row covers the campus in Minneapolis and St. Paul, Minnesota."},"provenance":"official","sources":["minnesota-admission"]}
       },
       "intro": {
-        "overview": {"zh-CN":"明尼苏达州明尼阿波利斯与圣保罗的公立大学。2027 QS 世界大学名次 =255。","en-US":"Public university in Minneapolis and St. Paul, Minnesota. 2027 QS World University Rankings rank =255."},
+        "overview": {"zh-CN":"本行申请信息适用于明尼阿波利斯与圣保罗的双城分校。2027 QS 世界大学排名中，明尼苏达大学系统并列第 255 名。","en-US":"Admissions information here covers the Twin Cities campus in Minneapolis and St. Paul. QS ranks the University of Minnesota System joint 255th worldwide in 2027."},
         "profile": {
           "paragraphs": [
             {"zh-CN":"明尼苏达大学双城分校包括明尼阿波利斯密西西比河两岸与圣保罗片区。东岸的诺斯罗普校园区有图书馆和多个教学楼，西岸及圣保罗也承担各自的教学任务。","en-US":"The Twin Cities campus spans both banks of the Mississippi River in Minneapolis as well as the St. Paul site. The Northrop area on the East Bank contains libraries and classrooms, while the West Bank and St. Paul house other academic units."},
@@ -2286,16 +2300,16 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
           }
         },
-        "application": {"zh-CN":"QS 榜单按 University of Minnesota (System) 列示，此处时间线对应双城校区。护理专业须在 11 月 1 日前提交，滚动公布结果。","en-US":"QS lists the University of Minnesota system. This schedule covers Twin Cities. Nursing applications are due November 1 and decisions are released on a rolling basis."},
+        "application": {"zh-CN":"双城分校护理专业的申请截止日为 11 月 1 日，录取结果滚动公布。","en-US":"Twin Cities nursing applications are due November 1. The program releases decisions on a rolling basis."},
         "applicationSource": "minnesota-admission",
         "additionalSources": []
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["minnesota-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA I 申请截止","en-US":"EA I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["minnesota-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA II 申请截止","en-US":"EA II application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["minnesota-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA I 申请截止","en-US":"EA I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["minnesota-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA II 申请截止","en-US":"EA II application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["minnesota-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"护理专业滚动放榜最迟日","en-US":"Last notification date for Nursing applicants"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["minnesota-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["minnesota-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["minnesota-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA I 放榜","en-US":"EA I decision"},"start":{"date":"2027-01-31","dateLabel":{"zh-CN":"最迟 2027年1月31日","en-US":"By January 31, 2027"}},"provenance":"official","sources":["minnesota-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA II 放榜","en-US":"EA II decision"},"start":{"date":"2027-02-28","dateLabel":{"zh-CN":"最迟 2027年2月28日","en-US":"By February 28, 2027"}},"provenance":"official","sources":["minnesota-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-31","dateLabel":{"zh-CN":"最迟 2027年3月31日","en-US":"By March 31, 2027"}},"provenance":"official","sources":["minnesota-admission"]}
@@ -2343,8 +2357,8 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["umass-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-05"},"provenance":"official","sources":["umass-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["umass-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-05"},"provenance":"official","sources":["umass-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["umass-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年1月下旬","en-US":"By late January 2027"}},"provenance":"official","sources":["umass-decisions"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"}},"provenance":"official","sources":["umass-decisions"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["umass-admission"]}
@@ -2391,12 +2405,12 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["vanderbilt-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["vanderbilt-admission","common-app-grid"]},
         {"kind":"application","lane":1,"title":{"zh-CN":"Blair 音乐学院申请截止","en-US":"Blair School of Music application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["vanderbilt-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"校级择优奖学金申请截止","en-US":"Merit scholarship application deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["vanderbilt-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["vanderbilt-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2026-12-31"},"provenance":"official","sources":["vanderbilt-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["vanderbilt-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["vanderbilt-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["vanderbilt-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01"},"provenance":"official","sources":["vanderbilt-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["vanderbilt-admission"]},
@@ -2444,9 +2458,9 @@
         "additionalSources": []
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["uva-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED / EA 申请截止","en-US":"ED / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["uva-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["uva-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["uva-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["uva-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["uva-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["uva-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["uva-admission"]},
@@ -2495,9 +2509,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["dartmouth-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["dartmouth-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["dartmouth-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["dartmouth-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["dartmouth-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["dartmouth-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":26,"dateLabel":{"zh-CN":"2027年3月下旬至 4 月初","en-US":"Late March to early April 2027"}},"provenance":"official","sources":["dartmouth-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["dartmouth-admission"]}
       ]
@@ -2512,7 +2526,7 @@
       "applySource": "pitt-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"匹兹堡大学（公立）。QS =279。","en-US":"University of Pittsburgh (Pittsburgh campus) (Public). QS =279."},"provenance":"official","sources":["qs-us","pitt-admission"]},
-        "rounds": {"summary":{"zh-CN":"滚动","en-US":"Rolling"},"tags":[],"description":{"zh-CN":"滚动。滚动轮次按个案通知。","en-US":"Rolling. Rolling rounds notify applicants individually."},"provenance":"official","sources":["pitt-admission"]},
+        "rounds": {"summary":{"zh-CN":"滚动","en-US":"Rolling"},"tags":[],"description":{"zh-CN":"滚动。滚动轮次按个案通知。","en-US":"Rolling. Rolling rounds notify applicants individually."},"provenance":"official","sources":["pitt-admission","common-app-grid"]},
         "platform": {"summary":{"zh-CN":"Common App / Pitt 申请系统","en-US":"Common App / Pitt Application"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Pitt 申请系统。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Pitt Application. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["pitt-apply"]},
         "region": {"summary":{"zh-CN":"宾夕法尼亚州","en-US":"PA"},"tags":[],"description":{"zh-CN":"本行对应校区位于宾夕法尼亚州匹兹堡。","en-US":"This row covers the campus in Pittsburgh, Pennsylvania."},"provenance":"official","sources":["pitt-admission"]}
       },
@@ -2589,9 +2603,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["georgetown-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["georgetown-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["georgetown-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["georgetown-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["georgetown-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["georgetown-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["georgetown-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA / RD 确认入学","en-US":"EA / RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["georgetown-admission"]}
       ]
@@ -2637,10 +2651,10 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["williams-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["williams-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-14","dateLabel":{"zh-CN":"最迟 2026年12月14日","en-US":"By December 14, 2026"}},"provenance":"official","sources":["williams-admission"]},
         {"kind":"session","lane":1,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["williams-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["williams-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["williams-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["williams-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["williams-admission"]}
       ]
@@ -2686,9 +2700,9 @@
         "additionalSources": ["amherst-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-09"},"provenance":"official","sources":["amherst-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-09"},"provenance":"official","sources":["amherst-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":10,"dateLabel":{"zh-CN":"2026年12月上旬至中旬","en-US":"Early to mid December 2026"}},"provenance":"official","sources":["amherst-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["amherst-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["amherst-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-20","dateLabel":{"zh-CN":"约 2027年3月20日","en-US":"Around March 20, 2027"},"approximate":true},"provenance":"official","sources":["amherst-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["amherst-admission"]}
       ]
@@ -2735,9 +2749,9 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["bowdoin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bowdoin-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bowdoin-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["bowdoin-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["bowdoin-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["bowdoin-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":5,"dateLabel":{"zh-CN":"2027年2月上旬","en-US":"Early February 2027"}},"provenance":"official","sources":["bowdoin-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["bowdoin-admission"]}
       ]
@@ -2783,11 +2797,11 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["claremont-mckenna-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["claremont-mckenna-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"择优奖学金优先申请日期","en-US":"Merit scholarship priority application date"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["claremont-mckenna-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["claremont-mckenna-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01","anchorDay":5,"dateLabel":{"zh-CN":"2027年1月上旬","en-US":"Early January 2027"}},"provenance":"official","sources":["claremont-mckenna-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["claremont-mckenna-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["claremont-mckenna-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["claremont-mckenna-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02","anchorDay":25,"dateLabel":{"zh-CN":"2027年2月下旬","en-US":"Late February 2027"}},"provenance":"official","sources":["claremont-mckenna-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["claremont-mckenna-admission"]},
@@ -2835,9 +2849,9 @@
         "additionalSources": ["pomona-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-08"},"provenance":"official","sources":["pomona-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-08"},"provenance":"official","sources":["pomona-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["pomona-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["pomona-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["pomona-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2027年2月中旬","en-US":"By mid-February 2027"}},"provenance":"official","sources":["pomona-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["pomona-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["pomona-admission"]}
@@ -2884,9 +2898,9 @@
         "additionalSources": ["swarthmore-admission","swarthmore-facts","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["swarthmore-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["swarthmore-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"inferred","sources":["swarthmore-facts"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["swarthmore-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["swarthmore-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"inferred","sources":["swarthmore-facts"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"inferred","sources":["swarthmore-facts"]}
       ]
@@ -2932,9 +2946,9 @@
         "additionalSources": ["hmc-release","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["harvey-mudd-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["harvey-mudd-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-11","dateLabel":{"zh-CN":"2026年12月11日 18:00 PT","en-US":"December 11, 2026 18:00 PT"},"time":"18:00"},"provenance":"official","sources":["hmc-release"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["harvey-mudd-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["harvey-mudd-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["harvey-mudd-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15"},"provenance":"official","sources":["harvey-mudd-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02-26"},"provenance":"official","sources":["harvey-mudd-admission"]},
@@ -2983,11 +2997,11 @@
         "additionalSources": ["wellesley-faq","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["wellesley-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["wellesley-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["wellesley-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01","anchorDay":5,"dateLabel":{"zh-CN":"2027年1月上旬","en-US":"Early January 2027"}},"provenance":"official","sources":["wellesley-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["wellesley-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["wellesley-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["wellesley-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["wellesley-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["wellesley-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02","anchorDay":25,"dateLabel":{"zh-CN":"2027年2月下旬","en-US":"Late February 2027"}},"provenance":"official","sources":["wellesley-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["wellesley-admission"]},
@@ -3035,9 +3049,9 @@
         "additionalSources": ["vassar-cds","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["vassar-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["vassar-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"约 2026年12月15日","en-US":"Around December 15, 2026"},"approximate":true},"provenance":"inferred","sources":["vassar-cds"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["vassar-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["vassar-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-01","dateLabel":{"zh-CN":"约 2027年2月1日","en-US":"Around February 1, 2027"},"approximate":true},"provenance":"inferred","sources":["vassar-cds"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"inferred","sources":["vassar-cds"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["vassar-admission"]}
@@ -3084,10 +3098,10 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["washington-lee-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["washington-lee-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"Johnson 奖学金补充文书截止","en-US":"Johnson Scholarship essay deadline"},"start":{"date":"2026-12-01","dateLabel":{"zh-CN":"2026年12月1日 23:59（申请者当地时间）","en-US":"December 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["washington-lee-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["washington-lee-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["washington-lee-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["washington-lee-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["washington-lee-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["washington-lee-admission"]}
       ]
@@ -3133,9 +3147,9 @@
         "additionalSources": ["hamilton-ed","hamilton-rd","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["hamilton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["hamilton-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-19","dateLabel":{"zh-CN":"最迟 2026年12月19日","en-US":"By December 19, 2026"}},"provenance":"official","sources":["hamilton-ed"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["hamilton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["hamilton-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"现有 RD 转 ED II 协议截止","en-US":"Deadline to convert an existing RD application to ED II"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["hamilton-ed"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["hamilton-ed"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["hamilton-rd"]}
@@ -3177,14 +3191,15 @@
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
           }
         },
-        "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
+        "application": {"zh-CN":"ED II 和 RD 有两种公布日期。2026 年 12 月 4 日版 Common App 要求表列 2027 年 1 月 1 日，校方招生页面列 1 月 15 日。如计划在 1 月 1 日之后提交，请向招生办公室确认所用平台的截止日。","en-US":"For ED II and RD, the December 4, 2026 Common App grid lists January 1, 2027, and Wesleyan’s admissions pages list January 15. If you plan to submit after January 1, confirm the deadline for your application platform with the admissions office."},
         "applicationSource": "wesleyan-admission",
-        "additionalSources": ["us-news"]
+        "additionalSources": ["wesleyan-process","common-app-grid","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["wesleyan-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["wesleyan-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["wesleyan-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["wesleyan-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 截止（Common App 表列）","en-US":"ED II / RD deadline in the Common App grid"},"start":{"date":"2027-01-01"},"description":{"zh-CN":"12 月 4 日版 Common App 要求表第 53 页在 ED II 和 RD 两栏均列 1 月 1 日。卫斯理大学招生页面列 1 月 15 日。","en-US":"Page 53 of the December 4 Common App requirements grid lists January 1 for both ED II and RD. Wesleyan’s admissions pages list January 15."},"provenance":"official","sources":["common-app-grid","wesleyan-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 截止（大学官网列）","en-US":"ED II / RD deadline on Wesleyan’s website"},"start":{"date":"2027-01-15"},"description":{"zh-CN":"12 月 11 日核对时，校方新生申请与申请流程页面均将 ED II 和 RD 的入学申请、财务资助截止日列为 1 月 15 日。Common App 要求表的入学申请日期为 1 月 1 日。","en-US":"On December 11, Wesleyan’s first-year and application process pages listed January 15 for both admission and financial aid for ED II and RD. The Common App grid lists January 1 for admission."},"provenance":"official","sources":["wesleyan-admission","wesleyan-process","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["wesleyan-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["wesleyan-admission"]}
       ]
@@ -3230,9 +3245,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["carleton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["carleton-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["carleton-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["carleton-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["carleton-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["carleton-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["carleton-admission"]}
       ]
@@ -3278,10 +3293,10 @@
         "additionalSources": ["davidson-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["davidson-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["davidson-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["davidson-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["davidson-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-11"},"provenance":"official","sources":["davidson-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["davidson-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-11"},"provenance":"official","sources":["davidson-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-01-30"},"provenance":"official","sources":["davidson-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01"},"provenance":"official","sources":["davidson-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["davidson-admission"]}
@@ -3328,11 +3343,11 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["grinnell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["grinnell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":21,"dateLabel":{"zh-CN":"2026年12月中旬至下旬","en-US":"Mid to late December 2026"}},"provenance":"official","sources":["grinnell-admission"]},
         {"kind":"session","lane":1,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["grinnell-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["grinnell-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["grinnell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["grinnell-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["grinnell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":5,"dateLabel":{"zh-CN":"2027年2月上旬","en-US":"Early February 2027"}},"provenance":"official","sources":["grinnell-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02-20"},"provenance":"official","sources":["grinnell-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":26,"dateLabel":{"zh-CN":"2027年3月下旬至 4 月初","en-US":"Late March to early April 2027"}},"provenance":"official","sources":["grinnell-admission"]},
@@ -3380,9 +3395,9 @@
         "additionalSources": ["barnard-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["barnard-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["barnard-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["barnard-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["barnard-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["barnard-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["barnard-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["barnard-admission"]}
       ]
@@ -3428,9 +3443,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["middlebury-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-02"},"provenance":"official","sources":["middlebury-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["middlebury-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["middlebury-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["middlebury-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["middlebury-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["middlebury-admission"]}
       ]
@@ -3476,10 +3491,10 @@
         "additionalSources": ["richmond-ed","richmond-ea","richmond-rd","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I / EA 申请截止","en-US":"ED I / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["richmond-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I / EA 申请截止","en-US":"ED I / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["richmond-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"Richmond Scholars 项目考虑截止","en-US":"Richmond Scholars consideration deadline"},"start":{"date":"2026-12-01"},"provenance":"official","sources":["richmond-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-12","dateLabel":{"zh-CN":"约 2026年12月12日","en-US":"Around December 12, 2026"},"approximate":true},"provenance":"official","sources":["richmond-ed"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["richmond-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["richmond-admission","common-app-grid"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["richmond-ed"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01-23","dateLabel":{"zh-CN":"约 2027年1月23日","en-US":"Around January 23, 2027"},"approximate":true},"provenance":"official","sources":["richmond-ea"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-13","dateLabel":{"zh-CN":"约 2027年2月13日","en-US":"Around February 13, 2027"},"approximate":true},"provenance":"official","sources":["richmond-ed"]},
@@ -3529,9 +3544,9 @@
         "additionalSources": ["colby-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["colby-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["colby-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"}},"provenance":"official","sources":["colby-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["colby-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-04"},"provenance":"official","sources":["colby-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"}},"provenance":"official","sources":["colby-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"}},"provenance":"official","sources":["colby-admission"]}
       ]
@@ -3577,9 +3592,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["colgate-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["colgate-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-11"},"provenance":"official","sources":["colgate-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["colgate-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["colgate-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["colgate-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["colgate-admission"]}
       ]
@@ -3625,9 +3640,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["holy-cross-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["holy-cross-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["holy-cross-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["holy-cross-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["holy-cross-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15"},"provenance":"official","sources":["holy-cross-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["holy-cross-admission"]}
       ]
@@ -3673,10 +3688,10 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["smith-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["smith-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["smith-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["smith-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["smith-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["smith-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["smith-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-01","anchorDay":25,"dateLabel":{"zh-CN":"2027年1月下旬","en-US":"Late January 2027"}},"provenance":"official","sources":["smith-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["smith-admission"]}
       ]
@@ -3722,10 +3737,10 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bates-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bates-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-12","dateLabel":{"zh-CN":"最迟 2026年12月12日","en-US":"By December 12, 2026"}},"provenance":"official","sources":["bates-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-08"},"provenance":"official","sources":["bates-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["bates-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["bates-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"现有 RD 转 ED II 协议截止","en-US":"Deadline to convert an existing RD application to ED II"},"start":{"date":"2027-02-01","dateLabel":{"zh-CN":"2027年2月1日 23:59 ET","en-US":"February 1, 2027 23:59 ET"},"time":"23:59"},"provenance":"official","sources":["bates-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-06","dateLabel":{"zh-CN":"最迟 2027年2月6日","en-US":"By February 6, 2027"}},"provenance":"official","sources":["bates-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02-19"},"provenance":"official","sources":["bates-admission"]},
@@ -3774,11 +3789,11 @@
         "additionalSources": ["haverford-admission","us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["haverford-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["haverford-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15"},"provenance":"official","sources":["haverford-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2026-12-31"},"provenance":"official","sources":["haverford-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["haverford-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["haverford-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-05"},"provenance":"official","sources":["haverford-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["haverford-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":5,"dateLabel":{"zh-CN":"2027年2月上旬","en-US":"Early February 2027"}},"provenance":"official","sources":["haverford-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["haverford-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["haverford-admission"]}
@@ -3825,12 +3840,12 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I / EA 申请截止","en-US":"ED I / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["macalester-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I / EA 申请截止","en-US":"ED I / EA application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["macalester-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-06"},"provenance":"official","sources":["macalester-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-19"},"provenance":"official","sources":["macalester-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2026-12-21"},"provenance":"official","sources":["macalester-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["macalester-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["macalester-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["macalester-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["macalester-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-01-31"},"provenance":"official","sources":["macalester-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02-15"},"provenance":"official","sources":["macalester-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03-14"},"provenance":"official","sources":["macalester-admission"]},
@@ -3878,10 +3893,10 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["bucknell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01"},"provenance":"official","sources":["bucknell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":5,"dateLabel":{"zh-CN":"2026年12月上旬","en-US":"Early December 2026"}},"provenance":"official","sources":["bucknell-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["bucknell-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["bucknell-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-10"},"provenance":"official","sources":["bucknell-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["bucknell-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-02","anchorDay":25,"dateLabel":{"zh-CN":"2027年2月下旬","en-US":"Late February 2027"}},"provenance":"official","sources":["bucknell-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"2027年3月中旬","en-US":"Mid-March 2027"}},"provenance":"official","sources":["bucknell-admission"]},
@@ -3929,9 +3944,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15","dateLabel":{"zh-CN":"2026年11月15日 23:59（申请者当地时间）","en-US":"November 15, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["lafayette-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15","dateLabel":{"zh-CN":"2026年11月15日 23:59（申请者当地时间）","en-US":"November 15, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["lafayette-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["lafayette-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15","dateLabel":{"zh-CN":"2027年1月15日 23:59（申请者当地时间）","en-US":"January 15, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["lafayette-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15","dateLabel":{"zh-CN":"2027年1月15日 23:59（申请者当地时间）","en-US":"January 15, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant"},"provenance":"official","sources":["lafayette-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["lafayette-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["lafayette-admission"]}
       ]
@@ -3978,10 +3993,10 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01"},"provenance":"official","sources":["bryn-mawr-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bryn-mawr-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["bryn-mawr-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["bryn-mawr-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["bryn-mawr-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["bryn-mawr-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01"},"provenance":"official","sources":["bryn-mawr-admission","common-app-grid"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["bryn-mawr-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":5,"dateLabel":{"zh-CN":"2027年2月上旬","en-US":"Early February 2027"}},"provenance":"official","sources":["bryn-mawr-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["bryn-mawr-admission"]}
       ]
@@ -4027,9 +4042,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["denison-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["denison-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"}},"provenance":"official","sources":["denison-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["denison-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["denison-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["denison-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2027年3月中旬","en-US":"By mid-March 2027"}},"provenance":"official","sources":["denison-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01"},"provenance":"official","sources":["denison-admission"]}
@@ -4076,9 +4091,9 @@
         "additionalSources": ["us-news"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["trinity-college-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15"},"provenance":"official","sources":["trinity-college-admission","common-app-grid"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"}},"provenance":"official","sources":["trinity-college-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["trinity-college-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II / RD 申请截止","en-US":"ED II / RD application deadline"},"start":{"date":"2027-01-15"},"provenance":"official","sources":["trinity-college-admission","common-app-grid"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"现有 RD 转 ED II 协议截止","en-US":"Deadline to convert an existing RD application to ED II"},"start":{"date":"2027-02-01"},"provenance":"official","sources":["trinity-college-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2027年2月中旬","en-US":"By mid-February 2027"}},"provenance":"official","sources":["trinity-college-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"}},"provenance":"official","sources":["trinity-college-admission"]}

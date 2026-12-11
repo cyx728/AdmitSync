@@ -9,6 +9,20 @@
         "en-US": "2027 QS ranks in the UK"
       }
     },
+    "qs-results": {
+      "url": "https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel",
+      "label": {
+        "zh-CN": "QS 2027 世界排名原表",
+        "en-US": "QS 2027 world rankings results table"
+      }
+    },
+    "qs-city-st-georges": {
+      "url": "https://www.topuniversities.com/universities/city-st-georges-university-london",
+      "label": {
+        "zh-CN": "QS 城市圣乔治学院排名",
+        "en-US": "QS ranking for City St George’s"
+      }
+    },
     "ucas": {
       "url": "https://www.ucas.com/advisers/help-and-training/key-dates-timeline",
       "label": {
@@ -400,6 +414,27 @@
         "zh-CN": "诺森比亚大学本科申请",
         "en-US": "Northumbria University undergraduate admissions"
       }
+    },
+    "ucas-replies": {
+      "url": "https://www.ucas.com/applying/after-you-apply/types-of-offers/replying-to-your-offers",
+      "label": {
+        "zh-CN": "UCAS 按最后一份结果划分的答复期限",
+        "en-US": "UCAS reply dates by date of last decision"
+      }
+    },
+    "cambridge-mature": {
+      "url": "https://www.undergraduate.study.cam.ac.uk/apply/before/mature-student-applications",
+      "label": {
+        "zh-CN": "剑桥大学成年申请者的院系和课程资格",
+        "en-US": "Cambridge mature applicant eligibility and deadlines"
+      }
+    },
+    "cambridge-foundation": {
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/foundation-year",
+      "label": {
+        "zh-CN": "剑桥大学预科课程及资格",
+        "en-US": "Cambridge Foundation Year eligibility"
+      }
     }
   },
   "notes": [
@@ -408,6 +443,13 @@
       "text": {
         "zh-CN": "2027 QS 世界大学排名中的英国院校",
         "en-US": "UK institutions in the 2027 QS World University Rankings"
+      }
+    },
+    {
+      "source": "qs-results",
+      "text": {
+        "zh-CN": "表中 50 所英国大学的名次已按 QS 2027 原表核对。城市圣乔治学院的并列标记以 QS 院校页为准。",
+        "en-US": "Ranks for all 50 UK universities were checked against the 2027 QS results table. The tie for City St George’s follows its QS profile."
       }
     },
     {
@@ -422,6 +464,13 @@
       "text": {
         "zh-CN": "按递交日期查询 UCAS 放榜时限",
         "en-US": "Find UCAS decision deadlines by submission date"
+      }
+    },
+    {
+      "source": "ucas-replies",
+      "text": {
+        "zh-CN": "UCAS 以所有志愿中最后一份结果的日期确定答复期限。2027 年有 5 月 5 日、6 月 2 日和 7 月 21 日三档。",
+        "en-US": "UCAS sets the reply date using the last decision across all choices. The 2027 reply dates are 5 May, 2 June and 21 July."
       }
     }
   ],
@@ -609,6 +658,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -632,19 +701,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -669,6 +739,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -849,19 +939,60 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -897,17 +1028,20 @@
         },
         "rounds": {
           "summary": {
-            "zh-CN": "10月截止",
-            "en-US": "Oct deadline"
+            "zh-CN": "10月截止 / 1月限特定课程",
+            "en-US": "Oct deadline / Jan for eligible courses"
           },
           "tags": [],
           "description": {
-            "zh-CN": "以所选课程的 UCAS 日期为准。",
-            "en-US": "Follow the UCAS date for your chosen course."
+            "zh-CN": "常规截止在10月。符合资格的预科申请者及申请指定学院部分课程的成年学生可在1月提交。",
+            "en-US": "The main deadline is in October. The January round covers eligible Foundation Year applicants and selected courses at mature Colleges."
           },
           "provenance": "official",
           "sources": [
-            "ucas"
+            "ucas",
+            "admission-cambridge",
+            "cambridge-mature",
+            "cambridge-foundation"
           ]
         },
         "platform": {
@@ -948,13 +1082,15 @@
           "en-US": "Main campus in Cambridge. 2027 QS World University Rankings rank 6."
         },
         "application": {
-          "zh-CN": "本科申请通过 UCAS 递交。学校另公布入学测试、课程或书院材料与面试要求。收到录取后以个人 UCAS 账户的答复期限为准。",
-          "en-US": "Apply through UCAS. Check the university for admissions tests, college or course materials, and interviews. Use the reply deadline in your UCAS account."
+          "zh-CN": "1月13日的 UCAS 通道适用于符合资格的预科申请者，以及入学当年10月1日已满21岁、申请指定学院及课程的成年学生。成年申请者走1月轮次还须在1月20日前提交 My Cambridge Application。12月面试者在1月27日获知结果，成年学生1月轮次的面试结果在4月公布。",
+          "en-US": "The 13 January UCAS deadline covers eligible Foundation Year applicants and selected courses at mature Colleges for students aged 21 or older by 1 October of the entry year. Mature applicants in the January round must also submit My Cambridge Application by 20 January. December interviewees hear on 27 January. January-round mature applicants who are interviewed hear in April."
         },
         "applicationSource": "admission-cambridge",
         "additionalSources": [
           "ucas",
-          "cambridge-outcome"
+          "cambridge-outcome",
+          "cambridge-mature",
+          "cambridge-foundation"
         ],
         "profile": {
           "paragraphs": [
@@ -1045,11 +1181,54 @@
           ]
         },
         {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "UCAS 截止（符合条件的成年学生及预科申请者）",
+            "en-US": "UCAS deadline for eligible mature and Foundation Year applicants"
+          },
+          "start": {
+            "date": "2027-01-13",
+            "time": "18:00",
+            "dateLabel": {
+              "zh-CN": "2027年1月13日 18:00 英国时间",
+              "en-US": "13 January 2027 at 18:00 UK time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cambridge",
+            "cambridge-mature",
+            "cambridge-foundation"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "成年学生1月轮次 My Cambridge Application 截止",
+            "en-US": "My Cambridge Application due for the mature January round"
+          },
+          "start": {
+            "date": "2027-01-20",
+            "time": "18:00",
+            "dateLabel": {
+              "zh-CN": "2027年1月20日 18:00 英国时间",
+              "en-US": "20 January 2027 at 18:00 UK time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "admission-cambridge",
+            "cambridge-mature"
+          ]
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
-            "zh-CN": "剑桥面试申请者放榜",
-            "en-US": "Cambridge decisions for interviewed applicants"
+            "zh-CN": "12月参加面试的申请者放榜",
+            "en-US": "Decisions for December interviewees"
           },
           "start": {
             "date": "2027-01-27"
@@ -1060,22 +1239,78 @@
           ]
         },
         {
+          "kind": "decision",
+          "lane": 1,
+          "title": {
+            "zh-CN": "成年学生1月轮次面试结果",
+            "en-US": "Interview decisions for the mature January round"
+          },
+          "start": {
+            "date": "2027-04"
+          },
+          "provenance": "official",
+          "sources": [
+            "cambridge-outcome"
+          ]
+        },
+        {
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -1263,6 +1498,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -1286,19 +1541,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -1323,6 +1579,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -1512,6 +1788,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -1535,19 +1831,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -1572,6 +1869,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -1761,6 +2078,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -1784,19 +2121,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -1821,6 +2159,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -2010,6 +2368,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -2033,19 +2411,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -2070,6 +2449,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -2264,6 +2663,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -2287,19 +2706,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -2324,6 +2744,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -2485,6 +2925,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -2508,19 +2968,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -2545,6 +3006,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -2706,6 +3187,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -2729,19 +3230,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -2766,6 +3268,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -2955,6 +3477,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -2978,19 +3520,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -3015,6 +3558,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -3204,6 +3767,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -3227,19 +3810,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -3264,6 +3848,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -3455,6 +4059,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -3478,19 +4102,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -3515,6 +4140,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -3704,6 +4349,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -3727,19 +4392,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -3764,6 +4430,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -3925,6 +4611,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -3948,19 +4654,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -3985,6 +4692,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -4174,6 +4901,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -4197,19 +4944,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -4234,6 +4982,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -4423,6 +5191,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -4446,19 +5234,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -4483,6 +5272,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -4670,6 +5479,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -4693,19 +5522,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -4730,6 +5560,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -4917,6 +5767,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -4940,19 +5810,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -4977,6 +5848,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -5141,6 +6032,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -5164,19 +6075,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -5201,6 +6113,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -5391,6 +6323,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -5414,19 +6366,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -5451,6 +6404,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -5642,6 +6615,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -5665,19 +6658,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -5702,6 +6696,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -5891,6 +6905,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -5914,19 +6948,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -5951,6 +6986,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -6138,6 +7193,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -6161,19 +7236,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -6198,6 +7274,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -6385,6 +7481,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -6408,19 +7524,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -6445,6 +7562,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -6634,6 +7771,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -6657,19 +7814,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -6694,6 +7852,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -6886,6 +8064,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -6909,19 +8107,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -6946,6 +8145,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -7107,6 +8326,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -7130,19 +8369,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -7167,6 +8407,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -7328,6 +8588,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -7351,19 +8631,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -7388,6 +8669,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -7549,6 +8850,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -7572,19 +8893,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -7609,6 +8931,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -7796,6 +9138,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -7819,19 +9181,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -7856,6 +9219,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -8043,6 +9426,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -8066,19 +9469,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -8103,6 +9507,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -8290,6 +9714,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -8313,19 +9757,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -8350,6 +9795,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -8537,6 +10002,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -8560,19 +10045,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -8597,6 +10083,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -8758,6 +10264,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -8781,19 +10307,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -8818,6 +10345,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -8979,6 +10526,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -9002,19 +10569,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -9039,6 +10607,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -9226,6 +10814,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -9249,19 +10857,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -9286,6 +10895,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -9447,6 +11076,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -9470,19 +11119,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -9508,13 +11158,33 @@
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
           }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
+          }
         }
       ]
     },
     {
       "id": "city-st-georges",
       "rank": "=361",
-      "rankSource": "qs-uk",
+      "rankSource": "qs-city-st-georges",
       "name": {
         "zh-CN": "伦敦大学城市圣乔治学院",
         "en-US": "City St George's, University of London"
@@ -9694,6 +11364,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -9717,19 +11407,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -9754,6 +11445,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -9941,6 +11652,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -9964,19 +11695,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -10001,6 +11733,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -10162,6 +11914,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -10185,19 +11957,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -10222,6 +11995,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -10409,6 +12202,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -10432,19 +12245,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -10469,6 +12283,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -10659,6 +12493,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -10682,19 +12536,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -10719,6 +12574,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -10880,6 +12755,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -10903,19 +12798,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -10940,6 +12836,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -11129,6 +13045,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -11152,19 +13088,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -11189,6 +13126,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -11353,6 +13310,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -11376,19 +13353,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -11413,6 +13391,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -11574,6 +13572,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -11597,19 +13615,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -11634,6 +13653,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -11795,6 +13834,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -11818,19 +13877,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -11855,6 +13915,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -12016,6 +14096,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -12039,19 +14139,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -12076,6 +14177,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]
@@ -12237,6 +14358,26 @@
           ]
         },
         {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（3月31日或以前收齐结果）",
+            "en-US": "UCAS reply for last decision by 31 March"
+          },
+          "start": {
+            "date": "2027-05-05"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "截至3月31日已收到所有志愿结果且未使用 Extra 的申请者须在此日答复。",
+            "en-US": "Reply by this date if all choices have returned decisions by 31 March and you are not using Extra."
+          }
+        },
+        {
           "kind": "decision",
           "lane": 1,
           "title": {
@@ -12260,19 +14401,20 @@
           "kind": "session",
           "lane": 1,
           "title": {
-            "zh-CN": "UCAS 答复期限（适用时）",
-            "en-US": "UCAS reply deadline where applicable"
+            "zh-CN": "UCAS 答复（4月1日至5月12日收齐结果）",
+            "en-US": "UCAS reply for last decision from 1 April to 12 May"
           },
           "start": {
             "date": "2027-06-02"
           },
           "provenance": "official",
           "sources": [
+            "ucas-replies",
             "ucas"
           ],
           "description": {
-            "zh-CN": "适用于在5月12日前收到全部结果且符合 UCAS 该批安排的申请者。实际答复期限见个人 UCAS 账户。",
-            "en-US": "For applicants who receive all decisions by 12 May and fall in that UCAS reply group. The applicant’s actual deadline appears in their UCAS account."
+            "zh-CN": "最后一份结果在4月1日至5月12日（含）收到，且未使用 Extra。以个人 UCAS 账户所示期限为准。",
+            "en-US": "Applies when the last decision arrives between 1 April and 12 May inclusive and you are not using Extra. Check your personal UCAS reply date."
           }
         },
         {
@@ -12297,6 +14439,26 @@
           "description": {
             "zh-CN": "能否继续申请取决于课程是否仍开放。之后提交的申请进入补录。",
             "en-US": "Apply only if the course is still open. Applications submitted after this deadline enter Clearing."
+          }
+        },
+        {
+          "kind": "session",
+          "lane": 1,
+          "title": {
+            "zh-CN": "UCAS 答复（7月14日或以前收齐结果的末批，含 Extra）",
+            "en-US": "UCAS final reply group for decisions by 14 July, including Extra"
+          },
+          "start": {
+            "date": "2027-07-21"
+          },
+          "provenance": "official",
+          "sources": [
+            "ucas-replies",
+            "ucas"
+          ],
+          "description": {
+            "zh-CN": "适用于截至7月14日已收齐所有结果且不属于前两档的申请者，包括使用 Extra 的申请者。",
+            "en-US": "For applicants whose last decision arrives by 14 July and who have no earlier reply deadline, including those using Extra."
           }
         }
       ]

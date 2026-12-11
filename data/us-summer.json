@@ -31,7 +31,7 @@
       }
     },
     "usc-summer-overview": {
-      "url": "https://studyat.usc.edu/portal/summer_programs%20",
+      "url": "https://studyat.usc.edu/portal/summer_programs",
       "label": {
         "zh-CN": "USC Summer 项目介绍及日程",
         "en-US": "USC Summer Program details and calendar"
@@ -455,7 +455,7 @@
         "zh-CN": "Stanford SHI 申请资料",
         "en-US": "Stanford SHI Application Information"
       },
-      "url": "https://summerhumanities.spcs.stanford.edu/shi-questions-application"
+      "url": "https://summerhumanities.spcs.stanford.edu/admissions-humanities"
     },
     "nd-leadership-overview": {
       "label": {
@@ -564,10 +564,10 @@
     },
     "wtp-dates": {
       "label": {
-        "zh-CN": "WTP 2027 第三方日程",
-        "en-US": "WTP 2027 Third-Party Dates"
+        "zh-CN": "MIT WTP-ME 关键日期",
+        "en-US": "MIT WTP-ME key dates"
       },
-      "url": "https://witlearning.org/blog/summer-schools/mit-wtp-me-2027"
+      "url": "https://wtp.mit.edu/wtp-me-key-dates/"
     },
     "iowa-young-writers-overview": {
       "label": {
@@ -627,17 +627,17 @@
     },
     "georgetown-ir-overview": {
       "label": {
-        "zh-CN": "Georgetown IR 项目官网",
-        "en-US": "Georgetown IR Official Program"
+        "zh-CN": "乔治城国际关系学院项目与两期营期",
+        "en-US": "Georgetown International Relations Academy and session dates"
       },
-      "url": "https://portal.scs.georgetown.edu/search/publicCourseSearchDetails.do?courseId=14757&method=load"
+      "url": "https://summer.georgetown.edu/programs/SHS14/international-relations-academy/"
     },
     "gt-ir-dates": {
       "label": {
-        "zh-CN": "Georgetown 2027 第三方日程",
-        "en-US": "Georgetown 2027 Third-Party Dates"
+        "zh-CN": "乔治城高中暑期学院申请日程",
+        "en-US": "Georgetown summer academy application deadlines"
       },
-      "url": "https://joinsucceed.com/opportunities/georgetown-university-summer-programs-international-relations-academy"
+      "url": "https://summer.georgetown.edu/apply/"
     },
     "jhu-cty-residential-overview": {
       "label": {
@@ -806,6 +806,27 @@
     "ssp-cell-biology": {
       "label": "SSP International Cell Biology",
       "url": "https://ssp.org/cell-biology/"
+    },
+    "stanford-sumac-dates": {
+      "label": {
+        "zh-CN": "斯坦福 SUMaC 招生要求与日期",
+        "en-US": "Stanford SUMaC admission requirements and dates"
+      },
+      "url": "https://sumac.spcs.stanford.edu/sumac-admissions"
+    },
+    "uchicago-ssen": {
+      "label": {
+        "zh-CN": "芝大夏校生本科提前通知（SSEN）",
+        "en-US": "UChicago Summer Student Early Notification"
+      },
+      "url": "https://summer.uchicago.edu/pre-college/admitted-students/ssen/"
+    },
+    "sewanee-application": {
+      "label": {
+        "zh-CN": "Sewanee 2027 官方申请表",
+        "en-US": "Sewanee 2027 application form"
+      },
+      "url": "https://engage.sewanee.edu/register/?id=b83b20d2-3905-49eb-b88b-d42269aa8dcc"
     }
   },
   "programs": [
@@ -1707,13 +1728,15 @@
             "en-US": "Opening to regular deadline. See the cited source for the dates and scope."
           },
           "sources": [
-            "harvard-cal"
+            "harvard-cal",
+            "harvard-apply"
           ],
           "start": {
             "date": "2026-12-01"
           },
           "end": {
-            "date": "2027-02-10"
+            "date": "2027-02-10",
+            "time": "23:59"
           },
           "caption": {
             "zh-CN": "申请窗口",
@@ -1731,11 +1754,84 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "harvard-cal"
+            "harvard-cal",
+            "harvard-apply"
           ],
           "start": {
-            "date": "2027-01-13"
+            "date": "2027-01-13",
+            "time": "23:59"
           }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前批最迟放榜",
+            "en-US": "Early decisions due"
+          },
+          "description": {
+            "zh-CN": "学校在所列时间前发出通知。",
+            "en-US": "Decisions are released by the indicated time."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-02-24",
+            "time": "17:00",
+            "dateLabel": {
+              "zh-CN": "2027 年 2 月 24 日美东时间 17:00 前",
+              "en-US": "By 5 p.m. ET on February 24, 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规批最迟放榜",
+            "en-US": "Regular decisions due"
+          },
+          "description": {
+            "zh-CN": "学校在所列时间前发出通知。",
+            "en-US": "Decisions are released by the indicated time."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-03-10",
+            "time": "17:00",
+            "dateLabel": {
+              "zh-CN": "2027 年 3 月 10 日美东时间 17:00 前",
+              "en-US": "By 5 p.m. ET on March 10, 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "延后批截止（如仍有名额）",
+            "en-US": "Late deadline if space remains"
+          },
+          "description": {
+            "zh-CN": "3月31日为延后批最迟截止日。若所有课程候补名单已满，将提前停止收件。延后批不提供财务资助。",
+            "en-US": "Late applications close on or before March 31 if all course waitlists fill. Financial aid is unavailable in the late round."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-03-31",
+            "time": "23:59"
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -1822,8 +1918,8 @@
           "en-US": "Harvard Summer School offers this college credit program in College courses."
         },
         "application": {
-          "zh-CN": "本条为七周项目。需 I-20 的国际生另有签证申请安排，请查招生页。",
-          "en-US": "This entry covers the seven-week program. International applicants who need an I-20 should consult the visa instructions."
+          "zh-CN": "需要 I-20 办理学生签证的七周住宿或走读学生须在2月10日前完成申请。线上学生及已持允许修读学分课程的美国签证者可使用延后批。",
+          "en-US": "Seven-week residential and commuting applicants who need an I-20 for a student visa must apply by February 10. Online applicants and holders of a U.S. visa permitting for-credit study may use the late deadline."
         },
         "source": "harvard-secondary-7-overview",
         "applicationSource": "harvard-apply",
@@ -1920,13 +2016,23 @@
             "en-US": "Opening to regular deadline. See the cited source for the dates and scope."
           },
           "sources": [
-            "harvard-cal"
+            "harvard-cal",
+            "harvard-apply"
           ],
           "start": {
             "date": "2026-12-01"
           },
           "end": {
-            "date": "2027-02-10"
+            "date": "2027-02-10",
+            "time": "23:59",
+            "title": {
+              "zh-CN": "常规批及需 I-20 的线下国际生截止",
+              "en-US": "Regular deadline and in-person deadline for international students needing an I-20"
+            },
+            "description": {
+              "zh-CN": "需要 I-20 办理学生签证的七周住宿或走读学生须在2月10日前完成申请。线上学生及已持允许修读学分课程的美国签证者可使用延后批。",
+              "en-US": "Seven-week residential and commuting applicants who need an I-20 for a student visa must apply by February 10. Online applicants and holders of a U.S. visa permitting for-credit study may use the late deadline."
+            }
           },
           "caption": {
             "zh-CN": "申请窗口",
@@ -1944,11 +2050,84 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "harvard-cal"
+            "harvard-cal",
+            "harvard-apply"
           ],
           "start": {
-            "date": "2027-01-13"
+            "date": "2027-01-13",
+            "time": "23:59"
           }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前批最迟放榜",
+            "en-US": "Early decisions due"
+          },
+          "description": {
+            "zh-CN": "学校在所列时间前发出通知。",
+            "en-US": "Decisions are released by the indicated time."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-02-24",
+            "time": "17:00",
+            "dateLabel": {
+              "zh-CN": "2027 年 2 月 24 日美东时间 17:00 前",
+              "en-US": "By 5 p.m. ET on February 24, 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规批最迟放榜",
+            "en-US": "Regular decisions due"
+          },
+          "description": {
+            "zh-CN": "学校在所列时间前发出通知。",
+            "en-US": "Decisions are released by the indicated time."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-03-10",
+            "time": "17:00",
+            "dateLabel": {
+              "zh-CN": "2027 年 3 月 10 日美东时间 17:00 前",
+              "en-US": "By 5 p.m. ET on March 10, 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "适用申请者的延后批截止（如仍有名额）",
+            "en-US": "Late deadline for eligible applicants if space remains"
+          },
+          "description": {
+            "zh-CN": "需要 I-20 办理学生签证的七周住宿或走读学生须在2月10日前完成申请。线上学生及已持允许修读学分课程的美国签证者可使用延后批。3月31日为延后批最迟截止日。若所有课程候补名单已满，将提前停止收件。延后批不提供财务资助。",
+            "en-US": "Seven-week residential and commuting applicants who need an I-20 for a student visa must apply by February 10. Online applicants and holders of a U.S. visa permitting for-credit study may use the late deadline. Late applications close on or before March 31 if all course waitlists fill. Financial aid is unavailable in the late round."
+          },
+          "sources": [
+            "harvard-cal",
+            "harvard-apply"
+          ],
+          "start": {
+            "date": "2027-03-31",
+            "time": "23:59"
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -2365,7 +2544,10 @@
         "excerpt": {
           "zh-CN": "合格申请者远多于项目可提供的名额",
           "en-US": "many more qualified applicants for this small program than the space we have available"
-        }
+        },
+        "additionalSources": [
+          "stanford-sumac-dates"
+        ]
       },
       "fields": {
         "organizer": {
@@ -2439,7 +2621,8 @@
           },
           "sources": [
             "stanford-sumac-overview",
-            "stanford-sumac-apply"
+            "stanford-sumac-apply",
+            "stanford-sumac-dates"
           ]
         }
       },
@@ -2455,12 +2638,37 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "stanford-sumac-apply"
+            "stanford-sumac-apply",
+            "stanford-sumac-dates"
           ],
           "start": {
             "date": "2027-01-07",
             "time": "23:59"
           },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "录取通知",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "2027年4月上旬",
+            "en-US": "Early April 2027"
+          },
+          "sources": [
+            "stanford-sumac-dates"
+          ],
+          "start": {
+            "date": "2027-04",
+            "anchorDay": 5,
+            "dateLabel": {
+              "zh-CN": "2027年4月上旬",
+              "en-US": "Early April 2027"
+            }
+          },
+          "provenance": "official",
           "timeZone": "America/Los_Angeles"
         },
         {
@@ -2501,8 +2709,8 @@
           "en-US": "Stanford University offers this academic enrichment program in Philosophy and history."
         },
         "application": {
-          "zh-CN": "三周住宿研讨，学生只参加获录取的一门课程。申请截止请通过官方 Admissions 页面确认。",
-          "en-US": "Students attend one three-week residential seminar. Confirm the application deadline on Stanford's Admissions page."
+          "zh-CN": "申请者选择拟修研讨课，于2027年2月1日太平洋时间23:59前完成申请。学校在4月上旬公布录取结果，入选后参加一门三周住宿课程。",
+          "en-US": "Apply for a seminar by 11:59 p.m. Pacific time on February 1, 2027. Stanford releases decisions in early April. Admitted students attend one three-week residential seminar."
         },
         "source": "stanford-shi-overview",
         "applicationSource": "stanford-shi-apply",
@@ -2588,6 +2796,50 @@
         }
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
+          },
+          "description": {
+            "zh-CN": "所有申请者使用同一轮次。",
+            "en-US": "Stanford uses one admissions round."
+          },
+          "sources": [
+            "stanford-shi-apply"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "provenance": "official",
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "录取通知",
+            "en-US": "Admission decisions"
+          },
+          "description": {
+            "zh-CN": "2027年4月上旬",
+            "en-US": "Early April 2027"
+          },
+          "sources": [
+            "stanford-shi-apply"
+          ],
+          "start": {
+            "date": "2027-04",
+            "anchorDay": 5,
+            "dateLabel": {
+              "zh-CN": "2027年4月上旬",
+              "en-US": "Early April 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/Los_Angeles"
+        },
         {
           "kind": "session",
           "title": {
@@ -3778,15 +4030,18 @@
           "en-US": "MIT offers this subject intensive program in Mechanical engineering."
         },
         "application": {
-          "zh-CN": "重点面向完成十一年级、此前较少接触工程的学生。以 MIT 当年资格说明为准。",
-          "en-US": "The program follows grade 11 and focuses on students with limited engineering exposure. Check MIT's current eligibility rules."
+          "zh-CN": "申请时须为十一年级，家庭永久住址须在美国。家庭住址在美国、假期回美的海外寄宿生也符合居住条件。项目面向此前较少接触工程的学生。",
+          "en-US": "Apply in grade 11. The permanent family home must be in the United States. Students at boarding schools abroad qualify for the residency requirement if they return to their U.S. family home for school breaks. WTP is intended for students with limited engineering experience."
         },
         "source": "mit-wtp-overview",
         "applicationSource": "mit-wtp-apply",
         "excerpt": {
           "zh-CN": "通过动手课程、实验和团队项目向高中生介绍工程",
           "en-US": "hands-on classes, labs, and team-based projects"
-        }
+        },
+        "additionalSources": [
+          "wtp-dates"
+        ]
       },
       "fields": {
         "organizer": {
@@ -3876,23 +4131,49 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "mit-cal"
+            "mit-cal",
+            "wtp-dates"
           ],
           "start": {
             "date": "2026-12-21"
           }
         },
         {
-          "kind": "session",
+          "kind": "decision",
           "title": {
-            "zh-CN": "活动窗口（待主办方核对）",
-            "en-US": "Session (verify with organizer)"
+            "zh-CN": "录取通知",
+            "en-US": "Admission decisions"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "2027年3月中下旬",
+            "en-US": "Mid-to-late March 2027"
           },
           "sources": [
+            "wtp-dates"
+          ],
+          "start": {
+            "date": "2027-03",
+            "anchorDay": 20,
+            "dateLabel": {
+              "zh-CN": "2027年3月中下旬",
+              "en-US": "Mid-to-late March 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "住宿项目",
+            "en-US": "Residential session"
+          },
+          "description": {
+            "zh-CN": "6月26日参加 MIT 周末迎新，7月24日上午离校。",
+            "en-US": "Orientation begins on campus June 26. Students leave MIT on the morning of July 24."
+          },
+          "sources": [
+            "mit-wtp-overview",
             "wtp-dates"
           ],
           "start": {
@@ -3901,7 +4182,7 @@
           "end": {
             "date": "2027-07-24"
           },
-          "provenance": "inferred",
+          "provenance": "official",
           "caption": {
             "zh-CN": "活动",
             "en-US": "Session"
@@ -4009,8 +4290,8 @@
             "en-US": "Application window"
           },
           "description": {
-            "zh-CN": "申请窗口的日期见所列来源。",
-            "en-US": "See the cited source for the application window dates."
+            "zh-CN": "申请者须提交写作样本和个人陈述，推荐人另行上传推荐信。",
+            "en-US": "Applicants submit their writing sample and statement of purpose. The recommender uploads the letter separately."
           },
           "sources": [
             "iowa-young-writers-overview"
@@ -4028,6 +4309,64 @@
             "zh-CN": "申请窗口",
             "en-US": "Applications"
           }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "推荐信上传截止",
+            "en-US": "Recommendation letter due"
+          },
+          "description": {
+            "zh-CN": "推荐人可从 1 月 11 日起在 Submittable 上传推荐信，2 月 12 日美国中部时间 23:59 截止。",
+            "en-US": "The recommender can upload the letter in Submittable from January 11 through February 12 at 11:59 p.m. Central time."
+          },
+          "sources": [
+            "iowa-young-writers-overview"
+          ],
+          "start": {
+            "date": "2027-02-12",
+            "time": "23:59"
+          },
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "邮件通知申请结果",
+            "en-US": "Decisions emailed"
+          },
+          "description": {
+            "zh-CN": "项目当天向所有申请人发送结果邮件。",
+            "en-US": "The program emails its decision to each applicant on this date."
+          },
+          "sources": [
+            "iowa-young-writers-overview"
+          ],
+          "start": {
+            "date": "2027-04-09"
+          },
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "线下录取学员缴费注册截止",
+            "en-US": "In-person enrollment and payment due"
+          },
+          "description": {
+            "zh-CN": "获得线下场次录取的学员须在本日之前或当天完成缴费、注册和选课。",
+            "en-US": "Students admitted to an in-person session must pay the fee, register and enroll in their course by this date."
+          },
+          "sources": [
+            "iowa-young-writers-overview"
+          ],
+          "start": {
+            "date": "2027-05-16"
+          },
+          "provenance": "official",
+          "timeZone": "America/Chicago"
         },
         {
           "kind": "session",
@@ -4452,7 +4791,11 @@
         "excerpt": {
           "zh-CN": "小说、诗歌、剧本与创意非虚构写作",
           "en-US": "Fiction, Poetry, Playwriting, and Creative Nonfiction"
-        }
+        },
+        "additionalSources": [
+          "sewanee-faq",
+          "sewanee-application"
+        ]
       },
       "fields": {
         "organizer": {
@@ -4556,15 +4899,20 @@
             "en-US": "March deadline (official pages disagree)"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "FAQ 与项目介绍给出不同的截止日。公开申请表未注明最终日期。",
+            "en-US": "The FAQ and the program page list different deadlines. The public application form does not specify which date controls."
           },
           "sources": [
             "sewanee-young-writers-overview",
-            "sewanee-faq"
+            "sewanee-faq",
+            "sewanee-application"
           ],
           "start": {
-            "date": "2027-03"
+            "date": "2027-03",
+            "dateLabel": {
+              "zh-CN": "2027年3月，FAQ 列1日，项目页列15日",
+              "en-US": "March 2027 (FAQ gives March 1, program page gives March 15)"
+            }
           },
           "timeZone": "America/Chicago",
           "provenance": "inferred"
@@ -5057,18 +5405,18 @@
       "id": "georgetown-ir",
       "name": "Georgetown IR",
       "fullName": "Georgetown International Relations Academy",
-      "applySource": "georgetown-ir-overview",
+      "applySource": "gt-ir-dates",
       "intro": {
         "overview": {
-          "zh-CN": "线下一周，含国际关系专题。场次和截止日期目前来自第三方所列 2027 日程，应在 Georgetown 申请系统核对。",
-          "en-US": "A one-week on-campus international relations academy. The dates are from a third-party 2027 summary and should be confirmed in Georgetown's portal."
+          "zh-CN": "乔治城大学开设的一周线下国际关系项目，有住宿和走读两种形式。",
+          "en-US": "Georgetown offers a one-week, on-campus international relations academy with residential and commuter options."
         },
         "application": {
-          "zh-CN": "具体资格、场次与申请入口见主办方页面。",
-          "en-US": "See the organizer's page for eligibility, sessions and the application portal."
+          "zh-CN": "提前批于3月1日截止，最终申请期限为5月1日。录取后还须注册拟参加的场次，名额取决于注册时的余位。",
+          "en-US": "The early application deadline is March 1 and the final deadline is May 1. Admitted students must register for a session while space is available."
         },
         "source": "georgetown-ir-overview",
-        "applicationSource": "georgetown-ir-overview"
+        "applicationSource": "gt-ir-dates"
       },
       "fields": {
         "organizer": {
@@ -5150,12 +5498,12 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "预计早申截止",
-            "en-US": "Reported early deadline"
+            "zh-CN": "提前批申请截止",
+            "en-US": "Early application deadline"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "提前完成申请有助于在目标场次仍有名额时注册。",
+            "en-US": "An early application gives admitted students a better chance of registering for their preferred session."
           },
           "sources": [
             "gt-ir-dates"
@@ -5163,17 +5511,17 @@
           "start": {
             "date": "2027-03-01"
           },
-          "provenance": "inferred"
+          "provenance": "official"
         },
         {
           "kind": "application",
           "title": {
-            "zh-CN": "预计最终截止",
-            "en-US": "Reported final deadline"
+            "zh-CN": "最终申请截止",
+            "en-US": "Final application deadline"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "学院项目接收申请的最后日期。",
+            "en-US": "Last day to submit an Academies application."
           },
           "sources": [
             "gt-ir-dates"
@@ -5181,20 +5529,20 @@
           "start": {
             "date": "2027-05-01"
           },
-          "provenance": "inferred"
+          "provenance": "official"
         },
         {
           "kind": "session",
           "title": {
-            "zh-CN": "活动窗口（待核对）",
-            "en-US": "Session (verify with organizer)"
+            "zh-CN": "第一期课程",
+            "en-US": "Session I"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "该期为一周线下课程。",
+            "en-US": "One week of on-campus classes."
           },
           "sources": [
-            "gt-ir-dates"
+            "georgetown-ir-overview"
           ],
           "start": {
             "date": "2027-06-20"
@@ -5202,7 +5550,7 @@
           "end": {
             "date": "2027-06-26"
           },
-          "provenance": "inferred",
+          "provenance": "official",
           "caption": {
             "zh-CN": "活动",
             "en-US": "Session"
@@ -5211,15 +5559,15 @@
         {
           "kind": "session",
           "title": {
-            "zh-CN": "活动窗口（待核对）",
-            "en-US": "Session (verify with organizer)"
+            "zh-CN": "第二期课程",
+            "en-US": "Session II"
           },
           "description": {
-            "zh-CN": "该日期据附列资料整理。以承办方最新公告为准。",
-            "en-US": "This date is based on the sources below. Confirm it with the organizer."
+            "zh-CN": "该期为一周线下课程。",
+            "en-US": "One week of on-campus classes."
           },
           "sources": [
-            "gt-ir-dates"
+            "georgetown-ir-overview"
           ],
           "start": {
             "date": "2027-07-18"
@@ -5227,7 +5575,7 @@
           "end": {
             "date": "2027-07-24"
           },
-          "provenance": "inferred",
+          "provenance": "official",
           "caption": {
             "zh-CN": "活动",
             "en-US": "Session"
@@ -5393,15 +5741,19 @@
           "en-US": "University of Chicago offers this academic enrichment program in Pre-college studies, Creative writing."
         },
         "application": {
-          "zh-CN": "时间线采用官方课程开始与结束日。住宿实际抵达和离开日可在项目页核对。",
-          "en-US": "Dates shown are the official instructional dates. Check the program page for residential arrival and departure dates."
+          "zh-CN": "时间线列出上课日期。第一期住宿报到和离校日为6月12日和7月2日，第二期为7月4日和7月23日。2027年秋季本科入学的 ED0（SSEN）已于2026年10月15日截止。",
+          "en-US": "The timeline shows instructional dates. Residential arrival and departure are June 12 and July 2 for session one, and July 4 and July 23 for session two. The undergraduate SSEN (ED0) window for fall 2027 entry closed on October 15, 2026."
         },
         "source": "uchicago-immersion-overview",
         "applicationSource": "uchicago-immersion-apply",
         "excerpt": {
           "zh-CN": "深入探索感兴趣的主题",
           "en-US": "explore a topic of interest in-depth"
-        }
+        },
+        "additionalSources": [
+          "uchicago-immersion-overview",
+          "uchicago-ssen"
+        ]
       },
       "fields": {
         "organizer": {
@@ -5495,7 +5847,8 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "uchicago-immersion-overview"
+            "uchicago-immersion-overview",
+            "uchicago-immersion-apply"
           ],
           "start": {
             "date": "2027-01-13"
@@ -5513,11 +5866,60 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "uchicago-immersion-overview"
+            "uchicago-immersion-overview",
+            "uchicago-immersion-apply"
           ],
           "start": {
             "date": "2027-03-03"
           },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "优先批录取通知",
+            "en-US": "Priority decisions"
+          },
+          "description": {
+            "zh-CN": "2027年3月中旬",
+            "en-US": "Mid-March 2027"
+          },
+          "sources": [
+            "uchicago-immersion-apply"
+          ],
+          "start": {
+            "date": "2027-03",
+            "anchorDay": 15,
+            "dateLabel": {
+              "zh-CN": "2027年3月中旬",
+              "en-US": "Mid-March 2027"
+            }
+          },
+          "provenance": "official",
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规批录取通知",
+            "en-US": "Regular decisions"
+          },
+          "description": {
+            "zh-CN": "2027年4月中旬",
+            "en-US": "Mid-April 2027"
+          },
+          "sources": [
+            "uchicago-immersion-apply"
+          ],
+          "start": {
+            "date": "2027-04",
+            "anchorDay": 15,
+            "dateLabel": {
+              "zh-CN": "2027年4月中旬",
+              "en-US": "Mid-April 2027"
+            }
+          },
+          "provenance": "official",
           "timeZone": "America/Chicago"
         },
         {

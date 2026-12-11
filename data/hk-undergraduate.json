@@ -9,6 +9,13 @@
         "en-US": "2027 QS ranks in Hong Kong"
       }
     },
+    "qs-results": {
+      "url": "https://www.qs.com/insights/qs-world-university-rankings-2027-results-table-excel",
+      "label": {
+        "zh-CN": "QS 2027 世界排名原表",
+        "en-US": "QS 2027 world rankings results table"
+      }
+    },
     "ugc": {
       "url": "https://www.ugc.edu.hk/eng/ugc/site/fund_inst.html",
       "label": {
@@ -110,6 +117,13 @@
       }
     },
     {
+      "source": "qs-results",
+      "text": {
+        "zh-CN": "表中八所香港院校的名次及并列标记均已按 QS 2027 原表核对。",
+        "en-US": "The ranks and ties for all eight Hong Kong institutions were checked against the 2027 QS results table."
+      }
+    },
+    {
       "source": "jupas",
       "text": {
         "zh-CN": "香港中学文凭考试申请者可查阅 JUPAS 2027 联招日历",
@@ -199,7 +213,7 @@
           "en-US": "Main campus in Pok Fu Lam. 2027 QS World University Rankings rank 11."
         },
         "application": {
-          "zh-CN": "首轮后递交的材料滚动审核。每份录取通知列明答复期限，校方通常给三至四周。",
+          "zh-CN": "首轮截止后递交的申请将滚动审核。每份录取通知列明答复期限，校方通常给三至四周。",
           "en-US": "Applications submitted after the first-round deadline are reviewed on a rolling basis. The offer sets the reply deadline, typically three to four weeks."
         },
         "applicationSource": "admission-hku",
@@ -275,8 +289,8 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "首轮材料提交期限",
-            "en-US": "First-round supporting documents deadline"
+            "zh-CN": "首轮升学指导及推荐人材料期限",
+            "en-US": "First-round deadline for counsellors and referees"
           },
           "start": {
             "date": "2026-12-03"
@@ -286,8 +300,8 @@
             "admission-hku"
           ],
           "description": {
-            "zh-CN": "部分院系另设材料日期。",
-            "en-US": "Some faculties set separate deadlines for supporting documents."
+            "zh-CN": "升学指导及推荐人应在此日前录入预估或实际成绩，并提交推荐及证明材料。之后升学指导门户仍开放。个别院系另设期限。",
+            "en-US": "Counsellors and referees should enter predicted or actual grades and send references and supporting documents by this date. The counsellor portal stays open afterwards. Faculties may set separate dates."
           }
         },
         {
@@ -1144,8 +1158,8 @@
           },
           "tags": [],
           "description": {
-            "zh-CN": "此行适用于非本地、非内地的国际申请者。香港本地和内地申请者查阅校方日历中的对应轮次。提前批若至1月底仍未获录取，会与常规批申请一并考虑。",
-            "en-US": "These dates apply to non-local, non-mainland applicants. Hong Kong local and mainland applicants should use the dates listed for their route. Early applicants who have no offer by late January are considered with the main round."
+            "zh-CN": "持国际学历直申时，非本地且非内地申请者可参加11月16日截止的提前批，常规批于2月1日截止。香港本地及内地申请者的常规批于1月4日截止。两组的延长批均于5月31日截止。",
+            "en-US": "For direct entry with international qualifications, non-local, non-mainland applicants can use the early round ending 16 November or the main round ending 1 February. The main round for local and mainland applicants closes on 4 January. Both groups have an extended round ending 31 May."
           },
           "provenance": "official",
           "sources": [
@@ -1190,8 +1204,8 @@
           "en-US": "Main campus in Kowloon Tong. 2027 QS World University Rankings rank 216."
         },
         "application": {
-          "zh-CN": "此行适用于非本地、非内地的国际申请者。香港本地和内地申请者查阅校方日历中的对应轮次。提前批若至1月底仍未获录取，会与常规批申请一并考虑。",
-          "en-US": "These dates apply to non-local, non-mainland applicants. Hong Kong local and mainland applicants should use the dates listed for their route. Early applicants who have no offer by late January are considered with the main round."
+          "zh-CN": "持国际学历直申时，非本地且非内地申请者可参加11月16日截止的提前批，常规批于2月1日截止。香港本地及内地申请者的常规批于1月4日截止。两组的延长批均于5月31日截止。提前批至1月底仍未收到录取的申请会进入常规批审核。",
+          "en-US": "For direct entry with international qualifications, non-local, non-mainland applicants can use the early round ending 16 November or the main round ending 1 February. The main round for local and mainland applicants closes on 4 January. Both groups have an extended round ending 31 May. Early applicants without an offer by late January are considered in the main round."
         },
         "applicationSource": "admission-hkbu",
         "additionalSources": [
@@ -1253,8 +1267,8 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "提前批截止",
-            "en-US": "Early-round deadline"
+            "zh-CN": "提前批截止（非本地、非内地）",
+            "en-US": "Early deadline for non-local, non-mainland applicants"
           },
           "start": {
             "date": "2026-11-16",
@@ -1273,8 +1287,8 @@
           "kind": "decision",
           "lane": 1,
           "title": {
-            "zh-CN": "提前批录取陆续发出",
-            "en-US": "Early offers begin"
+            "zh-CN": "提前批录取陆续发出（非本地、非内地）",
+            "en-US": "Early offers begin for non-local, non-mainland applicants"
           },
           "start": {
             "date": "2026-12",
@@ -1293,8 +1307,28 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "常规批截止",
-            "en-US": "Main-round deadline"
+            "zh-CN": "常规批截止（香港本地及内地直申）",
+            "en-US": "Main deadline for local and mainland direct applicants"
+          },
+          "start": {
+            "date": "2027-01-04",
+            "time": "23:59",
+            "dateLabel": {
+              "zh-CN": "2027年1月4日 23:59 香港时间",
+              "en-US": "4 January 2027 at 23:59 Hong Kong time"
+            }
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "常规批截止（非本地、非内地）",
+            "en-US": "Main deadline for non-local, non-mainland applicants"
           },
           "start": {
             "date": "2027-02-01",
