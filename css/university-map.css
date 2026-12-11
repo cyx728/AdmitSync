@@ -307,6 +307,7 @@
   color: var(--map-airport);
   font-size: 10px;
   letter-spacing: 0.055em;
+  white-space: nowrap;
 }
 
 .map-pin {
@@ -374,8 +375,33 @@
   line-height: 1.45;
 }
 
+.map-compact-popup {
+  position: absolute;
+  z-index: 1070;
+  top: calc(var(--map-gutter) + 64px);
+  left: var(--map-gutter);
+  width: min(350px, calc(100% - 2 * var(--map-gutter)));
+  max-height: calc(100% - 112px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 13px 15px;
+  border: 1px solid var(--map-edge);
+  border-radius: 12px;
+  background: var(--map-paper);
+  box-shadow: var(--map-shadow);
+  color: var(--map-ink);
+  font-size: 13px;
+}
+
+.map-popup-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .map-popup h2 {
-  margin: 0 17px 2px 0;
+  margin: 2px 0;
   font-size: 17px;
   line-height: 1.25;
 }
@@ -405,7 +431,7 @@
 .map-photo-credit a { color: inherit; text-underline-offset: 2px; }
 .map-popup .map-photo-fallback { padding: 10px; margin: 0; border-radius: 6px; background: #eeebe3; }
 .map-popup .map-popup-description { margin: 9px 0; }
-.map-popup a.map-timeline-link { color: #fff; }
+.map-popup a.map-timeline-link { margin-top: 5px; color: #fff; }
 
 .campus-timeline {
   max-width: 820px;

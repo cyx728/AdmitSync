@@ -45,6 +45,7 @@
   const query = document.querySelector("#school-query");
   const suggestions = document.querySelector("#school-suggestions");
   const status = document.querySelector("#school-search-status");
+  const compactPopup = document.querySelector("#map-compact-popup");
   const nearby = document.querySelector("#school-nearby");
   const nearbyTitle = document.querySelector("#nearby-title");
   const nearbyLocation = document.querySelector("#nearby-location");
@@ -72,7 +73,6 @@
   let statusKey;
   let layoutFrame;
   let openPoint;
-  const toolbar = form.closest(".map-toolbar");
   const handset = window.matchMedia("(max-width: 760px)");
 
   function translateControls() {
@@ -199,7 +199,13 @@
 
   function popupFor(point, kind) {
     const popup = node("article", `map-popup map-popup-${kind}`);
-    popup.append(node("h2", null, displayName(point)), node("p", "map-popup-alt", document.documentElement.lang === "zh-CN" ? point.names.en : point.names.zh));
+    const heading = node("div", "map-popup-heading");
+    const close = node("button", "map-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", toText("closePopup"));
+    close.addEventListener("click", closeDetails);
+    heading.append(node("h2", null, displayName(point)), close);
+    popup.append(heading, node("p", "map-popup-alt", document.documentElement.lang === "zh-CN" ? point.names.en : point.names.zh));
     popup.append(node("p", "map-popup-location", local(point.location)));
     if (kind === "airport") {
       popup.append(node("p", "map-popup-codes", `IATA ${point.iata} · ICAO ${point.icao}`));
@@ -210,7 +216,7 @@
     const params = new URLSearchParams({ school: point.id, lang: document.documentElement.lang });
     const link = externalLink(`university-timeline.html?${params}`, toText("timeline"));
     link.className = "map-primary map-timeline-link";
-    popup.append(media, description, link);
+    popup.append(link, media, description);
     if (point.photo) media.append(photoContent(point, point.photo));
     else if (point.catalogId) {
       media.classList.add("is-loading");
@@ -233,51 +239,51 @@
   }
 
   function refreshPopup(point, content) {
-    const popup = openPoint?.marker.getPopup();
-    if (openPoint?.point !== point || popup.getContent() !== content) return;
-    popup.update();
-    if (handset.matches) requestAnimationFrame(() => keepPopupBelowSearch(popup));
+    if (openPoint?.point === point && openPoint.content === content) openPoint.popup?.update();
   }
 
-  function keepPopupBelowSearch(popup) {
-    const el = popup.getElement();
-    if (!el?.isConnected) return;
-    const area = mapElement.getBoundingClientRect();
-    const rect = el.getBoundingClientRect();
-    const top = toolbar.getBoundingClientRect().bottom + 8;
-    const x = rect.left < area.left + 6 ? rect.left - area.left - 6 : Math.max(0, rect.right - area.right + 6);
-    const y = rect.top < top ? rect.top - top : Math.max(0, rect.bottom - area.bottom + 18);
-    if (Math.abs(x) > 1 || Math.abs(y) > 1) map.panBy([x, y], { animate: false });
+  function closeDetails() {
+    const popup = openPoint?.popup;
+    openPoint = undefined;
+    if (popup) map.closePopup(popup);
+    compactPopup.hidden = true;
+    compactPopup.replaceChildren();
+    mapElement.classList.remove("has-campus-popup");
+  }
+
+  function openDetails(point, kind, position) {
+    closeDetails();
+    const content = popupFor(point, kind);
+    openPoint = { point, kind, content };
+    if (handset.matches) {
+      compactPopup.replaceChildren(content);
+      compactPopup.hidden = false;
+      mapElement.classList.add("has-campus-popup");
+      return;
+    }
+    const popup = L.popup({
+      maxWidth: 310,
+      minWidth: 185,
+      maxHeight: Math.max(130, Math.min(370, mapElement.clientHeight - 110)),
+      closeButton: false,
+      autoPanPaddingTopLeft: [12, 82],
+      autoPanPaddingBottomRight: [12, 24],
+      offset: [0, -16],
+    });
+    openPoint.popup = popup;
+    popup.setLatLng(position).setContent(content).openOn(map);
   }
 
   function addMarker(point, kind) {
     const marker = L.marker(point.coordinates, {
-      icon: L.divIcon({ className: `map-pin map-pin-${kind}`, html: glyph[kind], iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -17] }),
+      icon: L.divIcon({ className: `map-pin map-pin-${kind}`, html: glyph[kind], iconSize: [32, 32], iconAnchor: [16, 16] }),
       riseOnHover: true,
     }).addTo(map);
     const codes = point.iata ? ` · ${point.iata} / ${point.icao}` : "";
     marker.getElement().setAttribute("aria-label", `${toText(kind)} · ${point.names.zh} / ${point.names.en}${codes}`);
     marker.bindTooltip(labelFor(point), { permanent: true, direction: "top", offset: [0, -19], opacity: 1, className: `map-pin-label map-label-${kind}` });
-    marker.bindPopup(() => popupFor(point, kind), {
-      maxWidth: Math.min(310, mapElement.clientWidth - 58),
-      minWidth: 185,
-      maxHeight: Math.max(130, Math.min(handset.matches ? 270 : 350, mapElement.clientHeight - 155)),
-      autoPan: !handset.matches,
-      autoPanPaddingTopLeft: [12, 82],
-      autoPanPaddingBottomRight: [12, 24],
-    });
     const entry = { marker, point, kind };
-    marker.on("popupopen", ({ popup }) => {
-      openPoint = entry;
-      mapElement.classList.add("has-campus-popup");
-      popup.getElement().querySelector(".leaflet-popup-close-button").setAttribute("aria-label", toText("closePopup"));
-      if (handset.matches) requestAnimationFrame(() => keepPopupBelowSearch(popup));
-    });
-    marker.on("popupclose", () => {
-      if (openPoint !== entry) return;
-      openPoint = undefined;
-      mapElement.classList.remove("has-campus-popup");
-    });
+    marker.on("click", () => openDetails(point, kind, marker.getLatLng()));
     markerList.push(entry);
     if (kind === "school") markersBySchool.set(point.id, marker);
   }
@@ -380,7 +386,7 @@
     query.value = displayName(point);
     closeSuggestions();
     query.blur();
-    map.closePopup();
+    closeDetails();
     map.setView(point.coordinates, 11, { animate: false });
     const marker = markersBySchool.get(point.id);
     marker.setZIndexOffset(1000);
@@ -437,7 +443,7 @@
     clearSelection();
     query.value = "";
     closeSuggestions();
-    map.closePopup();
+    closeDetails();
     map.fitBounds(bounds, { paddingTopLeft: [18, 89], paddingBottomRight: [18, 35], animate: false });
   });
   window.addEventListener("admitsync:language", () => {
@@ -448,11 +454,15 @@
       renderNearby();
     }
     if (openPoint) {
-      const { point, kind, marker } = openPoint;
-      const popup = marker.getPopup();
-      popup.setContent(popupFor(point, kind));
-      popup.getElement().querySelector(".leaflet-popup-close-button").setAttribute("aria-label", toText("closePopup"));
+      const { point, kind, popup } = openPoint;
+      openPoint.content = popupFor(point, kind);
+      if (popup) popup.setContent(openPoint.content);
+      else compactPopup.replaceChildren(openPoint.content);
     }
+  });
+  handset.addEventListener("change", closeDetails);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && openPoint && !event.defaultPrevented) closeDetails();
   });
 
   async function start() {
@@ -461,6 +471,8 @@
     if (location.protocol === "file:") { setStatus("fileError"); return; }
     setStatus("loading");
     map = L.map(mapElement, { minZoom: 2, maxZoom: 19, zoomControl: false, worldCopyJump: true, preferCanvas: true, fadeAnimation: false });
+    map.on("click", closeDetails);
+    map.on("popupclose", ({ popup }) => { if (openPoint?.popup === popup) openPoint = undefined; });
     zoomControl = L.control.zoom({ position: "bottomright" }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com/" aria-label="Leaflet">Leaflet</a>');
     const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
