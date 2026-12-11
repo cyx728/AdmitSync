@@ -6,7 +6,7 @@
     undergraduate: { file: "us-undergraduate", label: "undergraduate" },
     "hk-undergraduate": { file: "hk-undergraduate", label: "hkUndergraduate" },
     "uk-undergraduate": { file: "uk-undergraduate", label: "ukUndergraduate" },
-    summer: { file: "us-summer", label: "summer" },
+    summer: { file: "us-summer", supplement: "us-summer-supplement", label: "summer" },
   };
   const summer = catalogName === "summer";
   const compareFlags = catalogName === "flags";
@@ -73,6 +73,8 @@
   const todayLegend = comparison.querySelector("[data-today-legend]");
   const compactFilters = comparison.querySelector("[data-compact-filters]");
   const resetFilters = comparison.querySelector("[data-reset-filters]");
+  const searchInput = comparison.querySelector("[data-program-search]");
+  const searchStatus = comparison.querySelector("[data-search-status]");
   const applicantSelect = comparison.querySelector("[data-applicant-filter]");
   const applicantKey = "admitsync:applicant-status";
   const applicantLabels = {
@@ -101,6 +103,7 @@
   const flags = new Map(catalogNames.map((name) => [name, readFlags(name)]));
   const loadedCatalogs = new Map();
   const filters = new Map();
+  const searchablePrograms = new Map();
 
   let catalog;
   let domain;
@@ -154,7 +157,7 @@
   function applicantField(program) {
     const eligibility = program.eligibility;
     const group = applicantGroup(program);
-    const summary = applicantLabels[group];
+    const summary = eligibility?.label ?? applicantLabels[group];
     const descriptions = {
       both: {
         "zh-CN": "美国公民、永久居民和国际申请者均可申请。签证、就读地和其他要求以主办方为准。",
@@ -444,11 +447,27 @@
     return local(related ?? label).split(": ")[0];
   }
 
+  function searchWords(value) {
+    return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
+  }
+
+  function programSearchText(program) {
+    const labels = [
+      program.id, program.name, program.fullName, ...(program.searchTerms ?? []),
+      ...(program.tracks ?? []).map((track) => track.name),
+      ...Object.values(program.fields).flatMap(({ summary, tags }) => [...summaryLabels(summary), ...tags]),
+    ];
+    return labels.flatMap((label) => typeof label === "string" ? [label] : Object.values(label))
+      .map((label) => searchWords(label).join(""));
+  }
+
   function matchingPrograms() {
     const activeFilters = [...filters];
+    const keywords = searchWords(searchInput?.value ?? "");
     const programs = catalog.programs.filter((program) => {
       const group = applicantSelect ? applicantGroup(program) : "both";
       if (group !== "both" && !appliesToApplicant(group)) return false;
+      if (!keywords.every((word) => searchablePrograms.get(program.id).some((label) => label.includes(word)))) return false;
       return activeFilters.every(([field, selected]) =>
         filterLabels(program, field).some((label) => selected.has(filterLabelKey(label))));
     });
@@ -471,7 +490,8 @@
 
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
-    resetFilters.disabled = !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
+    if (searchInput) searchInput.placeholder = admitSync.translate("summerSearchHint");
+    resetFilters.disabled = !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
@@ -569,6 +589,10 @@
       ...(event.end ? [event.end] : []),
       ...(event.milestones ?? []),
     ])).map((point) => dateBounds(point.date));
+    if (!dates.length) {
+      const year = loadedCatalogs.get(programCatalog(rows[0])).year;
+      return { start: Date.UTC(year, 0, 1), end: Date.UTC(year, 7, 31) };
+    }
     const unknownStarts = rows.flatMap((program) =>
       timelineItems(program, program.timeline).filter((item) => item.unknownStart).map(windowLeft));
     const last = new Date(Math.max(...dates.map((bounds) => bounds.end)));
@@ -1071,7 +1095,9 @@
     } else if (items.length) {
       drawTimelineLanes(program, items, track, placedMarks);
     } else {
-      track.append(element("span", "timeline-identity-empty", admitSync.translate("applicantNoDates")));
+      const key = programCatalog(program) === "summer" && !program.timeline.length ? "summerDatesPending" : "applicantNoDates";
+      const label = program.timelineStatus ? local(program.timelineStatus) : admitSync.translate(key);
+      track.append(element("span", "timeline-identity-empty", label));
     }
     cell.append(track);
     return cell;
@@ -1334,7 +1360,7 @@
     const fullName = typeof program.fullName === "string" ? program.fullName : program.fullName["en-US"];
     const acronym = ` (${name})`;
     const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
-    const fullNameSuffix = isUndergraduate && englishName === name ? "" : ` (${englishName})`;
+    const fullNameSuffix = englishName === name ? "" : ` (${englishName})`;
     const displayName = name + fullNameSuffix;
     const application = sourceLink(program.applySource ?? program.intro.applicationSource, "", {
       program,
@@ -1389,10 +1415,13 @@
     markerGap = (domain.end - domain.start) * 18 / trackWidth;
     hidePopover();
     renderFilterControls();
-    const rows = matchingPrograms().flatMap(programRows);
+    const matching = matchingPrograms();
+    if (searchStatus) searchStatus.textContent = admitSync.translate("summerSearchResults").replace("{count}", matching.length);
+    const rows = matching.flatMap(programRows);
     if (!rows.length) {
       const row = element("tr");
-      const key = compareFlags ? "flagFilterEmpty" : summer ? "filterEmpty" : "universityFilterEmpty";
+      const key = compareFlags ? "flagFilterEmpty"
+        : summer ? (searchInput.value.trim() ? "summerSearchEmpty" : "filterEmpty") : "universityFilterEmpty";
       const cell = element("td", "filter-empty", admitSync.translate(key));
       cell.colSpan = tableColumnCount();
       row.append(cell);
@@ -1464,6 +1493,14 @@
     else renderProgramRows();
   }
 
+  async function fetchCatalog(file) {
+    const response = await fetch(`../data/${file}.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`${file} returned ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.programs) || !data.sources || !Array.isArray(data.notes)) throw new Error(`Invalid ${file} catalog`);
+    return data;
+  }
+
   async function load() {
     const statusKey = (suffix) => compareFlags ? `flagCatalog${suffix}` : summer ? `catalog${suffix}` : `universityCatalog${suffix}`;
     if (location.protocol === "file:") {
@@ -1474,10 +1511,14 @@
     setStatus(statusKey("Loading"));
     try {
       const requests = catalogNames.map(async (name) => {
-        const response = await fetch(`../data/${catalogEntries[name].file}.json`, { cache: "no-cache" });
-        if (!response.ok) throw new Error(`${name} catalog returned ${response.status}`);
-        const data = await response.json();
-        if (!Array.isArray(data.programs) || !data.sources || !Array.isArray(data.notes)) throw new Error(`Invalid ${name} catalog`);
+        const { file, supplement } = catalogEntries[name];
+        const [data, extra] = await Promise.all([fetchCatalog(file), supplement && fetchCatalog(supplement)]);
+        if (extra) {
+          if (extra.year !== data.year) throw new Error(`Mismatched ${name} catalog years`);
+          data.programs.push(...extra.programs);
+          Object.assign(data.sources, extra.sources);
+          data.notes.push(...extra.notes);
+        }
         loadedCatalogs.set(name, data);
       });
       const results = await Promise.allSettled(requests);
@@ -1485,6 +1526,9 @@
       if (!loadedCatalogs.size) throw new Error("No catalogs loaded");
       for (const name of catalogNames) flags.set(name, readFlags(name));
       catalog = compareFlags ? { programs: flaggedPrograms(), notes: [] } : loadedCatalogs.get(catalogName);
+      if (searchInput) {
+        for (const program of catalog.programs) searchablePrograms.set(program.id, programSearchText(program));
+      }
       const usCatalog = loadedCatalogs.get("undergraduate");
       if (usCatalog && typeof usSimulation !== "undefined") {
         usRoundPlans = usSimulation.buildPlans(usCatalog);
@@ -1528,11 +1572,16 @@
   }
 
   filterForm.addEventListener("submit", applyColumnFilter);
+  searchInput?.addEventListener("input", (event) => {
+    if (!event.isComposing) renderProgramRows();
+  });
+  searchInput?.addEventListener("compositionend", renderProgramRows);
   applicantSelect?.addEventListener("change", () => {
     admitSync.writePreference(applicantKey, applicantSelect.value);
     renderProgramRows();
   });
   resetFilters.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
     filters.clear();
     sorting = undefined;
     if (applicantSelect) {

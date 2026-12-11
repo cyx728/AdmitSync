@@ -4,7 +4,7 @@ AdmitSync 是面向国际申请者的申请信息索引。它把各项目的申�
 
 ## 当前覆盖
 
-[美国夏校](pages/us-summer.html)收录 60 个 2027 年项目，包括科研、数学、创意写作、商科、领导力与大学先修课程。RSI 在同一行展示 MIT 与 Stanford 两个校区的日程。SSP 的四个研究方向共用一行，展开后可分别查看。
+[美国夏校](pages/us-summer.html)收录 181 个项目，可用中英文项目名、缩写、承办方和学科搜索，并叠加申请身份与表头筛选。时间线采用已核对的 2027 届日期，待确认的班期在项目行内注明。
 
 [美国本科](pages/us-undergraduate.html)收录 2027 年秋季本科新生申请数据，包括按 [QS 2027 世界榜](https://www.topuniversities.com/where-to-study/north-america/united-states/ranked-top-100-us-universities)选取的 50 所美国院校和 [U.S. News 2027 文理学院榜单](https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges)中排名最高的 30 所非军事院校。表格逐行标注排名来源，学校类型可按公立、私立或文理筛选。申请日期、日期精度和官方出处保存在 [美国本科数据](data/us-undergraduate.json)。
 
@@ -51,7 +51,7 @@ Umami Cloud 统计页面浏览量及下表中的操作。统计脚本在 `https:
 
 ## 夏校数据
 
-[`data/us-summer.json`](data/us-summer.json) 包含双语项目字段、官方原文摘录与译文、日期精度和来源。SSP 的四个研究方向共用一行和一条申请时间线，各方向的介绍收录在 `tracks` 内。日期格式为 `YYYY-MM-DD` 或 `YYYY-MM`，月份格式用于官方只公布到月份的事件。
+夏校页读取[原有数据库](data/us-summer.json)与[补充数据库](data/us-summer-supplement.json)。SSP 的四个研究方向可在同一行内展开查看。日期格式为 `YYYY-MM-DD` 或 `YYYY-MM`，月份格式用于官方只公布到月份的事件。
 
 时间节点可用 `time` 记录官方公布的当地时间，格式为 `HH:MM`。`timeZone` 使用 IANA 时区名称，可在数据集、事件或节点上指定。只有日期时以当天当地零时计算时间差，只有月份时以图上节点对应日期的当地零时为参考。
 

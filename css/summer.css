@@ -106,6 +106,7 @@
   flex-wrap: wrap;
 }
 
+.program-search,
 .applicant-filter {
   display: inline-flex;
   align-items: center;
@@ -115,6 +116,7 @@
   font-weight: 700;
 }
 
+.program-search input,
 .applicant-filter select {
   min-width: 0;
   width: clamp(144px, 19vw, 178px);
@@ -126,6 +128,20 @@
   color: var(--text);
   font: inherit;
   font-weight: 400;
+}
+
+.program-search input {
+  width: clamp(120px, 16vw, 220px);
+}
+
+.program-search-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .filter-reset {

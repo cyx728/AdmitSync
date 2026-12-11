@@ -2,25 +2,11 @@
   "year": 2027,
   "timeZone": "America/New_York",
   "sources": {
-    "rockefeller-ssrp-2027-checklist": {
-      "url": "https://sopstudentapplication.rockefeller.edu/forms/RURequirementsProceduresFirstTime.pdf",
-      "label": {
-        "zh-CN": "Rockefeller SSRP 2027 申请清单",
-        "en-US": "Rockefeller SSRP 2027 Application Checklist"
-      }
-    },
     "jhu-cty-international": {
       "url": "https://help.cty.jhu.edu/support/solutions/articles/43000739740-what-is-the-visa-process-for-international-participants-of-cty-on-campus-programs-",
       "label": {
         "zh-CN": "JHU CTY 线下项目国际学员说明",
         "en-US": "JHU CTY Information for International On-Campus Participants"
-      }
-    },
-    "nyu-precollege-international": {
-      "url": "https://journalism.nyu.edu/about-us/summer/",
-      "label": {
-        "zh-CN": "NYU Journalism 对 NYU Precollege 国际申请的说明",
-        "en-US": "NYU Journalism FAQ on International Eligibility for NYU Precollege"
       }
     },
     "nyu-precollege-official": {
@@ -427,13 +413,6 @@
       "label": {
         "zh-CN": "NYU Precollege 项目介绍及日程",
         "en-US": "NYU Precollege Program details and calendar"
-      }
-    },
-    "nyu-precollege-dates": {
-      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/high-school-programs_info_for_highschool_counselors",
-      "label": {
-        "zh-CN": "NYU Precollege 申请日历",
-        "en-US": "NYU Precollege Application calendar"
       }
     },
     "penn-mtsi-overview": {
@@ -1022,6 +1001,27 @@
       "label": {
         "zh-CN": "UChicago Immersion申请开放来源",
         "en-US": "University of Chicago Summer Immersion application opening"
+      }
+    },
+    "ssp-admissions-faq": {
+      "url": "https://ssp.org/faqs/",
+      "label": {
+        "zh-CN": "SSP 申请常见问题",
+        "en-US": "SSP admissions FAQ"
+      }
+    },
+    "duke-high-school-online": {
+      "url": "https://summersession.duke.edu/online-courses",
+      "label": {
+        "zh-CN": "杜克大学高中生暑期网课",
+        "en-US": "Duke Summer Session online courses"
+      }
+    },
+    "emory-2027-comparison": {
+      "url": "https://precollege.emory.edu/programs/",
+      "label": {
+        "zh-CN": "埃默里大学 2027 项目对照",
+        "en-US": "Emory 2027 program comparison"
       }
     }
   },
@@ -1691,6 +1691,12 @@
             "date": "2027-08-07"
           }
         }
+      ],
+      "searchTerms": [
+        "麻省理工学院",
+        "麻省理工科研营",
+        "科学研究暑期项目",
+        "CEE"
       ]
     },
     {
@@ -1705,9 +1711,12 @@
         },
         "applicationSource": "ssp-preparation",
         "application": {
-          "zh-CN": "申请时选择一个研究方向。先修课须按官网要求取得成绩和学分。",
-          "en-US": "Applicants choose one research track. Required coursework must be completed for a grade and credit."
-        }
+          "zh-CN": "面向 2028 届高中生。申请时选择一个研究方向，按要求完成有学分和成绩的先修课。英语成绩按国际申请者的豁免条件提交。",
+          "en-US": "For students graduating in 2028. Select one research track and complete the prerequisites for a grade and credit. International applicants should check the English proficiency exemption rules."
+        },
+        "additionalSources": [
+          "ssp-admissions-faq"
+        ]
       },
       "fields": {
         "organizer": {
@@ -1806,11 +1815,12 @@
       "eligibility": {
         "group": "both",
         "sources": [
-          "ssp-application"
+          "ssp-application",
+          "ssp-admissions-faq"
         ],
         "description": {
-          "zh-CN": "接受美国本土与国际申请者。两个类别的截止月份不同。",
-          "en-US": "SSP accepts domestic and international applicants, with different deadline months."
+          "zh-CN": "接受美国及国际申请者。只有兼具美国公民或永久居民身份且在美国读书的学生使用本土日期。在美国境外读书或无美国公民／永久居民身份者使用国际日期。",
+          "en-US": "SSP uses the domestic deadline only for U.S. citizens or permanent residents who attend school in the U.S. Applicants studying abroad or without U.S. citizenship or permanent residency use the international deadline."
         }
       },
       "timeline": [
@@ -1999,6 +2009,11 @@
             "source": "ssp-cell-biology"
           }
         }
+      ],
+      "searchTerms": [
+        "暑期科学项目",
+        "暑期科学营",
+        "夏季科学项目"
       ]
     },
     {
@@ -2286,6 +2301,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "耶鲁大学",
+        "耶鲁青年学者",
+        "耶鲁全球学者"
       ]
     },
     {
@@ -2610,6 +2630,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "哈佛大学",
+        "哈佛暑期先修",
+        "Harvard Pre-College"
       ]
     },
     {
@@ -2898,6 +2923,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "哈佛大学",
+        "哈佛高中生学分班",
+        "Harvard SSP"
       ]
     },
     {
@@ -3073,6 +3103,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "布朗大学",
+        "布朗大学暑期先修"
       ]
     },
     {
@@ -3280,6 +3314,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "布朗大学",
+        "布朗领导力"
       ]
     },
     {
@@ -3470,6 +3508,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "斯坦福大学",
+        "斯坦福数学营",
+        "斯坦福大学数学营"
       ]
     },
     {
@@ -3681,6 +3724,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "斯坦福大学",
+        "斯坦福人文营",
+        "SSHI"
       ]
     },
     {
@@ -3860,6 +3908,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "圣母大学",
+        "圣母大学领导力研讨会"
       ]
     },
     {
@@ -4038,6 +4090,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "圣母大学",
+        "圣母暑期学者"
       ]
     },
     {
@@ -4197,6 +4253,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "波士顿大学",
+        "波士顿大学科研"
       ]
     },
     {
@@ -4384,6 +4444,10 @@
             "en-US": "The program FAQ gives mid-to-late April as the notification period."
           }
         }
+      ],
+      "searchTerms": [
+        "麻省理工学院",
+        "麻省理工夏校"
       ]
     },
     {
@@ -4607,6 +4671,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "石溪大学",
+        "西蒙斯暑期科研"
       ]
     },
     {
@@ -4620,8 +4688,8 @@
           "en-US": "Current high school juniors and seniors attend in person. Recommendations share the application deadline."
         },
         "application": {
-          "zh-CN": "具体资格、场次与申请入口见主办方页面。",
-          "en-US": "See the organizer's page for eligibility, sessions and the application portal."
+          "zh-CN": "可从纽约三州地区或美国境外申请。申请时须在读 11 或 12 年级，开营时须满 16 岁。项目在纽约通勤，主办方不安排住宿、交通或签证。",
+          "en-US": "Applications are accepted from outside the tri-state area and the U.S. Applicants must be current high school juniors or seniors and turn 16 by the start. Participants commute in New York and arrange their own housing, travel and visas."
         },
         "source": "rockefeller-ssrp-overview",
         "applicationSource": "rockefeller-ssrp-apply"
@@ -4703,14 +4771,18 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "sources": [
           "rockefeller-ssrp-faq",
-          "rockefeller-ssrp-2027-checklist"
+          "rockefeller-ssrp-overview"
         ],
         "description": {
-          "zh-CN": "官网确认纽约通勤制和统一的申请日期。项目欢迎纽约三州地区以外的学生，但不协助安排住宿或签证，也未明确说明国际学生能否申请。",
-          "en-US": "The organizer confirms a commuter format and one published application schedule. It welcomes applicants from outside the tri-state area. It does not arrange housing or assist with visas, and does not state whether international students may apply."
+          "zh-CN": "可从纽约三州地区或美国境外申请。申请时须在读 11 或 12 年级，开营时须满 16 岁。项目在纽约通勤，主办方不安排住宿、交通或签证。",
+          "en-US": "Applications are accepted from outside the tri-state area and the U.S. Applicants must be current high school juniors or seniors and turn 16 by the start. Participants commute in New York and arrange their own housing, travel and visas."
+        },
+        "label": {
+          "zh-CN": "均可申请 · 签证自理",
+          "en-US": "Both · no visa support"
         }
       },
       "timeline": [
@@ -4726,8 +4798,7 @@
           },
           "sources": [
             "rockefeller-ssrp-overview",
-            "rockefeller-ssrp-faq",
-            "rockefeller-ssrp-2027-checklist"
+            "rockefeller-ssrp-faq"
           ],
           "start": {
             "date": "2026-10-12",
@@ -4758,8 +4829,7 @@
               "en-US": "Applications and references are due by 5 p.m. Eastern time."
             },
             "sources": [
-              "rockefeller-ssrp-faq",
-              "rockefeller-ssrp-2027-checklist"
+              "rockefeller-ssrp-faq"
             ]
           }
         },
@@ -4807,6 +4877,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "洛克菲勒大学",
+        "洛克菲勒暑期科研"
       ]
     },
     {
@@ -5004,6 +5078,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "波士顿大学",
+        "青年科学家数学计划",
+        "PROMYS 数学营"
       ]
     },
     {
@@ -5107,7 +5186,7 @@
         }
       },
       "eligibility": {
-        "group": "both",
+        "group": "us",
         "sources": [
           "mit-wtp-apply",
           "wtp-dates"
@@ -5115,6 +5194,10 @@
         "description": {
           "zh-CN": "MIT 按家庭永久住址审核资格。家庭永久住址须在美国，即使学生在美国上学，家庭住址在海外也不符合条件。家庭住址在美国、在海外读寄宿学校并在假期回美国的学生可申请。符合居住条件者共用同一申请日程。",
           "en-US": "MIT uses the permanent family address to determine eligibility. Families must have their permanent home in the U.S. Attending school in the U.S. does not qualify applicants whose family home is abroad. Boarding students overseas may apply if their family home is in the U.S. and they return for school breaks. The program publishes one schedule for eligible applicants."
+        },
+        "label": {
+          "zh-CN": "限美国常住家庭",
+          "en-US": "U.S. family residence"
         }
       },
       "timeline": [
@@ -5264,6 +5347,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "麻省理工学院",
+        "麻省理工女性技术项目"
       ]
     },
     {
@@ -5531,6 +5618,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "爱荷华大学",
+        "爱荷华青年作家工作室"
       ]
     },
     {
@@ -5731,6 +5822,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "凯尼恩学院",
+        "凯尼恩青年作家"
       ]
     },
     {
@@ -5906,6 +6001,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "因特洛肯艺术营",
+        "创意写作"
       ]
     },
     {
@@ -6150,6 +6249,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "西沃恩南方大学",
+        "西沃恩青年作家"
       ]
     },
     {
@@ -6163,11 +6266,14 @@
           "en-US": "The 2027 cohort is for high school students graduating in 2028, and international applicants are welcome."
         },
         "application": {
-          "zh-CN": "具体资格、场次与申请入口见主办方页面。",
-          "en-US": "See the organizer's page for eligibility, sessions and the application portal."
+          "zh-CN": "面向 2028 届高中生。2027 年申请于 1 月 27 日美东时间 17:00 关闭。",
+          "en-US": "For high school students graduating in 2028. Applications close January 27, 2027 at 5 p.m. Eastern."
         },
         "source": "wharton-lbw-overview",
-        "applicationSource": "wharton-lbw-overview"
+        "applicationSource": "wharton-lbw-overview",
+        "additionalSources": [
+          "penn-mtsi-2027-deadlines"
+        ]
       },
       "fields": {
         "organizer": {
@@ -6258,52 +6364,21 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "优先申请截止",
-            "en-US": "Priority deadline"
-          },
-          "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
-          },
-          "sources": [
-            "wharton-lbw-overview"
-          ],
-          "start": {
-            "date": "2027-01-27",
-            "periods": [
-              "priority-regular"
-            ]
-          },
-          "caption": {
-            "zh-CN": "优先轮",
-            "en-US": "Priority round"
-          },
-          "unknownStart": true
-        },
-        {
-          "kind": "application",
-          "title": {
             "zh-CN": "申请截止",
             "en-US": "Application deadline"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "沃顿全项目申请页明确将 1 月 27 日 17:00（美国东部时间）列为 LBW 的最终截止。项目介绍页还显示全校通用轮次，请以申请页对 LBW 的专门说明为准。",
+            "en-US": "Wharton’s central admissions page explicitly gives January 27 at 5 p.m. ET as the closing date for LBW. The program page still displays the general rounds. Follow the LBW-specific note on the admissions page."
           },
           "sources": [
+            "penn-mtsi-2027-deadlines",
             "wharton-lbw-overview"
           ],
           "start": {
-            "date": "2027-03-19",
-            "periods": [
-              "priority-regular"
-            ]
-          },
-          "caption": {
-            "zh-CN": "申请",
-            "en-US": "Apply"
-          },
-          "unknownStart": true
+            "date": "2027-01-27",
+            "time": "17:00"
+          }
         },
         {
           "kind": "session",
@@ -6376,7 +6451,30 @@
             "zh-CN": "活动",
             "en-US": "Session"
           }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "penn-mtsi-2027-deadlines"
+          ],
+          "start": {
+            "date": "2027-03-24"
+          }
         }
+      ],
+      "searchTerms": [
+        "宾夕法尼亚大学",
+        "宾大",
+        "沃顿商学院",
+        "商业世界领导力"
       ]
     },
     {
@@ -6390,15 +6488,18 @@
           "en-US": "University of Pennsylvania / Wharton Global Youth offers this subject intensive program in Finance, Economics."
         },
         "application": {
-          "zh-CN": "面向 2028 至 2030 年毕业的高中生。第一期结束日以项目页为准。",
-          "en-US": "Open to high school students graduating in 2028–2030. The first session end follows the program page."
+          "zh-CN": "面向 2028–2030 届。专属项目页与沃顿汇总页对第一期末日给出 6 月 18 日和 19 日，请在安排行程前确认。",
+          "en-US": "For graduation years 2028–2030. The program and central pages list June 18 and 19 respectively for the first session’s end. Confirm before arranging travel."
         },
         "source": "wharton-finance-overview",
         "applicationSource": "wharton-finance-overview",
         "excerpt": {
           "zh-CN": "介绍金融的理论、方法和核心问题",
           "en-US": "an introduction to the theory, the methods and the concerns of the world of finance"
-        }
+        },
+        "additionalSources": [
+          "penn-mtsi-2027-deadlines"
+        ]
       },
       "fields": {
         "organizer": {
@@ -6632,6 +6733,12 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "宾夕法尼亚大学",
+        "宾大",
+        "沃顿商学院",
+        "金融核心"
       ]
     },
     {
@@ -6836,6 +6943,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "乔治城大学",
+        "国际关系"
       ]
     },
     {
@@ -6995,6 +7106,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "约翰霍普金斯大学",
+        "约翰·霍普金斯大学",
+        "天才青少年中心"
       ]
     },
     {
@@ -7313,6 +7429,11 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "芝加哥大学",
+        "三周沉浸",
+        "3 Week Immersion"
       ]
     },
     {
@@ -7530,6 +7651,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "哥伦比亚大学",
+        "纽约住宿暑期班"
       ]
     },
     {
@@ -7733,6 +7858,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "加州大学洛杉矶分校",
+        "UCLA 大学沉浸"
       ]
     },
     {
@@ -7924,6 +8053,10 @@
             "en-US": "Session"
           }
         }
+      ],
+      "searchTerms": [
+        "波士顿大学",
+        "暑期挑战"
       ]
     },
     {
@@ -8167,24 +8300,35 @@
             "en-US": "Session D"
           }
         }
+      ],
+      "searchTerms": [
+        "加州大学伯克利分校",
+        "伯克利住宿先修"
       ]
     },
     {
       "id": "duke-summer-scholars",
-      "name": "Duke HSS",
-      "fullName": "High School Summer Scholars",
+      "name": "Duke Summer Session",
+      "fullName": {
+        "zh-CN": "杜克大学高中生暑期学分课程",
+        "en-US": "Duke Summer Session for High School Students"
+      },
       "applySource": "duke-summer-scholars-overview",
       "intro": {
         "overview": {
-          "zh-CN": "在 Duke 暑期第二学期修读一门本科课程，可获大学学分。",
-          "en-US": "Take an undergraduate course for Duke credit during the second summer term."
+          "zh-CN": "高中生可修读杜克暑期本科学分课。本地学生可通勤学习，也有独立的线上课程。",
+          "en-US": "High school students may take Duke undergraduate summer courses for credit. Local students can commute, and online courses are also available."
         },
         "application": {
-          "zh-CN": "面向升入 11 或 12 年级的高中生，申请前需确认课程先修要求。",
-          "en-US": "Open to rising high school juniors and seniors. Check prerequisites for the course you select."
+          "zh-CN": "面向 2026–2027 学年正在读 10 或 11 年级的学生。国际高中生可申请线上课程。第 2 学期网络课从 6 月 28 日至 8 月 6 日，考试为 8 月 7–9 日。",
+          "en-US": "For current tenth and eleventh graders in 2026–2027. International high school students can apply to the online option. Online Term 2 classes meet June 28 to August 6 with exams August 7–9."
         },
         "source": "duke-summer-scholars-overview",
-        "applicationSource": "duke-summer-scholars-overview"
+        "applicationSource": "duke-summer-scholars-overview",
+        "additionalSources": [
+          "duke-high-school-online",
+          "duke-high-school-faq"
+        ]
       },
       "fields": {
         "organizer": {
@@ -8264,11 +8408,16 @@
       "eligibility": {
         "group": "both",
         "sources": [
-          "duke-high-school-faq"
+          "duke-high-school-faq",
+          "duke-high-school-online"
         ],
         "description": {
           "zh-CN": "本地学生可申请走读。Duke 的高中生 FAQ 说明国际高中生可申请线上学分课程。",
           "en-US": "Local students can apply as commuters. Duke’s high school FAQ confirms that international high school students can apply for online credit courses."
+        },
+        "label": {
+          "zh-CN": "国际生可选网课",
+          "en-US": "Online for international"
         }
       },
       "timeline": [
@@ -8300,8 +8449,8 @@
         {
           "kind": "session",
           "title": {
-            "zh-CN": "活动窗口",
-            "en-US": "Program session"
+            "zh-CN": "第二学期（含考试）",
+            "en-US": "Term 2 including exams"
           },
           "description": {
             "zh-CN": "活动日期与场次以主办方日历为准。",
@@ -8322,6 +8471,12 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "杜克大学",
+        "杜克网课",
+        "Duke Online Courses",
+        "Duke HSS"
       ]
     },
     {
@@ -8647,6 +8802,11 @@
           "provenance": "official",
           "timeZone": "America/Chicago"
         }
+      ],
+      "searchTerms": [
+        "范德堡大学",
+        "范德堡夏校",
+        "Vanderbilt Programs for Talented Youth"
       ]
     },
     {
@@ -8798,6 +8958,10 @@
             "en-US": "Session 2"
           }
         }
+      ],
+      "searchTerms": [
+        "西北大学",
+        "CTD 暑期住宿学术营"
       ]
     },
     {
@@ -8815,7 +8979,10 @@
           "en-US": "The timeline covers the noncredit sessions. Check the program page for grade, age and course requirements."
         },
         "source": "emory-precollege-overview",
-        "applicationSource": "emory-precollege-overview"
+        "applicationSource": "emory-precollege-overview",
+        "additionalSources": [
+          "emory-2027-comparison"
+        ]
       },
       "fields": {
         "organizer": {
@@ -8895,8 +9062,13 @@
       "eligibility": {
         "group": "both",
         "sources": [
+          "emory-2027-comparison",
           "emory-pre-med-apply"
-        ]
+        ],
+        "description": {
+          "zh-CN": "非学分项目接受国际申请。面向开课前已满 16 岁的在读高中生，按所选项目核对英语证明以及入境要求。",
+          "en-US": "The non-credit option accepts international applicants. High school students must be at least 16 by the start. Check English proficiency and entry requirements for the selected program."
+        }
       },
       "timeline": [
         {
@@ -8997,6 +9169,10 @@
             "en-US": "Session C"
           }
         }
+      ],
+      "searchTerms": [
+        "埃默里大学",
+        "埃默里先修"
       ]
     },
     {
@@ -9183,6 +9359,11 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "南加州大学",
+        "南加大",
+        "USC Summer Programs"
       ]
     },
     {
@@ -9351,6 +9532,11 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "加州大学圣芭芭拉分校",
+        "加州大学圣巴巴拉分校",
+        "研究导师计划"
       ]
     },
     {
@@ -9534,6 +9720,11 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "加州大学圣芭芭拉分校",
+        "加州大学圣巴巴拉分校",
+        "暑期研究学院"
       ]
     },
     {
@@ -9661,6 +9852,11 @@
             "en-US": "Applications"
           }
         }
+      ],
+      "searchTerms": [
+        "德州理工大学",
+        "得州理工大学",
+        "克拉克学者项目"
       ]
     },
     {
@@ -9780,7 +9976,8 @@
             "date": "2027-02-01",
             "periods": [
               "review-standard"
-            ]
+            ],
+            "time": "23:59"
           },
           "timeZone": "America/New_York",
           "caption": {
@@ -9860,13 +10057,17 @@
             "en-US": "Residential program"
           }
         }
+      ],
+      "searchTerms": [
+        "卡内基梅隆大学",
+        "数学与科学学院"
       ]
     },
     {
       "id": "stanford-simr",
       "name": "Stanford SIMR",
       "fullName": "Stanford Institutes of Medicine Summer Research Program",
-      "applySource": "stanford-simr-apply",
+      "applySource": "stanford-simr-overview",
       "intro": {
         "overview": {
           "zh-CN": "在 Stanford 医学院所属研究机构参与导师指导的生物医学暑期研究。",
@@ -9877,7 +10078,7 @@
           "en-US": "Applicants must meet the age requirement, live and attend high school in the U.S. in grades 11 or 12, and be U.S. citizens or permanent residents with a green card."
         },
         "source": "stanford-simr-overview",
-        "applicationSource": "stanford-simr-apply"
+        "applicationSource": "stanford-simr-overview"
       },
       "fields": {
         "organizer": {
@@ -9958,7 +10159,7 @@
       "eligibility": {
         "group": "us",
         "sources": [
-          "stanford-simr-apply"
+          "stanford-simr-overview"
         ],
         "description": {
           "zh-CN": "须为美国公民或永久居民，且目前在美国居住并读高中。",
@@ -10010,6 +10211,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "斯坦福大学",
+        "斯坦福医学暑期研究"
       ]
     },
     {
@@ -10205,6 +10410,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "罗德岛设计学院",
+        "罗德岛艺术学院"
       ]
     },
     {
@@ -10360,6 +10569,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "伯克利音乐学院",
+        "五周音乐表演"
       ]
     },
     {
@@ -10516,6 +10729,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "纽约大学",
+        "Tisch 戏剧"
       ]
     },
     {
@@ -10771,6 +10988,11 @@
             "en-US": "Homewood classes"
           }
         }
+      ],
+      "searchTerms": [
+        "约翰霍普金斯大学",
+        "约翰·霍普金斯大学",
+        "工程创新"
       ]
     },
     {
@@ -10891,6 +11113,10 @@
           },
           "timeZone": "America/New_York"
         }
+      ],
+      "searchTerms": [
+        "经济学教育基金会",
+        "领导力经济学"
       ]
     },
     {
@@ -11089,6 +11315,10 @@
             "en-US": "Session 3"
           }
         }
+      ],
+      "searchTerms": [
+        "塔夫茨大学",
+        "迷你医学院"
       ]
     },
     {
@@ -11262,6 +11492,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "帕森斯设计学院",
+        "帕森斯夏校"
       ]
     },
     {
@@ -11422,6 +11656,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "罗切斯特大学",
+        "迷你医学院"
       ]
     },
     {
@@ -11730,6 +11968,10 @@
             "en-US": "Session 3"
           }
         }
+      ],
+      "searchTerms": [
+        "神奇数学营",
+        "在线数学营"
       ]
     },
     {
@@ -11928,6 +12170,10 @@
             "en-US": "Session 3"
           }
         }
+      ],
+      "searchTerms": [
+        "密歇根大学安娜堡",
+        "密歇根数学与科学学者"
       ]
     },
     {
@@ -12123,6 +12369,10 @@
             "en-US": "Session 3"
           }
         }
+      ],
+      "searchTerms": [
+        "波士顿学院",
+        "两周非学分"
       ]
     },
     {
@@ -12341,6 +12591,11 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "圣路易斯华盛顿大学",
+        "华大暑期学者",
+        "WashU"
       ]
     },
     {
@@ -12438,9 +12693,8 @@
       "eligibility": {
         "group": "both",
         "sources": [
-          "nyu-precollege-international",
-          "nyu-precollege-dates",
-          "nyu-precollege-official"
+          "nyu-precollege-official",
+          "nyu-precollege-overview"
         ],
         "description": {
           "zh-CN": "NYU 校方确认国际学生可以申请 Precollege，并需核对英语证明与签证要求。夏季申请于 1 月 15 日开放，线下国际申请及线上课程的具体截止日期以 NYU Precollege 本届公告为准。",
@@ -12459,15 +12713,18 @@
             "en-US": "NYU lists January 15 as the opening date for summer 2027. International applicants should check deadlines for their online or on-campus option."
           },
           "sources": [
-            "nyu-precollege-international",
-            "nyu-precollege-dates",
-            "nyu-precollege-official"
+            "nyu-precollege-official",
+            "nyu-precollege-overview"
           ],
           "start": {
             "date": "2027-01-15"
           },
           "timeZone": "America/New_York"
         }
+      ],
+      "searchTerms": [
+        "纽约大学",
+        "纽约大学先修"
       ]
     },
     {
@@ -12652,21 +12909,26 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "宾夕法尼亚大学",
+        "宾大",
+        "管理和技术夏校"
       ]
     },
     {
       "id": "md-anderson-hssp",
       "name": "MD Anderson HSSP",
-      "fullName": "High School Summer Program",
+      "fullName": "Carl B. & Florence E. King Foundation High School Summer Program",
       "applySource": "md-anderson-hssp-overview",
       "intro": {
         "overview": {
-          "zh-CN": "在 MD Anderson 接触癌症研究与相关健康科学，通过研究训练和教学活动了解职业路径。",
-          "en-US": "Explore cancer research and health sciences at MD Anderson through research training and educational activities."
+          "zh-CN": "面向通过筛选的德州高中应届毕业生，在休斯敦开展有导师指导的生物医学科研。2027 标准十周补贴为 7,200 美元，九周为 6,480 美元，均为税前。",
+          "en-US": "Mentored biomedical research in Houston for selected Texas high school seniors. The published 2027 stipend is $7,200 for ten weeks or $6,480 for nine weeks before taxes."
         },
         "application": {
-          "zh-CN": "仅限符合项目资格的德州高中毕业年级学生，开营前须年满 18 岁，并核对美国工作资格。部分较晚毕业的学生于 6 月 14 日开始。",
-          "en-US": "Restricted to eligible Texas high school seniors who are 18 by the start and meet U.S. work eligibility rules. Some later graduates start on June 14."
+          "zh-CN": "只面向在德州高中或德州家庭学校就读的高三学生，须在当年春季毕业、开营时已满 18 岁，并已获下一学期大学录取。美国公民、永久居民及持允许在美国工作签证者可申请。住宿及交通自理。",
+          "en-US": "Applicants must be Texas high school or Texas homeschool seniors graduating that spring, be at least 18 at the start, and have a college place for the fall. U.S. citizens, permanent residents and holders of a U.S. work-eligible visa may apply. Housing and transport are self-arranged."
         },
         "source": "md-anderson-hssp-overview",
         "applicationSource": "md-anderson-hssp-overview"
@@ -12747,13 +13009,17 @@
         }
       },
       "eligibility": {
-        "group": "both",
+        "group": "us",
         "sources": [
           "md-anderson-hssp-overview"
         ],
         "description": {
-          "zh-CN": "仅面向符合条件的德州高中毕业年级学生。接受美国公民、永久居民及持有可在美国工作的签证者。",
-          "en-US": "Limited to eligible Texas high school seniors. The program accepts U.S. citizens, permanent residents and holders of a work-eligible visa."
+          "zh-CN": "只面向在德州高中或德州家庭学校就读的高三学生，须在当年春季毕业、开营时已满 18 岁，并已获下一学期大学录取。美国公民、永久居民及持允许在美国工作签证者可申请。住宿及交通自理。",
+          "en-US": "Applicants must be Texas high school or Texas homeschool seniors graduating that spring, be at least 18 at the start, and have a college place for the fall. U.S. citizens, permanent residents and holders of a U.S. work-eligible visa may apply. Housing and transport are self-arranged."
+        },
+        "label": {
+          "zh-CN": "限德州高中",
+          "en-US": "Texas seniors"
         }
       },
       "timeline": [
@@ -12856,6 +13122,13 @@
           "timeZone": "America/Chicago",
           "lane": 1
         }
+      ],
+      "searchTerms": [
+        "UT MD Anderson",
+        "德州大学安德森癌症中心",
+        "得克萨斯大学安德森癌症中心",
+        "德州 MD 安德森",
+        "King Foundation"
       ]
     },
     {
@@ -12869,8 +13142,8 @@
           "en-US": "Work in a Stanford Compression Forum team on a project that can span engineering, science and the humanities."
         },
         "application": {
-          "zh-CN": "高中 11 或 12 年级且符合年龄条件的美国公民或永久居民可申请。项目预计线下举行，住宿需自行安排。",
-          "en-US": "Open to eligible U.S. citizens or permanent residents in grades 11 or 12. In-person participation is expected and housing is self-arranged."
+          "zh-CN": "申请已开放。限符合要求的 11 或 12 年级美国公民或永久居民，须在 2027 年 6 月 20 日前达到官网规定的年龄。预计线下举办，住宿和通勤自理。",
+          "en-US": "Applications are open. Eligible U.S. citizens or permanent residents must be in grade 11 or 12 and meet the age requirement by June 20, 2027. The program expects to meet in person. Arrange housing and commuting independently."
         },
         "source": "stanford-shtem-overview",
         "applicationSource": "stanford-shtem-overview"
@@ -12960,49 +13233,38 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "预计开放申请",
-            "en-US": "Expected opening"
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
           },
           "description": {
-            "zh-CN": "主办方公布的暂定日期，可能更新。",
-            "en-US": "This is the organizer’s provisional date and may change."
+            "zh-CN": "申请截止",
+            "en-US": "Application deadline"
           },
           "sources": [
             "stanford-shtem-overview"
           ],
           "start": {
-            "date": "2026-12-09",
-            "periods": [
-              "expected-period"
-            ]
+            "date": "2027-02-21"
           },
           "timeZone": "America/Los_Angeles"
         },
         {
-          "kind": "application",
+          "kind": "decision",
           "title": {
-            "zh-CN": "预计申请截止",
-            "en-US": "Expected deadline"
+            "zh-CN": "预计四月上旬放榜",
+            "en-US": "Decisions expected in early April"
           },
           "description": {
-            "zh-CN": "主办方公布的暂定日期，可能更新。",
-            "en-US": "This is the organizer’s provisional date and may change."
+            "zh-CN": "预计四月上旬放榜",
+            "en-US": "Decisions expected in early April"
           },
           "sources": [
             "stanford-shtem-overview"
           ],
           "start": {
-            "date": "2027-02-21",
-            "periods": [
-              "expected-period"
-            ]
+            "date": "2027-04"
           },
-          "timeZone": "America/Los_Angeles",
-          "caption": {
-            "zh-CN": "申请",
-            "en-US": "Apply"
-          },
-          "unknownStart": true
+          "timeZone": "America/Los_Angeles"
         },
         {
           "kind": "session",
@@ -13029,6 +13291,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "斯坦福大学",
+        "斯坦福高中研究实习"
       ]
     },
     {
@@ -13229,6 +13495,11 @@
             "en-US": "Criminal case"
           }
         }
+      ],
+      "searchTerms": [
+        "罗格斯大学",
+        "模拟法庭",
+        "法律"
       ]
     },
     {
@@ -13357,6 +13628,25 @@
           }
         },
         {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "录取状态通知",
+            "en-US": "Admission status notification"
+          },
+          "description": {
+            "zh-CN": "录取状态通知",
+            "en-US": "Admission status notification"
+          },
+          "sources": [
+            "iowa-sstp-overview"
+          ],
+          "start": {
+            "date": "2027-04-01",
+            "time": "17:00"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "活动窗口",
@@ -13381,6 +13671,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "爱荷华大学",
+        "中学生科研训练"
       ]
     },
     {
@@ -13500,7 +13794,8 @@
             "date": "2027-02-01",
             "periods": [
               "review-standard"
-            ]
+            ],
+            "time": "23:59"
           },
           "timeZone": "America/New_York",
           "caption": {
@@ -13555,6 +13850,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "卡内基梅隆大学",
+        "人工智能学者"
       ]
     },
     {
@@ -13572,7 +13871,10 @@
           "en-US": "Choose Pre-Med Institute when applying for this three-week noncredit program. It has its own session dates."
         },
         "source": "emory-pre-med-overview",
-        "applicationSource": "emory-pre-med-apply"
+        "applicationSource": "emory-pre-med-apply",
+        "additionalSources": [
+          "emory-2027-comparison"
+        ]
       },
       "fields": {
         "organizer": {
@@ -13653,8 +13955,13 @@
       "eligibility": {
         "group": "both",
         "sources": [
+          "emory-2027-comparison",
           "emory-pre-med-apply"
-        ]
+        ],
+        "description": {
+          "zh-CN": "非学分项目接受国际申请。面向开课前已满 16 岁的在读高中生，按所选项目核对英语证明以及入境要求。",
+          "en-US": "The non-credit option accepts international applicants. High school students must be at least 16 by the start. Check English proficiency and entry requirements for the selected program."
+        }
       },
       "timeline": [
         {
@@ -13729,6 +14036,10 @@
             "en-US": "Program"
           }
         }
+      ],
+      "searchTerms": [
+        "埃默里大学",
+        "埃默里医学预科"
       ]
     }
   ],

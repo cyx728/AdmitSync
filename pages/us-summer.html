@@ -7,11 +7,11 @@
     <title data-i18n="summerTitle">美国夏校 | AdmitSync</title>
     <!-- Update these revisions when the corresponding assets change so Pages cannot mix cached versions. -->
     <link rel="stylesheet" href="../css/style.css?v=f6b82824ed98" />
-    <link rel="stylesheet" href="../css/summer.css?v=4ba049032d40" />
+    <link rel="stylesheet" href="../css/summer.css?v=ee9c0d111f6c" />
     <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
-    <script src="../scripts/main.js?v=810d2088d1d0" defer></script>
+    <script src="../scripts/main.js?v=7a97dcd38a6e" defer></script>
     <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
-    <script src="../scripts/summer.js?v=c4861905e8ca" defer></script>
+    <script src="../scripts/summer.js?v=5c80f1233be9" defer></script>
   </head>
   <body class="summer-page">
     <header class="site-header">
@@ -51,6 +51,10 @@
             <p class="date-range" data-date-range></p>
           </div>
           <div class="comparison-tools">
+            <label class="program-search">
+              <span data-i18n="summerSearch">搜索夏校</span>
+              <input type="search" data-program-search aria-controls="summer-programs" />
+            </label>
             <label class="applicant-filter">
               <span data-i18n="applicantIdentity">申请身份</span>
               <select data-applicant-filter>
@@ -99,8 +103,9 @@
             </tr>
             <tr data-month-axis></tr>
           </thead>
-          <tbody data-programs></tbody>
+          <tbody id="summer-programs" data-programs></tbody>
         </table>
+        <p class="program-search-status" role="status" data-search-status></p>
       </section>
       <div class="timeline-notes" data-timeline-notes hidden>
         <p id="timeline-help" data-i18n="timelineHelp">悬停或点按可查看出处，时间节点同时显示时间差。Flag 标记保存在本浏览器。</p>
