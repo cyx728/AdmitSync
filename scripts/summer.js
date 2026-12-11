@@ -897,7 +897,8 @@
     return point.dateLabel ? local(point.dateLabel, locale) : formatDate(point.date, locale);
   }
 
-  function timelinePoint(program, event, point, position, boundary) {
+  function timelinePoint(program, mark, fadeFrom) {
+    const { event, point, position, boundary } = mark;
     const { exact } = dateBounds(point.date);
     function nodeTitle(locale) {
       if (point.title) return local(point.title, locale);
@@ -915,14 +916,24 @@
     const timestamp = timestampInZone(referenceDate, point.time ?? "00:00", timeZone);
     const precision = approximate ? "month" : point.time ? "exact" : "day";
     const pinId = JSON.stringify([owner, program.id, event.kind, nodeTitle("en-US"), referenceDate, point.time, publishedZone]);
-    const marker = element("button", `timeline-point ${point.kind ?? event.kind}`);
-    marker.style.left = `${percent(position)}%`;
+    const kind = point.kind ?? event.kind;
+    const fading = fadeFrom !== undefined;
+    const marker = element("button", fading ? `timeline-window has-unknown-start ${kind}` : `timeline-point ${kind}`);
+    const description = local(point.description ?? event.description ?? "");
+    if (fading) {
+      const left = percent(Math.max(domain.start, fadeFrom));
+      marker.style.left = `${left}%`;
+      marker.style.width = `${percent(position) - left}%`;
+      marker.append(element("span", "bar-caption", local(event.caption ?? event.title)));
+    } else {
+      marker.style.left = `${percent(position)}%`;
+    }
     marker.setAttribute("aria-label", title);
     marker.classList.toggle("is-approximate", approximate);
     return bindSourceButton(marker, {
       program,
       title,
-      description: local(point.description ?? event.description ?? ""),
+      description: fading ? [description, admitSync.translate("unknownWindowStartDetail")].filter(Boolean).join("\n") : description,
       provenance: point.provenance ?? event.provenance,
       sources: point.sources ?? event.sources,
       countdown: {
@@ -1010,29 +1021,26 @@
     return marks[0].position - (unknownStart ? unknownStartSpan : 0);
   }
 
-  function renderWindow(program, item, lane) {
-    const { event, marks, grouped, unknownStart } = item;
+  function renderWindow(program, { event, marks, grouped }, lane) {
     const first = marks[0], last = marks.at(-1);
-    const period = unknownStart ? pointDate(last.point) : dateSpan(pointDate(first.point), pointDate(last.point));
+    const period = dateSpan(pointDate(first.point), pointDate(last.point));
     const windowTitle = timelineTitle(local(program.name), local(event.title), period);
     const button = element("button", `timeline-window ${event.kind}`);
-    const left = percent(Math.max(domain.start, windowLeft(item)));
+    const left = percent(Math.max(domain.start, first.position));
     button.style.left = `${left}%`;
     button.style.width = `${percent(last.position) - left}%`;
     button.setAttribute("aria-label", windowTitle);
-    button.classList.toggle("has-unknown-start", Boolean(unknownStart));
     button.classList.toggle("is-approximate", [first, last].some(({ point }) =>
       !dateBounds(point.date).exact || point.approximate));
     const firstKind = first.point.kind ?? first.event.kind;
     const lastKind = last.point.kind ?? last.event.kind;
-    if (programCatalog(program) !== "summer" && !unknownStart && firstKind !== lastKind) {
+    if (programCatalog(program) !== "summer" && firstKind !== lastKind) {
       button.classList.add("has-phase-transition");
       button.style.setProperty("--phase-start-color", `var(--${firstKind})`);
       button.style.setProperty("--phase-end-color", `var(--${lastKind})`);
     }
     button.append(element("span", "bar-caption", local(event.caption ?? event.title)));
     const labels = grouped ? marks.map(mark => `${markTitle(mark)} · ${pointDate(mark.point)}`) : [];
-    if (unknownStart) labels.push(admitSync.translate("unknownWindowStartDetail"));
     lane.append(bindSourceButton(button, {
       program,
       title: windowTitle,
@@ -1058,9 +1066,11 @@
       return cell;
     }
     const lanes = [];
+    // A fading deadline draws its line and date marker in the same button.
+    const placedMarks = new Set(items.filter(item => item.unknownStart).map(item => item.marks[0]));
     for (const item of items) {
       const first = item.marks[0], last = item.marks.at(-1);
-      // Adjacent phases share the original marker, source popover and countdown.
+      // Keep adjacent phases in the same lane when they share a boundary.
       let row = item.unknownStart ? undefined : lanes.find(row => row.last === first);
       row ??= lanes.find(row => row.last.position + markerGap < windowLeft(item));
       if (!row) {
@@ -1068,12 +1078,17 @@
         lanes.push(row);
         track.append(row.element);
       }
-      if (item.marks.length > 1 || item.unknownStart) renderWindow(program, item, row.element);
-      for (const mark of item.marks) {
-        if (row.last === mark) continue;
-        const marker = timelinePoint(program, mark.event, mark.point, mark.position, mark.boundary);
-        marker.classList.toggle("is-milestone", mark !== first && mark !== last);
-        row.element.append(marker);
+      if (item.unknownStart) {
+        row.element.append(timelinePoint(program, first, windowLeft(item)));
+      } else {
+        if (item.marks.length > 1) renderWindow(program, item, row.element);
+        for (const mark of item.marks) {
+          if (placedMarks.has(mark)) continue;
+          placedMarks.add(mark);
+          const marker = timelinePoint(program, mark);
+          marker.classList.toggle("is-milestone", mark !== first && mark !== last);
+          row.element.append(marker);
+        }
       }
       row.last = last;
     }
