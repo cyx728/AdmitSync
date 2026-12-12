@@ -149,7 +149,7 @@
     },
     "richmond": {
       "requiresEA": false,
-      "sources": ["https://financialaid.richmond.edu/types-of-aid/merit-based/scholarships.html"],
+      "sources": ["https://financialaid.richmond.edu/undergraduate/types-of-aid/merit-based/index.html"],
       "note": {
         "zh-CN": "各轮申请人只要在 12 月 1 日前递交申请，即可参加 Richmond Scholars 评选。该奖学金无需选择 11 月 1 日截止的 EA。",
         "en-US": "Applicants from any plan can qualify for Richmond Scholars by submitting the admission application by December 1. The scholarship does not require the November 1 EA plan."

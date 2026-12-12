@@ -45,14 +45,14 @@
     "yale-apply": {"url":"https://admissions.yale.edu/apply","label":{"zh-CN":"耶鲁大学本科申请","en-US":"Yale first-year application"}},
     "hopkins-admission": {"url":"https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/","label":{"zh-CN":"约翰斯·霍普金斯大学招生时间","en-US":"Johns Hopkins first-year admissions dates"}},
     "berkeley-admission": {"url":"https://www.admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/","label":{"zh-CN":"加州大学伯克利分校招生时间","en-US":"UC Berkeley first-year admissions dates"}},
-    "berkeley-apply": {"url":"https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants/","label":{"zh-CN":"加州大学伯克利分校本科申请","en-US":"UC Berkeley first-year application"}},
+    "berkeley-apply": {"url":"https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/","label":{"zh-CN":"加州大学伯克利分校本科申请","en-US":"UC Berkeley first-year application"}},
     "uchicago-admission": {"url":"https://collegeadmissions.uchicago.edu/apply/application/","label":{"zh-CN":"芝加哥大学招生时间","en-US":"UChicago first-year admissions dates"}},
     "uchicago-ssen": {"url":"https://summer.uchicago.edu/pre-college/admitted-students/ssen/","label":{"zh-CN":"芝加哥大学 SSEN（ED0）资格、申请步骤与通知期限","en-US":"UChicago SSEN (ED0) eligibility, application and notification"}},
     "uchicago-partners": {"url":"https://summer.uchicago.edu/pre-college/pre-college/partner-programs/","label":{"zh-CN":"芝加哥大学指定合作项目","en-US":"UChicago partner programs eligible for SSEN"}},
     "uchicago-account": {"url":"https://collegeadmissions.uchicago.edu/account/","label":{"zh-CN":"芝加哥大学申请账户与常规轮次截止时刻","en-US":"UChicago Account and standard plan deadline times"}},
     "uchicago-cps": {"url":"https://collegeadmissions.uchicago.edu/apply/application/chicago-public-schools/","label":{"zh-CN":"芝加哥公立及指定特许高中提前通知","en-US":"UChicago early notification for qualifying Chicago high schools"}},
     "princeton-admission": {"url":"https://admission.princeton.edu/apply/first-year-application-dates-deadlines","label":{"zh-CN":"普林斯顿大学招生时间","en-US":"Princeton first-year admissions dates"}},
-    "columbia-admission": {"url":"https://undergrad.admissions.columbia.edu/apply/first-year","label":{"zh-CN":"哥伦比亚大学招生时间","en-US":"Columbia first-year admissions dates"}},
+    "columbia-admission": {"url":"https://undergrad.admissions.columbia.edu/apply/firstyear","label":{"zh-CN":"哥伦比亚大学招生时间","en-US":"Columbia first-year admissions dates"}},
     "northwestern-admission": {"url":"https://admissions.northwestern.edu/apply/application-deadlines.html","label":{"zh-CN":"西北大学招生时间","en-US":"Northwestern first-year admissions dates"}},
     "ucla-admission": {"url":"https://admission.ucla.edu/apply/first-year","label":{"zh-CN":"加州大学洛杉矶分校招生时间","en-US":"UCLA first-year admissions dates"}},
     "michigan-admission": {"url":"https://admissions.umich.edu/apply/first-year-applicants/first-year-application-plans","label":{"zh-CN":"密歇根大学安娜堡分校招生时间","en-US":"Michigan first-year admissions dates"}},
@@ -289,7 +289,7 @@
             {"zh-CN":"本科专业覆盖人文与科学、工程和可持续发展等领域。学生可通过跨学科专业和本科研究，在计算、环境与公共事务等领域将不同学科结合起来。","en-US":"Undergraduates can study across humanities and sciences, engineering, and sustainability. Interdisciplinary majors and undergraduate research provide ways to combine fields such as computing, environmental studies, and public affairs."}
           ],
           "references": [
-            {"url":"https://stanford.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.stanford.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Stanford_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -300,7 +300,7 @@
             "height": 2962,
             "credit": "Jawed",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"提交可选艺术作品集的申请人使用提前的申请截止日，作品集材料另有日期。","en-US":"Applicants submitting an optional arts portfolio have earlier application deadlines and separate portfolio materials dates."},
@@ -356,7 +356,7 @@
             "height": 1002,
             "credit": "(User:Wgreaves)",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -408,7 +408,7 @@
             "height": 1424,
             "credit": "Dhilung",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         },
         "application": {"zh-CN":"REA 与 RD 均有学术先修要求。REA 同期申请限制及例外见招生办说明。","en-US":"Both rounds have academic preparation requirements. The admissions page lists concurrent-application restrictions and their exceptions for REA."},
@@ -459,7 +459,7 @@
             "height": 3264,
             "credit": "Michel Alexandre Salim",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"招生办会在放榜前至少一周通过申请渠道告知准确日期和时刻。","en-US":"Penn tells applicants the exact release date and time at least one week ahead."},
@@ -496,7 +496,7 @@
             {"zh-CN":"本科课程横跨文理、工程、农业与生命科学、建筑、劳工关系和酒店管理。不同学院在专业选择与培养要求上各有侧重，比较本科路径时可以从学院入手。","en-US":"Cornell offers undergraduate study in areas including arts and sciences, engineering, agriculture and life sciences, architecture, labor relations, and hotel administration. The schools differ in their undergraduate majors and degree requirements."}
           ],
           "references": [
-            {"url":"https://cornell.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.cornell.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Cornell_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -507,7 +507,7 @@
             "height": 1712,
             "credit": "sach1tb",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"申请时需选择本科院或学院，部分专业需作品集。国际生助学金期限与申请轮次有关。","en-US":"Choose an undergraduate college or school when applying. Some programs require portfolios. International financial aid deadlines depend on the admission round."},
@@ -546,7 +546,7 @@
             {"zh-CN":"本科生隶属于住宿学院，在那里与不同专业的同学共同生活。学生在主修之外修读人文与艺术、科学及社会科学等课程，并完成写作、定量推理和语言方面的要求。","en-US":"Students belong to residential colleges and live alongside peers from different majors. Outside their major, they take courses across humanities and arts, sciences, and social sciences, and meet writing, quantitative reasoning, and language requirements."}
           ],
           "references": [
-            {"url":"https://yale.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.yale.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Yale_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -557,7 +557,7 @@
             "height": 1450,
             "credit": "Gunnar Klack",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"SCEA 允许部分不具约束力的提前或滚动申请，适用例外见 Yale 的申请轮次页面。","en-US":"Yale's SCEA allows some nonbinding early or rolling applications. Its timelines page lists the exceptions."},
@@ -607,7 +607,7 @@
             "height": 2700,
             "credit": "Art Anderson",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"ED II 与 RD 同日截止，各自的放榜和确认入学日期见上表。","en-US":"ED II and RD share a deadline. Their decision and reply dates are listed above."},
@@ -660,7 +660,7 @@
             "height": 4807,
             "credit": "Daniel L. Lu (user:dllu)",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"秋季新生在 UC 统一窗口提交申请，之后通过 MAP@Berkeley 查看材料和结果。","en-US":"File through the UC application window, then use MAP@Berkeley to check materials and decisions."},
@@ -708,7 +708,7 @@
             "height": 2304,
             "credit": "Michael Barera",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"申请 ED0（SSEN）的合资格学生须在芝大账户和 Common App 或 Coalition（Scoir）中选择 EA，再向芝大提交 SSEN 意向表及有约束力的 ED 协议。完整申请提交后三周内收到结果，最晚在11月1日之前。芝加哥公立及指定特许高中的新生申请者另有 CPS 提前通知通道，同一时段通过 ED I 申请。","en-US":"Eligible SSEN applicants select EA in both their UChicago Account and Common App or Coalition (Scoir), then submit the SSEN interest form and binding ED agreement to UChicago. Decisions arrive within three weeks of a complete application and before November 1. First-year applicants from qualifying Chicago public and charter high schools can request CPS early notification through ED I during the same window."},
@@ -765,7 +765,7 @@
             "height": 3539,
             "credit": "Ken Lund",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"SCEA 限制同期向美国其他私立高校提交提前申请。申请材料包含一篇带教师评语的写作样本。","en-US":"SCEA restricts simultaneous early applications to other U.S. private colleges. A graded written paper is part of the application."},
@@ -817,7 +817,7 @@
             "height": 2937,
             "credit": "Ajay Suresh from New York, NY, USA",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         },
         "application": {"zh-CN":"本行适用于 Columbia College 与 Columbia Engineering。放榜节点采用校方公布的通知口径，具体时间查看申请门户。","en-US":"This row covers Columbia College and Columbia Engineering. Notification markers follow Columbia's published schedule. Check the applicant portal for the precise release time."},
@@ -866,7 +866,7 @@
             "height": 1150,
             "credit": "Joshsukoff",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"Bienen 音乐学院的预筛和试演按学院日程办理。","en-US":"Bienen School of Music prescreening and auditions follow the school's schedule."},
@@ -905,7 +905,7 @@
             {"zh-CN":"本科生既可在文理学院学习，也可进入工程、艺术与建筑、音乐及戏剧影视等院系。校区采用学季制，艺术类方向的课程训练与文理方向的培养结构各有侧重。","en-US":"Undergraduates study in the College of Letters and Science or in schools such as engineering, arts and architecture, music, and theater, film and television. UCLA uses a quarter calendar, and requirements vary across academic divisions."}
           ],
           "references": [
-            {"url":"https://ucla.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.ucla.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_California,_Los_Angeles","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -916,7 +916,7 @@
             "height": 2875,
             "credit": "Beyond My Ken",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"艺术、音乐、戏剧等专业可能要求另外提交材料或试演。","en-US":"Some arts, music, and theater majors require supplemental materials or auditions."},
@@ -964,7 +964,7 @@
             "height": 2848,
             "credit": "AndrewHorne",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         },
         "application": {"zh-CN":"多数学院接受 ED、EA 和 RD。音乐、戏剧与舞蹈学院仅接受 RD，须在12月1日前申请。传统双学位和 Preferred Admission 项目须走 EA 或 RD，商工联合双学位（IBE）也接受 ED。","en-US":"Most schools offer ED, EA and RD. Music, Theatre & Dance accepts RD applications only, due December 1. Traditional dual-degree and preferred admission applicants use EA or RD. The Integrated Business and Engineering dual degree also accepts ED."},
@@ -1007,7 +1007,7 @@
             {"zh-CN":"学校的本科教学同时涵盖计算机科学、工程、商科、美术和人文社会科学。部分跨学院项目让学生结合艺术与技术，戏剧、设计及计算方向各有专门训练。","en-US":"Its undergraduate schools span computer science, engineering, business, fine arts, and humanities and social sciences. Some interdisciplinary programs combine arts and technology, while drama, design, and computing each have dedicated training."}
           ],
           "references": [
-            {"url":"https://cmu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.cmu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Carnegie_Mellon_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1018,7 +1018,7 @@
             "height": 4101,
             "credit": "Dllu",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"戏剧和音乐专业有单独的 RD 截止日及作品集或试演要求。","en-US":"Drama and Music have a separate RD deadline and portfolio or audition requirements."},
@@ -1060,7 +1060,7 @@
             {"zh-CN":"纽约校区有文理学院、Stern 商学院、Tisch 艺术学院和 Tandon 工程学院。各学院的本科课程组织方式不同，城市环境为艺术、媒体、商业和公共服务相关学习提供了实践场景。","en-US":"NYU’s home campus includes Arts and Science, Stern Business, Tisch School of the Arts, and Tandon Engineering. Their curricula differ, and the city provides settings for work in the arts, media, business, and public service."}
           ],
           "references": [
-            {"url":"https://nyu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.nyu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/New_York_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1071,7 +1071,7 @@
             "height": 1952,
             "credit": "Jonathan71",
             "license": "CC BY-SA 2.5",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
           }
         },
         "application": {"zh-CN":"本行定位于纽约校区。Tisch 的部分专业另有艺术审核安排，申请状态和放榜在 NYU 门户查看。","en-US":"This row covers the New York campus. Some Tisch programs have separate artistic review schedules. Check application status and decisions in NYU's portal."},
@@ -1124,7 +1124,7 @@
             "height": 1323,
             "credit": "Kenneth C. Zirkel",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -1224,7 +1224,7 @@
             "height": 2448,
             "credit": "Guðsþegn",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"本轮常规申请延至 12 月 7 日，补件延至 12 月 14 日。需试演的美术学院申请者仍使用 12 月 10 日补件截止。","en-US":"This cycle's regular application was extended to December 7 and supplemental materials to December 14. Materials for Fine Arts audition applicants remain due December 10."},
@@ -1276,7 +1276,7 @@
             "height": 3528,
             "credit": "Daniel Schwen",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"申请表与支持材料分别截止，官网以美国中部时间计。","en-US":"The application and supporting materials have separate deadlines. Illinois lists the cutoffs in Central Time."},
@@ -1330,7 +1330,7 @@
             "height": 2304,
             "credit": "belisario",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -1379,7 +1379,7 @@
             "height": 1200,
             "credit": "George Chriss",
             "license": "CC BY 2.5",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
           }
         },
         "application": {"zh-CN":"11 月 1 日之后按滚动方式审核，University Park 的名额随审理进度变化。部分专业另有日期。","en-US":"Applications after November 1 are reviewed on a rolling basis. Space at University Park and some program deadlines vary."},
@@ -1416,7 +1416,7 @@
             {"zh-CN":"本科方向包括计算机科学、工程、公共卫生、环境与海洋科学和文理学科。部分专业有容量限制或专门的入读途径，比较本科选项时值得同时查阅专业页面和校级招生说明。","en-US":"Undergraduate options span computing, engineering, public health, environmental and marine sciences, and arts and sciences. Some majors have capacity limits or specific entry pathways, which are explained on the university’s major and admissions pages."}
           ],
           "references": [
-            {"url":"https://washington.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.washington.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_Washington","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1427,7 +1427,7 @@
             "height": 1555,
             "credit": "Martin Kraft",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"秋季新生使用统一申请窗口。本轮延长后的申请截止为 12 月 1 日，STARS 成绩记录截止为 12 月 8 日。","en-US":"Seattle has a single fall first-year round. The extended application deadline is December 1 and the STARS record is due December 8."},
@@ -1475,7 +1475,7 @@
             "height": 1779,
             "credit": "Pacamah",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"部分奖学金及艺术专业预筛材料在 12 月 1 日截止。","en-US":"Some merit scholarships and arts prescreening materials have a December 1 deadline."},
@@ -1528,7 +1528,7 @@
             "height": 3761,
             "credit": "Julian Herzog (Website)",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         "application": {"zh-CN":"常规轮次结果分批公布。本行采用西拉法叶校区，专业录满后可停止接收新申请。","en-US":"Regular decisions are released over a window. This row refers to West Lafayette, and majors can close as they fill."},
@@ -1631,7 +1631,7 @@
             "height": 2881,
             "credit": "w_lemay",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -1674,7 +1674,7 @@
             {"zh-CN":"学校的本科专业包括植物科学、动物科学、环境科学、理学和工程。对食品、农业或生态感兴趣的学生，可以比较实验室方向与涉及田间、温室和自然环境的课程。","en-US":"Undergraduate options include plant science, animal science, environmental science, the physical sciences, and engineering. Students interested in food, agriculture, or ecology can explore both laboratory work and courses involving fields, greenhouses, or natural settings."}
           ],
           "references": [
-            {"url":"https://ucdavis.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.ucdavis.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_California,_Davis","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1685,7 +1685,7 @@
             "height": 3072,
             "credit": "KMashian",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         "application": {"zh-CN":"校方时间线写明从 3 月中旬起可查看状态。录取后通过 MyAdmissions 提交入学意向。","en-US":"The campus timeline says results may be available as early as mid-March. Admitted students submit their intent through MyAdmissions."},
@@ -1722,7 +1722,7 @@
             {"zh-CN":"本科课程涵盖工程、计算、科学、设计、商业和人文。学校的合作教育及实习项目提供在学位期间获取实际工作经验的途径，工程设计课则让学生在团队中完成技术项目。","en-US":"Undergraduate offerings span engineering, computing, science, design, business, and liberal arts. Co-op and internship programs provide ways to gain work experience during the degree, and engineering design courses involve team projects."}
           ],
           "references": [
-            {"url":"https://gatech.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.gatech.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Georgia_Tech","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1733,7 +1733,7 @@
             "height": 1952,
             "credit": "Mistercontributer",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"EA 1 适用于在佐治亚州上高中或符合州居民条件者。其他申请者，包括一般国际生，使用 EA 2。","en-US":"EA 1 is for Georgia high school students or Georgia residents. Other applicants, including most international applicants, use EA 2."},
@@ -1804,7 +1804,7 @@
             "height": 2971,
             "credit": "EEJCC",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"多数专业可走 ED、EA 或 RD。舞蹈、戏剧与音乐仅适用提前截止的 RD。World Bachelor in Business 须走 ED 或 EA。","en-US":"Most majors offer ED, EA, and RD. Dance, Dramatic Arts, and Music use the earlier RD deadline. World Bachelor in Business requires ED or EA."},
@@ -1858,7 +1858,7 @@
             "height": 3982,
             "credit": "ManavParikh",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"EA 按居住身份分批通知。国际申请者通常使用州外通知日期。","en-US":"EA decisions are split by residency. International applicants generally follow the nonresident schedule."},
@@ -1919,7 +1919,7 @@
             "height": 2924,
             "credit": "Doc2129",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"2027 秋入新增无入学约束的 EA。部分学者项目设独立优先日期。","en-US":"WashU added nonbinding EA for fall 2027. Designated scholar programs use a separate priority date."},
@@ -1980,7 +1980,7 @@
             "height": 2448,
             "credit": "Srujan1001",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"本行适用于 College Station 校区。秋季结果陆续发布，国际新生页面给出最迟 3 月下旬。","en-US":"This row covers College Station. Fall decisions are released in batches, and the international first-year page gives late March as the latest point."},
@@ -2029,7 +2029,7 @@
             "height": 2201,
             "credit": "Beyond My Ken",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"校方按材料完成进度滚动放榜。1 月 15 日是常规申请日期，之后是否仍可申请取决于校方安排。Barrett 荣誉学院另有时间线。","en-US":"ASU releases decisions on a rolling basis as files become complete. January 15 is the regular admission date. Applications may remain open afterwards. Barrett Honors College has its own dates."},
@@ -2065,7 +2065,7 @@
             {"zh-CN":"本科生可在文理学院、工程学院和创意研究学院学习。海岸环境为海洋科学等方向提供现场背景，创意研究学院则为部分学科组织跨年级的小规模课程与独立项目。","en-US":"Undergraduates study in Letters & Science, Engineering, or the College of Creative Studies. The coastline provides a field setting for marine science, and Creative Studies offers small classes and independent work in selected disciplines."}
           ],
           "references": [
-            {"url":"https://ucsb.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.ucsb.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_California,_Santa_Barbara","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2076,7 +2076,7 @@
             "height": 2936,
             "credit": "Coolcaesar",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -2125,7 +2125,7 @@
             "height": 3456,
             "credit": "Infrogmation of New Orleans",
             "license": "CC BY-SA 2.5",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
           }
         },
         "application": {"zh-CN":"RD 按滚动方式审理，2 月 1 日前材料齐全的申请者最迟 3 月 31 日收到初次结果。4 月 1 日为最终申请日。","en-US":"RD is reviewed on a rolling basis. Applicants with complete files by February 1 receive an initial decision by March 31. April 1 is the final application deadline."},
@@ -2165,7 +2165,7 @@
             {"zh-CN":"本科生可以在亚特兰大的 Emory College 开始，或先在 Oxford College 完成前两年再转入亚特兰大。后续路径包括文理主修，以及符合条件时进入商学或护理等专业学院。","en-US":"Students can start at Emory College in Atlanta or spend their first two years at Oxford College before continuing in Atlanta. Later options include arts and sciences majors and, for students who meet the requirements, professional study in areas such as business or nursing."}
           ],
           "references": [
-            {"url":"https://emory.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.emory.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Emory_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2220,7 +2220,7 @@
             {"zh-CN":"大型公立校区的本科方向包括文理、工程、商学、教育和公共事务。各学院提供不同规模的专业课程和项目，学生也能通过本科研究机会进入校内研究团队。","en-US":"The large public campus offers undergraduate study in arts and sciences, engineering, business, education, and public affairs. Schools vary in program size and structure, and undergraduate research opportunities connect students with campus research teams."}
           ],
           "references": [
-            {"url":"https://osu.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.osu.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Ohio_State_University","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2231,7 +2231,7 @@
             "height": 2304,
             "credit": "Michael Barera",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"本行适用于哥伦布校区。EA 依州居民身份与 Stamps Eminence 资格分批通知。","en-US":"This row covers Columbus. EA notification dates depend on Ohio residency and Stamps Eminence status."},
@@ -2348,7 +2348,7 @@
             "height": 3000,
             "credit": "DanielPenfield",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"12 月 1 日对应奖学金优先、提早通知的非约束性路径。ED 录取者在通知后 3 周内回复。Eastman 独立音乐学士使用自己的申请。","en-US":"December 1 is the nonbinding priority scholarship date with earlier notification. ED admits reply within three weeks. Eastman-only music applicants use Eastman's own application."},
@@ -2405,7 +2405,7 @@
             "height": 1440,
             "credit": "Mikejuinwind123",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"结果在申请者门户发布。校方请新生申请者在 3 月 31 日之后再联系招生办查询未收到的结果。","en-US":"Decisions appear in the applicant portal. Irvine asks first-year applicants to wait until after March 31 before contacting admissions about missing decisions."},
@@ -2454,7 +2454,7 @@
             "height": 2420,
             "credit": "Radhika Kshirsagar",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"日期适用于美国和国际本科新生。常规截止后仅在名额允许时继续滚动审理。","en-US":"Dates apply to U.S. and international first-year applicants. After the regular deadline applications are considered only as space allows."},
@@ -2504,7 +2504,7 @@
             "height": 2304,
             "credit": "Ben Franske",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"双城分校护理专业的申请截止日为 11 月 1 日，录取结果滚动公布。","en-US":"Twin Cities nursing applications are due November 1. The program releases decisions on a rolling basis."},
@@ -2559,7 +2559,7 @@
             "height": 3137,
             "credit": "Quintin Soloviev",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         "application": {"zh-CN":"招生办给出的最迟通知窗口为 EA 1 月底、RD 3 月底。","en-US":"The admissions office gives the end of January and the end of March as the latest windows for EA and RD."},
@@ -2611,7 +2611,7 @@
             "height": 1932,
             "credit": "Stablenode",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"音乐学院和择优奖学金使用各自的截止日。校方按轮次公布结果。","en-US":"The School of Music and merit scholarships have their own deadlines. Vanderbilt releases decisions by round."},
@@ -2771,7 +2771,7 @@
             "height": 2448,
             "credit": "Crazypaco",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"本行对应匹兹堡校区。多数面向新生的学院按滚动方式录取，结果按个案发布。图上的 2 月 1 日和 4 月 1 日是国际新生奖学金日期。","en-US":"This row covers Pittsburgh. Most first-year schools review on a rolling basis and release decisions individually. February 1 and April 1 are international scholarship dates."},
@@ -2827,7 +2827,7 @@
             "height": 1632,
             "credit": "APK",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"可走校方申请或 Common App。EA 本身不绑定入学，但同期禁止向其他学校提交有约束力的 ED。","en-US":"Applicants can use Georgetown's application or Common App. Georgetown EA is nonbinding and restricts simultaneous binding ED applications elsewhere."},
@@ -2933,7 +2933,7 @@
             "height": 1200,
             "credit": "David Emmerman",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         },
         "application": {"zh-CN":"本轮 ED 申请在 11 月 9 日截止。招生办将 RD 放榜标为 3 月 20 日前后。","en-US":"ED applications are due November 9 this cycle. The admissions calendar expects RD decisions around March 20."},
@@ -2986,7 +2986,7 @@
             "height": 4284,
             "credit": "Seasider53",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -3030,7 +3030,7 @@
             {"zh-CN":"学院的本科学习覆盖文理，并在经济、政府、国际事务和公共政策等方向形成特色。学生可在符合规则的情况下选修联盟其他学院课程，共享部分图书馆及校园设施。","en-US":"The college provides a liberal arts education with a focus on areas such as economics, government, international relations, and public policy. Students can cross-register under consortium rules and share libraries and some facilities."}
           ],
           "references": [
-            {"url":"https://www.claremontmckenna.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.cmc.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Claremont_McKenna_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -3041,7 +3041,7 @@
             "height": 3172,
             "credit": "Victoire Chalupy",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -3100,7 +3100,7 @@
             "height": 3456,
             "credit": "Sdkb",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -3142,7 +3142,7 @@
             {"zh-CN":"学院在文理教育之外也设本科工程专业。荣誉项目以小型研讨课和独立准备为特点，部分学生会在学习结束时接受校外学者的考核。","en-US":"Swarthmore combines liberal arts with an undergraduate engineering program. Its Honors Program features small seminars and independent preparation, culminating in assessment by external examiners for participating students."}
           ],
           "references": [
-            {"url":"https://swarthmore.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.swarthmore.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/Swarthmore_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -3153,7 +3153,7 @@
             "height": 2112,
             "credit": "Kungming2",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         },
         "application": {"zh-CN":"校方把两轮提前决定称为 Fall ED 与 Winter ED。这里的放榜月份取自招生资料中的常规窗口。","en-US":"Swarthmore calls its binding rounds Fall ED and Winter ED. The decision windows are the regular windows listed in its admissions materials."},
@@ -3205,7 +3205,7 @@
             "height": 512,
             "credit": "Hmc5555",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"ED I 放榜使用本轮 12 月 11 日的单独公告。材料可以后补的日期与申请截止日不同。","en-US":"The cycle-specific announcement sets the December 11 ED I release. The separate materials submission dates follow the application deadline."},
@@ -3260,7 +3260,7 @@
             "height": 2448,
             "credit": "John Phelan",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"表内 ED II 日期取自新生申请表，国际助学金 FAQ 另列 1 月 1 日。涉及国际助学金时请通过相应申请页面确认适用截止。","en-US":"The first-year application table lists January 5 for ED II. The international financial aid FAQ lists January 1. Confirm the applicable deadline on the relevant application page if requesting international aid."},
@@ -3315,7 +3315,7 @@
             "height": 1264,
             "credit": "Noteremote",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"招生页公布本轮申请截止，放榜参考校方 Common Data Set 的常规时间。具体日期以申请门户通知为准。","en-US":"The admissions page gives the application deadlines. Decision dates use the college's Common Data Set as a reference. Check the applicant portal for exact dates."},
@@ -3368,7 +3368,7 @@
             "height": 2048,
             "credit": "Bobak Ha'Eri",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         },
         "application": {"zh-CN":"ED II 和 RD 本轮均在 1 月 5 日截止。Johnson 奖学金文书有独立截止日。","en-US":"Both ED II and RD are due January 5 this cycle. The Johnson Scholarship essay has a separate deadline."},
@@ -3474,7 +3474,7 @@
             "height": 1704,
             "credit": "Smartalic34 (talk)",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"ED II 和 RD 有两种公布日期。2026 年 12 月 4 日版 Common App 要求表列 2027 年 1 月 1 日，校方招生页面列 1 月 15 日。如计划在 1 月 1 日之后提交，请向招生办公室确认所用平台的截止日。","en-US":"For ED II and RD, the December 4, 2026 Common App grid lists January 1, 2027, and Wesleyan’s admissions pages list January 15. If you plan to submit after January 1, confirm the deadline for your application platform with the admissions office."},
@@ -3633,7 +3633,7 @@
             "height": 2304,
             "credit": "Aureliusxv",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -3688,7 +3688,7 @@
             "height": 3240,
             "credit": "ajay_suresh",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         },
         "application": {"zh-CN":"ED 延后审理的申请会进入 RD。申请资格与补充材料见 Barnard 招生办。","en-US":"ED applicants who are deferred are reviewed in RD. Barnard's admissions office publishes eligibility and supplemental requirements."},
@@ -3739,7 +3739,7 @@
             "height": 1300,
             "credit": "PenelopeIsMe",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"申请表可填写入学学期偏好，各轮申请与放榜日期遵循同一时间表。","en-US":"Applicants may indicate an entry-term preference. The same deadlines and notification windows apply."},
@@ -3791,7 +3791,7 @@
             "height": 1002,
             "credit": "Oleg Brovko",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         "application": {"zh-CN":"放榜节点采用各申请轮次页面给出的预估通知日期。Richmond Scholars 另设 12 月 1 日申请日期。","en-US":"Decision markers use the approximate notification dates on each round's own page. December 1 is the Richmond Scholars consideration deadline."},
@@ -3954,7 +3954,7 @@
             "height": 2073,
             "credit": "Kenneth C. Zirkel",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -4006,7 +4006,7 @@
             "height": 4000,
             "credit": "MonsieurNapoléon",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -4058,7 +4058,7 @@
             "height": 3456,
             "credit": "Odwallah",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -4114,7 +4114,7 @@
             "height": 1536,
             "credit": "Astr98",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"官方申请时间表给出的 ED II 回复期限为收到录取通知后两周。","en-US":"The application timeline gives ED II admits two weeks after notification to reply."},
@@ -4168,7 +4168,7 @@
             "height": 1232,
             "credit": "McGhiever",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
@@ -4392,7 +4392,7 @@
             "height": 2000,
             "credit": "Pbass1956",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         },
         "application": {"zh-CN":"ED 通常在各自截止日后约一个月通知。学校将 4 月 1 日列为所有录取结果成为正式结果的日期。","en-US":"ED decisions typically arrive about a month after the deadline. The college lists April 1 as the date on which all decisions become final."},

@@ -108,7 +108,7 @@
       }
     },
     "admission-manchester": {
-      "url": "https://www.manchester.ac.uk/study/undergraduate/applications/",
+      "url": "https://www.manchester.ac.uk/study/undergraduate/applying/",
       "label": {
         "zh-CN": "曼彻斯特大学本科申请",
         "en-US": "University of Manchester undergraduate admissions"
@@ -129,7 +129,7 @@
       }
     },
     "admission-warwick": {
-      "url": "https://warwick.ac.uk/study/undergraduate/apply/",
+      "url": "https://warwick.ac.uk/study/undergraduate/applying/",
       "label": {
         "zh-CN": "华威大学本科申请",
         "en-US": "University of Warwick undergraduate admissions"
@@ -150,14 +150,14 @@
       }
     },
     "admission-glasgow": {
-      "url": "https://www.gla.ac.uk/undergraduate/howtoapply/",
+      "url": "https://www.gla.ac.uk/undergraduate/how-to-apply-for-an-undergraduate-degree/",
       "label": {
         "zh-CN": "格拉斯哥大学本科申请",
         "en-US": "University of Glasgow undergraduate admissions"
       }
     },
     "admission-sheffield": {
-      "url": "https://www.sheffield.ac.uk/undergraduate/apply",
+      "url": "https://sheffield.ac.uk/undergraduate/apply",
       "label": {
         "zh-CN": "谢菲尔德大学本科申请",
         "en-US": "University of Sheffield undergraduate admissions"
@@ -206,14 +206,14 @@
       }
     },
     "admission-exeter": {
-      "url": "https://www.exeter.ac.uk/study/undergraduate/applying/",
+      "url": "https://www.exeter.ac.uk/undergraduate-degrees/apply/",
       "label": {
         "zh-CN": "埃克塞特大学本科申请",
         "en-US": "University of Exeter undergraduate admissions"
       }
     },
     "admission-liverpool": {
-      "url": "https://www.liverpool.ac.uk/study/undergraduate/applying/",
+      "url": "https://www.liverpool.ac.uk/undergraduate/applying/",
       "label": {
         "zh-CN": "利物浦大学本科申请",
         "en-US": "University of Liverpool undergraduate admissions"
@@ -255,7 +255,7 @@
       }
     },
     "admission-reading": {
-      "url": "https://www.reading.ac.uk/ready-to-study/apply/how-to-apply",
+      "url": "https://www.reading.ac.uk/ready-to-study/study/how-to-apply/how-to-apply-ug",
       "label": {
         "zh-CN": "雷丁大学本科申请",
         "en-US": "University of Reading undergraduate admissions"
@@ -304,7 +304,7 @@
       }
     },
     "admission-swansea": {
-      "url": "https://www.swansea.ac.uk/undergraduate/apply/",
+      "url": "https://www.swansea.ac.uk/undergraduate/how-to-apply/",
       "label": {
         "zh-CN": "斯旺西大学本科申请",
         "en-US": "Swansea University undergraduate admissions"
@@ -339,7 +339,7 @@
       }
     },
     "admission-uea": {
-      "url": "https://www.uea.ac.uk/study/undergraduate/apply",
+      "url": "https://www.uea.ac.uk/apply/undergraduate",
       "label": {
         "zh-CN": "东安格利亚大学本科申请",
         "en-US": "University of East Anglia undergraduate admissions"
@@ -686,7 +686,7 @@
             "height": 2444,
             "credit": "Dmnk.saman",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -1121,7 +1121,7 @@
             "height": 5051,
             "credit": "Chensiyuan",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -1469,7 +1469,7 @@
             "height": 5000,
             "credit": "Diliff",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -1936,7 +1936,7 @@
             "height": 2636,
             "credit": "Diliff",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -2373,7 +2373,7 @@
             "height": 1365,
             "credit": "Theoden sA",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -2811,7 +2811,7 @@
             "height": 2448,
             "credit": "Fil Brit",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -3249,7 +3249,7 @@
             "height": 2592,
             "credit": "Photograph by Mike Peel (www.mikepeel.net).",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -4128,7 +4128,7 @@
             "height": 3456,
             "credit": "Shadowssettle",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -4512,7 +4512,7 @@
             "height": 750,
             "credit": "Fourfoureight",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -4898,7 +4898,7 @@
             "height": 1730,
             "credit": "Sid davo",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -5336,7 +5336,7 @@
             "height": 1528,
             "credit": "Tim Green from Bradford",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         }
       },
@@ -6650,7 +6650,7 @@
             "height": 4244,
             "credit": "Benjamin Smith",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -7036,7 +7036,7 @@
             "height": 3024,
             "credit": "Greentreepencil",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -7474,7 +7474,7 @@
             "height": 1200,
             "credit": "Ewan Munro from London, UK",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },
@@ -7911,7 +7911,7 @@
             "height": 2193,
             "credit": "Hampshire County Council",
             "license": "OGL 3",
-            "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3"
+            "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
           }
         }
       },
@@ -8347,7 +8347,7 @@
             "height": 424,
             "credit": "Jim Bain",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },
@@ -9611,7 +9611,7 @@
             "height": 3468,
             "credit": "Brit in Seoul",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -10050,7 +10050,7 @@
             "height": 1496,
             "credit": "Sarah Cossom",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -10487,7 +10487,7 @@
             "height": 3456,
             "credit": "John Robinson",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         }
       },
@@ -10923,7 +10923,7 @@
             "height": 2592,
             "credit": "Christoph Michels",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -11360,7 +11360,7 @@
             "height": 3008,
             "credit": "Nick Birse",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -12237,7 +12237,7 @@
             "height": 480,
             "credit": "Mike McMillan.",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },
@@ -12621,7 +12621,7 @@
             "height": 3024,
             "credit": "Chick0nPTCG",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -13005,7 +13005,7 @@
             "height": 540,
             "credit": "Flickr User StrathclydeGuy",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         }
       },
@@ -13390,7 +13390,7 @@
             "height": 3000,
             "credit": "Tim Sheerman-Chase",
             "license": "CC BY 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         }
       },
@@ -13826,7 +13826,7 @@
             "height": 3096,
             "credit": "Ak689",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -14262,7 +14262,7 @@
             "height": 480,
             "credit": "Richard Slessor",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },
@@ -14698,7 +14698,7 @@
             "height": 1628,
             "credit": "NotFromUtrecht",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -15133,7 +15133,7 @@
             "height": 1980,
             "credit": "Swanseauni",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -15517,7 +15517,7 @@
             "height": 480,
             "credit": "Chris Eilbeck",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },
@@ -16337,7 +16337,7 @@
             "height": 809,
             "credit": "Tubslubeamorepersempre",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -16722,7 +16722,7 @@
             "height": 3000,
             "credit": "Spudgun67",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -17593,7 +17593,7 @@
             "height": 2448,
             "credit": "Pierre Marshall",
             "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         }
       },
@@ -17978,7 +17978,7 @@
             "height": 2448,
             "credit": "St BC (talk)",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -18852,7 +18852,7 @@
             "height": 841,
             "credit": "University of Essex",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -20061,7 +20061,7 @@
             "height": 2304,
             "credit": "Rwendland",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -20445,7 +20445,7 @@
             "height": 1840,
             "credit": "Chemical Engineer",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -20829,7 +20829,7 @@
             "height": 683,
             "credit": "University Of Huddersfield",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -21213,7 +21213,7 @@
             "height": 1156,
             "credit": "dun_deagh",
             "license": "CC BY-SA 2.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         }
       },

@@ -518,7 +518,7 @@
             "height": 2304,
             "credit": "Adon3465",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -765,7 +765,7 @@
             "height": 2000,
             "credit": "Citobun",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -998,7 +998,7 @@
             "height": 1772,
             "credit": "Hkust pao",
             "license": "CC BY-SA 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
           }
         }
       },
@@ -1433,7 +1433,7 @@
             "height": 1400,
             "credit": "City University of Hong Kong",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -1670,7 +1670,7 @@
             "height": 1200,
             "credit": "Wpcpey",
             "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       },
@@ -2185,13 +2185,14 @@
           },
           "tags": [],
           "description": {
-            "zh-CN": "按国际学历招生简章所列的三个申请轮次递交。申请状态、面试和录取决定通过学校通知或申请系统查询。",
-            "en-US": "Submit by the international qualifications deadline for your chosen round. See the university’s notifications or application system for interviews and the outcome."
+            "zh-CN": "国际学历简章列 7 月 31 日为最终截止日。文化研究系另列非本地直接申请 6 月 30 日截止，本地非联招申请 7 月 31 日截止。非本地申请者请按所选专业核实，建议在较早日期前提交。",
+            "en-US": "The international qualifications leaflet lists July 31. Cultural Studies lists June 30 for non-local direct admission and July 31 for local non-JUPAS applicants. Non-local applicants should verify their programme deadline and plan for the earlier date."
           },
           "provenance": "official",
           "sources": [
             "admission-lingnan",
-            "lingnan-dates"
+            "lingnan-dates",
+            "lingnan-2027-rounds"
           ]
         },
         "platform": {
@@ -2231,12 +2232,13 @@
           "en-US": "Main campus in Tuen Mun. 2027 QS World University Rankings rank =581."
         },
         "application": {
-          "zh-CN": "按国际学历招生简章所列的三个申请轮次递交。申请状态、面试和录取决定通过学校通知或申请系统查询。",
-          "en-US": "Submit by the international qualifications deadline for your chosen round. See the university’s notifications or application system for interviews and the outcome."
+          "zh-CN": "国际学历简章列 7 月 31 日为最终截止日。文化研究系另列非本地直接申请 6 月 30 日截止，本地非联招申请 7 月 31 日截止。非本地申请者请按所选专业核实，建议在较早日期前提交。",
+          "en-US": "The international qualifications leaflet lists July 31. Cultural Studies lists June 30 for non-local direct admission and July 31 for local non-JUPAS applicants. Non-local applicants should verify their programme deadline and plan for the earlier date."
         },
         "applicationSource": "admission-lingnan",
         "additionalSources": [
-          "lingnan-dates"
+          "lingnan-dates",
+          "lingnan-2027-rounds"
         ],
         "profile": {
           "paragraphs": [
@@ -2265,7 +2267,7 @@
             "height": 2448,
             "credit": "Wing1990hk",
             "license": "CC BY 3.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
           }
         }
       },
@@ -2357,8 +2359,28 @@
           "kind": "application",
           "lane": 0,
           "title": {
-            "zh-CN": "最终批截止",
-            "en-US": "Final-round deadline"
+            "zh-CN": "文化研究系非本地直申截止",
+            "en-US": "Cultural Studies non-local direct deadline"
+          },
+          "description": {
+            "zh-CN": "国际学历简章列 7 月 31 日为最终截止日。文化研究系另列非本地直接申请 6 月 30 日截止，本地非联招申请 7 月 31 日截止。非本地申请者请按所选专业核实，建议在较早日期前提交。",
+            "en-US": "The international qualifications leaflet lists July 31. Cultural Studies lists June 30 for non-local direct admission and July 31 for local non-JUPAS applicants. Non-local applicants should verify their programme deadline and plan for the earlier date."
+          },
+          "start": {
+            "date": "2027-06-30"
+          },
+          "sources": [
+            "lingnan-2027-rounds"
+          ],
+          "provenance": "official",
+          "unknownStart": true
+        },
+        {
+          "kind": "application",
+          "lane": 0,
+          "title": {
+            "zh-CN": "最终批截止（国际学历简章）",
+            "en-US": "Final deadline (international qualifications leaflet)"
           },
           "start": {
             "date": "2027-07-31",
@@ -2374,7 +2396,11 @@
             "zh-CN": "最终批",
             "en-US": "Final round"
           },
-          "unknownStart": true
+          "unknownStart": true,
+          "description": {
+            "zh-CN": "国际学历简章列 7 月 31 日为最终截止日。文化研究系另列非本地直接申请 6 月 30 日截止，本地非联招申请 7 月 31 日截止。非本地申请者请按所选专业核实，建议在较早日期前提交。",
+            "en-US": "The international qualifications leaflet lists July 31. Cultural Studies lists June 30 for non-local direct admission and July 31 for local non-JUPAS applicants. Non-local applicants should verify their programme deadline and plan for the earlier date."
+          }
         }
       ]
     }

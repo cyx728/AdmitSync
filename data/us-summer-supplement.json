@@ -72,21 +72,21 @@
       }
     },
     "penn-sas-2wk-program": {
-      "url": "https://hs.sas.upenn.edu/summer-programs/academies/2-week",
+      "url": "https://hs.sas.upenn.edu/summer-programs",
       "label": {
-        "zh-CN": "宾大文理学院两周夏校官网",
-        "en-US": "Penn Arts & Sciences Two-Week Summer Academies official program page"
+        "zh-CN": "宾大文理学院两周夏校两期日程",
+        "en-US": "Penn SAS two-week academies, both sessions"
       }
     },
-    "penn-sas-2wk-reference": {
-      "url": "https://almanac.upenn.edu/articles/2026-summer-camps-and-programs-at-penn",
+    "penn-sas-calendar": {
+      "url": "https://hs.sas.upenn.edu/summer-programs",
       "label": {
-        "zh-CN": "宾大官方往届暑期项目名录",
-        "en-US": "Penn Almanac prior summer program directory"
+        "zh-CN": "宾大文理学院 2027 暑期日程与资格",
+        "en-US": "Penn SAS 2027 summer dates and eligibility"
       }
     },
     "penn-sas-3wk-program": {
-      "url": "https://hs.sas.upenn.edu/summer-programs/academies/3-week/architectural-design",
+      "url": "https://hs.sas.upenn.edu/summer-programs/academies/3-week-session-1",
       "label": {
         "zh-CN": "宾大文理学院三周夏校官网",
         "en-US": "Penn Arts & Sciences Three-Week Summer Academies official program page"
@@ -982,7 +982,7 @@
       }
     },
     "cmu-cs-scholars-program": {
-      "url": "https://www.cmu.edu/pre-college/academic-programs/cs-scholars.html",
+      "url": "https://www.cmu.edu/pre-college/academic-programs/computer-science-scholars.html",
       "label": {
         "zh-CN": "卡内基梅隆计算机科学学者官网",
         "en-US": "Carnegie Mellon CS Scholars official program page"
@@ -1038,17 +1038,17 @@
       }
     },
     "ceu-dental-program": {
-      "url": "https://www.ceuasia.org/en/dental-summer-camp",
+      "url": "https://www.ceuasia.org/en/ceu-summer-camp",
       "label": {
-        "zh-CN": "西班牙 · CEU 牙医体验营官网",
-        "en-US": "CEU Dental Summer Camp (Spain) official program page"
+        "zh-CN": "CEU 亚太代表处 2027 双路线日程",
+        "en-US": "CEU Asia 2027 itinerary for both tracks"
       }
     },
     "ceu-health-exploration-program": {
-      "url": "https://www.ceuasia.org/en/cn/contactus",
+      "url": "https://www.ceuasia.org/en/ceu-summer-camp",
       "label": {
-        "zh-CN": "CEU 亚太代表处联系方式",
-        "en-US": "CEU Asia office contact"
+        "zh-CN": "CEU 亚太代表处 2027 双路线日程",
+        "en-US": "CEU Asia 2027 itinerary for both tracks"
       }
     },
     "stanford-institutes-admission": {
@@ -1105,6 +1105,55 @@
       "label": {
         "zh-CN": "伯克利环境设计暑期项目日期与费用",
         "en-US": "Berkeley CED summer dates and fees"
+      }
+    },
+    "penn-sas-apply": {
+      "url": "https://hs.sas.upenn.edu/summer-programs/application-information",
+      "label": {
+        "zh-CN": "宾大文理学院滚动申请说明",
+        "en-US": "Penn SAS rolling admissions"
+      }
+    },
+    "aspire-dates": {
+      "url": "https://www.hmc.edu/aspire/",
+      "label": {
+        "zh-CN": "ASPIRE 重要日期",
+        "en-US": "ASPIRE key dates"
+      }
+    },
+    "berkeley-bbay-residency-dates": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/high-school-entrepreneurship/dates-fees/",
+      "label": {
+        "zh-CN": "伯克利青年创业住宿营日程与费用",
+        "en-US": "B-BAY Entrepreneurship Residency dates and fees"
+      }
+    },
+    "berkeley-bbay-residency-details": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/high-school-entrepreneurship/",
+      "label": {
+        "zh-CN": "伯克利青年创业住宿营项目详情",
+        "en-US": "B-BAY Entrepreneurship Residency details"
+      }
+    },
+    "berkeley-bbay-bootcamp-dates": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/summer-bootcamp/dates-fees/",
+      "label": {
+        "zh-CN": "伯克利青年创始人训练营日程与费用",
+        "en-US": "B-BAY Founder Bootcamp dates and fees"
+      }
+    },
+    "berkeley-bbay-bootcamp-details": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/summer-bootcamp/",
+      "label": {
+        "zh-CN": "伯克利青年创始人训练营项目详情",
+        "en-US": "B-BAY Founder Bootcamp details"
+      }
+    },
+    "cmu-international": {
+      "url": "https://www.cmu.edu/pre-college/admission/international-applicants.html",
+      "label": {
+        "zh-CN": "CMU 国际生项目与身份限制",
+        "en-US": "CMU international applicants and restrictions"
       }
     }
   },
@@ -2219,16 +2268,16 @@
       "applySource": "penn-sas-2wk-program",
       "intro": {
         "overview": {
-          "zh-CN": "宾大文理学院为高中生提供的两周主题课程。课程与材料按所选专题核对。",
-          "en-US": "Penn SAS offers two-week subject academies for high schoolers. Course options and materials vary by academy."
+          "zh-CN": "两期住宿制非学分课程。第一期包括法医学和数学，第二期包括建筑和天文研究。",
+          "en-US": "Two noncredit residential sessions. Options include forensic science and math in the first and architecture and astronomy in the second."
         },
         "application": {
-          "zh-CN": "以项目方发布的 2027 课程与适用条件为准。",
-          "en-US": "Check Penn SAS for confirmed 2027 sessions and eligibility."
+          "zh-CN": "面向在读 9–11 年级学生，接受国际生。按申请材料齐全的顺序滚动审核，满额即止。",
+          "en-US": "Open to current grades 9–11, including international students. Complete applications are reviewed in order until full."
         },
-        "applicationSource": "penn-sas-2wk-program",
+        "applicationSource": "penn-sas-apply",
         "additionalSources": [
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
       "fields": {
@@ -2265,8 +2314,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "宾大文理学院为高中生提供的两周主题课程。课程与材料按所选专题核对。",
-            "en-US": "Penn SAS offers two-week subject academies for high schoolers. Course options and materials vary by academy."
+            "zh-CN": "两期住宿制非学分课程。第一期包括法医学和数学，第二期包括建筑和天文研究。",
+            "en-US": "Two noncredit residential sessions. Options include forensic science and math in the first and architecture and astronomy in the second."
           },
           "sources": [
             "penn-sas-2wk-program"
@@ -2285,8 +2334,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "宾大文理学院为高中生提供的两周主题课程。课程与材料按所选专题核对。",
-            "en-US": "Penn SAS offers two-week subject academies for high schoolers. Course options and materials vary by academy."
+            "zh-CN": "两期住宿制非学分课程。第一期包括法医学和数学，第二期包括建筑和天文研究。",
+            "en-US": "Two noncredit residential sessions. Options include forensic science and math in the first and architecture and astronomy in the second."
           },
           "sources": [
             "penn-sas-2wk-program"
@@ -2314,21 +2363,73 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "description": {
-          "zh-CN": "本届申请身份待向主办方核对。",
-          "en-US": "Confirm eligibility for this cycle with the organizer."
+          "zh-CN": "面向目前就读 9–11 年级的美国和国际学生。",
+          "en-US": "Open to U.S. and international students currently in grades 9–11."
         },
         "sources": [
-          "penn-sas-2wk-program",
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第一期",
+            "en-US": "Session 1"
+          },
+          "description": {
+            "zh-CN": "第一期",
+            "en-US": "Session 1"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "end": {
+            "date": "2027-07-24"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "第一期",
+            "en-US": "Session 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第二期",
+            "en-US": "Session 2"
+          },
+          "description": {
+            "zh-CN": "第二期",
+            "en-US": "Session 2"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-08-01"
+          },
+          "end": {
+            "date": "2027-08-14"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "第二期",
+            "en-US": "Session 2"
+          }
+        }
+      ],
       "searchTerms": [
         "Penn SAS 2-Week Summer Academies",
         "UPenn",
-        "宾大"
+        "宾大",
+        "建筑设计",
+        "Architecture"
       ]
     },
     {
@@ -2344,16 +2445,16 @@
       "applySource": "penn-sas-3wk-program",
       "intro": {
         "overview": {
-          "zh-CN": "宾大文理学院三周强化课程。建筑设计方向以设计工作室为主，课程清单随年度更新。",
-          "en-US": "Three-week Penn SAS intensives include a studio-based architectural design option. Course lists vary by year."
+          "zh-CN": "三周住宿制非学分课程，涵盖生物医学、化学、实验物理、神经科学和人工智能时代的写作研究等方向。",
+          "en-US": "Residential, noncredit academies cover biomedical research, chemistry, experimental physics, neuroscience and writing in the age of AI."
         },
         "application": {
-          "zh-CN": "从项目目录核对各方向与 2027 年日程。",
-          "en-US": "Consult the program directory for tracks and 2027 schedules."
+          "zh-CN": "面向在读 9–11 年级学生，接受国际生。按申请材料齐全的顺序滚动审核，满额即止。",
+          "en-US": "Open to current grades 9–11, including international students. Complete applications are reviewed in order until full."
         },
-        "applicationSource": "penn-sas-3wk-program",
+        "applicationSource": "penn-sas-apply",
         "additionalSources": [
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
       "fields": {
@@ -2390,8 +2491,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "宾大文理学院三周强化课程。建筑设计方向以设计工作室为主，课程清单随年度更新。",
-            "en-US": "Three-week Penn SAS intensives include a studio-based architectural design option. Course lists vary by year."
+            "zh-CN": "三周住宿制非学分课程，涵盖生物医学、化学、实验物理、神经科学和人工智能时代的写作研究等方向。",
+            "en-US": "Residential, noncredit academies cover biomedical research, chemistry, experimental physics, neuroscience and writing in the age of AI."
           },
           "sources": [
             "penn-sas-3wk-program"
@@ -2399,19 +2500,19 @@
         },
         "subject": {
           "summary": {
-            "zh-CN": "建筑",
-            "en-US": "Architecture"
+            "zh-CN": "学术探索",
+            "en-US": "Academic exploration"
           },
           "tags": [
             {
-              "zh-CN": "艺术: 建筑",
-              "en-US": "Arts: Architecture"
+              "zh-CN": "多学科: 学术探索",
+              "en-US": "Multidisciplinary: Academic exploration"
             }
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "宾大文理学院三周强化课程。建筑设计方向以设计工作室为主，课程清单随年度更新。",
-            "en-US": "Three-week Penn SAS intensives include a studio-based architectural design option. Course lists vary by year."
+            "zh-CN": "三周住宿制非学分课程，涵盖生物医学、化学、实验物理、神经科学和人工智能时代的写作研究等方向。",
+            "en-US": "Residential, noncredit academies cover biomedical research, chemistry, experimental physics, neuroscience and writing in the age of AI."
           },
           "sources": [
             "penn-sas-3wk-program"
@@ -2439,21 +2540,47 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "description": {
-          "zh-CN": "本届申请身份待向主办方核对。",
-          "en-US": "Confirm eligibility for this cycle with the organizer."
+          "zh-CN": "面向目前就读 9–11 年级的美国和国际学生。",
+          "en-US": "Open to U.S. and international students currently in grades 9–11."
         },
         "sources": [
-          "penn-sas-3wk-program",
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "end": {
+            "date": "2027-07-31"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "Penn SAS 3-Week Summer Academies",
         "UPenn",
-        "建筑设计"
+        "实验物理",
+        "Neuroscience"
       ]
     },
     {
@@ -2469,16 +2596,16 @@
       "applySource": "penn-sas-precollege-program",
       "intro": {
         "overview": {
-          "zh-CN": "面向高中生的宾大学分课程，往届包括住宿和线上学习选项。",
-          "en-US": "Penn courses for college credit offered to high schoolers, with residential and online options in prior cycles."
+          "zh-CN": "宾大本科学分课程，可选住宿或线上学习。",
+          "en-US": "Students earn Penn undergraduate credit in residence or online."
         },
         "application": {
-          "zh-CN": "不同授课方式有各自的课程、申请条件与费用。请查 2027 官网。",
-          "en-US": "Check Penn’s 2027 site for courses, requirements and fees by study format."
+          "zh-CN": "面向在读 10–11 年级学生，接受国际生。按申请材料齐全的顺序滚动审核，满额即止。",
+          "en-US": "Open to current grades 10–11, including international students. Complete applications are reviewed in order until full."
         },
-        "applicationSource": "penn-sas-precollege-program",
+        "applicationSource": "penn-sas-apply",
         "additionalSources": [
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
       "fields": {
@@ -2515,8 +2642,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "面向高中生的宾大学分课程，往届包括住宿和线上学习选项。",
-            "en-US": "Penn courses for college credit offered to high schoolers, with residential and online options in prior cycles."
+            "zh-CN": "宾大本科学分课程，可选住宿或线上学习。",
+            "en-US": "Students earn Penn undergraduate credit in residence or online."
           },
           "sources": [
             "penn-sas-precollege-program"
@@ -2535,8 +2662,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "面向高中生的宾大学分课程，往届包括住宿和线上学习选项。",
-            "en-US": "Penn courses for college credit offered to high schoolers, with residential and online options in prior cycles."
+            "zh-CN": "宾大本科学分课程，可选住宿或线上学习。",
+            "en-US": "Students earn Penn undergraduate credit in residence or online."
           },
           "sources": [
             "penn-sas-precollege-program"
@@ -2564,17 +2691,93 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "description": {
-          "zh-CN": "本届申请身份待向主办方核对。",
-          "en-US": "Confirm eligibility for this cycle with the organizer."
+          "zh-CN": "面向目前就读 10–11 年级的美国和国际学生。",
+          "en-US": "Open to U.S. and international students currently in grades 10–11."
         },
         "sources": [
-          "penn-sas-precollege-program",
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          },
+          "description": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-06-01"
+          },
+          "end": {
+            "date": "2027-07-08"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          },
+          "description": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-07-09"
+          },
+          "end": {
+            "date": "2027-08-13"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "住宿课程",
+            "en-US": "Residential"
+          },
+          "description": {
+            "zh-CN": "住宿课程",
+            "en-US": "Residential"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-07-07"
+          },
+          "end": {
+            "date": "2027-08-14"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "住宿课程",
+            "en-US": "Residential"
+          },
+          "lane": 1
+        }
+      ],
       "searchTerms": [
         "Penn SAS Pre-College",
         "UPenn"
@@ -2597,12 +2800,12 @@
           "en-US": "Online topic seminars offered alongside Penn’s separate for-credit Pre-College program."
         },
         "application": {
-          "zh-CN": "2027 年主题和日程见宾大文理学院夏校页面。",
-          "en-US": "Consult the Penn SAS site for current topics and session dates."
+          "zh-CN": "面向在读 9–11 年级学生，接受国际生。按申请材料齐全的顺序滚动审核，满额即止。",
+          "en-US": "Open to current grades 9–11, including international students. Complete applications are reviewed in order until full."
         },
-        "applicationSource": "penn-sas-seminars-program",
+        "applicationSource": "penn-sas-apply",
         "additionalSources": [
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
       "fields": {
@@ -2688,17 +2891,67 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "description": {
-          "zh-CN": "本届申请身份待向主办方核对。",
-          "en-US": "Confirm eligibility for this cycle with the organizer."
+          "zh-CN": "面向目前就读 9–11 年级的美国和国际学生。",
+          "en-US": "Open to U.S. and international students currently in grades 9–11."
         },
         "sources": [
-          "penn-sas-seminars-program",
-          "penn-sas-2wk-reference"
+          "penn-sas-calendar"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          },
+          "description": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-07-12"
+          },
+          "end": {
+            "date": "2027-07-23"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "线上第一期",
+            "en-US": "Online I"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          },
+          "description": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          },
+          "sources": [
+            "penn-sas-calendar"
+          ],
+          "start": {
+            "date": "2027-08-09"
+          },
+          "end": {
+            "date": "2027-08-20"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "线上第二期",
+            "en-US": "Online II"
+          }
+        }
+      ],
       "searchTerms": [
         "Penn SAS Online Seminars",
         "UPenn"
@@ -4814,15 +5067,103 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-summer-session-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-summer-session-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "cmu-summer-session-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-summer-session-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-summer-session-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "cmu-summer-session-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-08-07"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "CMU Summer Session"
       ]
@@ -4937,32 +5278,76 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-game-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-game-program"
         ]
       },
       "timeline": [
         {
           "kind": "application",
           "title": {
-            "zh-CN": "常规截止",
-            "en-US": "Regular deadline"
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
           },
           "description": {
-            "zh-CN": "常规截止",
-            "en-US": "Regular deadline"
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
           },
           "sources": [
-            "cmu-game-program"
+            "cmu-game-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-game-program",
+            "cmu-summer-session-reference"
           ],
           "start": {
             "date": "2027-03-01",
             "time": "23:59"
-          }
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-game-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -4983,6 +5368,7 @@
           "end": {
             "date": "2027-08-07"
           },
+          "timeZone": "America/New_York",
           "caption": {
             "zh-CN": "项目活动",
             "en-US": "Program session"
@@ -7154,7 +7540,7 @@
         "zh-CN": "伯克利青年创业住宿营",
         "en-US": "B-BAY High School Entrepreneurship Residency"
       },
-      "applySource": "berkeley-bbay-residency-program",
+      "applySource": "berkeley-bbay-residency-details",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿营，以团队形式练习商业建模和路演。",
@@ -7164,7 +7550,7 @@
           "zh-CN": "申请 Berkeley Haas B-BAY，按方向查看本届轮次和国际参加要求。",
           "en-US": "Apply to Berkeley Haas B-BAY and verify the track’s current rounds and international requirements."
         },
-        "applicationSource": "berkeley-bbay-residency-program"
+        "applicationSource": "berkeley-bbay-residency-details"
       },
       "fields": {
         "organizer": {
@@ -7270,7 +7656,7 @@
             "en-US": "Program session"
           },
           "sources": [
-            "berkeley-bbay-residency-program"
+            "berkeley-bbay-residency-dates"
           ],
           "start": {
             "date": "2027-06-13"
@@ -7295,7 +7681,7 @@
             "en-US": "Program session"
           },
           "sources": [
-            "berkeley-bbay-residency-program"
+            "berkeley-bbay-residency-dates"
           ],
           "start": {
             "date": "2027-06-27"
@@ -7326,7 +7712,7 @@
         "zh-CN": "伯克利青年创始人训练营",
         "en-US": "B-BAY High School Founder Bootcamp"
       },
-      "applySource": "berkeley-bbay-residency-program",
+      "applySource": "berkeley-bbay-bootcamp-details",
       "intro": {
         "overview": {
           "zh-CN": "创业强化营，围绕市场验证、产品方向及商业方案展开。",
@@ -7336,7 +7722,7 @@
           "zh-CN": "在 B-BAY 高中生目录查看住宿、报名轮次和适用资格。",
           "en-US": "Check B-BAY’s high school directory for housing, rounds and eligibility."
         },
-        "applicationSource": "berkeley-bbay-residency-program"
+        "applicationSource": "berkeley-bbay-bootcamp-details"
       },
       "fields": {
         "organizer": {
@@ -7442,7 +7828,7 @@
             "en-US": "Program session"
           },
           "sources": [
-            "berkeley-bbay-residency-program"
+            "berkeley-bbay-bootcamp-dates"
           ],
           "start": {
             "date": "2027-07-18"
@@ -10263,6 +10649,7 @@
             "en-US": "Applications open"
           },
           "sources": [
+            "aspire-dates",
             "hmc-aspire-program"
           ],
           "start": {
@@ -10280,6 +10667,7 @@
             "en-US": "Application deadline"
           },
           "sources": [
+            "aspire-dates",
             "hmc-aspire-program"
           ],
           "start": {
@@ -10297,6 +10685,7 @@
             "en-US": "Decisions"
           },
           "sources": [
+            "aspire-dates",
             "hmc-aspire-program"
           ],
           "start": {
@@ -10321,6 +10710,7 @@
             "en-US": "Program session"
           },
           "sources": [
+            "aspire-dates",
             "hmc-aspire-program"
           ],
           "start": {
@@ -11583,7 +11973,33 @@
           "bucknell-engineering-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "bucknell-engineering-program"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "end": {
+            "date": "2027-07-02"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "Bucknell Engineering Camp"
       ]
@@ -12322,8 +12738,8 @@
           "en-US": "NYU Stern’s virtual introduction to business disciplines and career paths for high schoolers."
         },
         "application": {
-          "zh-CN": "官网将 2027 活动列为两天线上体验。具体注册日程请查看 Stern 公告。",
-          "en-US": "Stern describes the 2027 event as a two-day virtual experience. Check its announcement for registration timing."
+          "zh-CN": "面向 9 至 12 年级，每天美东时间 09:00 至 14:30 在线参加。",
+          "en-US": "Grades 9–12 meet online from 9 am to 2:30 pm Eastern each day."
         },
         "applicationSource": "nyu-stern-future-program"
       },
@@ -12410,16 +12826,44 @@
         }
       },
       "eligibility": {
-        "group": "check",
+        "group": "both",
         "description": {
-          "zh-CN": "本届申请身份待向主办方核对。",
-          "en-US": "Confirm eligibility for this cycle with the organizer."
+          "zh-CN": "面向所有 9 至 12 年级高中生，Zoom 线上参加。",
+          "en-US": "Open to all high school students in grades 9–12 via Zoom."
         },
         "sources": [
           "nyu-stern-future-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "面向 9 至 12 年级，每天美东时间 09:00 至 14:30 在线参加。",
+            "en-US": "Grades 9–12 meet online from 9 am to 2:30 pm Eastern each day."
+          },
+          "sources": [
+            "nyu-stern-future-program"
+          ],
+          "start": {
+            "date": "2027-06-25",
+            "time": "09:00"
+          },
+          "end": {
+            "date": "2027-06-26",
+            "time": "14:30"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "NYU Stern",
         "Future Business Leaders"
@@ -14150,8 +14594,8 @@
           "en-US": "Georgetown academy on business and leadership through cases and practice."
         },
         "application": {
-          "zh-CN": "项目页正在筹备 2027；页面上标为 2026 的日程只适用于往届。",
-          "en-US": "Georgetown is planning its 2027 offering. Dates labeled 2026 apply to the past cycle."
+          "zh-CN": "2027 年提供住宿和通勤选项，申请要求见项目页。",
+          "en-US": "Residential and commuter options are available for 2027. See the academy page for requirements."
         },
         "applicationSource": "georgetown-business-program"
       },
@@ -14247,7 +14691,33 @@
           "georgetown-business-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "georgetown-business-program"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "end": {
+            "date": "2027-08-06"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "Georgetown Business and Leadership"
       ]
@@ -16037,8 +16507,8 @@
           "en-US": "UT Austin’s computer science summer program has multiple academies and tracks."
         },
         "application": {
-          "zh-CN": "资助、年龄、就读地与报名轮次随方向而异。",
-          "en-US": "Funding, age, location and deadlines vary by academy."
+          "zh-CN": "Scholars 需申请选拔，开放报名类从 1 月 31 日起注册，满额即止。",
+          "en-US": "Scholars academies select applicants. Open-enrollment academies register from January 31 until full."
         },
         "applicationSource": "utaustin-cs-academies-program"
       },
@@ -16134,7 +16604,70 @@
           "utaustin-cs-academies-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "Scholars 申请窗口",
+            "en-US": "Scholars applications"
+          },
+          "description": {
+            "zh-CN": "Scholars 申请窗口",
+            "en-US": "Scholars applications"
+          },
+          "sources": [
+            "utaustin-cs-academies-program"
+          ],
+          "start": {
+            "date": "2026-11-01"
+          },
+          "end": {
+            "date": "2026-12-20"
+          },
+          "timeZone": "America/Chicago",
+          "caption": {
+            "zh-CN": "Scholars 申请窗口",
+            "en-US": "Scholars applications"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "Scholars 放榜",
+            "en-US": "Scholars decisions"
+          },
+          "description": {
+            "zh-CN": "Scholars 放榜",
+            "en-US": "Scholars decisions"
+          },
+          "sources": [
+            "utaustin-cs-academies-program"
+          ],
+          "start": {
+            "date": "2027-01-31"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "开放报名营开始注册",
+            "en-US": "Open-enrollment registration opens"
+          },
+          "description": {
+            "zh-CN": "开放报名营开始注册",
+            "en-US": "Open-enrollment registration opens"
+          },
+          "sources": [
+            "utaustin-cs-academies-program"
+          ],
+          "start": {
+            "date": "2027-01-31"
+          },
+          "timeZone": "America/Chicago",
+          "lane": 1
+        }
+      ],
       "searchTerms": [
         "UT Austin CS",
         "德州大学奥斯汀",
@@ -19288,15 +19821,103 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-architecture-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-architecture-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "cmu-architecture-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-architecture-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-architecture-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "cmu-architecture-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-07-31"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "CMU Architecture"
       ]
@@ -19411,15 +20032,129 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-art-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-art-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "cmu-art-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-art-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-art-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          },
+          "description": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          },
+          "sources": [
+            "cmu-art-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-07-17"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "六周课程",
+            "en-US": "Six weeks"
+          },
+          "description": {
+            "zh-CN": "官网六周课期从 6 月 27 日起，另列 6 月 26 日为开营日。",
+            "en-US": "The six-week listing starts June 27. Opening Day is listed separately as June 26."
+          },
+          "sources": [
+            "cmu-art-program"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "end": {
+            "date": "2027-08-07"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "六周课程",
+            "en-US": "Six weeks"
+          },
+          "lane": 1
+        }
+      ],
       "searchTerms": [
         "CMU Art"
       ]
@@ -19534,32 +20269,76 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-design-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-design-program"
         ]
       },
       "timeline": [
         {
           "kind": "application",
           "title": {
-            "zh-CN": "常规截止",
-            "en-US": "Regular deadline"
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
           },
           "description": {
-            "zh-CN": "常规截止",
-            "en-US": "Regular deadline"
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
           },
           "sources": [
-            "cmu-design-program"
+            "cmu-design-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-design-program",
+            "cmu-summer-session-reference"
           ],
           "start": {
             "date": "2027-03-01",
             "time": "23:59"
-          }
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-design-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -19580,6 +20359,7 @@
           "end": {
             "date": "2027-08-07"
           },
+          "timeZone": "America/New_York",
           "caption": {
             "zh-CN": "项目活动",
             "en-US": "Program session"
@@ -19700,15 +20480,103 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-drama-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-drama-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "cmu-drama-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-drama-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-drama-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "cmu-drama-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-08-07"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "CMU Drama"
       ]
@@ -19823,15 +20691,129 @@
       "eligibility": {
         "group": "both",
         "description": {
-          "zh-CN": "接受美国与国际申请者。具体年级、就读地和签证要求见项目官网。",
-          "en-US": "Accepts U.S. and international applicants. Check the program page for grade, school location and visa requirements."
+          "zh-CN": "接受美国和国际申请者。CMU 仅为住宿制 Summer Session 中全日制线下修读至少 18 学分单位的学生签发 I-20。国际生不能申请项目奖学金，2 月 1 日后申请请核对美国高中就读要求。",
+          "en-US": "Open to U.S. and international applicants. CMU issues I-20s only for residential Summer Session students taking at least 18 units in person full time. International applicants cannot receive scholarships and should check U.S. high school attendance guidance for applications after February 1."
         },
         "sources": [
-          "cmu-music-program",
-          "cmu-summer-session-reference"
+          "cmu-international",
+          "cmu-summer-session-reference",
+          "cmu-music-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "cmu-music-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-02-01",
+            "time": "23:59"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规申请截止",
+            "en-US": "Basic application deadline"
+          },
+          "description": {
+            "zh-CN": "常规申请滚动审核。国际生在 2 月 1 日后申请前请核对美国高中就读要求。",
+            "en-US": "Rolling review. International applicants should check U.S. high school attendance guidance before applying after February 1."
+          },
+          "sources": [
+            "cmu-music-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-03-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "description": {
+            "zh-CN": "奖学金结果",
+            "en-US": "Scholarship decisions"
+          },
+          "sources": [
+            "cmu-music-program",
+            "cmu-summer-session-reference"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "audience": "us",
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          },
+          "description": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          },
+          "sources": [
+            "cmu-music-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-07-17"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "三周课程",
+            "en-US": "Three weeks"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "六周课程",
+            "en-US": "Six weeks"
+          },
+          "description": {
+            "zh-CN": "六周课程",
+            "en-US": "Six weeks"
+          },
+          "sources": [
+            "cmu-music-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-08-07"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "六周课程",
+            "en-US": "Six weeks"
+          },
+          "lane": 1
+        }
+      ],
       "searchTerms": [
         "CMU Music"
       ]
@@ -19990,6 +20972,31 @@
           ],
           "start": {
             "date": "2027-04-01"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "cmu-cs-scholars-program"
+          ],
+          "start": {
+            "date": "2027-06-26"
+          },
+          "end": {
+            "date": "2027-07-24"
+          },
+          "timeZone": "America/New_York",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
           }
         }
       ],
@@ -20705,11 +21712,11 @@
     {
       "id": "ceu-dental",
       "name": {
-        "zh-CN": "西班牙 · CEU 牙医体验营",
+        "zh-CN": "西班牙 CEU 牙医体验营",
         "en-US": "CEU Dental"
       },
       "fullName": {
-        "zh-CN": "西班牙 · CEU 牙医体验营",
+        "zh-CN": "西班牙 CEU 牙医体验营",
         "en-US": "CEU Dental Summer Camp (Spain)"
       },
       "applySource": "ceu-dental-program",
@@ -20719,8 +21726,8 @@
           "en-US": "Dentistry workshops and campus visits in Valencia and Madrid, Spain."
         },
         "application": {
-          "zh-CN": "CEU 亚太代表处公开列出这期日期，适合对牙科或医学感兴趣的高中生及大一学生。具体地区、年龄和报名条件向代表处确认。",
-          "en-US": "The CEU Asia office publishes these dates for high schoolers and first-year university students interested in dentistry or medicine. Confirm geographic, age and registration requirements with the office."
+          "zh-CN": "2027 简章面向 15 至 18 岁中学生。FAQ 另提及大一学生，报名资格和剩余名额请向代表处确认。",
+          "en-US": "The 2027 brochure targets secondary students aged 15–18. The FAQ also mentions first-year university students. Confirm eligibility and availability with CEU Asia."
         },
         "applicationSource": "ceu-dental-program"
       },
@@ -20728,18 +21735,18 @@
         "organizer": {
           "summary": {
             "zh-CN": "西班牙 CEU 大学",
-            "en-US": "CEU Universities · Spain"
+            "en-US": "CEU Universities (Spain)"
           },
           "tags": [
             {
               "zh-CN": "西班牙 CEU 大学",
-              "en-US": "CEU Universities · Spain"
+              "en-US": "CEU Universities (Spain)"
             }
           ],
           "provenance": "direct",
           "description": {
             "zh-CN": "西班牙 CEU 大学",
-            "en-US": "CEU Universities · Spain"
+            "en-US": "CEU Universities (Spain)"
           },
           "sources": [
             "ceu-dental-program"
@@ -20833,10 +21840,10 @@
           "start": {
             "date": "2027-07-11"
           },
-          "timeZone": "Europe/Madrid",
           "end": {
-            "date": "2027-07-19"
+            "date": "2027-07-22"
           },
+          "timeZone": "Europe/Madrid",
           "caption": {
             "zh-CN": "项目活动",
             "en-US": "Program session"
@@ -20853,22 +21860,22 @@
     {
       "id": "ceu-health-exploration",
       "name": {
-        "zh-CN": "西班牙 · CEU 欧洲健康职业探索（待确认）",
+        "zh-CN": "西班牙 CEU 欧洲健康职业探索",
         "en-US": "CEU Health"
       },
       "fullName": {
-        "zh-CN": "西班牙 · CEU 欧洲健康职业探索（待确认）",
-        "en-US": "CEU European Health Careers Exploration (Spain, unconfirmed)"
+        "zh-CN": "西班牙 CEU 欧洲健康职业探索",
+        "en-US": "CEU European Health Careers Exploration (Spain)"
       },
       "applySource": "ceu-health-exploration-program",
       "intro": {
         "overview": {
-          "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
-          "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+          "zh-CN": "西班牙 CEU 健康职业探索营涵盖医学、牙医、药学和物理治疗，学生分组讨论跨专业病例。",
+          "en-US": "This CEU track in Spain introduces medicine, dentistry, pharmacy and physiotherapy through practical sessions and a team case study."
         },
         "application": {
-          "zh-CN": "现有公开材料只确认了另列的 CEU 牙医体验营。此方向的 2027 招生、日期及费用请直接向 CEU 亚太代表处核对。",
-          "en-US": "The CEU Asia office has published the separate dental camp. Confirm 2027 availability, dates and fees for the health careers option directly with the office."
+          "zh-CN": "2027 简章面向 15 至 18 岁中学生。FAQ 另提及大一学生，报名资格和剩余名额请向代表处确认。",
+          "en-US": "The 2027 brochure targets secondary students aged 15–18. The FAQ also mentions first-year university students. Confirm eligibility and availability with CEU Asia."
         },
         "applicationSource": "ceu-health-exploration-program"
       },
@@ -20876,18 +21883,18 @@
         "organizer": {
           "summary": {
             "zh-CN": "西班牙 CEU 大学",
-            "en-US": "CEU Universities · Spain"
+            "en-US": "CEU Universities (Spain)"
           },
           "tags": [
             {
               "zh-CN": "西班牙 CEU 大学",
-              "en-US": "CEU Universities · Spain"
+              "en-US": "CEU Universities (Spain)"
             }
           ],
           "provenance": "direct",
           "description": {
             "zh-CN": "西班牙 CEU 大学",
-            "en-US": "CEU Universities · Spain"
+            "en-US": "CEU Universities (Spain)"
           },
           "sources": [
             "ceu-health-exploration-program"
@@ -20906,8 +21913,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
-            "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+            "zh-CN": "西班牙 CEU 健康职业探索营涵盖医学、牙医、药学和物理治疗，学生分组讨论跨专业病例。",
+            "en-US": "This CEU track in Spain introduces medicine, dentistry, pharmacy and physiotherapy through practical sessions and a team case study."
           },
           "sources": [
             "ceu-health-exploration-program"
@@ -20926,8 +21933,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "西班牙 CEU 健康职业探索项目待主办方确认。",
-            "en-US": "The Spain-based CEU health careers exploration offering is pending organizer confirmation."
+            "zh-CN": "西班牙 CEU 健康职业探索营涵盖医学、牙医、药学和物理治疗，学生分组讨论跨专业病例。",
+            "en-US": "This CEU track in Spain introduces medicine, dentistry, pharmacy and physiotherapy through practical sessions and a team case study."
           },
           "sources": [
             "ceu-health-exploration-program"
@@ -20964,7 +21971,33 @@
           "ceu-health-exploration-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "description": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "end": {
+            "date": "2027-07-22"
+          },
+          "timeZone": "Europe/Madrid",
+          "caption": {
+            "zh-CN": "项目活动",
+            "en-US": "Program session"
+          }
+        }
+      ],
       "searchTerms": [
         "CEU Health",
         "欧洲健康职业",

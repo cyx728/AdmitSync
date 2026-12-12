@@ -1551,7 +1551,8 @@
       "eligibility": {
         "group": "both",
         "sources": [
-          "cee-application"
+          "cee-application",
+          "cee-faq"
         ],
         "description": {
           "zh-CN": "美国公民及永久居民可直接向 CEE 申请。国际申请者须来自参与国或地区，并按各地选拔程序和日期申请。",
@@ -1599,7 +1600,7 @@
               "en-US": "Due at 11:59 p.m. Eastern Time."
             },
             "sources": [
-              "cee-application"
+              "cee-2027"
             ]
           },
           "caption": {

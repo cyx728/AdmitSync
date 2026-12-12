@@ -969,10 +969,10 @@
       }
     },
     "nz-career": {
-      "url": "https://www.careers.govt.nz/jobs-database/",
+      "url": "https://tahatu.govt.nz/work/explore-career-ideas",
       "label": {
-        "zh-CN": "新西兰 Careers NZ 职业资料",
-        "en-US": "Careers New Zealand job profiles"
+        "zh-CN": "新西兰 Tahatū 职业资料",
+        "en-US": "Tahatū Career Navigator job profiles"
       }
     },
     "ca-career": {
@@ -983,14 +983,14 @@
       }
     },
     "sg-career": {
-      "url": "https://stats.mom.gov.sg/Pages/Labour-Market-Statistics-and-Publications.aspx",
+      "url": "https://stats.mom.gov.sg/statistics/income/occupational-wages/",
       "label": {
-        "zh-CN": "新加坡人力部劳动力市场统计",
-        "en-US": "Singapore Ministry of Manpower labour market statistics"
+        "zh-CN": "新加坡人力部职业工资统计",
+        "en-US": "Singapore Ministry of Manpower occupational wages"
       }
     },
     "hk-career": {
-      "url": "https://www.jobs.gov.hk/0/en/",
+      "url": "https://www2.jobs.gov.hk/0/en/",
       "label": {
         "zh-CN": "香港劳工处互动就业服务",
         "en-US": "Hong Kong Labour Department Interactive Employment Service"
@@ -1004,14 +1004,14 @@
       }
     },
     "kr-career": {
-      "url": "https://www.work24.go.kr/",
+      "url": "https://www.work24.go.kr/cm/main.do",
       "label": {
         "zh-CN": "韩国雇佣服务 Work24",
         "en-US": "Korea employment service Work24"
       }
     },
     "eu-career": {
-      "url": "https://eures.europa.eu/living-and-working/labour-market-information-europe_en",
+      "url": "https://eures.europa.eu/living-and-working/labour-market-information_en",
       "label": {
         "zh-CN": "欧盟 EURES 各国劳动力市场信息",
         "en-US": "EURES labour market information"

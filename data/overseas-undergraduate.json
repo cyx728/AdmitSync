@@ -319,7 +319,7 @@
       }
     },
     "keio-admissions": {
-      "url": "https://www.keio.ac.jp/en/admissions/undergraduate/pearl/",
+      "url": "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
       "label": {
         "zh-CN": "庆应义塾大学招生官网",
         "en-US": "Keio University admissions"
@@ -543,7 +543,7 @@
       }
     },
     "amsterdam-admissions": {
-      "url": "https://www.uva.nl/en/education/admissions/bachelors/applying-for-a-bachelors-programme.html",
+      "url": "https://www.uva.nl/en/education/admissions/applying-for-a-bachelors-programme",
       "label": {
         "zh-CN": "阿姆斯特丹大学招生官网",
         "en-US": "University of Amsterdam admissions"
@@ -676,10 +676,10 @@
       }
     },
     "ch-aid": {
-      "url": "https://www.swissuniversities.ch/en/topics/studying",
+      "url": "https://www.swissuniversities.ch/en/service/scholarships-for-study-abroad/more-information/cantonal-grants",
       "label": {
-        "zh-CN": "瑞士留学资助信息",
-        "en-US": "Switzerland student funding"
+        "zh-CN": "瑞士各州助学金资格说明",
+        "en-US": "Swiss cantonal grants"
       }
     },
     "epfl-admissions": {
