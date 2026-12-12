@@ -4,6 +4,7 @@
   const panels = [...document.querySelectorAll("[data-home-region]")];
   const views = new Map();
   const t = (key) => admitSync.translate(key);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let data;
 
   function updatePanel(panel, id) {
@@ -19,7 +20,7 @@
     panel.querySelector("[data-home-location]").textContent = school?.location[document.documentElement.lang] ?? "";
     const view = views.get(panel);
     if (view && school) {
-      view.map.setView(school.coordinates, 7, { animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+      view.map.setView(school.coordinates, 7, { animate: !reduced.matches });
       for (const [schoolId, marker] of view.markers) {
         marker.bindTooltip(admitSync.schoolName(schoolId));
         marker.getElement()?.setAttribute("aria-label", admitSync.schoolName(schoolId));
@@ -38,8 +39,11 @@
       if (!window.L) throw new Error("Map library unavailable");
       const schools = panel.dataset.schools.split(",").map((id) => data.universities.find((s) => s.id === id)).filter(Boolean);
       const map = L.map(panel.querySelector("[data-home-map]"), {
+        zoomAnimation: !reduced.matches, fadeAnimation: !reduced.matches,
+        markerZoomAnimation: !reduced.matches, inertia: !reduced.matches,
         scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: true,
       });
+      reduced.addEventListener("change", () => { map.options.inertia = !reduced.matches; });
       const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 18,
@@ -60,7 +64,7 @@
       }
       views.set(panel, { map, markers });
       updatePanel(panel, panel.dataset.selectedSchool);
-      if (panel.dataset.homeRegion === "world") map.fitBounds(schools.map((school) => school.coordinates), { padding: [30,30] });
+      if (panel.dataset.homeRegion === "world") map.fitBounds(schools.map((school) => school.coordinates), { padding: [30,30], animate: !reduced.matches });
       translateMap(panel);
     } catch {
       status.dataset.error = "homeMapUnavailable";

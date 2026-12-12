@@ -430,7 +430,13 @@
     if (!window.L) { setStatus("mapError"); return; }
     if (location.protocol === "file:") { setStatus("fileError"); return; }
     setStatus("loading");
-    map = L.map(mapElement, { minZoom: 2, maxZoom: 19, zoomControl: false, worldCopyJump: true, preferCanvas: true, fadeAnimation: false });
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    map = L.map(mapElement, {
+      minZoom: 2, maxZoom: 19, zoomControl: false, worldCopyJump: true, preferCanvas: true,
+      fadeAnimation: false, zoomAnimation: !reduced.matches,
+      markerZoomAnimation: !reduced.matches, inertia: !reduced.matches,
+    });
+    reduced.addEventListener("change", () => { map.options.inertia = !reduced.matches; });
     map.on("click", closeDetails);
     map.on("popupclose", ({ popup }) => { if (openPoint?.popup === popup) openPoint = undefined; });
     zoomControl = L.control.zoom({ position: "bottomright" }).addTo(map);
