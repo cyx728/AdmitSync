@@ -2,7 +2,22 @@
 
 (() => {
   const { catalogs, getMap, getCatalog, local, node, externalLink } = campusData;
-  const copy = admitSyncLanguages.campusTimeline;
+  const copy = {
+    "zh-CN": {
+      title: "申请时间线", back: "← 返回院校地图", official: "学校招生官网 ↗", catalog: (name) => `查看${name}比较表 ↗`,
+      year: (year) => `${year} 年秋季本科新生`, missing: "请从地图上的院校弹窗打开时间线。",
+      loadError: "暂时读不到申请时间线。请刷新页面重试。", noDates: "当前没有已核实的日期，请到学校招生官网确认。",
+      genericDate: "日期由学校确认", loading: "正在读取申请时间线…",
+      fileError: "请通过 AdmitSync 网站或本地预览服务器打开申请时间线。",
+    },
+    "en-US": {
+      title: "Admissions Timeline", back: "← Back to the school map", official: "Official admissions site ↗", catalog: (name) => `View the ${name} comparison ↗`,
+      year: (year) => `Fall ${year} first-year admission`, missing: "Open a school’s timeline from its map popup.",
+      loadError: "The timeline could not load. Reload the page to try again.", noDates: "Verified dates are unavailable here. Check the school’s admissions site.",
+      genericDate: "Check with the school", loading: "Loading admissions timeline…",
+      fileError: "Open the timeline through AdmitSync or the local preview server.",
+    },
+  };
   const params = new URLSearchParams(location.search);
   const back = document.querySelector("#timeline-map-link");
   const heading = document.querySelector("#campus-timeline-heading");
@@ -62,7 +77,7 @@
     back.href = `university-map.html?${new URLSearchParams({ ...(school ? { school: school.id } : {}), lang: document.documentElement.lang })}`;
     status.hidden = false;
     if (!school) { status.textContent = t()[state]; return; }
-    const name = admitSync.schoolName(school.id, { "zh-CN": school.names.zh, "en-US": school.names.en });
+    const name = document.documentElement.lang === "zh-CN" ? school.names.zh : school.names.en;
     heading.textContent = `${name} · ${t().title}`;
     document.title = `${name} · ${t().title} | AdmitSync`;
     const scope = school.catalog === "overseas" ? local(program?.intake)

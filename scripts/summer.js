@@ -15,7 +15,10 @@
   const flagCatalogNames = catalogName === "overseas-undergraduate" ? [...catalogNames, "uk-undergraduate"] : catalogNames;
   const flagKey = (name) => `admitsync:${name}-flags`;
   const filterSettingsKey = `admitsync:${catalogName}-filters`;
-  const flagLabels = admitSyncLanguageFields.flagLabels;
+  const flagLabels = {
+    flagged: { "zh-CN": "已标记", "en-US": "Flagged" },
+    unflagged: { "zh-CN": "未标记", "en-US": "Unflagged" },
+  };
   const formatColors = {
     科研型: "#dbf0e6",
     学术深化型: "#dfeafb",
@@ -76,7 +79,12 @@
   const searchStatus = comparison.querySelector("[data-search-status]");
   const applicantSelect = comparison.querySelector("[data-applicant-filter]");
   const applicantKey = "admitsync:applicant-status";
-  const applicantLabels = admitSyncLanguageFields.applicantLabels;
+  const applicantLabels = {
+    both: { "zh-CN": "均可申请", "en-US": "Both" },
+    us: { "zh-CN": "限美国身份", "en-US": "U.S. only" },
+    international: { "zh-CN": "限国际申请", "en-US": "International only" },
+    check: { "zh-CN": "待核对", "en-US": "Verify" },
+  };
   const filterDialog = document.getElementById("column-filter-dialog");
   const filterForm = filterDialog.querySelector("form");
   const filterOptions = filterForm.querySelector("[data-filter-options]");
@@ -117,6 +125,7 @@
 
   const language = () => document.documentElement.lang;
   const local = (value, locale = language()) => typeof value === "string" ? value : value[locale];
+  const message = (zh, en) => language() === "zh-CN" ? zh : en;
 
   function element(tag, className, value) {
     const node = document.createElement(tag);
@@ -155,7 +164,24 @@
     const eligibility = program.eligibility;
     const group = applicantGroup(program);
     const summary = eligibility?.label ?? applicantLabels[group];
-    const descriptions = admitSyncLanguageFields.applicantDescriptions;
+    const descriptions = {
+      both: {
+        "zh-CN": "美国公民、永久居民和国际申请者均可申请。签证、就读地和其他要求以主办方为准。",
+        "en-US": "U.S. citizens, permanent residents, and international applicants can apply. Check the organizer’s visa, school location, and other requirements.",
+      },
+      us: {
+        "zh-CN": "主办方要求具有美国公民或永久居民身份。其他要求见官方申请说明。",
+        "en-US": "The organizer requires U.S. citizenship or permanent residency. See the official application information for other requirements.",
+      },
+      international: {
+        "zh-CN": "此条目对应国际申请通道。以主办方公布的身份要求为准。",
+        "en-US": "This entry covers the international application route. Check the organizer’s eligibility rules.",
+      },
+      check: {
+        "zh-CN": "国际申请资格尚待核对，请向主办方确认。此项目仅在「全部」中显示。",
+        "en-US": "International eligibility still needs verification with the organizer. This program is shown under All.",
+      },
+    };
     return {
       summary,
       tags: [summary],
@@ -324,7 +350,7 @@
       const disclosure = element("button", "filter-disclosure");
       const children = element("div", "filter-children");
       disclosure.type = "button";
-      disclosure.setAttribute("aria-label", admitSync.translate("catalogToggleSubcategoriesFor")(text));
+      disclosure.setAttribute("aria-label", message(`展开或折叠 ${text}`, `Toggle subcategories for ${text}`));
       disclosure.setAttribute("aria-expanded", "true");
       disclosure.addEventListener("click", () => {
         children.hidden = !children.hidden;
@@ -424,7 +450,7 @@
     const label = summaryLabels(summary)[0];
     const name = chineseLabel(label);
     const related = tags.find((tag) => chineseLabel(tag).endsWith(`: ${name}`));
-    if (name === "跨学科 STEM") return admitSync.translate("catalogInterdisciplinary");
+    if (name === "跨学科 STEM") return message("跨学科", "Interdisciplinary");
     return local(related ?? label).split(": ")[0];
   }
 
@@ -440,11 +466,6 @@
     ];
     return labels.flatMap((label) => typeof label === "string" ? [label] : Object.values(label))
       .map((label) => searchWords(label).join(""));
-  }
-
-  function universityName(program, locale = language()) {
-    return programCatalog(program) === "summer" ? local(program.name, locale)
-      : admitSync.schoolName(program.id, program.fullName, locale);
   }
 
   function outcomesId(program) {
@@ -485,7 +506,7 @@
 
   function renderGeographicRegions() {
     if (!geographicControls) return;
-    geographicControls.setAttribute("aria-label", admitSync.translate("catalogFilterInstitutionsByRegion"));
+    geographicControls.setAttribute("aria-label", message("院校地区筛选", "Filter institutions by region"));
     const regions = [["", { name: { "zh-CN": "全部地区", "en-US": "All regions" } }], ...Object.entries(catalog.geographicRegions)];
     geographicControls.replaceChildren(...regions.map(([id, region]) => {
       const count = catalog.programs.filter((program) => !id || program.geographicRegion === id).length;
@@ -513,7 +534,10 @@
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
       const order = sorting?.field === field ? sorting.order : undefined;
-      const label = field === "flag" ? admitSync.translate("catalogFilterByFlagStatus") : admitSync.translate("catalogFilterAndSortBy")(admitSync.translate(labelKey));
+      const label = field === "flag" ? message("Flag 状态筛选", "Filter by flag status") : message(
+        `${admitSync.translate(labelKey)}筛选和排序`,
+        `Filter and sort by ${admitSync.translate(labelKey)}`,
+      );
       button.setAttribute("aria-label", label);
       button.toggleAttribute("data-active", filters.has(field) || Boolean(order));
       if (order) header.setAttribute("aria-sort", order);
@@ -564,7 +588,7 @@
     const owner = flagCatalog(program);
     const button = element("button", "flag-button");
     button.type = "button";
-    button.setAttribute("aria-label", admitSync.translate("catalogFlag")(name));
+    button.setAttribute("aria-label", message(`标记 ${name}`, `Flag ${name}`));
 
     function updateFlag() {
       const flagged = flags.get(owner).has(program.id);
@@ -674,7 +698,7 @@
   }
 
   function dateSpan(first, last) {
-    return first === last ? first : `${first}${admitSync.translate("catalogTo")}${last}`;
+    return first === last ? first : `${first}${message(" 至 ", " to ")}${last}`;
   }
 
   function appendMonthRules(parent) {
@@ -697,7 +721,7 @@
       const year = date.getUTCFullYear();
       const shortYear = String(year).slice(-2);
       const showYear = !compactLayout.matches && (index === 0 || date.getUTCMonth() === 0);
-      const label = showYear ? admitSync.translate("catalog")(summer ? year : shortYear, month, shortYear) : month;
+      const label = showYear ? message(`${summer ? year : shortYear}年${month}`, `${month} ’${shortYear}`) : month;
       const column = element("col");
       const share = (percent(segment.end) - percent(segment.start)) / 100;
       const gutters = Number(index === 0) + Number(index === months.length - 1);
@@ -739,14 +763,14 @@
   function describeCountdownReference({ timestamp, timeZone, precision, applicantTime }) {
     const formatted = formatZonedTime(timestamp, timeZone);
     const label = applicantTime
-      ? admitSync.translate("catalogApplicantLocalTime")(formatted)
-      : admitSync.translate("catalogEventLocalTime")(formatted);
+      ? message(`申请者当地时间 ${formatted}`, `Applicant local time ${formatted}`)
+      : message(`项目本地时间 ${formatted}`, `Event local time ${formatted}`);
     if (precision === "month") {
-      if (!summer) return label + admitSync.translate("catalogApproximateUsingTheChartDateAtMidnight");
-      return label + admitSync.translate("catalogMonthOnlyUsingTheChartDateAt");
+      if (!summer) return label + message("（约略时间，按图示日期零时计算）", " (approximate, using the chart date at midnight)");
+      return label + message("（仅公布月份，按图示日期零时计算）", " (month only, using the chart date at midnight)");
     }
     if (precision === "day") {
-      return label + admitSync.translate("catalogDateOnlyUsingLocalMidnight");
+      return label + message("（仅公布日期，按当地零时计算）", " (date only, using local midnight)");
     }
     return label;
   }
@@ -759,7 +783,7 @@
     const difference = Math.abs(remaining);
     const days = String(Math.floor(difference / day)).padStart(2, "0");
     const hours = String(Math.floor((difference % day) / hour)).padStart(2, "0");
-    countdownDirection.textContent = remaining < 0 ? admitSync.translate("catalogElapsed") : admitSync.translate("catalogRemaining");
+    countdownDirection.textContent = remaining < 0 ? message("已过去", "Elapsed") : message("还有", "Remaining");
     countdownValue.textContent = `${days} d ${hours} h`;
     popoverCountdown.dataset.urgency = difference < 3 * day ? "red" : difference < 7 * day ? "yellow" : "normal";
   }
@@ -770,11 +794,14 @@
     const pins = admitCountdowns.read();
     const selected = pins.some((pin) => pin.id === reference.pinId);
     const full = !selected && pins.length >= admitCountdowns.limit;
-    countdownPin.textContent = selected ? admitSync.translate("catalogUnpinFromHome") : admitSync.translate("catalogPinToHome");
+    countdownPin.textContent = selected ? message("取消固定", "Unpin from home") : message("固定到主页", "Pin to home");
     countdownPin.dataset.selected = String(selected);
     countdownPin.disabled = full;
     countdownPinFeedback.hidden = !full;
-    countdownPinFeedback.textContent = full ? admitSync.translate("catalogYouCanPinUpToCountdownsUnpin")(admitCountdowns.limit) : "";
+    countdownPinFeedback.textContent = full ? message(
+      `最多可固定 ${admitCountdowns.limit} 个倒计时。取消一个后可继续添加。`,
+      `You can pin up to ${admitCountdowns.limit} countdowns. Unpin one to add another.`,
+    ) : "";
   }
 
   function placePopover() {
@@ -833,7 +860,7 @@
       const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       const applicantTime = formatZonedTime(info.countdown.timestamp, localZone);
       countdownLocalTime.hidden = info.countdown.applicantTime;
-      countdownLocalTime.textContent = `${admitSync.translate("catalogYourLocalTime")} ${applicantTime}`;
+      countdownLocalTime.textContent = `${message("申请者当地时间", "Your local time")} ${applicantTime}`;
       refreshCountdown();
       refreshCountdownPin();
       openSource.countdownTimer = window.setInterval(refreshCountdown, 1_000);
@@ -841,16 +868,16 @@
     popoverDescription.hidden = !info.description;
     popoverDescription.textContent = info.description ?? "";
     const provenance = info.grouped
-      ? admitSync.translate("catalogBasedOnTheListedMilestones")
+      ? message("按节点日期连接", "Based on the listed milestones")
       : info.provenance === "inferred"
-      ? admitSync.translate("catalogInferred")
-      : admitSync.translate("catalogStatedByTheOrganizer");
-    popoverProvenance.replaceChildren(admitSync.translate("catalogSources"));
+      ? message("推断", "Inferred")
+      : message("直接写明", "Stated by the organizer");
+    popoverProvenance.replaceChildren(message("来源：", "Sources: "));
     info.sources.forEach((id, index) => {
-      if (index > 0) popoverProvenance.append(admitSync.translate("catalogLabel"));
+      if (index > 0) popoverProvenance.append(message("、", ", "));
       popoverProvenance.append(sourceLink(id, undefined, { program: info.program }));
     });
-    popoverProvenance.append(admitSync.translate("catalogLabelLabel"), provenance);
+    popoverProvenance.append(message("，", ", "), provenance);
     popover.hidden = false;
     popover.scrollTop = 0;
     placePopover();
@@ -894,7 +921,7 @@
   }
 
   function accessibleLabel(title, detail) {
-    return admitSync.translate("catalogLabelLabelLabel")(title, detail);
+    return message(`${title}（${detail}）`, `${title} (${detail})`);
   }
 
   function fieldCell(program, fieldName, compact = false) {
@@ -951,7 +978,7 @@
       const eventTitle = local(event.title, locale);
       return boundary ? intervalBoundary(eventTitle, exact, boundary, locale) : eventTitle;
     }
-    const titleIn = (locale) => timelineTitle(universityName(program, locale), nodeTitle(locale), pointDate(point, locale), locale);
+    const titleIn = (locale) => timelineTitle(local(program.name, locale), nodeTitle(locale), pointDate(point, locale), locale);
     const title = titleIn(language());
     const approximate = !exact || point.approximate === true;
     const referenceDate = exact ? point.date : new Date(position).toISOString().slice(0, 10);
@@ -1073,7 +1100,7 @@
   function renderWindow(program, { event, marks, grouped }, lane) {
     const first = marks[0], last = marks.at(-1);
     const period = dateSpan(pointDate(first.point), pointDate(last.point));
-    const windowTitle = timelineTitle(universityName(program), local(event.title), period);
+    const windowTitle = timelineTitle(local(program.name), local(event.title), period);
     const button = element("button", `timeline-window ${event.kind}`);
     const left = percent(Math.max(domain.start, first.position));
     button.style.left = `${left}%`;
@@ -1136,8 +1163,8 @@
       section.classList.toggle("simulation-auxiliary", Boolean(simulation?.active));
       section.setAttribute("role", "group");
       const label = plan
-        ? admitSync.translate("catalogSupplements")(local(plan.label))
-        : admitSync.translate("catalogSharedAcrossRounds");
+        ? message(`${local(plan.label)} 补充事项`, `${local(plan.label)} supplements`)
+        : message("跨轮次事项", "Shared across rounds");
       section.setAttribute("aria-label", label);
       if (!plan) section.append(element("span", "shared-round-label", label));
       draw(group, section);
@@ -1155,7 +1182,7 @@
       const badge = element("span", "admission-round-label", local(plan.label));
       const art = element("div", "admission-round-art");
       if (main.items.length) draw(main, art);
-      else if (undated) art.append(element("span", "undated-round", admitSync.translate("catalogRollingReviewIndividualDecisions")));
+      else if (undated) art.append(element("span", "undated-round", message("滚动审理，无统一放榜日", "Rolling review · individual decisions")));
       lane.append(badge, art);
       group.append(lane);
       addSupplements(supplements, group, plan);
@@ -1241,31 +1268,31 @@
     const sources = new Map();
     if (intro.excerpt) sources.set(intro.source, undefined);
     for (const track of tracks ?? []) {
-      sources.set(track.intro.source, `${universityName(program)} ${local(track.name)}`);
+      sources.set(track.intro.source, `${local(program.name)} ${local(track.name)}`);
     }
 
     const citations = element("p", "detail-sources");
     if (sources.size) {
-      citations.append(admitSync.translate("catalogOfficialTextFrom"));
+      citations.append(message("中文译自 ", "Official text from "));
       Array.from(sources).forEach(([id, label], index) => {
-        if (index > 0) citations.append(admitSync.translate("catalogLabelLabelLabelLabel"));
+        if (index > 0) citations.append(message("、", ", "));
         citations.append(sourceLink(id, label, context));
       });
-      citations.append(admitSync.translate("catalogLabelLabelLabelLabelLabel"));
+      citations.append(message("。", ". "));
     }
     if (!intro.excerpt && intro.source && intro.source !== intro.applicationSource) {
-      citations.append(admitSync.translate("catalogProgramOverviewFrom"), sourceLink(intro.source, undefined, context), admitSync.translate("catalogLabelLabelLabelLabelLabelLabel"));
+      citations.append(message("项目介绍参考 ", "Program overview from "), sourceLink(intro.source, undefined, context), message("。", ". "));
     }
     const references = intro.profile?.references ?? [];
     citations.append(references.length
-      ? admitSync.translate("catalogSchoolAndApplicationSources")
-      : admitSync.translate("catalogApplicationDetailsFrom"));
+      ? message("校介与申请资料见 ", "School and application sources ")
+      : message("申请资料见 ", "Application details from "));
     for (const { url, label } of references) {
-      citations.append(externalLink(url, local(label)), admitSync.translate("catalogLabelLabelLabelLabelLabelLabelLabel"));
+      citations.append(externalLink(url, local(label)), message("、", ", "));
     }
     citations.append(sourceLink(intro.applicationSource, undefined, context));
     for (const id of intro.additionalSources ?? []) {
-      citations.append(admitSync.translate("catalogLabelLabelLabelLabelLabelLabelLabelLabel"), sourceLink(id, undefined, context));
+      citations.append(message("、", ", "), sourceLink(id, undefined, context));
     }
     return citations;
   }
@@ -1293,7 +1320,7 @@
     cell.colSpan = tableColumnCount();
     const content = element("div", "detail-content");
     const overview = [
-      element("h3", "", universityName(program)),
+      element("h3", "", local(program.fullName)),
       element("p", "", local(intro.overview)),
     ];
     const application = [];
@@ -1331,7 +1358,7 @@
     if (outcomes && profileId) {
       const host = outcomes.institutions[profileId]?.name;
       if (programCatalog(program) === "summer" && host) {
-        content.append(element("h4", "outcomes-host", admitSync.translate("catalogAssociatedInstitution")(local(host))));
+        content.append(element("h4", "outcomes-host", message(`相关院校 · ${local(host)}`, `Associated institution · ${local(host)}`)));
       }
       content.append(universityOutcomes.profile(outcomes, profileId, outcomesFilters?.matches));
     }
@@ -1353,14 +1380,14 @@
     if (programCatalog(program) === "undergraduate") {
       const news = program.usNews;
       const category = news?.category === "liberal-arts"
-        ? admitSync.translate("catalogNationalLiberalArtsColleges")
-        : admitSync.translate("catalogNationalUniversities");
+        ? message("文理学院", "National Liberal Arts Colleges")
+        : message("综合性大学", "National Universities");
       rankings.push(["U.S. News", news?.rank, news?.source, `2027 · ${category}`]);
     }
     cell.classList.add("ranking-cell");
     for (const [publisher, rank, source, edition] of rankings) {
       const line = element("span", "ranking-line");
-      const title = `${publisher} ${edition} · ${rank ?? admitSync.translate("catalogRankUnavailable")}`;
+      const title = `${publisher} ${edition} · ${rank ?? message("未列榜", "Rank unavailable")}`;
       const value = rank && source ? sourceLink(source, rank, { program }) : element("span", "", rank ?? "—");
       value.title = title;
       value.setAttribute("aria-label", title);
@@ -1377,7 +1404,7 @@
   }
 
   function programRows(program, index) {
-    const name = universityName(program);
+    const name = local(program.name);
     const key = programKey(program);
     const isUndergraduate = programCatalog(program) !== "summer";
     const row = element("tr", "program-row");
@@ -1389,8 +1416,8 @@
     const disclosure = element("button", "program-disclosure");
     disclosure.type = "button";
     disclosure.setAttribute("aria-label", isUndergraduate
-      ? admitSync.translate("catalogAdmissionsDetails")(name)
-      : admitSync.translate("catalogProgramDetails")(name));
+      ? message(`${name} 申请详情`, `${name} admissions details`)
+      : message(`${name} 项目介绍`, `${name} program details`));
     disclosure.setAttribute("aria-controls", details.id);
     disclosure.setAttribute("aria-expanded", String(!details.hidden));
     disclosure.addEventListener("click", () => {
@@ -1404,16 +1431,23 @@
         if (summer) admitSync.track("summer-program-expand", { programId: program.id });
       }
     });
-    const displayName = name;
+    const fullName = typeof program.fullName === "string" ? program.fullName : program.fullName["en-US"];
+    const acronym = ` (${name})`;
+    const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
+    const fullNameSuffix = englishName === name ? "" : ` (${englishName})`;
+    const displayName = name + fullNameSuffix;
     const application = sourceLink(program.applySource ?? program.intro.applicationSource, "", {
       program,
       application: true,
     });
     const nameText = element("span", "program-name-text");
-    nameText.append(element("span", "program-short-name", name));
+    nameText.append(
+      element("span", "program-short-name", name),
+      element("span", "program-full-name", fullNameSuffix),
+    );
     application.className = "program-name";
     application.title = displayName;
-    application.setAttribute("aria-label", admitSync.translate("catalogApplicationPortalOpensInANewTab")(displayName));
+    application.setAttribute("aria-label", message(`${displayName} 申请入口（新标签页）`, `${displayName} application portal (opens in a new tab)`));
     const external = element("span", "program-external-arrow", "↗");
     external.setAttribute("aria-hidden", "true");
     application.append(nameText, external);
@@ -1422,7 +1456,7 @@
     const flag = makeFlag(program, name);
     const timeline = timelineCell(program, items);
     if (compactLayout.matches) {
-      row.setAttribute("aria-label", universityName(program));
+      row.setAttribute("aria-label", local(program.fullName));
       const summary = element("div", "compact-program");
       const heading = element("div", "compact-program-heading");
       heading.append(rankCell(program, index, true), identity, flag);
@@ -1468,7 +1502,7 @@
       const key = compareFlags ? "flagFilterEmpty"
         : summer ? (searchInput.value.trim() ? "summerSearchEmpty" : "filterEmpty") : "universityFilterEmpty";
       const empty = outcomesFilters?.matches
-        ? admitSync.translate("catalogNoInstitutionsMatchThisSubjectAndThe")
+        ? message("当前学科和筛选条件没有匹配的院校。", "No institutions match this subject and the current filters.")
         : admitSync.translate(key);
       const cell = element("td", "filter-empty", empty);
       cell.colSpan = tableColumnCount();
@@ -1587,7 +1621,7 @@
       if (usCatalog && typeof usSimulation !== "undefined") {
         usRoundPlans = usSimulation.buildPlans(usCatalog);
         if (catalogName === "undergraduate") {
-          simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, renderProgramRows });
+          simulation = usSimulation.create({ catalog, comparison, element, externalLink, local, message, renderProgramRows });
         }
       }
       subjectColors = fieldNames.includes("subject") ? subjectPalette(catalog.programs) : new Map();

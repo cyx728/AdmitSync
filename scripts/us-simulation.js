@@ -206,7 +206,7 @@ const usSimulation = (() => {
     return conflicts;
   }
 
-  function create({ catalog, comparison, element, externalLink, local, renderProgramRows }) {
+  function create({ catalog, comparison, element, externalLink, local, message, renderProgramRows }) {
     const toggle = comparison.querySelector("[data-simulation-toggle]");
     const panel = comparison.querySelector("#simulation-panel");
     const choices = panel.querySelector("details");
@@ -215,7 +215,7 @@ const usSimulation = (() => {
     const selected = new Map(), confirmed = new Set(), visible = new Map();
     let policies, loading = false, active = false, loadError = false, detailKey, outcomeError;
     const roundLabel = plan => local(plan.label);
-    const name = plan => admitSync.schoolName(plan.program.id, plan.program.fullName) + " " + roundLabel(plan);
+    const name = plan => local(plan.program.name) + " " + roundLabel(plan);
     const pending = plan => ({ plan, outcome: "pending" });
     const isCommitted = entry => entry.plan.binding && entry.outcome === "admitted";
     const commitment = () => [...selected.values()].find(isCommitted);
@@ -235,12 +235,26 @@ const usSimulation = (() => {
 
     function explanation(problem) {
       const owner = name(problem.owner);
+      const messages = {
+        sameSchool: [`已选 ${owner}。每所学校只递交一份新生申请。要更换首次递交的轮次，请先取消原选择。`, `${owner} is selected. Choose one initial application plan per school. Deselect it to switch rounds.`],
+        committed: [`${owner} 已确认绑定入学。按 ED 协议须撤回其他申请，并停止提交新申请。`, `${owner} is a confirmed binding offer. The ED agreement requires withdrawal of other applications and no new submissions.`],
+        oneEd: [`${owner} 与另一份绑定 ED 不能同时待审。前一份解除绑定后，可提交届时仍在收件的轮次。`, `Only one binding ED application may be pending. A later round must still be open when the earlier commitment ends (${owner}).`],
+        privateEarly: [`${owner} 限制同时申请其他美国私立院校的提前轮次。`, `${owner} restricts concurrent early applications to other private U.S. colleges.`],
+        restrictsEd: [`${owner} 限制同期向其他院校提交绑定 ED，公立院校的 ED 也在限制内。`, `${owner} restricts concurrent binding ED applications, including ED at public universities.`],
+        ed2: [`与 ${owner} 的 ED II 限制冲突。`, `The ED II restriction for ${owner} applies.`],
+        privateRolling: [`${owner} 要求在收到通知后再向美国私立院校提交滚动申请。`, `${owner} requires waiting for notification before applying rolling to a private U.S. college.`],
+        requiredProgram: [`只有提前申请是目标奖学金或项目的必要条件时，${owner} 才允许这项例外。`, `${owner} permits this exception when early filing is required for the scholarship or program you seek.`],
+        verifyTiming: [`需核实个人时间。请确认 ${owner} 的限制已在另一轮截止前解除，并且两份申请实际按这个顺序递交。`, `Confirm that the restriction on ${owner} ended before the other filing deadline and that the applications were actually submitted in that order.`],
+        priorityCheck: [`该私校优先轮会提前通知。请向 ${owner} 的招生办确认你的申请符合其规则。`, `This private priority plan offers early notification. Confirm with ${owner} that your application qualifies.`],
+        eligibility: [`请确认符合 ${owner} 的申请条件。`, `Confirm your eligibility for ${owner}.`],
+      };
       if (problem.code === "pastDeadline") {
         const other = name(problem.other);
-        return admitSync.translate("simulationClosedBeforeReleasedItsDecisionTheRestrictions")(other, owner);
+        return message(`${other} 已在 ${owner} 放榜前截止。当时的提前申请限制仍然适用。`,
+          `${other} closed before ${owner} released its decision. The restrictions at the time of filing still apply.`);
       }
       const ruleNote = problem.code === "ed2" ? policyFor(policies, problem.owner)?.note : undefined;
-      return [admitSync.translate("simulationIssue" + problem.code)(owner), ...(problem.note || ruleNote ? [local(problem.note ?? ruleNote)] : [])].join(" ");
+      return [message(...messages[problem.code]), ...(problem.note || ruleNote ? [local(problem.note ?? ruleNote)] : [])].join(" ");
     }
 
     function enableTrack(plan, lane, art, badge) {
@@ -263,7 +277,7 @@ const usSimulation = (() => {
     function select(plan) {
       selected.set(plan.key, pending(plan));
       detailKey = plan.key;
-      announcement.textContent = admitSync.translate("simulationSelected")(name(plan));
+      announcement.textContent = message(`已选 ${name(plan)}`, `Selected ${name(plan)}`);
     }
 
     function remove(plan) {
@@ -273,7 +287,7 @@ const usSimulation = (() => {
       }
       detailKey = undefined;
       outcomeError = undefined;
-      announcement.textContent = admitSync.translate("simulationRemoved")(name(plan));
+      announcement.textContent = message(`已取消 ${name(plan)}`, `Removed ${name(plan)}`);
       refresh();
     }
 
@@ -300,15 +314,15 @@ const usSimulation = (() => {
     }
 
     function outcomeControl(entry) {
-      const label = element("label", "simulation-outcome", admitSync.translate("simulationSimulatedOutcome"));
+      const label = element("label", "simulation-outcome", message("模拟结果", "Simulated outcome"));
       const select = element("select");
       select.setAttribute("aria-label", name(entry.plan) + " · " + label.textContent);
       const options = {
-        pending: admitSync.translate("simulationPending"),
-        admitted: entry.plan.binding ? admitSync.translate("simulationBindingAdmissionConfirmed") : admitSync.translate("simulationAdmitted"),
-        deferred: admitSync.translate("simulationDeferredToANonbindingRound"),
-        denied: admitSync.translate("simulationDenied"),
-        released: admitSync.translate("simulationExplicitlyReleasedByTheCollege"),
+        pending: message("待放榜", "Pending"),
+        admitted: entry.plan.binding ? message("已确认绑定录取", "Binding admission confirmed") : message("已录取", "Admitted"),
+        deferred: message("已延期至非绑定轮次", "Deferred to a nonbinding round"),
+        denied: message("已拒绝", "Denied"),
+        released: message("校方已明确解除限制", "Explicitly released by the college"),
       };
       if (entry.plan.program.id === "georgetown") delete options.denied;
       for (const [value, caption] of Object.entries(options)) {
@@ -326,13 +340,13 @@ const usSimulation = (() => {
           : problems(next, true);
         if (conflicts.length) {
           select.value = entry.outcome;
-          outcomeError = { key: entry.plan.key, text: admitSync.translate("simulationDeselectTheConflictingRoundBeforeChangingThis") + " " + explanation(conflicts[0]) };
+          outcomeError = { key: entry.plan.key, text: message("先取消与该结果冲突的已选轮次。", "Deselect the conflicting round before changing this result.") + " " + explanation(conflicts[0]) };
         } else {
           entry.outcome = next.outcome;
           outcomeError = undefined;
         }
         detailKey = entry.plan.key;
-        announcement.textContent = outcomeError?.text ?? admitSync.translate("simulationUpdatedTheSimulatedOutcomeFor")(name(entry.plan));
+        announcement.textContent = outcomeError?.text ?? message(`已更新 ${name(entry.plan)} 的模拟结果`, `Updated the simulated outcome for ${name(entry.plan)}`);
         const inChoices = choices.contains(select);
         refresh();
         const parent = inChoices ? choices : visible.get(entry.plan.key)?.detail;
@@ -370,7 +384,7 @@ const usSimulation = (() => {
         }
         if (urls.length) contents.push(links(urls));
         if (issues.length && issues.every(problem => problem.condition)) {
-          const confirm = element("button", "filter-reset", admitSync.translate("simulationConfirmEligibilityAndSelect"));
+          const confirm = element("button", "filter-reset", message("确认符合条件并选择", "Confirm eligibility and select"));
           confirm.type = "button";
           confirm.addEventListener("click", () => {
             for (const problem of issues) confirmed.add(problem.condition);
@@ -385,24 +399,24 @@ const usSimulation = (() => {
     }
 
     function refresh() {
-      toggle.textContent = admitSync.translate("simulationSimulateChoices");
+      toggle.textContent = message("模拟选择", "Simulate choices");
       toggle.setAttribute("aria-pressed", String(active));
       panel.hidden = !active && !loadError;
       const help = panel.querySelector("[data-simulation-help]");
       help.textContent = loadError
-        ? admitSync.translate("simulationAdmissionRulesCouldNotLoadSelectSimulate")
-        : admitSync.translate("simulationChooseOneInitialApplicationPerSchoolSelect");
+        ? message("申请规则载入失败。点按「模拟选择」重试。", "Admission rules could not load. Select “Simulate choices” to retry.")
+        : message("每校选择一个首次递交轮次。点按整条轨道选择，再点可取消。✓ 实色为已选，浅色为可选，灰色交叉线为受限。点按受限轨道可查原因和校方规则，作品集及补件节点仍可查看来源。", "Choose one initial application per school. Select a track anywhere to add or remove it. Solid ✓ tracks are selected, lighter tracks are available, and hatched tracks show a restriction. Select a restricted track for the rule or a supplemental deadline for its source.");
       choices.hidden = !active || !selected.size;
       if (!active) { visible.clear(); return; }
       const committed = commitment();
-      choices.querySelector("summary").textContent = admitSync.translate("simulationSelectedRound")(selected.size, selected.size === 1 ? "" : "s");
+      choices.querySelector("summary").textContent = message(`已选 ${selected.size} 个轮次`, `${selected.size} selected round${selected.size === 1 ? "" : "s"}`);
       const mustWithdraw = entry => committed && entry !== committed && entry.outcome !== "denied";
       choices.querySelector("ul").replaceChildren(...[...selected.values()].map(entry => {
         const item = element("li");
         item.append(element("strong", "", name(entry.plan)));
-        if (mustWithdraw(entry)) item.append(element("span", "", admitSync.translate("simulationWithdrawIfStillActive")));
+        if (mustWithdraw(entry)) item.append(element("span", "", message("仍有效的申请须撤回", "Withdraw if still active")));
         else if (hasOutcome(entry.plan)) item.append(outcomeControl(entry));
-        const removeButton = element("button", "filter-reset", admitSync.translate("simulationRemove"));
+        const removeButton = element("button", "filter-reset", message("取消选择", "Remove"));
         removeButton.type = "button";
         removeButton.setAttribute("aria-label", removeButton.textContent + " " + name(entry.plan));
         removeButton.addEventListener("click", () => { remove(entry.plan); (choices.hidden ? toggle : choices.querySelector("summary")).focus(); });
@@ -418,8 +432,8 @@ const usSimulation = (() => {
         const restricted = issues.some(problem => problem.code !== "eligibility");
         const state = entry ? "selected" : restricted ? "blocked" : "available";
         view.lane.dataset.state = state;
-        const status = entry ? (mustWithdraw(entry) ? admitSync.translate("simulationWithdraw") : admitSync.translate("simulationSelectedLabel"))
-          : blocked ? admitSync.translate("simulationRestricted") : issues.length ? admitSync.translate("simulationCheckEligibility") : admitSync.translate("simulationAvailable");
+        const status = entry ? (mustWithdraw(entry) ? message("须撤回", "Withdraw") : message("已选", "Selected"))
+          : blocked ? message("受限", "Restricted") : issues.length ? message("需确认条件", "Check eligibility") : message("可选", "Available");
         view.badge.textContent = (entry ? "✓ " : blocked ? "× " : issues.length ? "? " : "") + roundLabel(view.plan)
           + (entry && mustWithdraw(entry) ? " · " + status : "");
         view.button.setAttribute("aria-label", name(view.plan) + " · " + status);

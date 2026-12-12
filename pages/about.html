@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="了解 AdmitSync 的申请时间线、数据出处及 GitHub 项目贡献者。" />
     <title data-i18n="aboutTitle">关于 | AdmitSync</title>
-    <link rel="stylesheet" href="../css/style.css?v=dfb44fb698ad" />
-    <script src="../scripts/languages.js?v=0837b9788703" defer></script>
-    <script src="../scripts/main.js?v=b9c6698972f1" defer></script>
-    <script src="../scripts/about-redirect.js?v=80afea93f069" defer></script>
-    <link rel="stylesheet" href="../css/motion.css?v=ac92a7a9ec1b" />
-    <script src="../scripts/motion.js?v=be66237a519e" defer></script>
+    <link rel="stylesheet" href="../css/style.css?v=d3e7cfee3296" />
+    <script src="../scripts/main.js?v=6c3863deaaad" defer></script>
+    <script src="../scripts/about.js?v=26082b62098a" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -22,7 +19,7 @@
           <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
           <a href="overseas-undergraduate.html" data-site-link data-i18n="overseasUndergraduate">其他海外本科</a>
           <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
-          <a href="flags.html" data-site-link data-i18n="flagComparison">标记对比</a>
+          <a href="flags.html" data-site-link data-i18n="flagComparison">Flag 对比</a>
           <a href="university-map.html" data-site-link data-i18n="campusMap">院校地图</a>
         </nav>
         <div class="site-tools">
@@ -30,14 +27,40 @@
             <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
             <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
           </div>
-          <a class="about-link" href="../index.html#about" aria-current="page" data-site-link data-i18n="about">关于</a>
+          <a class="about-link" href="about.html" aria-current="page" data-site-link data-i18n="about">关于</a>
         </div>
       </div>
     </header>
 
-    <main class="simple-page">
+    <main class="simple-page about-page">
       <h1 data-i18n="aboutHeading">关于 AdmitSync</h1>
-      <a href="../index.html#about" data-site-link data-i18n="aboutHeading">关于 AdmitSync</a>
+      <p data-i18n="aboutPurpose">AdmitSync 面向国际申请者整理本科和夏校信息，把各项目的关键日期放在同一条时间线上，方便比较日程、发现时间冲突并核对申请要求。</p>
+
+      <section class="about-section" aria-labelledby="about-timeline-heading">
+        <h2 id="about-timeline-heading" data-i18n="aboutTimelineHeading">申请时间线</h2>
+        <p data-i18n="aboutTimeline">本科表覆盖美国、香港和英国的 2027 年秋季入学申请。美国夏校表可对照申请、放榜和活动日期。展开条目可查看双语说明，点按名称可打开官方申请页。</p>
+        <p data-i18n="aboutComparison">点按时间节点可查看当地时间及时间差。用 Flag 标记感兴趣的院校或项目，再打开 Flag 对比页在同一条时间轴上查看。标记保存在当前浏览器。</p>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-sources-heading">
+        <h2 id="about-sources-heading" data-i18n="aboutSourcesHeading">数据与出处</h2>
+        <p data-i18n="aboutSources">日期和项目说明来自主办方公布的材料。时间线保留原始日期精度，并在浮窗里提供出处。基于资料整理得出的项目分类或申请难度会标注为推断。</p>
+        <p data-i18n="aboutProject">AdmitSync 是可直接托管在 GitHub Pages 的静态站点。项目数据以 JSON 保存，与页面和应用脚本一起维护。</p>
+        <a class="about-link-out" href="https://github.com/cyx728/AdmitSync" target="_blank" rel="noopener noreferrer" data-i18n="aboutRepositoryLink">查看项目仓库</a>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-analytics-heading">
+        <h2 id="about-analytics-heading" data-i18n="aboutAnalyticsHeading">访问统计</h2>
+        <p data-i18n="aboutAnalytics">正式站点使用 Umami Cloud 统计页面访问和关键操作。点击事件使用项目编号等固定字段，统计脚本不使用 Cookie。</p>
+        <a class="about-link-out" href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer" data-i18n="aboutAnalyticsPrivacy">Umami 隐私政策</a>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-contributors-heading">
+        <h2 id="about-contributors-heading" data-i18n="aboutContributorsHeading">贡献者</h2>
+        <ul class="contributor-list" data-contributors hidden></ul>
+        <p class="contributor-status" data-contributor-status data-i18n="aboutContributorsLoading" role="status">正在读取贡献者名单…</p>
+        <a class="about-link-out" href="https://github.com/cyx728/AdmitSync/graphs/contributors" target="_blank" rel="noopener noreferrer" data-i18n="aboutContributorsLink">查看 GitHub 贡献记录</a>
+      </section>
     </main>
   </body>
 </html>
