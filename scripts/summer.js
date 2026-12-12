@@ -120,6 +120,8 @@
   let simulation;
   let outcomes;
   let outcomesFilters;
+  let geographicRegion = "";
+  const geographicControls = comparison.querySelector("[data-geographic-regions]");
 
   const language = () => document.documentElement.lang;
   const local = (value, locale = language()) => typeof value === "string" ? value : value[locale];
@@ -277,7 +279,7 @@
 
   function saveFilterSettings() {
     const selections = Object.fromEntries([...filters].map(([field, selected]) => [field, [...selected]]));
-    admitSync.writePreference(filterSettingsKey, JSON.stringify({ selections, sorting }));
+    admitSync.writePreference(filterSettingsKey, JSON.stringify({ selections, sorting, geographicRegion }));
   }
 
   function restoreFilterSettings() {
@@ -288,6 +290,7 @@
       return;
     }
     if (!saved) return;
+    if (catalog.geographicRegions?.[saved.geographicRegion]) geographicRegion = saved.geographicRegion;
 
     for (const { field } of filterControls) {
       const stored = saved.selections?.[field];
@@ -473,6 +476,7 @@
     const activeFilters = [...filters];
     const keywords = searchWords(searchInput?.value ?? "");
     const programs = catalog.programs.filter((program) => {
+      if (geographicRegion && program.geographicRegion !== geographicRegion) return false;
       if (outcomesFilters?.matches && !outcomesFilters.ranks(outcomesId(program)).length) return false;
       const group = applicantSelect ? applicantGroup(program) : "both";
       if (group !== "both" && !appliesToApplicant(group)) return false;
@@ -500,10 +504,32 @@
     return programs;
   }
 
+  function renderGeographicRegions() {
+    if (!geographicControls) return;
+    geographicControls.setAttribute("aria-label", message("院校地区筛选", "Filter institutions by region"));
+    const regions = [["", { name: { "zh-CN": "全部地区", "en-US": "All regions" } }], ...Object.entries(catalog.geographicRegions)];
+    geographicControls.replaceChildren(...regions.map(([id, region]) => {
+      const count = catalog.programs.filter((program) => !id || program.geographicRegion === id).length;
+      const button = element("button", `geographic-chip region-${id || "all"}`, `${local(region.name)} · ${count}`);
+      button.type = "button";
+      button.dataset.geographicRegion = id;
+      button.setAttribute("aria-pressed", String(geographicRegion === id));
+      button.addEventListener("click", () => {
+        geographicRegion = id;
+        outcomesFilters?.setRegion(id);
+        saveFilterSettings();
+        renderGeographicRegions();
+        renderProgramRows();
+        geographicControls.querySelector(`[data-geographic-region="${id}"]`).focus({ preventScroll: true });
+      });
+      return button;
+    }));
+  }
+
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
     if (searchInput) searchInput.placeholder = admitSync.translate("summerSearchHint");
-    resetFilters.disabled = !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
+    resetFilters.disabled = !geographicRegion && !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
@@ -905,6 +931,10 @@
     const labeled = fieldName !== "organizer" && fieldName !== "schoolType";
     const cell = compact ? element("div", "compact-field") : element("td", labeled ? "field-label-cell" : "");
     if (compact) cell.append(element("span", "compact-field-label", title));
+    if (fieldName === "country" && program.geographicRegion) {
+      const region = catalog.geographicRegions?.[program.geographicRegion];
+      if (region) cell.append(element("span", `geographic-label region-${program.geographicRegion}`, local(region.name)));
+    }
     if (fieldName === "catalog") {
       cell.append(element("span", "field-summary", summary));
       return cell;
@@ -1521,6 +1551,7 @@
     const season = comparison.querySelector("[data-season]");
     if (season) season.textContent = catalog.year;
     comparison.querySelector("[data-date-range]").textContent = dateSpan(calendarDate(domain.start), calendarDate(domain.end));
+    renderGeographicRegions();
     outcomesFilters?.renderLanguage();
     renderMonthAxis();
     renderProgramRows();
@@ -1600,10 +1631,14 @@
       }
       outcomes = await outcomeRequest;
       if (outcomes && !summer) {
-        outcomesFilters = universityOutcomes.createFilters(outcomes, renderProgramRows);
+        outcomesFilters = universityOutcomes.createFilters(outcomes, renderProgramRows, catalog.geographicRegions ? {
+          regions: Object.keys(catalog.geographicRegions),
+          institutionIds: catalog.programs.map((program) => program.id),
+        } : { defaultRegion: { undergraduate: "us", "hk-undergraduate": "hong-kong", "uk-undergraduate": "uk" }[catalogName] });
         compactFilters.before(outcomesFilters.root);
       }
       restoreFilterSettings();
+      if (geographicRegion) outcomesFilters?.setRegion(geographicRegion);
       restoreApplicantStatus();
       render();
     } catch (error) {
@@ -1644,7 +1679,9 @@
   });
   resetFilters.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
+    geographicRegion = "";
     outcomesFilters?.reset();
+    renderGeographicRegions();
     filters.clear();
     sorting = undefined;
     if (applicantSelect) {

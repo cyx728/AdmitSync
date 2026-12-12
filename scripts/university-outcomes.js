@@ -157,7 +157,7 @@ const universityOutcomes = (() => {
     return section;
   }
 
-  function createFilters(data, onChange) {
+  function createFilters(data, onChange, { regions, institutionIds, defaultRegion } = {}) {
     const root = node("section", "outcomes-controls");
     const form = node("div", "outcomes-filter");
     const label = node("label");
@@ -175,29 +175,63 @@ const universityOutcomes = (() => {
 
     const book = node("details", "outcomes-ranking");
     const summary = node("summary");
+    const regionLabel = node("label");
+    const regionText = node("span");
+    const regionSelect = node("select");
+    regionSelect.dataset.salaryRegion = "";
+    regionLabel.append(regionText, regionSelect);
+    const coverage = node("p", "outcomes-scope");
+    const missing = node("p", "outcomes-scope");
     const groupLabel = node("label");
     const groupText = node("span");
     const select = node("select");
+    select.dataset.salaryMeasure = "";
     const salaryScope = node("p", "outcomes-scope");
     const table = node("table", "outcomes-rank-table");
     groupLabel.append(groupText, select);
-    book.append(summary, groupLabel, salaryScope, table);
+    book.append(summary, regionLabel, groupLabel, salaryScope, coverage, table, missing);
     root.append(form, book);
 
     const choices = Object.entries(data.subjects).map(([key, subject]) => [key,
       [...Object.values(subject.name), ...(subject.aliases ?? [])].map(normalize)]);
-    const groups = Object.entries(data.salaryGroups).filter(([id]) =>
-      Object.values(data.institutions).some((record) => record.salary?.group === id));
-    book.hidden = !groups.length;
+    const records = institutionIds
+      ? institutionIds.map((id) => data.institutions[id]).filter(Boolean)
+      : Object.values(data.institutions);
+    const regionIds = regions ?? Object.keys(data.geographicRegions);
+    const groups = Object.entries(data.salaryGroups);
+    let selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
     let selected;
     let matches;
 
+    function renderMeasures() {
+      const available = groups.filter(([, group]) => group.geographicRegion === selectedRegion);
+      select.replaceChildren(...available.map(([id, group]) => new Option(local(group.label), id)));
+      if (available.some(([id]) => id === selected)) select.value = selected;
+      groupLabel.hidden = !available.length;
+      renderSalaries();
+    }
+
     function renderSalaries() {
       const group = data.salaryGroups[select.value];
-      if (!group) return;
+      const inRegion = records.filter((record) => record.geographicRegion === selectedRegion);
+      const unavailable = inRegion.filter((record) => !record.salary);
+      coverage.textContent = message(
+        `该地区收录 ${inRegion.length} 所院校，其中 ${inRegion.length - unavailable.length} 所已收录可核实的收入数据。`,
+        `${inRegion.length} institutions in this region; ${inRegion.length - unavailable.length} have verified earnings data.`,
+      );
+      missing.textContent = unavailable.length ? message(
+        `暂无可核实收入数据的院校包括 ${unavailable.map((record) => local(record.name)).join("、")}。`,
+        `Verified earnings are unavailable for ${unavailable.map((record) => local(record.name)).join(", ")}.`,
+      ) : "";
+      table.hidden = !group;
+      if (!group) {
+        table.replaceChildren();
+        salaryScope.textContent = message("该地区暂无可按同一口径排名的院校收入数据。", "Comparable institution earnings data are unavailable for this region.");
+        return;
+      }
       selected = select.value;
       salaryScope.replaceChildren(local(group.scope), " ", sourceLink(data, group.source));
-      const rows = Object.values(data.institutions).filter((record) => record.salary?.group === selected)
+      const rows = inRegion.filter((record) => record.salary?.group === selected)
         .sort((a, b) => b.salary.value - a.salary.value || local(a.name).localeCompare(local(b.name)));
       const head = node("thead");
       const header = node("tr");
@@ -240,10 +274,11 @@ const universityOutcomes = (() => {
       input.placeholder = message("例如：计算机、经济学", "e.g. Computer Science, Economics");
       options.replaceChildren(...Object.values(data.subjects).map(({ name }) => new Option(local(name))));
       summary.textContent = message("地区薪资排名", "Regional earnings rankings");
-      groupText.textContent = message("地区与统计口径", "Region and measure");
-      select.replaceChildren(...groups.map(([id, group]) => new Option(local(group.label), id)));
-      if (selected) select.value = selected;
-      renderSalaries();
+      regionText.textContent = message("收入地区", "Earnings region");
+      groupText.textContent = message("统计口径", "Statistical measure");
+      regionSelect.replaceChildren(...regionIds.map((id) => new Option(local(data.geographicRegions[id].name), id)));
+      regionSelect.value = selectedRegion;
+      renderMeasures();
     }
 
     function handleInput() {
@@ -255,12 +290,26 @@ const universityOutcomes = (() => {
       if (!event.isComposing) handleInput();
     });
     input.addEventListener("compositionend", handleInput);
+    regionSelect.addEventListener("change", () => {
+      selectedRegion = regionSelect.value;
+      renderMeasures();
+    });
     select.addEventListener("change", renderSalaries);
 
     return {
       root,
       get matches() { return matches; },
-      reset() { input.value = ""; updateSubject(); },
+      reset() {
+        input.value = "";
+        updateSubject();
+        selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
+        renderLanguage();
+      },
+      setRegion(id) {
+        if (!regionIds.includes(id)) return;
+        selectedRegion = id;
+        renderLanguage();
+      },
       renderLanguage,
       updateStatus,
       ranks(id) { return matches ? subjectRanking(data, id, matches, true) : []; },

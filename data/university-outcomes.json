@@ -2012,7 +2012,8 @@
           "en-US": "92.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "stanford": {
       "name": {
@@ -2080,7 +2081,8 @@
           "en-US": "91.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "harvard": {
       "name": {
@@ -2148,7 +2150,8 @@
           "en-US": "88.7% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "caltech": {
       "name": {
@@ -2190,7 +2193,8 @@
           "en-US": "92.2% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "penn": {
       "name": {
@@ -2259,7 +2263,8 @@
           "en-US": "92.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "cornell": {
       "name": {
@@ -2331,7 +2336,8 @@
           "en-US": "93.9% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "yale": {
       "name": {
@@ -2402,7 +2408,8 @@
           "en-US": "93.5% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "hopkins": {
       "name": {
@@ -2470,7 +2477,8 @@
           "en-US": "94.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "berkeley": {
       "name": {
@@ -2544,7 +2552,8 @@
           "en-US": "90.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uchicago": {
       "name": {
@@ -2609,7 +2618,8 @@
           "en-US": "92.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "princeton": {
       "name": {
@@ -2673,7 +2683,8 @@
           "en-US": "91.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "columbia": {
       "name": {
@@ -2747,7 +2758,8 @@
           "en-US": "89.2% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "northwestern": {
       "name": {
@@ -2812,7 +2824,8 @@
           "en-US": "93.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ucla": {
       "name": {
@@ -2884,7 +2897,8 @@
           "en-US": "90.9% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "michigan": {
       "name": {
@@ -2958,7 +2972,8 @@
           "en-US": "94.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "cmu": {
       "name": {
@@ -3013,7 +3028,8 @@
           "en-US": "94.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "nyu": {
       "name": {
@@ -3085,7 +3101,8 @@
           "en-US": "91.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "brown": {
       "name": {
@@ -3148,7 +3165,8 @@
           "en-US": "92.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "duke": {
       "name": {
@@ -3213,7 +3231,8 @@
           "en-US": "94.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ut-austin": {
       "name": {
@@ -3283,7 +3302,8 @@
           "en-US": "93.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uiuc": {
       "name": {
@@ -3349,7 +3369,8 @@
           "en-US": "94.5% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ucsd": {
       "name": {
@@ -3414,7 +3435,8 @@
           "en-US": "91.7% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "penn-state": {
       "name": {
@@ -3489,7 +3511,8 @@
           "en-US": "93.9% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uw": {
       "name": {
@@ -3558,7 +3581,8 @@
           "en-US": "91.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "bu": {
       "name": {
@@ -3629,7 +3653,8 @@
           "en-US": "94.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "purdue": {
       "name": {
@@ -3690,7 +3715,8 @@
           "en-US": "94.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "rice": {
       "name": {
@@ -3747,7 +3773,8 @@
           "en-US": "94.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "wisconsin": {
       "name": {
@@ -3816,7 +3843,8 @@
           "en-US": "95.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uc-davis": {
       "name": {
@@ -3879,7 +3907,8 @@
           "en-US": "92.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "georgia-tech": {
       "name": {
@@ -3933,7 +3962,8 @@
           "en-US": "94.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "usc": {
       "name": {
@@ -4001,7 +4031,8 @@
           "en-US": "91.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "unc": {
       "name": {
@@ -4065,7 +4096,8 @@
           "en-US": "93.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "washu": {
       "name": {
@@ -4121,7 +4153,8 @@
           "en-US": "94.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "tamu": {
       "name": {
@@ -4186,7 +4219,8 @@
           "en-US": "93.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "asu": {
       "name": {
@@ -4252,7 +4286,8 @@
           "en-US": "90.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ucsb": {
       "name": {
@@ -4306,7 +4341,8 @@
           "en-US": "92.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "msu": {
       "name": {
@@ -4376,7 +4412,8 @@
           "en-US": "95.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "emory": {
       "name": {
@@ -4426,7 +4463,8 @@
           "en-US": "92.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ohio-state": {
       "name": {
@@ -4495,7 +4533,8 @@
           "en-US": "93.5% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "florida": {
       "name": {
@@ -4561,7 +4600,8 @@
           "en-US": "93.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "rochester": {
       "name": {
@@ -4604,7 +4644,8 @@
           "en-US": "92.7% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uci": {
       "name": {
@@ -4664,7 +4705,8 @@
           "en-US": "92.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "maryland": {
       "name": {
@@ -4724,7 +4766,8 @@
           "en-US": "93.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "minnesota": {
       "name": {
@@ -4790,7 +4833,8 @@
           "en-US": "93.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "umass": {
       "name": {
@@ -4852,7 +4896,8 @@
           "en-US": "94.5% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "vanderbilt": {
       "name": {
@@ -4903,7 +4948,8 @@
           "en-US": "94.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "uva": {
       "name": {
@@ -4964,7 +5010,8 @@
           "en-US": "93.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "dartmouth": {
       "name": {
@@ -5010,7 +5057,8 @@
           "en-US": "93.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "pitt": {
       "name": {
@@ -5071,7 +5119,8 @@
           "en-US": "95.2% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "georgetown": {
       "name": {
@@ -5120,7 +5169,8 @@
           "en-US": "92.9% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "williams": {
       "name": {
@@ -5146,7 +5196,8 @@
         "COM02",
         "MAT01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "amherst": {
       "name": {
@@ -5172,7 +5223,8 @@
         "ECO01",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "bowdoin": {
       "name": {
@@ -5198,7 +5250,8 @@
         "POL01",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "claremont-mckenna": {
       "name": {
@@ -5224,7 +5277,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "pomona": {
       "name": {
@@ -5250,7 +5304,8 @@
         "COM02",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "swarthmore": {
       "name": {
@@ -5276,7 +5331,8 @@
         "BIO01",
         "MAT01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "harvey-mudd": {
       "name": {
@@ -5314,7 +5370,8 @@
           },
           "source": "us-news-engineering-harvey-mudd"
         }
-      ]
+      ],
+      "geographicRegion": "us"
     },
     "wellesley": {
       "name": {
@@ -5340,7 +5397,8 @@
         "ECO01",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "vassar": {
       "name": {
@@ -5366,7 +5424,8 @@
         "ECO01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "washington-lee": {
       "name": {
@@ -5392,7 +5451,8 @@
         "ECO01",
         "BIO01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "hamilton": {
       "name": {
@@ -5418,7 +5478,8 @@
         "MOD01",
         "ENG07"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "wesleyan": {
       "name": {
@@ -5444,7 +5505,8 @@
         "MOD01",
         "ART01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "carleton": {
       "name": {
@@ -5470,7 +5532,8 @@
         "BIO01",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "davidson": {
       "name": {
@@ -5496,7 +5559,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "grinnell": {
       "name": {
@@ -5522,7 +5586,8 @@
         "MOD01",
         "ECO01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "barnard": {
       "name": {
@@ -5548,7 +5613,8 @@
         "PSY01",
         "POL01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "middlebury": {
       "name": {
@@ -5570,7 +5636,8 @@
           "en-US": "91.2% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "richmond": {
       "name": {
@@ -5596,7 +5663,8 @@
         "BIO01",
         "ECO01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "colby": {
       "name": {
@@ -5622,7 +5690,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "colgate": {
       "name": {
@@ -5648,7 +5717,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "holy-cross": {
       "name": {
@@ -5674,7 +5744,8 @@
         "PSY01",
         "BIO01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "smith": {
       "name": {
@@ -5700,7 +5771,8 @@
         "PSY01",
         "POL01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "bates": {
       "name": {
@@ -5726,7 +5798,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "haverford": {
       "name": {
@@ -5752,7 +5825,8 @@
         "ECO01",
         "PHY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "macalester": {
       "name": {
@@ -5778,7 +5852,8 @@
         "COM02",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "bucknell": {
       "name": {
@@ -5804,7 +5879,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "lafayette": {
       "name": {
@@ -5830,7 +5906,8 @@
         "POL01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "bryn-mawr": {
       "name": {
@@ -5852,7 +5929,8 @@
           "en-US": "93.7% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "denison": {
       "name": {
@@ -5878,7 +5956,8 @@
         "BIO01",
         "BUS01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "trinity-college": {
       "name": {
@@ -5904,7 +5983,8 @@
         "BIO01",
         "PSY01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "hku": {
       "name": {
@@ -5981,7 +6061,8 @@
           "en-US": "HKU reports occupation, industry, further study and earnings for graduates of its UGC-funded bachelor’s programmes."
         },
         "source": "hku-ges"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "cuhk": {
       "name": {
@@ -6047,7 +6128,8 @@
         "group": "hk",
         "value": 399000,
         "source": "ugc-cuhk"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "hkust": {
       "name": {
@@ -6083,7 +6165,8 @@
         "group": "hk",
         "value": 333000,
         "source": "ugc-hkust"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "polyu": {
       "name": {
@@ -6141,7 +6224,8 @@
         "group": "hk",
         "value": 313000,
         "source": "ugc-polyu"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "cityuhk": {
       "name": {
@@ -6194,7 +6278,8 @@
         "group": "hk",
         "value": 275000,
         "source": "ugc-cityuhk"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "hkbu": {
       "name": {
@@ -6237,7 +6322,8 @@
         "group": "hk",
         "value": 274000,
         "source": "ugc-hkbu"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "eduhk": {
       "name": {
@@ -6257,7 +6343,8 @@
         "group": "hk",
         "value": 353000,
         "source": "ugc-eduhk"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "lingnan": {
       "name": {
@@ -6280,7 +6367,8 @@
         "group": "hk",
         "value": 248000,
         "source": "ugc-lingnan"
-      }
+      },
+      "geographicRegion": "hong-kong"
     },
     "imperial": {
       "name": {
@@ -6332,7 +6420,8 @@
           "en-US": "LEO 2023/24 reports 86.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "oxford": {
       "name": {
@@ -6400,7 +6489,8 @@
           "en-US": "LEO 2023/24 reports 84.9% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "cambridge": {
       "name": {
@@ -6472,7 +6562,8 @@
           "en-US": "LEO 2023/24 reports 83.6% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "ucl": {
       "name": {
@@ -6543,7 +6634,8 @@
           "en-US": "LEO 2023/24 reports 84.4% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "edinburgh": {
       "name": {
@@ -6616,7 +6708,8 @@
           "en-US": "LEO 2023/24 reports 85.4% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "kcl": {
       "name": {
@@ -6681,7 +6774,8 @@
           "en-US": "LEO 2023/24 reports 84.4% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "manchester": {
       "name": {
@@ -6752,7 +6846,8 @@
           "en-US": "LEO 2023/24 reports 86.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "bristol": {
       "name": {
@@ -6820,7 +6915,8 @@
           "en-US": "LEO 2023/24 reports 86.7% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "lse": {
       "name": {
@@ -6862,7 +6958,8 @@
           "en-US": "LEO 2023/24 reports 84.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "warwick": {
       "name": {
@@ -6921,7 +7018,8 @@
           "en-US": "LEO 2023/24 reports 86.7% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "birmingham": {
       "name": {
@@ -6991,7 +7089,8 @@
           "en-US": "LEO 2023/24 reports 89.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "leeds": {
       "name": {
@@ -7065,7 +7164,8 @@
           "en-US": "LEO 2023/24 reports 88.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "glasgow": {
       "name": {
@@ -7136,7 +7236,8 @@
           "en-US": "LEO 2023/24 reports 85.3% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "sheffield": {
       "name": {
@@ -7205,7 +7306,8 @@
           "en-US": "LEO 2023/24 reports 88.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "durham": {
       "name": {
@@ -7266,7 +7368,8 @@
           "en-US": "LEO 2023/24 reports 86.7% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "nottingham": {
       "name": {
@@ -7336,7 +7439,8 @@
           "en-US": "LEO 2023/24 reports 89.4% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "qmul": {
       "name": {
@@ -7391,7 +7495,8 @@
           "en-US": "LEO 2023/24 reports 84% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "southampton": {
       "name": {
@@ -7453,7 +7558,8 @@
           "en-US": "LEO 2023/24 reports 87.8% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "st-andrews": {
       "name": {
@@ -7506,7 +7612,8 @@
           "en-US": "LEO 2023/24 reports 81.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "bath": {
       "name": {
@@ -7558,7 +7665,8 @@
           "en-US": "LEO 2023/24 reports 87.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "exeter": {
       "name": {
@@ -7621,7 +7729,8 @@
           "en-US": "LEO 2023/24 reports 87.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "liverpool": {
       "name": {
@@ -7685,7 +7794,8 @@
           "en-US": "LEO 2023/24 reports 88.8% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "newcastle": {
       "name": {
@@ -7751,7 +7861,8 @@
           "en-US": "LEO 2023/24 reports 88.4% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "york": {
       "name": {
@@ -7803,7 +7914,8 @@
           "en-US": "LEO 2023/24 reports 87.6% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "lancaster": {
       "name": {
@@ -7859,7 +7971,8 @@
           "en-US": "LEO 2023/24 reports 88.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "qub": {
       "name": {
@@ -7907,7 +8020,8 @@
         "POL01": "101-150",
         "SOC01": "51-100",
         "SOC03": "151-200"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "cardiff": {
       "name": {
@@ -7967,7 +8081,8 @@
           "en-US": "LEO 2023/24 reports 89.7% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "reading": {
       "name": {
@@ -8017,7 +8132,8 @@
           "en-US": "LEO 2023/24 reports 89.2% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "loughborough": {
       "name": {
@@ -8072,7 +8188,8 @@
           "en-US": "LEO 2023/24 reports 89.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "strathclyde": {
       "name": {
@@ -8122,7 +8239,8 @@
           "en-US": "LEO 2023/24 reports 88.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "surrey": {
       "name": {
@@ -8173,7 +8291,8 @@
           "en-US": "LEO 2023/24 reports 88.2% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "sussex": {
       "name": {
@@ -8221,7 +8340,8 @@
           "en-US": "LEO 2023/24 reports 85.6% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "aberdeen": {
       "name": {
@@ -8279,7 +8399,8 @@
           "en-US": "LEO 2023/24 reports 84.9% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "leicester": {
       "name": {
@@ -8327,7 +8448,8 @@
           "en-US": "LEO 2023/24 reports 85.9% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "swansea": {
       "name": {
@@ -8378,7 +8500,8 @@
           "en-US": "LEO 2023/24 reports 88.9% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "heriot-watt": {
       "name": {
@@ -8422,7 +8545,8 @@
           "en-US": "LEO 2023/24 reports 85.3% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "brunel": {
       "name": {
@@ -8462,7 +8586,8 @@
           "en-US": "LEO 2023/24 reports 85.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "birkbeck": {
       "name": {
@@ -8492,7 +8617,8 @@
           "en-US": "LEO 2023/24 reports 76.2% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "city-st-georges": {
       "name": {
@@ -8533,7 +8659,8 @@
           "en-US": "LEO 2023/24 reports 83.3% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "uea": {
       "name": {
@@ -8577,7 +8704,8 @@
           "en-US": "LEO 2023/24 reports 89.3% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "oxford-brookes": {
       "name": {
@@ -8624,7 +8752,8 @@
           "en-US": "LEO 2023/24 reports 87.2% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "kent": {
       "name": {
@@ -8664,7 +8793,8 @@
           "en-US": "LEO 2023/24 reports 85.5% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "aston": {
       "name": {
@@ -8700,7 +8830,8 @@
           "en-US": "LEO 2023/24 reports 88.2% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "essex": {
       "name": {
@@ -8737,7 +8868,8 @@
           "en-US": "LEO 2023/24 reports 85.8% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "dundee": {
       "name": {
@@ -8770,7 +8902,8 @@
           "en-US": "LEO 2023/24 reports 88.8% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "soas": {
       "name": {
@@ -8810,7 +8943,8 @@
           "en-US": "LEO 2023/24 reports 76.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "rhul": {
       "name": {
@@ -8848,7 +8982,8 @@
           "en-US": "LEO 2023/24 reports 87.8% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "bradford": {
       "name": {
@@ -8873,7 +9008,8 @@
           "en-US": "LEO 2023/24 reports 85.3% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "huddersfield": {
       "name": {
@@ -8905,7 +9041,8 @@
           "en-US": "LEO 2023/24 reports 87.7% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "northumbria": {
       "name": {
@@ -8937,7 +9074,8 @@
           "en-US": "LEO 2023/24 reports 89.1% in sustained employment five years after graduation, including those also in further study."
         },
         "source": "leo"
-      }
+      },
+      "geographicRegion": "uk"
     },
     "anu": {
       "name": {
@@ -9002,7 +9140,8 @@
           "en-US": "In 2025, 73.9% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "melbourne": {
       "name": {
@@ -9079,7 +9218,8 @@
           "en-US": "In 2025, 57.6% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "usyd": {
       "name": {
@@ -9157,7 +9297,8 @@
           "en-US": "In 2025, 74.3% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "unsw": {
       "name": {
@@ -9229,7 +9370,8 @@
           "en-US": "In 2025, 73.3% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "uq": {
       "name": {
@@ -9305,7 +9447,8 @@
           "en-US": "In 2025, 80.1% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "monash": {
       "name": {
@@ -9378,7 +9521,8 @@
           "en-US": "In 2025, 76.1% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "uwa": {
       "name": {
@@ -9443,7 +9587,8 @@
           "en-US": "In 2025, 66.1% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "adelaide-university": {
       "name": {
@@ -9506,7 +9651,8 @@
           "en-US": "The merged university opened in 2026. QILT lists 2025 outcomes under the predecessor institutions."
         },
         "source": "adelaide-funding"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "uts": {
       "name": {
@@ -9564,7 +9710,8 @@
           "en-US": "In 2025, 72.2% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "macquarie": {
       "name": {
@@ -9631,7 +9778,8 @@
           "en-US": "In 2025, 68.1% of domestic undergraduate respondents available for full-time work were in full-time employment."
         },
         "source": "qilt"
-      }
+      },
+      "geographicRegion": "australia"
     },
     "auckland": {
       "name": {
@@ -9691,7 +9839,8 @@
         "SOC03": "101-150",
         "SPO01": "33",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "new-zealand"
     },
     "otago": {
       "name": {
@@ -9736,7 +9885,8 @@
         "POL01": "251-300",
         "SOC03": "201-250",
         "SPO01": "22"
-      }
+      },
+      "geographicRegion": "new-zealand"
     },
     "wellington": {
       "name": {
@@ -9778,7 +9928,8 @@
         "LIB01": "43",
         "POL01": "101-150",
         "SOC03": "151-200"
-      }
+      },
+      "geographicRegion": "new-zealand"
     },
     "canterbury": {
       "name": {
@@ -9819,7 +9970,8 @@
         "LAW01": "151-200",
         "POL01": "201-250",
         "SOC03": "251-300"
-      }
+      },
+      "geographicRegion": "new-zealand"
     },
     "lincoln-nz": {
       "name": {
@@ -9831,7 +9983,8 @@
         "AGR01": "82",
         "ECO01": "351-400",
         "HOS01": "151-175"
-      }
+      },
+      "geographicRegion": "new-zealand"
     },
     "nus": {
       "name": {
@@ -9900,7 +10053,8 @@
           "en-US": "NUS publishes 2025 institution and degree-level graduate employment results."
         },
         "source": "sges-nus"
-      }
+      },
+      "geographicRegion": "singapore"
     },
     "ntu-sg": {
       "name": {
@@ -9970,7 +10124,8 @@
           "en-US": "Around nine in ten secured employment within six months of their final examinations."
         },
         "source": "sges-ntu-sg"
-      }
+      },
+      "geographicRegion": "singapore"
     },
     "smu": {
       "name": {
@@ -10003,7 +10158,8 @@
           "en-US": "79.8% of the 2025 cohort were in full-time permanent employment and 87.1% were employed overall."
         },
         "source": "sges-smu"
-      }
+      },
+      "geographicRegion": "singapore"
     },
     "sutd": {
       "name": {
@@ -10030,7 +10186,8 @@
           "en-US": "The 2025 survey reports employment outcomes for the university’s engineering, design and technology degrees."
         },
         "source": "sges-sutd"
-      }
+      },
+      "geographicRegion": "singapore"
     },
     "suss": {
       "name": {
@@ -10049,7 +10206,8 @@
         "EDU01",
         "SOC01"
       ],
-      "featuredSource": "suss-degrees"
+      "featuredSource": "suss-degrees",
+      "geographicRegion": "singapore"
     },
     "sit": {
       "name": {
@@ -10073,7 +10231,8 @@
         "COM02",
         "F-ENG"
       ],
-      "featuredSource": "sit-degrees"
+      "featuredSource": "sit-degrees",
+      "geographicRegion": "singapore"
     },
     "utokyo": {
       "name": {
@@ -10136,7 +10295,8 @@
         "SOC03": "26",
         "SPO01": "51-100",
         "STA01": "=37"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "kyoto": {
       "name": {
@@ -10198,7 +10358,8 @@
         "SOC03": "75",
         "SPO01": "101-150",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "osaka": {
       "name": {
@@ -10245,7 +10406,8 @@
         "POL01": "201-250",
         "SOC03": "151-200",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "tohoku": {
       "name": {
@@ -10291,7 +10453,8 @@
         "LAW01": "301-350",
         "POL01": "251-300",
         "SOC03": "201-250"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "nagoya": {
       "name": {
@@ -10335,7 +10498,8 @@
         "LAW01": "151-200",
         "POL01": "301-400",
         "SOC03": "301-375"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "kyushu": {
       "name": {
@@ -10379,7 +10543,8 @@
         "EDU01": "401-450",
         "LAW01": "151-200",
         "POL01": "301-400"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "hokkaido": {
       "name": {
@@ -10419,7 +10584,8 @@
         "ECO01": "551-700",
         "POL01": "301-400",
         "SOC03": "301-375"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "waseda": {
       "name": {
@@ -10468,7 +10634,8 @@
         "POL01": "57",
         "SOC03": "92",
         "SPO01": "51-100"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "keio": {
       "name": {
@@ -10508,7 +10675,8 @@
         "LAW01": "101-150",
         "POL01": "101-150",
         "SOC03": "201-250"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "sophia": {
       "name": {
@@ -10522,7 +10690,8 @@
         "MOD01": "151-200",
         "POL01": "251-300",
         "SOC03": "301-375"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "snu": {
       "name": {
@@ -10584,7 +10753,8 @@
         "SOC03": "=53",
         "SPO01": "24",
         "STA01": "49"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "yonsei": {
       "name": {
@@ -10645,7 +10815,8 @@
         "SOC03": "=62",
         "SPO01": "44",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "korea-university": {
       "name": {
@@ -10699,7 +10870,8 @@
         "SOC03": "=93",
         "SPO01": "51-100",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "skku": {
       "name": {
@@ -10749,7 +10921,8 @@
         "SOC01": "51-100",
         "SOC03": "251-300",
         "SPO01": "101-150"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "hanyang": {
       "name": {
@@ -10797,7 +10970,8 @@
         "POL01": "201-250",
         "SOC01": "101-150",
         "SOC03": "251-300"
-      }
+      },
+      "geographicRegion": "east-asia"
     },
     "kaist": {
       "name": {
@@ -10810,7 +10984,8 @@
         "ENG03",
         "ENG05"
       ],
-      "featuredSource": "kaist-degrees"
+      "featuredSource": "kaist-degrees",
+      "geographicRegion": "east-asia"
     },
     "utoronto": {
       "name": {
@@ -10875,7 +11050,8 @@
         "SOC03": "11",
         "SPO01": "6",
         "STA01": "16"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "ubc": {
       "name": {
@@ -10961,7 +11137,8 @@
           "en-US": "In the pooled 2023–2025 survey, 74.8% of UBC Vancouver bachelor’s respondents were employed."
         },
         "source": "bc-bgs"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "mcgill": {
       "name": {
@@ -11025,7 +11202,8 @@
         "SOC03": "32",
         "SPO01": "=31",
         "STA01": "=37"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "mcmaster": {
       "name": {
@@ -11070,7 +11248,8 @@
         "SOC03": "301-375",
         "SPO01": "25",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "waterloo": {
       "name": {
@@ -11119,7 +11298,8 @@
         "SOC03": "301-375",
         "SPO01": "51-100",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "alberta": {
       "name": {
@@ -11179,7 +11359,8 @@
         "SOC03": "201-250",
         "SPO01": "7",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "queens-ca": {
       "name": {
@@ -11226,7 +11407,8 @@
         "POL01": "201-250",
         "SOC03": "201-250",
         "SPO01": "51-100"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "western": {
       "name": {
@@ -11280,7 +11462,8 @@
         "SOC03": "201-250",
         "SPO01": "39",
         "STA01": "201-250"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "sfu": {
       "name": {
@@ -11327,7 +11510,8 @@
           "en-US": "In the pooled 2023–2025 survey, 80.5% of SFU bachelor’s respondents were employed."
         },
         "source": "bc-bgs"
-      }
+      },
+      "geographicRegion": "canada"
     },
     "tu-delft": {
       "name": {
@@ -11365,7 +11549,8 @@
         "BUS01": "151-200",
         "EDU01": "101-150",
         "STA01": "36"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "leiden": {
       "name": {
@@ -11409,7 +11594,8 @@
         "SOC01": "29",
         "SOC03": "=69",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "groningen": {
       "name": {
@@ -11460,7 +11646,8 @@
         "SOC03": "=89",
         "SPO01": "51-100",
         "STA01": "151-200"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "amsterdam": {
       "name": {
@@ -11515,7 +11702,8 @@
         "SOC01": "41",
         "SOC03": "16",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "kth": {
       "name": {
@@ -11547,7 +11735,8 @@
         "ECO01": "251-300",
         "EDU01": "201-250",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "lund": {
       "name": {
@@ -11605,7 +11794,8 @@
         "SOC01": "101-150",
         "SOC03": "=53",
         "STA01": "201-250"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "aalto": {
       "name": {
@@ -11640,7 +11830,8 @@
         "EDU01": "201-250",
         "MAR01": "51-100",
         "STA01": "151-200"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "tum": {
       "name": {
@@ -11681,7 +11872,8 @@
         "MAR01": "51-100",
         "POL01": "201-250",
         "STA01": "25"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "rwth": {
       "name": {
@@ -11716,7 +11908,8 @@
         "ECO01": "351-400",
         "EDU01": "351-400",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "heidelberg": {
       "name": {
@@ -11759,7 +11952,8 @@
         "POL01": "101-150",
         "SOC03": "101-150",
         "SPO01": "101-150"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "sorbonne": {
       "name": {
@@ -11810,7 +12004,8 @@
         "POL01": "151-200",
         "SOC03": "=86",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "psl": {
       "name": {
@@ -11866,7 +12061,8 @@
         "POL01": "201-250",
         "SOC03": "101-150",
         "STA01": "51-100"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "sciences-po": {
       "name": {
@@ -11890,7 +12086,8 @@
         "POL01": "3",
         "SOC01": "17",
         "SOC03": "=33"
-      }
+      },
+      "geographicRegion": "eu"
     },
     "eth": {
       "name": {
@@ -11932,7 +12129,8 @@
         "SOC01": "101-150",
         "SPO01": "101-150",
         "STA01": "9"
-      }
+      },
+      "geographicRegion": "switzerland"
     },
     "epfl": {
       "name": {
@@ -11965,7 +12163,8 @@
         "BUS01": "137",
         "SOC03": "301-375",
         "STA01": "13"
-      }
+      },
+      "geographicRegion": "switzerland"
     },
     "mbzuai": {
       "name": {
@@ -11979,7 +12178,8 @@
       "featuredSubjects": [
         "DAT01"
       ],
-      "featuredSource": "mbzuai-degrees"
+      "featuredSource": "mbzuai-degrees",
+      "geographicRegion": "middle-east"
     },
     "khalifa": {
       "name": {
@@ -12005,7 +12205,8 @@
         "PHY01": "251-300",
         "BUS01": "601-650",
         "STA01": "201-250"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "kaust": {
       "name": {
@@ -12034,7 +12235,8 @@
         "MAT01": "=130",
         "PHY01": "=150",
         "STA01": "101-150"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "technion": {
       "name": {
@@ -12061,7 +12263,8 @@
         "PHY01": "151-200",
         "EDU01": "351-400",
         "STA01": "151-200"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "tel-aviv": {
       "name": {
@@ -12100,7 +12303,8 @@
         "POL01": "251-300",
         "SOC03": "251-300",
         "STA01": "251-275"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "hebrew-university": {
       "name": {
@@ -12138,7 +12342,8 @@
         "LAW01": "101-150",
         "POL01": "151-200",
         "SOC03": "251-300"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "hbku": {
       "name": {
@@ -12151,7 +12356,8 @@
         "ENG03": "451-500",
         "BIO01": "601-650",
         "MED01": "601-650"
-      }
+      },
+      "geographicRegion": "middle-east"
     },
     "notre-dame": {
       "name": {
@@ -12202,7 +12408,8 @@
           "en-US": "95.6% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "boston-college": {
       "name": {
@@ -12243,7 +12450,8 @@
           "en-US": "95.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "tufts": {
       "name": {
@@ -12287,7 +12495,8 @@
           "en-US": "92.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "wake-forest": {
       "name": {
@@ -12312,7 +12521,8 @@
           "en-US": "95.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "villanova": {
       "name": {
@@ -12334,7 +12544,8 @@
           "en-US": "96.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "rutgers": {
       "name": {
@@ -12395,7 +12606,8 @@
           "en-US": "93.2% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "case-western": {
       "name": {
@@ -12434,7 +12646,8 @@
           "en-US": "93.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "rockefeller": {
       "name": {
@@ -12447,7 +12660,8 @@
         "ANA01": "101-200",
         "BIO01": "46",
         "MED01": "=151"
-      }
+      },
+      "geographicRegion": "us"
     },
     "rose-hulman": {
       "name": {
@@ -12485,7 +12699,8 @@
           },
           "source": "us-news-engineering-rose-hulman"
         }
-      ]
+      ],
+      "geographicRegion": "us"
     },
     "wpi": {
       "name": {
@@ -12508,7 +12723,8 @@
           "en-US": "96.8% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "stevens": {
       "name": {
@@ -12530,7 +12746,8 @@
           "en-US": "97.3% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "iowa": {
       "name": {
@@ -12573,7 +12790,8 @@
           "en-US": "95.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "colorado-college": {
       "name": {
@@ -12599,7 +12817,8 @@
         "ENV01",
         "POL01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "kenyon": {
       "name": {
@@ -12625,7 +12844,8 @@
         "MOD01",
         "ECO01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "hampshire": {
       "name": {
@@ -12651,7 +12871,8 @@
         "ENG07",
         "MOD01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "babson": {
       "name": {
@@ -12674,7 +12895,8 @@
       "featuredSubjects": [
         "BUS01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "risd": {
       "name": {
@@ -12698,7 +12920,8 @@
           "en-US": "87.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "pratt": {
       "name": {
@@ -12722,7 +12945,8 @@
           "en-US": "89.0% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "saic": {
       "name": {
@@ -12745,7 +12969,8 @@
           "en-US": "83.7% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "ceu-cardenal-herrera": {
       "name": {
@@ -12758,7 +12983,8 @@
         "DEN01",
         "NUR01"
       ],
-      "featuredSource": "ceu-cardenal-herrera-degrees"
+      "featuredSource": "ceu-cardenal-herrera-degrees",
+      "geographicRegion": "eu"
     },
     "stony-brook": {
       "name": {
@@ -12796,7 +13022,8 @@
           "en-US": "92.1% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "sewanee": {
       "name": {
@@ -12822,7 +13049,8 @@
         "ECO01",
         "F-NAT"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "texas-tech": {
       "name": {
@@ -12856,7 +13084,8 @@
           "en-US": "92.4% of observed federally aided entrants who were not enrolled had earnings 10 years after entry."
         },
         "source": "scorecard"
-      }
+      },
+      "geographicRegion": "us"
     },
     "berklee": {
       "name": {
@@ -12882,7 +13111,8 @@
         "ART01",
         "F-ENG"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     },
     "parsons": {
       "name": {
@@ -12916,7 +13146,8 @@
         "MUS01",
         "COM01"
       ],
-      "featuredSource": "scorecard-field"
+      "featuredSource": "scorecard-field",
+      "geographicRegion": "us"
     }
   },
   "salaryGroups": {
@@ -12935,7 +13166,8 @@
         "zh-CN": "College Scorecard 2026 年 10 月发布。统计获联邦学生资助、入学满 10 年且有收入、未继续就读的人群，包含未毕业者。衡量年收入而非起薪。",
         "en-US": "October 2026 College Scorecard release. Covers federally aided entrants who were working and not enrolled 10 years after entry, including non-completers. Annual earnings, rather than starting pay."
       },
-      "source": "scorecard"
+      "source": "scorecard",
+      "geographicRegion": "us"
     },
     "gb": {
       "label": {
@@ -12952,7 +13184,8 @@
         "zh-CN": "LEO 2023/24 税年。英国本地居籍的第一学位毕业生毕业约 5 年后、符合报告收入条件的人群。数据覆盖英格兰、苏格兰及威尔士的可比院校。",
         "en-US": "LEO tax year 2023/24. UK-domiciled first-degree graduates in their fifth year after graduation who meet the published earnings criteria. Comparable reporting for England, Scotland and Wales."
       },
-      "source": "leo"
+      "source": "leo",
+      "geographicRegion": "uk"
     },
     "au": {
       "label": {
@@ -12969,7 +13202,8 @@
         "zh-CN": "QILT 2025 GOS，本地本科毕业约 4 至 6 个月后全职就业者。合并前阿德莱德大学的数据不计入新校。",
         "en-US": "QILT 2025 GOS, domestic undergraduates in full-time work about 4 to 6 months after graduation. Pre-merger Adelaide figures do not carry over to the new university."
       },
-      "source": "qilt"
+      "source": "qilt",
+      "geographicRegion": "australia"
     },
     "hk": {
       "label": {
@@ -12986,7 +13220,8 @@
         "zh-CN": "教资会 2024/25。全日制资助本科毕业生中已全职工作者，含本地及非本地生。",
         "en-US": "UGC 2024/25. Graduates of full-time UGC-funded undergraduate programmes in full-time employment, including local and non-local students."
       },
-      "source": "ugc-salary"
+      "source": "ugc-salary",
+      "geographicRegion": "hong-kong"
     },
     "sg": {
       "label": {
@@ -13003,7 +13238,8 @@
         "zh-CN": "2025 联合毕业就业调查。毕业约 6 个月后全职固定就业者。校方另有公布均值时，校卡同时列出均值。",
         "en-US": "2025 joint graduate employment survey. Fresh graduates in full-time permanent employment around six months after their final exams. Institution profiles also show the mean when published."
       },
-      "source": "sges"
+      "source": "sges",
+      "geographicRegion": "singapore"
     },
     "ca-bc": {
       "label": {
@@ -13020,7 +13256,8 @@
         "zh-CN": "卑诗省 2023–2025 合并调查。受访本科生毕业约两年后从事全职工作的年薪。UBC 温哥华和奥肯那根校区分别统计。",
         "en-US": "Pooled 2023–2025 BC baccalaureate surveys. Annual salaries of full-time workers about two years after graduation. UBC Vancouver and Okanagan are reported separately."
       },
-      "source": "bc-bgs"
+      "source": "bc-bgs",
+      "geographicRegion": "canada"
     }
   },
   "regionSources": {
@@ -13216,5 +13453,115 @@
     "sciencespo-climate": "sciences-po",
     "ceu-dental": "ceu-cardenal-herrera",
     "ceu-health-exploration": "ceu-cardenal-herrera"
+  },
+  "geographicRegions": {
+    "east-asia": {
+      "name": {
+        "zh-CN": "日韩东亚地区",
+        "en-US": "East Asia · Japan and South Korea"
+      },
+      "countries": [
+        "JP",
+        "KR"
+      ]
+    },
+    "canada": {
+      "name": {
+        "zh-CN": "加拿大地区",
+        "en-US": "Canada"
+      },
+      "countries": [
+        "CA"
+      ]
+    },
+    "middle-east": {
+      "name": {
+        "zh-CN": "中东地区",
+        "en-US": "Middle East"
+      },
+      "countries": [
+        "AE",
+        "SA",
+        "IL",
+        "QA"
+      ]
+    },
+    "singapore": {
+      "name": {
+        "zh-CN": "新加坡地区",
+        "en-US": "Singapore"
+      },
+      "countries": [
+        "SG"
+      ]
+    },
+    "eu": {
+      "name": {
+        "zh-CN": "欧盟地区",
+        "en-US": "European Union"
+      },
+      "countries": [
+        "NL",
+        "SE",
+        "FI",
+        "DE",
+        "FR",
+        "ES"
+      ]
+    },
+    "australia": {
+      "name": {
+        "zh-CN": "澳大利亚地区",
+        "en-US": "Australia"
+      },
+      "countries": [
+        "AU"
+      ]
+    },
+    "new-zealand": {
+      "name": {
+        "zh-CN": "新西兰地区",
+        "en-US": "New Zealand"
+      },
+      "countries": [
+        "NZ"
+      ]
+    },
+    "switzerland": {
+      "name": {
+        "zh-CN": "瑞士地区",
+        "en-US": "Switzerland"
+      },
+      "countries": [
+        "CH"
+      ]
+    },
+    "us": {
+      "name": {
+        "zh-CN": "美国地区",
+        "en-US": "United States"
+      },
+      "countries": [
+        "US"
+      ]
+    },
+    "uk": {
+      "name": {
+        "zh-CN": "英国地区",
+        "en-US": "United Kingdom"
+      },
+      "countries": [
+        "GB"
+      ]
+    },
+    "hong-kong": {
+      "name": {
+        "zh-CN": "中国香港地区",
+        "en-US": "Hong Kong"
+      },
+      "countries": [
+        "HK"
+      ]
+    }
   }
 }
