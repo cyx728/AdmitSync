@@ -60,7 +60,6 @@ const admitCountdowns = (() => {
   if (panel) {
     const heading = panel.querySelector("h2");
     const list = panel.querySelector("ul");
-    const isChinese = () => document.documentElement.lang === "zh-CN";
     let clocks = [];
     let timer;
 
@@ -73,7 +72,7 @@ const admitCountdowns = (() => {
         const days = Math.floor(seconds / 86_400);
         const hours = Math.floor(seconds / 3_600) % 24;
         const minutes = Math.floor(seconds / 60) % 60;
-        direction.textContent = remaining < 0 ? (isChinese() ? "已过去" : "Elapsed") : (isChinese() ? "还有" : "Remaining");
+        direction.textContent = remaining < 0 ? (admitSync.translate("countdownElapsed")) : (admitSync.translate("countdownRemaining"));
         value.textContent = `${pad(days)} d ${pad(hours)} h ${pad(minutes)} m ${pad(seconds % 60)} s`;
         value.dataset.urgency = difference < 3 * 86_400_000 ? "red" : difference < 7 * 86_400_000 ? "yellow" : "normal";
       }
@@ -81,7 +80,7 @@ const admitCountdowns = (() => {
 
     function render() {
       const pins = read();
-      heading.textContent = isChinese() ? "固定倒计时" : "Pinned countdowns";
+      heading.textContent = admitSync.translate("countdownHeading");
       clocks = pins.map((pin) => {
         const item = document.createElement("li");
         const content = document.createElement("div");
@@ -99,8 +98,8 @@ const admitCountdowns = (() => {
           const note = document.createElement("p");
           note.className = "pinned-countdown-note";
           note.textContent = pin.precision === "month"
-            ? (isChinese() ? "按图示日期零时估算" : "Estimated at midnight on the chart date")
-            : (isChinese() ? "按当地日期零时估算" : "Estimated at midnight on the local date");
+            ? (admitSync.translate("countdownChart"))
+            : (admitSync.translate("countdownLocal"));
           content.append(note);
         }
 
@@ -108,7 +107,7 @@ const admitCountdowns = (() => {
         button.type = "button";
         button.className = "pinned-countdown-remove";
         button.textContent = "×";
-        button.setAttribute("aria-label", isChinese() ? `取消固定 ${title.textContent}` : `Unpin ${title.textContent}`);
+        button.setAttribute("aria-label", admitSync.translate("countdownUnpin")(title.textContent));
         button.addEventListener("click", () => {
           const position = [...list.children].indexOf(item);
           remove(pin.id);

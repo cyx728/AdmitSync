@@ -2,40 +2,7 @@
 
 (() => {
   const { getMap, getCatalog, local, node, externalLink } = campusData;
-  const copy = {
-    "zh-CN": {
-      mapLabel: "院校交互地图", searchLabel: "搜索院校", suggestions: "匹配院校",
-      placeholder: "搜索院校名称，例如 MIT", search: "搜索", school: "院校", airport: "国际机场",
-      airports: "国际机场", cities: "主要城市", legend: "地图图例", overview: "总览",
-      noResults: "没有找到匹配院校。试试中文校名、英文校名或缩写。",
-      searchPrompt: "输入一所院校的名称或缩写。", closeNearby: "关闭附近信息",
-      radius: (km) => `直线距离 ${km} 公里以内`, distance: (km) => `${km} 公里`,
-      noAirports: "此范围内暂无收录的国际机场。", noCities: "此范围内暂无收录的主要城市。",
-      timeline: "申请时间线 ↗", photoMissing: "暂时无法显示校园照片。", photo: "校园照片",
-      closePopup: "关闭地点详情", tileError: "底图暂时无法加载，仍可搜索并查看院校点位。",
-      loading: "正在读取院校与机场点位…", loadError: "点位暂时无法加载，请刷新页面重试。",
-      mapError: "地图组件暂时无法打开，请刷新页面重试。",
-      fileError: "请通过 AdmitSync 网站或本地预览服务器打开地图。",
-      selected: (name) => `已将地图居中到${name}，附近信息已更新。`,
-      world: "查看所有院校和机场", zoomIn: "放大地图", zoomOut: "缩小地图",
-    },
-    "en-US": {
-      mapLabel: "Interactive school map", searchLabel: "Search for a school", suggestions: "Matching schools",
-      placeholder: "Search school names, e.g. MIT", search: "Search", school: "School", airport: "Intl. airport",
-      airports: "International airports", cities: "Major cities", legend: "Map legend", overview: "Overview",
-      noResults: "No matching school. Try its Chinese or English name or an abbreviation.",
-      searchPrompt: "Enter a school name or abbreviation.", closeNearby: "Close nearby information",
-      radius: (km) => `Within ${km} km, straight-line`, distance: (km) => `${km} km`,
-      noAirports: "No international airports are listed within this radius.", noCities: "No major cities are listed within this radius.",
-      timeline: "Admissions timeline ↗", photoMissing: "The campus photo is unavailable.", photo: "Campus photo",
-      closePopup: "Close location details", tileError: "The basemap could not load. You can still search and view locations.",
-      loading: "Loading schools and airports…", loadError: "Locations could not load. Reload the page to try again.",
-      mapError: "The map could not open. Reload the page to try again.",
-      fileError: "Open the map through AdmitSync or the local preview server.",
-      selected: (name) => `Map centered on ${name}. Nearby information is available.`,
-      world: "View all schools and airports", zoomIn: "Zoom in", zoomOut: "Zoom out",
-    },
-  };
+  const copy = admitSyncLanguages.map;
   const glyph = {
     school: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm5 4v4c2.8 2.5 7.2 2.5 10 0v-4l-5 2.5L7 13Zm13-2v6h1.5v-6.7L20 11Z"/></svg>',
     airport: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-7.5-5V4.5a1.5 1.5 0 0 0-3 0V9L3 14v2l7.5-2.25V18L8 20v1.5l4-1 4 1V20l-2.5-2v-4.25L21 16Z"/></svg>',
@@ -56,7 +23,7 @@
     const value = copy[document.documentElement.lang][key];
     return typeof value === "function" ? value(...args) : value;
   };
-  const displayName = (point) => document.documentElement.lang === "zh-CN" ? point.names.zh : point.names.en;
+  const displayName = (point) => admitSync.schoolName(point.id, { "zh-CN": point.names.zh, "en-US": point.names.en });
   const nativeLanguage = (point) => point.nativeLanguage ?? "en";
   const markerList = [];
   const markersBySchool = new Map();
@@ -163,13 +130,7 @@
 
   function labelFor(point) {
     const label = node("span", "map-pin-label-text");
-    const zh = node("strong", null, point.names.zh);
-    zh.lang = "zh-CN";
-    const en = node("span", null, point.names.en);
-    en.lang = "en";
-    const native = node("small", null, point.names.local);
-    native.lang = nativeLanguage(point);
-    label.append(zh, en, native);
+    label.append(node("strong", null, displayName(point)));
     if (point.iata) label.append(node("span", "map-pin-codes", `${point.iata} / ${point.icao}`));
     return label;
   }
@@ -205,7 +166,7 @@
     close.setAttribute("aria-label", toText("closePopup"));
     close.addEventListener("click", closeDetails);
     heading.append(node("h2", null, displayName(point)), close);
-    popup.append(heading, node("p", "map-popup-alt", document.documentElement.lang === "zh-CN" ? point.names.en : point.names.zh));
+    popup.append(heading);
     popup.append(node("p", "map-popup-location", local(point.location)));
     if (kind === "airport") {
       popup.append(node("p", "map-popup-codes", `IATA ${point.iata} · ICAO ${point.icao}`));
@@ -280,7 +241,7 @@
       riseOnHover: true,
     }).addTo(map);
     const codes = point.iata ? ` · ${point.iata} / ${point.icao}` : "";
-    marker.getElement().setAttribute("aria-label", `${toText(kind)} · ${point.names.zh} / ${point.names.en}${codes}`);
+    marker.getElement().setAttribute("aria-label", `${toText(kind)} · ${displayName(point)}${codes}`);
     marker.bindTooltip(labelFor(point), { permanent: true, direction: "top", offset: [0, -19], opacity: 1, className: `map-pin-label map-label-${kind}` });
     const entry = { marker, point, kind };
     marker.on("click", () => openDetails(point, kind, marker.getLatLng()));
@@ -344,10 +305,9 @@
     for (const { point, km } of items) {
       const item = node("li");
       const names = node("div", "map-nearby-name");
-      const alt = document.documentElement.lang === "zh-CN" ? point.names.en : point.names.zh;
       const main = node("strong", null, displayName(point));
       if (point.iata) main.append(node("span", "map-airport-code", `${point.iata} / ${point.icao}`));
-      names.append(main, node("small", null, alt));
+      names.append(main);
       item.append(names, node("span", "map-distance", toText("distance", new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 }).format(km))));
       list.append(item);
     }

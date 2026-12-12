@@ -1,6 +1,7 @@
 "use strict";
 
 (() => {
+  const scriptUrl = document.currentScript.src;
   const list = document.querySelector("[data-contributors]");
   const status = document.querySelector("[data-contributor-status]");
 
@@ -66,7 +67,7 @@
   }
 
   async function contributorSnapshot() {
-    const response = await fetch("../data/contributors.json", { cache: "no-cache" });
+    const response = await fetch(new URL("../data/contributors.json", scriptUrl), { cache: "no-cache" });
     if (!response.ok) throw new Error(`Contributor data returned ${response.status}`);
     const profiles = await response.json();
     if (!Array.isArray(profiles)) throw new Error("Contributor data must be an array");
