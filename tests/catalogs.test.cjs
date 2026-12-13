@@ -90,3 +90,48 @@ test("map, admissions, summer hosts and outcomes resolve to the same institution
     }
   }
 });
+
+test("summer titles stay in the selected language and all difficulty estimates have evidence", () => {
+  const levels = new Map([
+    ["中低", "Low–moderate"], ["中", "Moderate"], ["中高", "Moderate–high"],
+    ["高", "High"], ["极高", "Very high"],
+  ]);
+  for (const { programs, sources } of summer) {
+    for (const p of programs) {
+      for (const title of [p.name, p.fullName]) {
+        assert.match(title["zh-CN"], /\p{Script=Han}/u, p.id);
+        assert.doesNotMatch(title["zh-CN"], /[a-z]/i, p.id);
+        assert.match(title["en-US"], /[a-z]/i, p.id);
+        assert.doesNotMatch(title["en-US"], /\p{Script=Han}/u, p.id);
+      }
+      const d = p.fields.difficulty;
+      assert.equal(d.provenance, "inferred", p.id);
+      assert.ok(levels.has(d.summary["zh-CN"]), p.id);
+      assert.equal(levels.get(d.summary["zh-CN"]), d.summary["en-US"], p.id);
+      assert.deepEqual(d.tags, [d.summary], p.id);
+      assert.ok(d.description["zh-CN"] && d.description["en-US"], p.id);
+      assert.ok(d.sources.length && d.sources.every(key => sources[key]?.url), p.id);
+      assert.ok(["check", "both", "us", "international"].includes(p.eligibility.group), p.id);
+    }
+  }
+});
+
+test("2027 summer milestones distinguish applicant groups and preserve date precision", () => {
+  const programs = new Map(summer.flatMap(d => d.programs.map(p => [p.id, p])));
+  const mock = programs.get("rutgers-mock-trial");
+  assert.equal(mock.name["zh-CN"], "罗格斯大学模拟法庭");
+  assert.equal(mock.name["en-US"], "Rutgers Mock Trial");
+  const window = mock.timeline.find(e => e.kind === "application");
+  assert.equal(window.end.audience, "us");
+  assert.equal(window.end.date, "2027-05-14");
+  assert.equal(window.milestones.find(m => m.audience === "international" && m.alternateEnd).date, "2027-04-02");
+  const academies = programs.get("rutgers-academies").timeline;
+  assert.ok(academies.some(e => e.start.date === "2027-05-14" && e.audience === "us"));
+  const institutes = programs.get("stanford-summer-institutes");
+  assert.equal(institutes.name["zh-CN"], "斯坦福高中预修暑期学院");
+  assert.equal(institutes.timeline.find(e => e.kind === "decision").start.date, "2027-05");
+  assert.equal(programs.get("princeton-psjp").eligibility.group, "us");
+  const smith = programs.get("smith-precollege").timeline;
+  assert.equal(smith.find(e => e.audience === "international").end.date, "2027-04-01");
+  assert.equal(smith.find(e => e.audience === "us").end.date, "2027-05-01");
+});

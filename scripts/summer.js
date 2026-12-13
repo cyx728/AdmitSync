@@ -86,7 +86,12 @@
   const searchInput = comparison.querySelector("[data-program-search]");
   const searchStatus = comparison.querySelector("[data-search-status]");
   const applicantKey = "admitsync:applicant-status";
-  const applicantOptions = { all: "applicantAll", us: "applicantUS", international: "applicantInternational" };
+  const applicantOptions = {
+    all: "applicantAll",
+    us: summer ? "summerDomestic" : "applicantUS",
+    international: "applicantInternational",
+    ...(summer ? { check: "summerUnverified" } : {}),
+  };
   const applicantLabels = {
     both: { "zh-CN": "均可申请", "en-US": "Both" },
     us: { "zh-CN": "限美国身份", "en-US": "U.S. only" },
@@ -171,7 +176,8 @@
 
   function saveApplicantStatus(value) {
     applicantStatus = value;
-    admitSync.writePreference(applicantKey, value);
+    // Reviewing unconfirmed programs is not a change to the shared applicant identity.
+    if (value !== "check") admitSync.writePreference(applicantKey, value);
   }
 
   function applicantGroup(program) {
@@ -209,12 +215,17 @@
     };
   }
 
+  function matchesApplicantGroup(group) {
+    if (applicantStatus === "check") return group === "check";
+    return group === "both" || appliesToApplicant(group);
+  }
+
   function appliesToApplicant(audience) {
     return applicantStatus === "all" || !audience || audience === applicantStatus;
   }
 
   function applicantTimeline(program) {
-    if (applicantStatus === "all") return program.timeline;
+    if (applicantStatus === "all" || applicantStatus === "check") return program.timeline;
     return program.timeline.filter((event) => appliesToApplicant(event.audience)).map((event) => {
       if (!event.end) return event;
       const candidates = (event.milestones ?? []).filter((point) => appliesToApplicant(point.audience));
@@ -590,7 +601,7 @@
       if (geographicRegion && program.geographicRegion !== geographicRegion) return false;
       if (outcomesFilters?.matches && !outcomesFilters.ranks(outcomesId(program)).length) return false;
       const group = hasApplicantFilter ? applicantGroup(program) : "both";
-      if (group !== "both" && !appliesToApplicant(group)) return false;
+      if (!matchesApplicantGroup(group)) return false;
       if (!keywords.every((word) => searchablePrograms.get(program.id).some((label) => label.includes(word)))) return false;
       return activeFilters.every(([field, selected]) =>
         filterLabels(program, field).some((label) => selected.has(filterLabelKey(label))));
@@ -1571,7 +1582,7 @@
     const fullName = typeof program.fullName === "string" ? program.fullName : program.fullName["en-US"];
     const acronym = ` (${name})`;
     const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
-    const fullNameSuffix = englishName === name ? "" : ` (${englishName})`;
+    const fullNameSuffix = !isUndergraduate || englishName === name ? "" : ` (${englishName})`;
     const displayName = name + fullNameSuffix;
     const homepage = program.homepage ?? outcomes?.institutions[outcomesId(program)]?.homepage;
     const title = homepage ? externalLink(homepage, "") : element("span");
@@ -1585,7 +1596,7 @@
       element("span", "program-full-name", fullNameSuffix),
     );
     title.className = "program-name";
-    title.title = displayName;
+    title.title = isUndergraduate ? displayName : local(program.fullName);
     title.append(nameText);
     application.className = "apply-link";
     application.setAttribute("aria-label", message(`${displayName} 申请入口（新标签页）`, `${displayName} application portal (opens in a new tab)`));
@@ -1787,7 +1798,7 @@
       if (target) {
         expandedPrograms.add(programKey(target));
         const group = applicantGroup(target);
-        if (group !== "both" && !appliesToApplicant(group)) applicantStatus = "all";
+        if (!matchesApplicantGroup(group)) applicantStatus = "all";
       } else if (subject) {
         rankMode = "subject";
         outcomesFilters.setSubjects([subjectKey]);

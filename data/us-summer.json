@@ -1086,6 +1086,27 @@
         "zh-CN": "圣路易斯华盛顿大学高中生暑期申请系统",
         "en-US": "WashU Pre-College application portal"
       }
+    },
+    "rutgers-academy-faq": {
+      "url": "https://precollegesummer.rutgers.edu/academies/frequently-asked-questions",
+      "label": {
+        "zh-CN": "罗格斯暑期学院申请资格",
+        "en-US": "Rutgers Summer Academies eligibility"
+      }
+    },
+    "tisch-calendar": {
+      "url": "https://tisch.nyu.edu/special-programs/admissions/admissions-calendar.html",
+      "label": {
+        "zh-CN": "纽约大学帝势艺术学院招生日历",
+        "en-US": "NYU Tisch admissions calendar"
+      }
+    },
+    "bu-rise-faq": {
+      "url": "https://www.bu.edu/summer/high-school-programs/rise-internship-practicum/faq/",
+      "label": {
+        "zh-CN": "波士顿大学科研营问答",
+        "en-US": "BU RISE FAQ"
+      }
     }
   },
   "periods": {
@@ -1511,8 +1532,14 @@
   "programs": [
     {
       "id": "rsi",
-      "name": "RSI",
-      "fullName": "Research Science Institute (RSI)",
+      "name": {
+        "zh-CN": "暑期科学研究院",
+        "en-US": "RSI"
+      },
+      "fullName": {
+        "zh-CN": "暑期科学研究院",
+        "en-US": "Research Science Institute (RSI)"
+      },
       "applySource": "cee-apply-portal",
       "intro": {
         "overview": {
@@ -1532,11 +1559,23 @@
       },
       "fields": {
         "organizer": {
-          "summary": "CEE / MIT / Stanford",
+          "summary": {
+            "zh-CN": "教育卓越中心 / 麻省理工学院 / 斯坦福大学",
+            "en-US": "CEE / MIT / Stanford"
+          },
           "tags": [
-            "Center for Excellence in Education (CEE)",
-            "Massachusetts Institute of Technology (MIT)",
-            "Stanford University"
+            {
+              "zh-CN": "教育卓越中心",
+              "en-US": "Center for Excellence in Education (CEE)"
+            },
+            {
+              "zh-CN": "麻省理工学院",
+              "en-US": "Massachusetts Institute of Technology (MIT)"
+            },
+            {
+              "zh-CN": "斯坦福大学",
+              "en-US": "Stanford University"
+            }
           ],
           "provenance": "direct",
           "description": {
@@ -1564,8 +1603,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "官网介绍包含 STEM 课程和五周独立科研，AdmitSync 据此归为科研型。",
-            "en-US": "AdmitSync classifies RSI as research-based because the official description pairs STEM coursework with five weeks of individual research."
+            "zh-CN": "官网介绍包含 STEM 课程和五周独立科研，Flyn 据此归为科研型。",
+            "en-US": "Flyn classifies RSI as research-based because the official description pairs STEM coursework with five weeks of individual research."
           },
           "sources": [
             "cee-overview"
@@ -1617,8 +1656,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "AdmitSync 根据 CEE 常见问题所披露的竞争程度标为极高。该页面称以往录取比例低于 2.5%。",
-            "en-US": "AdmitSync rates selectivity as very high. CEE’s FAQ reports an acceptance rate below 2.5%."
+            "zh-CN": "Flyn 根据 CEE 常见问题所披露的竞争程度标为极高。该页面称以往录取比例低于 2.5%。",
+            "en-US": "Flyn rates selectivity as very high. CEE’s FAQ reports an acceptance rate below 2.5%."
           },
           "sources": [
             "cee-faq"
@@ -1766,8 +1805,14 @@
     {
       "id": "ssp",
       "homepage": "https://ssp.org/",
-      "name": "SSP",
-      "fullName": "Summer Science Program (SSP)",
+      "name": {
+        "zh-CN": "暑期科学研究计划",
+        "en-US": "SSP"
+      },
+      "fullName": {
+        "zh-CN": "暑期科学研究计划",
+        "en-US": "Summer Science Program (SSP)"
+      },
       "applySource": "ssp-applicant-portal",
       "intro": {
         "overview": {
@@ -1785,9 +1830,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "SSP Intl.",
+          "summary": {
+            "zh-CN": "国际暑期科学计划组织",
+            "en-US": "SSP Intl."
+          },
           "tags": [
-            "SSP International"
+            {
+              "zh-CN": "国际暑期科学计划组织",
+              "en-US": "SSP International"
+            }
           ],
           "provenance": "direct",
           "description": {
@@ -1816,8 +1867,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "AdmitSync 根据官网介绍的团队研究与成果交流安排，归为科研型。",
-            "en-US": "AdmitSync classifies the track as research-based because participants work in teams and share their research findings."
+            "zh-CN": "Flyn 根据官网介绍的团队研究与成果交流安排，归为科研型。",
+            "en-US": "Flyn classifies the track as research-based because participants work in teams and share their research findings."
           },
           "sources": [
             "ssp-overview"
@@ -1836,8 +1887,8 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "AdmitSync 根据主办方公布的有限名额与综合评审方式标为高。",
-            "en-US": "AdmitSync rates selectivity as high based on SSP’s limited places and holistic admissions review."
+            "zh-CN": "Flyn 根据主办方公布的有限名额与综合评审方式标为高。",
+            "en-US": "Flyn rates selectivity as high based on SSP’s limited places and holistic admissions review."
           },
           "sources": [
             "ssp-application"
@@ -2083,8 +2134,14 @@
     },
     {
       "id": "yygs",
-      "name": "YYGS",
-      "fullName": "Yale Young Global Scholars",
+      "name": {
+        "zh-CN": "耶鲁全球青年学者",
+        "en-US": "YYGS"
+      },
+      "fullName": {
+        "zh-CN": "耶鲁全球青年学者",
+        "en-US": "Yale Young Global Scholars"
+      },
       "applySource": "yygs-how-to-apply",
       "intro": {
         "overview": {
@@ -2104,9 +2161,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Yale University",
+          "summary": {
+            "zh-CN": "耶鲁大学",
+            "en-US": "Yale University"
+          },
           "tags": [
-            "Yale University"
+            {
+              "zh-CN": "耶鲁大学",
+              "en-US": "Yale University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Yale University。",
@@ -2130,7 +2193,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "yygs-overview"
@@ -2375,8 +2438,14 @@
     },
     {
       "id": "harvard-precollege",
-      "name": "Harvard Pre-College",
-      "fullName": "Harvard Pre-College Summer Program",
+      "name": {
+        "zh-CN": "哈佛大学高中预修项目",
+        "en-US": "Harvard Pre-College"
+      },
+      "fullName": {
+        "zh-CN": "哈佛大学高中预修项目",
+        "en-US": "Harvard Pre-College Summer Program"
+      },
       "applySource": "harvard-apply",
       "intro": {
         "overview": {
@@ -2396,9 +2465,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Harvard Summer School",
+          "summary": {
+            "zh-CN": "哈佛暑期学院",
+            "en-US": "Harvard Summer School"
+          },
           "tags": [
-            "Harvard Summer School"
+            {
+              "zh-CN": "哈佛暑期学院",
+              "en-US": "Harvard Summer School"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Harvard Summer School。",
@@ -2422,7 +2497,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "harvard-precollege-overview"
@@ -2704,8 +2779,14 @@
     },
     {
       "id": "harvard-secondary-7",
-      "name": "Harvard Secondary 7 周",
-      "fullName": "Harvard Secondary School Program (7-Week)",
+      "name": {
+        "zh-CN": "哈佛大学七周高中学分项目",
+        "en-US": "Harvard Secondary School (7 weeks)"
+      },
+      "fullName": {
+        "zh-CN": "哈佛大学七周高中学分项目",
+        "en-US": "Harvard Secondary School Program (7-Week)"
+      },
       "applySource": "harvard-apply",
       "intro": {
         "overview": {
@@ -2725,9 +2806,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Harvard Summer School",
+          "summary": {
+            "zh-CN": "哈佛暑期学院",
+            "en-US": "Harvard Summer School"
+          },
           "tags": [
-            "Harvard Summer School"
+            {
+              "zh-CN": "哈佛暑期学院",
+              "en-US": "Harvard Summer School"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Harvard Summer School。",
@@ -2751,7 +2838,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为大学学分型。",
-            "en-US": "AdmitSync classifies the program as college credit based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as college credit based on the organizer’s curriculum or activities."
           },
           "sources": [
             "harvard-secondary-7-overview"
@@ -2997,8 +3084,14 @@
     },
     {
       "id": "summer-at-brown",
-      "name": "Summer@Brown",
-      "fullName": "Summer@Brown (On Campus)",
+      "name": {
+        "zh-CN": "布朗大学校内暑期课程",
+        "en-US": "Summer@Brown"
+      },
+      "fullName": {
+        "zh-CN": "布朗大学校内暑期课程",
+        "en-US": "Summer@Brown (On Campus)"
+      },
       "applySource": "brown-apply",
       "intro": {
         "overview": {
@@ -3014,9 +3107,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Brown University",
+          "summary": {
+            "zh-CN": "布朗大学",
+            "en-US": "Brown University"
+          },
           "tags": [
-            "Brown University"
+            {
+              "zh-CN": "布朗大学",
+              "en-US": "Brown University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Brown University。",
@@ -3040,7 +3139,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "summer-at-brown-overview"
@@ -3176,8 +3275,14 @@
     },
     {
       "id": "brown-leadership",
-      "name": "Brown Leadership",
-      "fullName": "Brown Leadership Institute (On Campus)",
+      "name": {
+        "zh-CN": "布朗大学领导力学院",
+        "en-US": "Brown Leadership"
+      },
+      "fullName": {
+        "zh-CN": "布朗大学领导力学院",
+        "en-US": "Brown Leadership Institute (On Campus)"
+      },
       "applySource": "brown-apply",
       "intro": {
         "overview": {
@@ -3197,9 +3302,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Brown University",
+          "summary": {
+            "zh-CN": "布朗大学",
+            "en-US": "Brown University"
+          },
           "tags": [
-            "Brown University"
+            {
+              "zh-CN": "布朗大学",
+              "en-US": "Brown University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Brown University。",
@@ -3223,7 +3334,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
-            "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [
             "brown-leadership-overview"
@@ -3387,8 +3498,14 @@
     },
     {
       "id": "stanford-sumac",
-      "name": "Stanford SUMaC",
-      "fullName": "Stanford University Mathematics Camp (Residential)",
+      "name": {
+        "zh-CN": "斯坦福数学营住宿班",
+        "en-US": "Stanford SUMaC"
+      },
+      "fullName": {
+        "zh-CN": "斯坦福数学营住宿班",
+        "en-US": "Stanford University Mathematics Camp (Residential)"
+      },
       "applySource": "stanford-sumac-apply",
       "intro": {
         "overview": {
@@ -3411,9 +3528,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Stanford University",
+          "summary": {
+            "zh-CN": "斯坦福大学",
+            "en-US": "Stanford University"
+          },
           "tags": [
-            "Stanford University"
+            {
+              "zh-CN": "斯坦福大学",
+              "en-US": "Stanford University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Stanford University。",
@@ -3437,7 +3560,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "stanford-sumac-overview"
@@ -3488,7 +3611,13 @@
       },
       "eligibility": {
         "group": "both",
+        "description": {
+          "zh-CN": "面向申请时在读 10 或 11 年级的美国及国际学生，要求具备数学证明基础。项目期间须未满 18 岁。",
+          "en-US": "Domestic and international students in grades 10 or 11 with proof-writing experience. Participants must remain under 18 throughout the residential program."
+        },
         "sources": [
+          "stanford-sumac-apply",
+          "stanford-sumac-dates",
           "stanford-sumac-international"
         ]
       },
@@ -3582,8 +3711,14 @@
     },
     {
       "id": "stanford-shi",
-      "name": "Stanford SHI",
-      "fullName": "Stanford Summer Humanities Institute",
+      "name": {
+        "zh-CN": "斯坦福大学暑期人文学院",
+        "en-US": "Stanford SHI"
+      },
+      "fullName": {
+        "zh-CN": "斯坦福大学暑期人文学院",
+        "en-US": "Stanford Summer Humanities Institute"
+      },
       "applySource": "stanford-shi-apply",
       "intro": {
         "overview": {
@@ -3603,9 +3738,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Stanford University",
+          "summary": {
+            "zh-CN": "斯坦福大学",
+            "en-US": "Stanford University"
+          },
           "tags": [
-            "Stanford University"
+            {
+              "zh-CN": "斯坦福大学",
+              "en-US": "Stanford University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Stanford University。",
@@ -3629,7 +3770,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "stanford-shi-overview"
@@ -3679,7 +3820,12 @@
       },
       "eligibility": {
         "group": "both",
+        "description": {
+          "zh-CN": "申请时须就读 10 或 11 年级，活动期间须年满 15 岁且未满 18 岁。接受国际申请。",
+          "en-US": "Domestic and international students in grades 10 or 11 who are at least 15 and under 18 throughout the program."
+        },
         "sources": [
+          "stanford-shi-apply",
           "stanford-shi-international"
         ]
       },
@@ -3798,8 +3944,14 @@
     },
     {
       "id": "nd-leadership",
-      "name": "Notre Dame Leadership",
-      "fullName": "Notre Dame Leadership Seminars",
+      "name": {
+        "zh-CN": "圣母大学领导力研讨班",
+        "en-US": "Notre Dame Leadership"
+      },
+      "fullName": {
+        "zh-CN": "圣母大学领导力研讨班",
+        "en-US": "Notre Dame Leadership Seminars"
+      },
       "applySource": "nd-leadership-apply",
       "intro": {
         "overview": {
@@ -3815,9 +3967,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Notre Dame",
+          "summary": {
+            "zh-CN": "圣母大学",
+            "en-US": "University of Notre Dame"
+          },
           "tags": [
-            "University of Notre Dame"
+            {
+              "zh-CN": "圣母大学",
+              "en-US": "University of Notre Dame"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Notre Dame。",
@@ -3841,7 +3999,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
-            "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [
             "nd-leadership-overview"
@@ -3981,8 +4139,14 @@
     },
     {
       "id": "nd-summer-scholars",
-      "name": "ND Summer Scholars",
-      "fullName": "Notre Dame Summer Scholars",
+      "name": {
+        "zh-CN": "圣母大学暑期学者",
+        "en-US": "ND Summer Scholars"
+      },
+      "fullName": {
+        "zh-CN": "圣母大学暑期学者",
+        "en-US": "Notre Dame Summer Scholars"
+      },
       "applySource": "nd-summer-scholars-apply",
       "intro": {
         "overview": {
@@ -4002,9 +4166,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Notre Dame",
+          "summary": {
+            "zh-CN": "圣母大学",
+            "en-US": "University of Notre Dame"
+          },
           "tags": [
-            "University of Notre Dame"
+            {
+              "zh-CN": "圣母大学",
+              "en-US": "University of Notre Dame"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Notre Dame。",
@@ -4028,7 +4198,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "nd-summer-scholars-overview"
@@ -4163,8 +4333,14 @@
     },
     {
       "id": "bu-rise",
-      "name": "BU RISE",
-      "fullName": "Boston University Research in Science & Engineering",
+      "name": {
+        "zh-CN": "波士顿大学科学与工程研究",
+        "en-US": "BU RISE"
+      },
+      "fullName": {
+        "zh-CN": "波士顿大学科学与工程研究",
+        "en-US": "Boston University Research in Science & Engineering"
+      },
       "applySource": "bu-rise-apply",
       "intro": {
         "overview": {
@@ -4184,9 +4360,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Boston University",
+          "summary": {
+            "zh-CN": "波士顿大学",
+            "en-US": "Boston University"
+          },
           "tags": [
-            "Boston University"
+            {
+              "zh-CN": "波士顿大学",
+              "en-US": "Boston University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Boston University。",
@@ -4210,7 +4392,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为科研型。",
-            "en-US": "AdmitSync classifies the program as research based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as research based on the organizer’s curriculum or activities."
           },
           "sources": [
             "bu-rise-overview"
@@ -4264,8 +4446,13 @@
       },
       "eligibility": {
         "group": "us",
+        "description": {
+          "zh-CN": "限升入 12 年级的美国公民或永久居民。",
+          "en-US": "Rising seniors who are U.S. citizens or lawful permanent residents."
+        },
         "sources": [
-          "bu-rise-apply"
+          "bu-rise-apply",
+          "bu-rise-faq"
         ]
       },
       "timeline": [
@@ -4326,8 +4513,14 @@
     },
     {
       "id": "mites-summer",
-      "name": "MITES Summer",
-      "fullName": "MIT Introduction to Technology, Engineering, and Science Summer",
+      "name": {
+        "zh-CN": "麻省理工学院暑期科技与工程导论",
+        "en-US": "MITES Summer"
+      },
+      "fullName": {
+        "zh-CN": "麻省理工学院暑期科技与工程导论",
+        "en-US": "MIT Introduction to Technology, Engineering, and Science Summer"
+      },
       "applySource": "mites-summer-apply",
       "intro": {
         "overview": {
@@ -4343,9 +4536,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "MIT",
+          "summary": {
+            "zh-CN": "麻省理工学院",
+            "en-US": "MIT"
+          },
           "tags": [
-            "MIT"
+            {
+              "zh-CN": "麻省理工学院",
+              "en-US": "MIT"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 MIT。",
@@ -4369,7 +4568,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "mites-summer-overview"
@@ -4517,8 +4716,14 @@
     },
     {
       "id": "simons-srp",
-      "name": "Simons Research",
-      "fullName": "Simons Summer Research Program",
+      "name": {
+        "zh-CN": "西蒙斯暑期研究项目",
+        "en-US": "Simons Research"
+      },
+      "fullName": {
+        "zh-CN": "西蒙斯暑期研究项目",
+        "en-US": "Simons Summer Research Program"
+      },
       "applySource": "simons-srp-overview",
       "intro": {
         "overview": {
@@ -4534,9 +4739,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Stony Brook University",
+          "summary": {
+            "zh-CN": "纽约州立大学石溪分校",
+            "en-US": "Stony Brook University"
+          },
           "tags": [
-            "Stony Brook University"
+            {
+              "zh-CN": "纽约州立大学石溪分校",
+              "en-US": "Stony Brook University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Stony Brook University。",
@@ -4560,7 +4771,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为科研型。",
-            "en-US": "AdmitSync classifies the program as research based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as research based on the organizer’s curriculum or activities."
           },
           "sources": [
             "simons-srp-overview"
@@ -4613,6 +4824,10 @@
       },
       "eligibility": {
         "group": "us",
+        "description": {
+          "zh-CN": "限美国公民或永久居民，须在 2027 年 6 月 28 日前年满 16 岁，申请时就读 11 年级。",
+          "en-US": "U.S. citizens or permanent residents in grade 11 who will be at least 16 by June 28, 2027."
+        },
         "sources": [
           "simons-srp-overview"
         ]
@@ -4744,8 +4959,14 @@
     },
     {
       "id": "rockefeller-ssrp",
-      "name": "Rockefeller SSRP",
-      "fullName": "Rockefeller Summer Science Research Program",
+      "name": {
+        "zh-CN": "洛克菲勒大学暑期科学研究",
+        "en-US": "Rockefeller SSRP"
+      },
+      "fullName": {
+        "zh-CN": "洛克菲勒大学暑期科学研究",
+        "en-US": "Rockefeller Summer Science Research Program"
+      },
       "applySource": "rockefeller-ssrp-apply",
       "intro": {
         "overview": {
@@ -4761,9 +4982,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "The Rockefeller University",
+          "summary": {
+            "zh-CN": "洛克菲勒大学",
+            "en-US": "The Rockefeller University"
+          },
           "tags": [
-            "The Rockefeller University"
+            {
+              "zh-CN": "洛克菲勒大学",
+              "en-US": "The Rockefeller University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 The Rockefeller University。",
@@ -4787,7 +5014,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为科研型。",
-            "en-US": "AdmitSync classifies the program as research based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as research based on the organizer’s curriculum or activities."
           },
           "sources": [
             "rockefeller-ssrp-overview"
@@ -4950,8 +5177,14 @@
     },
     {
       "id": "promys",
-      "name": "PROMYS",
-      "fullName": "Program in Mathematics for Young Scientists",
+      "name": {
+        "zh-CN": "青年科学家数学计划",
+        "en-US": "PROMYS"
+      },
+      "fullName": {
+        "zh-CN": "青年科学家数学计划",
+        "en-US": "Program in Mathematics for Young Scientists"
+      },
       "applySource": "promys-application-opening",
       "intro": {
         "overview": {
@@ -4971,9 +5204,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "PROMYS / Boston University",
+          "summary": {
+            "zh-CN": "青年科学家数学计划 / 波士顿大学",
+            "en-US": "PROMYS / Boston University"
+          },
           "tags": [
-            "PROMYS / Boston University"
+            {
+              "zh-CN": "青年科学家数学计划 / 波士顿大学",
+              "en-US": "PROMYS / Boston University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 PROMYS / Boston University。",
@@ -4997,7 +5236,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "promys-overview"
@@ -5152,8 +5391,14 @@
     },
     {
       "id": "mit-wtp",
-      "name": "MIT WTP-ME",
-      "fullName": "MIT Women's Technology Program in Mechanical Engineering",
+      "name": {
+        "zh-CN": "麻省理工学院女子机械工程项目",
+        "en-US": "MIT WTP-ME"
+      },
+      "fullName": {
+        "zh-CN": "麻省理工学院女子机械工程项目",
+        "en-US": "MIT Women's Technology Program in Mechanical Engineering"
+      },
       "applySource": "mit-wtp-form",
       "intro": {
         "overview": {
@@ -5176,9 +5421,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "MIT",
+          "summary": {
+            "zh-CN": "麻省理工学院",
+            "en-US": "MIT"
+          },
           "tags": [
-            "MIT"
+            {
+              "zh-CN": "麻省理工学院",
+              "en-US": "MIT"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 MIT。",
@@ -5202,7 +5453,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "mit-wtp-overview"
@@ -5415,8 +5666,14 @@
     },
     {
       "id": "iowa-young-writers",
-      "name": "Iowa Young Writers",
-      "fullName": "Iowa Young Writers’ Studio Summer Residential Program",
+      "name": {
+        "zh-CN": "爱荷华青年写作住宿营",
+        "en-US": "Iowa Young Writers"
+      },
+      "fullName": {
+        "zh-CN": "爱荷华青年写作住宿营",
+        "en-US": "Iowa Young Writers’ Studio Summer Residential Program"
+      },
       "applySource": "iowa-young-writers-overview",
       "intro": {
         "overview": {
@@ -5432,9 +5689,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Iowa",
+          "summary": {
+            "zh-CN": "爱荷华大学",
+            "en-US": "University of Iowa"
+          },
           "tags": [
-            "University of Iowa"
+            {
+              "zh-CN": "爱荷华大学",
+              "en-US": "University of Iowa"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Iowa。",
@@ -5458,7 +5721,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为创作工坊型。",
-            "en-US": "AdmitSync classifies the program as creative workshop based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as creative workshop based on the organizer’s curriculum or activities."
           },
           "sources": [
             "iowa-young-writers-overview"
@@ -5686,8 +5949,14 @@
     },
     {
       "id": "kenyon-young-writers",
-      "name": "Kenyon Young Writers",
-      "fullName": "Kenyon Review Young Writers Summer Residential Workshops",
+      "name": {
+        "zh-CN": "凯尼恩青年写作住宿工作坊",
+        "en-US": "Kenyon Young Writers"
+      },
+      "fullName": {
+        "zh-CN": "凯尼恩青年写作住宿工作坊",
+        "en-US": "Kenyon Review Young Writers Summer Residential Workshops"
+      },
       "applySource": "kenyon-young-writers-overview",
       "intro": {
         "overview": {
@@ -5707,9 +5976,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "The Kenyon Review / Kenyon College",
+          "summary": {
+            "zh-CN": "凯尼恩评论 / 凯尼恩学院",
+            "en-US": "The Kenyon Review / Kenyon College"
+          },
           "tags": [
-            "The Kenyon Review / Kenyon College"
+            {
+              "zh-CN": "凯尼恩评论 / 凯尼恩学院",
+              "en-US": "The Kenyon Review / Kenyon College"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 The Kenyon Review / Kenyon College。",
@@ -5733,7 +6008,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为创作工坊型。",
-            "en-US": "AdmitSync classifies the program as creative workshop based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as creative workshop based on the organizer’s curriculum or activities."
           },
           "sources": [
             "kenyon-young-writers-overview"
@@ -5891,8 +6166,14 @@
     {
       "id": "interlochen-writing",
       "homepage": "https://www.interlochen.org/",
-      "name": "Interlochen Writing",
-      "fullName": "Interlochen Arts Camp High School Creative Writing",
+      "name": {
+        "zh-CN": "因特洛肯创意写作营",
+        "en-US": "Interlochen Writing"
+      },
+      "fullName": {
+        "zh-CN": "因特洛肯创意写作营",
+        "en-US": "Interlochen Arts Camp High School Creative Writing"
+      },
       "applySource": "interlochen-entry",
       "intro": {
         "overview": {
@@ -5908,9 +6189,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Interlochen Center for the Arts",
+          "summary": {
+            "zh-CN": "因特洛肯艺术中心",
+            "en-US": "Interlochen Center for the Arts"
+          },
           "tags": [
-            "Interlochen Center for the Arts"
+            {
+              "zh-CN": "因特洛肯艺术中心",
+              "en-US": "Interlochen Center for the Arts"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Interlochen Center for the Arts。",
@@ -5934,7 +6221,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为创作工坊型。",
-            "en-US": "AdmitSync classifies the program as creative workshop based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as creative workshop based on the organizer’s curriculum or activities."
           },
           "sources": [
             "interlochen-writing-overview"
@@ -6107,8 +6394,14 @@
     },
     {
       "id": "sewanee-young-writers",
-      "name": "Sewanee Young Writers",
-      "fullName": "Sewanee Young Writers’ Conference",
+      "name": {
+        "zh-CN": "塞沃尼青年作家大会",
+        "en-US": "Sewanee Young Writers"
+      },
+      "fullName": {
+        "zh-CN": "塞沃尼青年作家大会",
+        "en-US": "Sewanee Young Writers’ Conference"
+      },
       "applySource": "sewanee-application",
       "intro": {
         "overview": {
@@ -6132,9 +6425,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "The University of the South",
+          "summary": {
+            "zh-CN": "南方大学",
+            "en-US": "The University of the South"
+          },
           "tags": [
-            "The University of the South"
+            {
+              "zh-CN": "南方大学",
+              "en-US": "The University of the South"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 The University of the South。",
@@ -6158,7 +6457,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为创作工坊型。",
-            "en-US": "AdmitSync classifies the program as creative workshop based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as creative workshop based on the organizer’s curriculum or activities."
           },
           "sources": [
             "sewanee-young-writers-overview"
@@ -6375,8 +6674,14 @@
     },
     {
       "id": "wharton-lbw",
-      "name": "Wharton LBW",
-      "fullName": "Wharton Leadership in the Business World",
+      "name": {
+        "zh-CN": "沃顿商界领导力",
+        "en-US": "Wharton LBW"
+      },
+      "fullName": {
+        "zh-CN": "沃顿商界领导力",
+        "en-US": "Wharton Leadership in the Business World"
+      },
       "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
@@ -6395,9 +6700,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Pennsylvania / Wharton Global Youth",
+          "summary": {
+            "zh-CN": "宾夕法尼亚大学 / 沃顿全球青年项目",
+            "en-US": "University of Pennsylvania / Wharton Global Youth"
+          },
           "tags": [
-            "University of Pennsylvania / Wharton Global Youth"
+            {
+              "zh-CN": "宾夕法尼亚大学 / 沃顿全球青年项目",
+              "en-US": "University of Pennsylvania / Wharton Global Youth"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Pennsylvania / Wharton Global Youth。",
@@ -6421,7 +6732,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为领导力型。",
-            "en-US": "AdmitSync classifies the program as leadership based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as leadership based on the organizer’s curriculum or activities."
           },
           "sources": [
             "wharton-lbw-overview"
@@ -6600,8 +6911,14 @@
     },
     {
       "id": "wharton-finance",
-      "name": "Wharton Finance",
-      "fullName": "Wharton Essentials of Finance",
+      "name": {
+        "zh-CN": "沃顿金融基础",
+        "en-US": "Wharton Finance"
+      },
+      "fullName": {
+        "zh-CN": "沃顿金融基础",
+        "en-US": "Wharton Essentials of Finance"
+      },
       "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
@@ -6624,9 +6941,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Pennsylvania / Wharton Global Youth",
+          "summary": {
+            "zh-CN": "宾夕法尼亚大学 / 沃顿全球青年项目",
+            "en-US": "University of Pennsylvania / Wharton Global Youth"
+          },
           "tags": [
-            "University of Pennsylvania / Wharton Global Youth"
+            {
+              "zh-CN": "宾夕法尼亚大学 / 沃顿全球青年项目",
+              "en-US": "University of Pennsylvania / Wharton Global Youth"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Pennsylvania / Wharton Global Youth。",
@@ -6650,7 +6973,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "wharton-finance-overview"
@@ -6905,8 +7228,14 @@
     },
     {
       "id": "georgetown-ir",
-      "name": "Georgetown IR",
-      "fullName": "Georgetown International Relations Academy",
+      "name": {
+        "zh-CN": "乔治城大学国际关系学院",
+        "en-US": "Georgetown IR"
+      },
+      "fullName": {
+        "zh-CN": "乔治城大学国际关系学院",
+        "en-US": "Georgetown International Relations Academy"
+      },
       "applySource": "gt-ir-dates",
       "intro": {
         "overview": {
@@ -6922,9 +7251,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Georgetown University",
+          "summary": {
+            "zh-CN": "乔治城大学",
+            "en-US": "Georgetown University"
+          },
           "tags": [
-            "Georgetown University"
+            {
+              "zh-CN": "乔治城大学",
+              "en-US": "Georgetown University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Georgetown University。",
@@ -6948,7 +7283,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "georgetown-ir-overview"
@@ -7113,8 +7448,14 @@
     },
     {
       "id": "jhu-cty-residential",
-      "name": "Johns Hopkins CTY",
-      "fullName": "Johns Hopkins Center for Talented Youth Summer Residential Programs",
+      "name": {
+        "zh-CN": "约翰斯·霍普金斯大学天才青少年住宿营",
+        "en-US": "Johns Hopkins CTY"
+      },
+      "fullName": {
+        "zh-CN": "约翰斯·霍普金斯大学天才青少年住宿营",
+        "en-US": "Johns Hopkins Center for Talented Youth Summer Residential Programs"
+      },
       "applySource": "cty-portal",
       "intro": {
         "overview": {
@@ -7134,9 +7475,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Johns Hopkins University",
+          "summary": {
+            "zh-CN": "约翰斯·霍普金斯大学",
+            "en-US": "Johns Hopkins University"
+          },
           "tags": [
-            "Johns Hopkins University"
+            {
+              "zh-CN": "约翰斯·霍普金斯大学",
+              "en-US": "Johns Hopkins University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Johns Hopkins University。",
@@ -7160,7 +7507,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学科强化型。",
-            "en-US": "AdmitSync classifies the program as subject intensive based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as subject intensive based on the organizer’s curriculum or activities."
           },
           "sources": [
             "jhu-cty-residential-overview"
@@ -7277,8 +7624,14 @@
     },
     {
       "id": "uchicago-immersion",
-      "name": "UChicago Immersion",
-      "fullName": "University of Chicago Summer Immersion",
+      "name": {
+        "zh-CN": "芝加哥大学暑期沉浸课程",
+        "en-US": "UChicago Immersion"
+      },
+      "fullName": {
+        "zh-CN": "芝加哥大学暑期沉浸课程",
+        "en-US": "University of Chicago Summer Immersion"
+      },
       "applySource": "uchicago-immersion-apply",
       "intro": {
         "overview": {
@@ -7302,9 +7655,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Chicago",
+          "summary": {
+            "zh-CN": "芝加哥大学",
+            "en-US": "University of Chicago"
+          },
           "tags": [
-            "University of Chicago"
+            {
+              "zh-CN": "芝加哥大学",
+              "en-US": "University of Chicago"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of Chicago。",
@@ -7328,7 +7687,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "uchicago-immersion-overview"
@@ -7600,8 +7959,14 @@
     },
     {
       "id": "columbia-nyc-residential",
-      "name": "Columbia NYC Residential",
-      "fullName": "Columbia University NYC Residential Summer",
+      "name": {
+        "zh-CN": "哥伦比亚大学纽约住宿班",
+        "en-US": "Columbia NYC Residential"
+      },
+      "fullName": {
+        "zh-CN": "哥伦比亚大学纽约住宿班",
+        "en-US": "Columbia University NYC Residential Summer"
+      },
       "applySource": "columbia-nyc-residential-apply",
       "intro": {
         "overview": {
@@ -7617,9 +7982,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Columbia University",
+          "summary": {
+            "zh-CN": "哥伦比亚大学",
+            "en-US": "Columbia University"
+          },
           "tags": [
-            "Columbia University"
+            {
+              "zh-CN": "哥伦比亚大学",
+              "en-US": "Columbia University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Columbia University。",
@@ -7643,7 +8014,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "columbia-nyc-residential-overview"
@@ -7821,8 +8192,14 @@
     },
     {
       "id": "ucla-scip",
-      "name": "UCLA SCIP",
-      "fullName": "UCLA Summer College Immersion Program",
+      "name": {
+        "zh-CN": "加州大学洛杉矶分校大学沉浸项目",
+        "en-US": "UCLA SCIP"
+      },
+      "fullName": {
+        "zh-CN": "加州大学洛杉矶分校大学沉浸项目",
+        "en-US": "UCLA Summer College Immersion Program"
+      },
       "applySource": "ucla-scip-overview",
       "intro": {
         "overview": {
@@ -7838,9 +8215,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of California, Los Angeles",
+          "summary": {
+            "zh-CN": "加州大学洛杉矶分校",
+            "en-US": "University of California, Los Angeles"
+          },
           "tags": [
-            "University of California, Los Angeles"
+            {
+              "zh-CN": "加州大学洛杉矶分校",
+              "en-US": "University of California, Los Angeles"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of California, Los Angeles。",
@@ -7864,7 +8247,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为大学学分型。",
-            "en-US": "AdmitSync classifies the program as college credit based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as college credit based on the organizer’s curriculum or activities."
           },
           "sources": [
             "ucla-scip-overview"
@@ -8028,8 +8411,14 @@
     },
     {
       "id": "bu-summer-challenge",
-      "name": "BU Summer Challenge",
-      "fullName": "Boston University Summer Challenge",
+      "name": {
+        "zh-CN": "波士顿大学暑期挑战",
+        "en-US": "BU Summer Challenge"
+      },
+      "fullName": {
+        "zh-CN": "波士顿大学暑期挑战",
+        "en-US": "Boston University Summer Challenge"
+      },
       "applySource": "bu-summer-challenge-apply",
       "intro": {
         "overview": {
@@ -8045,9 +8434,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Boston University",
+          "summary": {
+            "zh-CN": "波士顿大学",
+            "en-US": "Boston University"
+          },
           "tags": [
-            "Boston University"
+            {
+              "zh-CN": "波士顿大学",
+              "en-US": "Boston University"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 Boston University。",
@@ -8071,7 +8466,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为学术深化型。",
-            "en-US": "AdmitSync classifies the program as academic enrichment based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as academic enrichment based on the organizer’s curriculum or activities."
           },
           "sources": [
             "bu-summer-challenge-overview"
@@ -8223,8 +8618,14 @@
     },
     {
       "id": "berkeley-residential",
-      "name": "Berkeley Pre-College",
-      "fullName": "Berkeley Pre-College Scholars Summer Residential Track",
+      "name": {
+        "zh-CN": "加州大学伯克利分校住宿先修项目",
+        "en-US": "Berkeley Pre-College"
+      },
+      "fullName": {
+        "zh-CN": "加州大学伯克利分校住宿先修项目",
+        "en-US": "Berkeley Pre-College Scholars Summer Residential Track"
+      },
       "applySource": "berkeley-residential-overview",
       "intro": {
         "overview": {
@@ -8244,9 +8645,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of California, Berkeley",
+          "summary": {
+            "zh-CN": "加州大学伯克利分校",
+            "en-US": "University of California, Berkeley"
+          },
           "tags": [
-            "University of California, Berkeley"
+            {
+              "zh-CN": "加州大学伯克利分校",
+              "en-US": "University of California, Berkeley"
+            }
           ],
           "description": {
             "zh-CN": "项目承办组织为 University of California, Berkeley。",
@@ -8270,7 +8677,7 @@
           "provenance": "inferred",
           "description": {
             "zh-CN": "依据主办方课程或活动安排归类为大学学分型。",
-            "en-US": "AdmitSync classifies the program as college credit based on the organizer’s curriculum or activities."
+            "en-US": "Flyn classifies the program as college credit based on the organizer’s curriculum or activities."
           },
           "sources": [
             "berkeley-residential-overview"
@@ -8470,9 +8877,12 @@
     },
     {
       "id": "duke-summer-scholars",
-      "name": "Duke Summer Session",
+      "name": {
+        "zh-CN": "杜克大学高中生暑期课程",
+        "en-US": "Duke Summer Session"
+      },
       "fullName": {
-        "zh-CN": "杜克大学高中生暑期学分课程",
+        "zh-CN": "杜克大学高中生暑期课程",
         "en-US": "Duke Summer Session for High School Students"
       },
       "applySource": "duke-summer-scholars-overview",
@@ -8494,9 +8904,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Duke University",
+          "summary": {
+            "zh-CN": "杜克大学",
+            "en-US": "Duke University"
+          },
           "tags": [
-            "Duke University"
+            {
+              "zh-CN": "杜克大学",
+              "en-US": "Duke University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Duke University 承办。",
@@ -8643,8 +9059,14 @@
     },
     {
       "id": "vanderbilt-vsa",
-      "name": "VSA",
-      "fullName": "Vanderbilt Summer Academy",
+      "name": {
+        "zh-CN": "范德堡大学暑期学院",
+        "en-US": "VSA"
+      },
+      "fullName": {
+        "zh-CN": "范德堡大学暑期学院",
+        "en-US": "Vanderbilt Summer Academy"
+      },
       "applySource": "vanderbilt-vsa-overview",
       "intro": {
         "overview": {
@@ -8660,9 +9082,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Vanderbilt University",
+          "summary": {
+            "zh-CN": "范德堡大学",
+            "en-US": "Vanderbilt University"
+          },
           "tags": [
-            "Vanderbilt University"
+            {
+              "zh-CN": "范德堡大学",
+              "en-US": "Vanderbilt University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Vanderbilt University 承办。",
@@ -8973,8 +9401,14 @@
     },
     {
       "id": "northwestern-ctd",
-      "name": "Northwestern CTD",
-      "fullName": "3-Week Academic Summer Camps",
+      "name": {
+        "zh-CN": "西北大学人才发展中心三周学术营",
+        "en-US": "Northwestern CTD"
+      },
+      "fullName": {
+        "zh-CN": "西北大学人才发展中心三周学术营",
+        "en-US": "3-Week Academic Summer Camps"
+      },
       "applySource": "ctd-apply",
       "intro": {
         "overview": {
@@ -8990,9 +9424,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Northwestern University",
+          "summary": {
+            "zh-CN": "西北大学",
+            "en-US": "Northwestern University"
+          },
           "tags": [
-            "Northwestern University"
+            {
+              "zh-CN": "西北大学",
+              "en-US": "Northwestern University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Northwestern University 承办。",
@@ -9128,8 +9568,14 @@
     },
     {
       "id": "emory-precollege",
-      "name": "Emory Pre-College",
-      "fullName": "Emory Pre-College Program",
+      "name": {
+        "zh-CN": "埃默里大学暑期先修",
+        "en-US": "Emory Pre-College"
+      },
+      "fullName": {
+        "zh-CN": "埃默里大学暑期先修",
+        "en-US": "Emory Pre-College Program"
+      },
       "applySource": "emory-pre-med-apply",
       "intro": {
         "overview": {
@@ -9148,9 +9594,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Emory University",
+          "summary": {
+            "zh-CN": "埃默里大学",
+            "en-US": "Emory University"
+          },
           "tags": [
-            "Emory University"
+            {
+              "zh-CN": "埃默里大学",
+              "en-US": "Emory University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Emory University 承办。",
@@ -9339,8 +9791,14 @@
     },
     {
       "id": "usc-summer",
-      "name": "USC Summer",
-      "fullName": "USC Summer Programs",
+      "name": {
+        "zh-CN": "南加州大学暑期课程",
+        "en-US": "USC Summer"
+      },
+      "fullName": {
+        "zh-CN": "南加州大学暑期课程",
+        "en-US": "USC Summer Programs"
+      },
       "applySource": "usc-summer-overview",
       "intro": {
         "overview": {
@@ -9356,9 +9814,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Southern California",
+          "summary": {
+            "zh-CN": "南加州大学",
+            "en-US": "University of Southern California"
+          },
           "tags": [
-            "University of Southern California"
+            {
+              "zh-CN": "南加州大学",
+              "en-US": "University of Southern California"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of Southern California 承办。",
@@ -9530,8 +9994,14 @@
     },
     {
       "id": "ucsb-rmp",
-      "name": "UCSB RMP",
-      "fullName": "Research Mentorship Program",
+      "name": {
+        "zh-CN": "加州大学圣塔芭芭拉分校科研导师项目",
+        "en-US": "UCSB RMP"
+      },
+      "fullName": {
+        "zh-CN": "加州大学圣塔芭芭拉分校科研导师项目",
+        "en-US": "Research Mentorship Program"
+      },
       "applySource": "ucsb-rmp-overview",
       "intro": {
         "overview": {
@@ -9547,9 +10017,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of California, Santa Barbara",
+          "summary": {
+            "zh-CN": "加州大学圣塔芭芭拉分校",
+            "en-US": "University of California, Santa Barbara"
+          },
           "tags": [
-            "University of California, Santa Barbara"
+            {
+              "zh-CN": "加州大学圣塔芭芭拉分校",
+              "en-US": "University of California, Santa Barbara"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of California, Santa Barbara 承办。",
@@ -9703,8 +10179,14 @@
     },
     {
       "id": "ucsb-sra",
-      "name": "UCSB SRA",
-      "fullName": "Summer Research Academies",
+      "name": {
+        "zh-CN": "加州大学圣塔芭芭拉分校暑期研究学院",
+        "en-US": "UCSB SRA"
+      },
+      "fullName": {
+        "zh-CN": "加州大学圣塔芭芭拉分校暑期研究学院",
+        "en-US": "Summer Research Academies"
+      },
       "applySource": "ucsb-sra-overview",
       "intro": {
         "overview": {
@@ -9720,9 +10202,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of California, Santa Barbara",
+          "summary": {
+            "zh-CN": "加州大学圣塔芭芭拉分校",
+            "en-US": "University of California, Santa Barbara"
+          },
           "tags": [
-            "University of California, Santa Barbara"
+            {
+              "zh-CN": "加州大学圣塔芭芭拉分校",
+              "en-US": "University of California, Santa Barbara"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of California, Santa Barbara 承办。",
@@ -9891,8 +10379,14 @@
     },
     {
       "id": "ttu-clark",
-      "name": "Clark Scholars",
-      "fullName": "Anson L. Clark Scholars Program",
+      "name": {
+        "zh-CN": "克拉克学者计划",
+        "en-US": "Clark Scholars"
+      },
+      "fullName": {
+        "zh-CN": "克拉克学者计划",
+        "en-US": "Anson L. Clark Scholars Program"
+      },
       "applySource": "ttu-clark-overview",
       "intro": {
         "overview": {
@@ -9908,9 +10402,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Texas Tech University",
+          "summary": {
+            "zh-CN": "得克萨斯理工大学",
+            "en-US": "Texas Tech University"
+          },
           "tags": [
-            "Texas Tech University"
+            {
+              "zh-CN": "得克萨斯理工大学",
+              "en-US": "Texas Tech University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Texas Tech University 承办。",
@@ -10023,8 +10523,14 @@
     },
     {
       "id": "cmu-sams",
-      "name": "CMU SAMS",
-      "fullName": "Summer Academy for Math and Science",
+      "name": {
+        "zh-CN": "卡内基梅隆大学数学与科学暑期学院",
+        "en-US": "CMU SAMS"
+      },
+      "fullName": {
+        "zh-CN": "卡内基梅隆大学数学与科学暑期学院",
+        "en-US": "Summer Academy for Math and Science"
+      },
       "applySource": "cmu-sams-apply",
       "intro": {
         "overview": {
@@ -10040,9 +10546,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Carnegie Mellon University",
+          "summary": {
+            "zh-CN": "卡内基梅隆大学",
+            "en-US": "Carnegie Mellon University"
+          },
           "tags": [
-            "Carnegie Mellon University"
+            {
+              "zh-CN": "卡内基梅隆大学",
+              "en-US": "Carnegie Mellon University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Carnegie Mellon University 承办。",
@@ -10116,7 +10628,12 @@
       },
       "eligibility": {
         "group": "us",
+        "description": {
+          "zh-CN": "申请时须就读 11 年级，开营时满 16 岁，且为美国公民或永久居民。",
+          "en-US": "U.S. citizens or permanent residents in grade 11 when applying, at least 16 by the program start."
+        },
         "sources": [
+          "cmu-sams-apply",
           "cmu-sams-overview"
         ]
       },
@@ -10227,8 +10744,14 @@
     },
     {
       "id": "stanford-simr",
-      "name": "Stanford SIMR",
-      "fullName": "Stanford Institutes of Medicine Summer Research Program",
+      "name": {
+        "zh-CN": "斯坦福大学医学暑期科研",
+        "en-US": "Stanford SIMR"
+      },
+      "fullName": {
+        "zh-CN": "斯坦福大学医学暑期科研",
+        "en-US": "Stanford Institutes of Medicine Summer Research Program"
+      },
       "applySource": "stanford-simr-overview",
       "intro": {
         "overview": {
@@ -10244,9 +10767,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Stanford University",
+          "summary": {
+            "zh-CN": "斯坦福大学",
+            "en-US": "Stanford University"
+          },
           "tags": [
-            "Stanford University"
+            {
+              "zh-CN": "斯坦福大学",
+              "en-US": "Stanford University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Stanford University 承办。",
@@ -10380,8 +10909,14 @@
     },
     {
       "id": "risd-precollege",
-      "name": "RISD Pre-College",
-      "fullName": "RISD Pre-College On-Campus",
+      "name": {
+        "zh-CN": "罗德岛设计学院校内先修",
+        "en-US": "RISD Pre-College"
+      },
+      "fullName": {
+        "zh-CN": "罗德岛设计学院校内先修",
+        "en-US": "RISD Pre-College On-Campus"
+      },
       "applySource": "risd-precollege-overview",
       "intro": {
         "overview": {
@@ -10397,9 +10932,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Rhode Island School of Design",
+          "summary": {
+            "zh-CN": "罗德岛设计学院",
+            "en-US": "Rhode Island School of Design"
+          },
           "tags": [
-            "Rhode Island School of Design"
+            {
+              "zh-CN": "罗德岛设计学院",
+              "en-US": "Rhode Island School of Design"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Rhode Island School of Design 承办。",
@@ -10579,8 +11120,14 @@
     },
     {
       "id": "berklee-aspire",
-      "name": "Berklee Aspire",
-      "fullName": "Aspire: Five-Week Music Performance Intensive",
+      "name": {
+        "zh-CN": "伯克利音乐学院五周表演强化营",
+        "en-US": "Berklee Aspire"
+      },
+      "fullName": {
+        "zh-CN": "伯克利音乐学院五周表演强化营",
+        "en-US": "Aspire: Five-Week Music Performance Intensive"
+      },
       "applySource": "berklee-howto",
       "intro": {
         "overview": {
@@ -10596,9 +11143,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Berklee College of Music",
+          "summary": {
+            "zh-CN": "伯克利音乐学院",
+            "en-US": "Berklee College of Music"
+          },
           "tags": [
-            "Berklee College of Music"
+            {
+              "zh-CN": "伯克利音乐学院",
+              "en-US": "Berklee College of Music"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Berklee College of Music 承办。",
@@ -10738,8 +11291,14 @@
     },
     {
       "id": "nyu-tisch-drama",
-      "name": "Tisch Drama",
-      "fullName": "Tisch Summer High School Drama Program",
+      "name": {
+        "zh-CN": "纽约大学帝势艺术学院戏剧营",
+        "en-US": "Tisch Drama"
+      },
+      "fullName": {
+        "zh-CN": "纽约大学帝势艺术学院戏剧营",
+        "en-US": "Tisch Summer High School Drama Program"
+      },
       "applySource": "nyu-tisch-requirements",
       "intro": {
         "overview": {
@@ -10755,9 +11314,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "New York University",
+          "summary": {
+            "zh-CN": "纽约大学",
+            "en-US": "New York University"
+          },
           "tags": [
-            "New York University"
+            {
+              "zh-CN": "纽约大学",
+              "en-US": "New York University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 New York University 承办。",
@@ -10847,13 +11412,14 @@
             "en-US": "Check the organizer’s date and the requirements for this deadline."
           },
           "sources": [
-            "nyu-tisch-drama-dates"
+            "tisch-calendar"
           ],
           "start": {
             "date": "2026-12-01",
             "periods": [
               "deadline-to-start"
-            ]
+            ],
+            "time": "23:59"
           },
           "timeZone": "America/New_York",
           "caption": {
@@ -10861,6 +11427,23 @@
             "en-US": "Apply"
           },
           "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "公布录取结果",
+            "en-US": "Admission notifications"
+          },
+          "description": {
+            "zh-CN": "公布录取结果",
+            "en-US": "Admission notifications"
+          },
+          "sources": [
+            "tisch-calendar"
+          ],
+          "start": {
+            "date": "2027-01-28"
+          }
         },
         {
           "kind": "session",
@@ -10873,7 +11456,8 @@
             "en-US": "See the organizer’s calendar for dates and session details."
           },
           "sources": [
-            "nyu-tisch-drama-overview"
+            "nyu-tisch-drama-overview",
+            "tisch-calendar"
           ],
           "start": {
             "date": "2027-07-11",
@@ -10898,8 +11482,14 @@
     },
     {
       "id": "jhu-eei",
-      "name": "JHU EEI",
-      "fullName": "Explore Engineering Innovation",
+      "name": {
+        "zh-CN": "约翰斯·霍普金斯大学工程创新探索",
+        "en-US": "JHU EEI"
+      },
+      "fullName": {
+        "zh-CN": "约翰斯·霍普金斯大学工程创新探索",
+        "en-US": "Explore Engineering Innovation"
+      },
       "applySource": "jhu-ei-portal",
       "intro": {
         "overview": {
@@ -10915,9 +11505,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Johns Hopkins University",
+          "summary": {
+            "zh-CN": "约翰斯·霍普金斯大学",
+            "en-US": "Johns Hopkins University"
+          },
           "tags": [
-            "Johns Hopkins University"
+            {
+              "zh-CN": "约翰斯·霍普金斯大学",
+              "en-US": "Johns Hopkins University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Johns Hopkins University 承办。",
@@ -11159,8 +11755,14 @@
     {
       "id": "fte-efl",
       "homepage": "https://fte.org/",
-      "name": "FTE EFL",
-      "fullName": "Economics for Leaders",
+      "name": {
+        "zh-CN": "未来领袖经济学",
+        "en-US": "FTE EFL"
+      },
+      "fullName": {
+        "zh-CN": "未来领袖经济学",
+        "en-US": "Economics for Leaders"
+      },
       "applySource": "fte-efl-apply",
       "intro": {
         "overview": {
@@ -11176,9 +11778,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Foundation for Teaching Economics",
+          "summary": {
+            "zh-CN": "经济学教育基金会",
+            "en-US": "Foundation for Teaching Economics"
+          },
           "tags": [
-            "Foundation for Teaching Economics"
+            {
+              "zh-CN": "经济学教育基金会",
+              "en-US": "Foundation for Teaching Economics"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Foundation for Teaching Economics 承办。",
@@ -11283,8 +11891,14 @@
     },
     {
       "id": "tufts-mini-med",
-      "name": "Tufts Mini Med",
-      "fullName": "Mini Med School",
+      "name": {
+        "zh-CN": "塔夫茨大学迷你医学院",
+        "en-US": "Tufts Mini Med"
+      },
+      "fullName": {
+        "zh-CN": "塔夫茨大学迷你医学院",
+        "en-US": "Mini Med School"
+      },
       "applySource": "tufts-precollege-apply",
       "intro": {
         "overview": {
@@ -11300,9 +11914,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Tufts University",
+          "summary": {
+            "zh-CN": "塔夫茨大学",
+            "en-US": "Tufts University"
+          },
           "tags": [
-            "Tufts University"
+            {
+              "zh-CN": "塔夫茨大学",
+              "en-US": "Tufts University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Tufts University 承办。",
@@ -11531,8 +12151,14 @@
     },
     {
       "id": "parsons-sis",
-      "name": "Parsons SIS",
-      "fullName": "Parsons New York Summer Intensive Studies (Pre-College)",
+      "name": {
+        "zh-CN": "帕森斯设计学院纽约暑期强化班",
+        "en-US": "Parsons SIS"
+      },
+      "fullName": {
+        "zh-CN": "帕森斯设计学院纽约暑期强化班",
+        "en-US": "Parsons New York Summer Intensive Studies (Pre-College)"
+      },
       "applySource": "parsons-sis-overview",
       "intro": {
         "overview": {
@@ -11548,9 +12174,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "The New School",
+          "summary": {
+            "zh-CN": "新学院大学",
+            "en-US": "The New School"
+          },
           "tags": [
-            "The New School"
+            {
+              "zh-CN": "新学院大学",
+              "en-US": "The New School"
+            }
           ],
           "description": {
             "zh-CN": "项目由 The New School 承办。",
@@ -11708,8 +12340,14 @@
     },
     {
       "id": "rochester-mini-med",
-      "name": "Rochester Mini Med",
-      "fullName": "Mini Medical School",
+      "name": {
+        "zh-CN": "罗切斯特大学迷你医学院",
+        "en-US": "Rochester Mini Med"
+      },
+      "fullName": {
+        "zh-CN": "罗切斯特大学迷你医学院",
+        "en-US": "Mini Medical School"
+      },
       "applySource": "rochester-mini-med-apply",
       "intro": {
         "overview": {
@@ -11725,9 +12363,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Rochester",
+          "summary": {
+            "zh-CN": "罗切斯特大学",
+            "en-US": "University of Rochester"
+          },
           "tags": [
-            "University of Rochester"
+            {
+              "zh-CN": "罗切斯特大学",
+              "en-US": "University of Rochester"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of Rochester 承办。",
@@ -11873,8 +12517,14 @@
     {
       "id": "awesomemath",
       "homepage": "https://www.awesomemath.org/",
-      "name": "AwesomeMath",
-      "fullName": "AwesomeMath Summer Program",
+      "name": {
+        "zh-CN": "卓越数学暑期营",
+        "en-US": "AwesomeMath"
+      },
+      "fullName": {
+        "zh-CN": "卓越数学暑期营",
+        "en-US": "AwesomeMath Summer Program"
+      },
       "applySource": "awesomemath-admit",
       "intro": {
         "overview": {
@@ -11890,9 +12540,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "AwesomeMath",
+          "summary": {
+            "zh-CN": "卓越数学",
+            "en-US": "AwesomeMath"
+          },
           "tags": [
-            "AwesomeMath"
+            {
+              "zh-CN": "卓越数学",
+              "en-US": "AwesomeMath"
+            }
           ],
           "description": {
             "zh-CN": "项目由 AwesomeMath 承办。",
@@ -12020,6 +12676,23 @@
           "unknownStart": true
         },
         {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前轮放榜",
+            "en-US": "Early decisions"
+          },
+          "description": {
+            "zh-CN": "提前轮放榜",
+            "en-US": "Early decisions"
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-01-25"
+          }
+        },
+        {
           "kind": "application",
           "title": {
             "zh-CN": "常规轮截止",
@@ -12046,6 +12719,23 @@
             "en-US": "Apply"
           },
           "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规轮放榜",
+            "en-US": "Regular decisions"
+          },
+          "description": {
+            "zh-CN": "常规轮放榜",
+            "en-US": "Regular decisions"
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-03-22"
+          }
         },
         {
           "kind": "application",
@@ -12076,6 +12766,23 @@
           "unknownStart": true
         },
         {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "补录第一轮放榜",
+            "en-US": "Late round 1 decisions"
+          },
+          "description": {
+            "zh-CN": "补录第一轮放榜",
+            "en-US": "Late round 1 decisions"
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-04-26"
+          }
+        },
+        {
           "kind": "application",
           "title": {
             "zh-CN": "补录第二轮截止",
@@ -12101,6 +12808,23 @@
             "en-US": "Apply"
           },
           "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "补录第二轮放榜",
+            "en-US": "Late round 2 decisions"
+          },
+          "description": {
+            "zh-CN": "补录第二轮放榜",
+            "en-US": "Late round 2 decisions"
+          },
+          "sources": [
+            "awesomemath-overview"
+          ],
+          "start": {
+            "date": "2027-05-29"
+          }
         },
         {
           "kind": "session",
@@ -12185,8 +12909,14 @@
     },
     {
       "id": "michigan-mmss",
-      "name": "Michigan MMSS",
-      "fullName": "Michigan Math and Science Scholars",
+      "name": {
+        "zh-CN": "密歇根大学数学与科学学者",
+        "en-US": "Michigan MMSS"
+      },
+      "fullName": {
+        "zh-CN": "密歇根大学数学与科学学者",
+        "en-US": "Michigan Math and Science Scholars"
+      },
       "applySource": "michigan-mmss-apply",
       "intro": {
         "overview": {
@@ -12202,9 +12932,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Michigan",
+          "summary": {
+            "zh-CN": "密歇根大学",
+            "en-US": "University of Michigan"
+          },
           "tags": [
-            "University of Michigan"
+            {
+              "zh-CN": "密歇根大学",
+              "en-US": "University of Michigan"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of Michigan 承办。",
@@ -12387,8 +13123,14 @@
     },
     {
       "id": "bc-two-week",
-      "name": "BC Experience",
-      "fullName": "Boston College Experience Two-Week Non-Credit Program",
+      "name": {
+        "zh-CN": "波士顿学院两周非学分体验",
+        "en-US": "BC Experience"
+      },
+      "fullName": {
+        "zh-CN": "波士顿学院两周非学分体验",
+        "en-US": "Boston College Experience Two-Week Non-Credit Program"
+      },
       "applySource": "bc-experience-eligibility",
       "intro": {
         "overview": {
@@ -12404,9 +13146,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Boston College",
+          "summary": {
+            "zh-CN": "波士顿学院",
+            "en-US": "Boston College"
+          },
           "tags": [
-            "Boston College"
+            {
+              "zh-CN": "波士顿学院",
+              "en-US": "Boston College"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Boston College 承办。",
@@ -12623,8 +13371,14 @@
     },
     {
       "id": "washu-hsss",
-      "name": "WashU HSSS",
-      "fullName": "High School Summer Scholars Program",
+      "name": {
+        "zh-CN": "圣路易斯华盛顿大学高中暑期学者",
+        "en-US": "WashU HSSS"
+      },
+      "fullName": {
+        "zh-CN": "圣路易斯华盛顿大学高中暑期学者",
+        "en-US": "High School Summer Scholars Program"
+      },
       "applySource": "washu-portal",
       "intro": {
         "overview": {
@@ -12640,9 +13394,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Washington University in St. Louis",
+          "summary": {
+            "zh-CN": "圣路易斯华盛顿大学",
+            "en-US": "Washington University in St. Louis"
+          },
           "tags": [
-            "Washington University in St. Louis"
+            {
+              "zh-CN": "圣路易斯华盛顿大学",
+              "en-US": "Washington University in St. Louis"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Washington University in St. Louis 承办。",
@@ -12864,8 +13624,14 @@
     },
     {
       "id": "nyu-precollege",
-      "name": "NYU Precollege",
-      "fullName": "NYU Precollege",
+      "name": {
+        "zh-CN": "纽约大学高中先修",
+        "en-US": "NYU Precollege"
+      },
+      "fullName": {
+        "zh-CN": "纽约大学高中先修",
+        "en-US": "NYU Precollege"
+      },
       "applySource": "nyu-precollege-overview",
       "intro": {
         "overview": {
@@ -12881,9 +13647,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "New York University",
+          "summary": {
+            "zh-CN": "纽约大学",
+            "en-US": "New York University"
+          },
           "tags": [
-            "New York University"
+            {
+              "zh-CN": "纽约大学",
+              "en-US": "New York University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 New York University 承办。",
@@ -12993,8 +13765,14 @@
     },
     {
       "id": "penn-mtsi",
-      "name": "Penn M&TSI",
-      "fullName": "Management & Technology Summer Institute",
+      "name": {
+        "zh-CN": "宾夕法尼亚大学管理与技术暑期学院",
+        "en-US": "Penn M&TSI"
+      },
+      "fullName": {
+        "zh-CN": "宾夕法尼亚大学管理与技术暑期学院",
+        "en-US": "Management & Technology Summer Institute"
+      },
       "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
@@ -13010,9 +13788,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Pennsylvania",
+          "summary": {
+            "zh-CN": "宾夕法尼亚大学",
+            "en-US": "University of Pennsylvania"
+          },
           "tags": [
-            "University of Pennsylvania"
+            {
+              "zh-CN": "宾夕法尼亚大学",
+              "en-US": "University of Pennsylvania"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of Pennsylvania 承办。",
@@ -13183,8 +13967,14 @@
     {
       "id": "md-anderson-hssp",
       "homepage": "https://www.mdanderson.org/",
-      "name": "MD Anderson HSSP",
-      "fullName": "Carl B. & Florence E. King Foundation High School Summer Program",
+      "name": {
+        "zh-CN": "安德森癌症中心高中暑期项目",
+        "en-US": "MD Anderson HSSP"
+      },
+      "fullName": {
+        "zh-CN": "安德森癌症中心金氏基金会高中暑期项目",
+        "en-US": "Carl B. & Florence E. King Foundation High School Summer Program"
+      },
       "applySource": "md-anderson-hssp-overview",
       "intro": {
         "overview": {
@@ -13200,9 +13990,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "The University of Texas MD Anderson Cancer Center",
+          "summary": {
+            "zh-CN": "得克萨斯大学安德森癌症中心",
+            "en-US": "The University of Texas MD Anderson Cancer Center"
+          },
           "tags": [
-            "The University of Texas MD Anderson Cancer Center"
+            {
+              "zh-CN": "得克萨斯大学安德森癌症中心",
+              "en-US": "The University of Texas MD Anderson Cancer Center"
+            }
           ],
           "description": {
             "zh-CN": "项目由 The University of Texas MD Anderson Cancer Center 承办。",
@@ -13398,8 +14194,14 @@
     },
     {
       "id": "stanford-shtem",
-      "name": "Stanford SHTEM",
-      "fullName": "SHTEM Summer Internships for High Schoolers",
+      "name": {
+        "zh-CN": "斯坦福大学跨学科暑期实习",
+        "en-US": "Stanford SHTEM"
+      },
+      "fullName": {
+        "zh-CN": "斯坦福大学跨学科暑期实习",
+        "en-US": "SHTEM Summer Internships for High Schoolers"
+      },
       "applySource": "stanford-shtem-overview",
       "intro": {
         "overview": {
@@ -13415,9 +14217,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Stanford University",
+          "summary": {
+            "zh-CN": "斯坦福大学",
+            "en-US": "Stanford University"
+          },
           "tags": [
-            "Stanford University"
+            {
+              "zh-CN": "斯坦福大学",
+              "en-US": "Stanford University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Stanford University 承办。",
@@ -13564,8 +14372,14 @@
     },
     {
       "id": "rutgers-mock-trial",
-      "name": "Rutgers Mock Trial",
-      "fullName": "Pre-Law & Mock Trial Summer Academy",
+      "name": {
+        "zh-CN": "罗格斯大学模拟法庭",
+        "en-US": "Rutgers Mock Trial"
+      },
+      "fullName": {
+        "zh-CN": "罗格斯大学法律预科与模拟法庭暑期学院",
+        "en-US": "Pre-Law & Mock Trial Summer Academy"
+      },
       "applySource": "rutgers-mock-trial-apply",
       "intro": {
         "overview": {
@@ -13581,9 +14395,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Rutgers University–New Brunswick",
+          "summary": {
+            "zh-CN": "罗格斯大学新布朗斯维克分校",
+            "en-US": "Rutgers University–New Brunswick"
+          },
           "tags": [
-            "Rutgers University–New Brunswick"
+            {
+              "zh-CN": "罗格斯大学新布朗斯维克分校",
+              "en-US": "Rutgers University–New Brunswick"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Rutgers University–New Brunswick 承办。",
@@ -13651,13 +14471,19 @@
           },
           "sources": [
             "rutgers-mock-trial-overview",
-            "rutgers-mock-trial-apply"
+            "rutgers-academy-faq"
           ]
         }
       },
       "eligibility": {
         "group": "both",
+        "description": {
+          "zh-CN": "接受美国及国际高中生。官网列出 16–18 岁、累计平均绩点至少 3.0 及英语要求，年龄截止日仍标为 2026 年，请确认本届口径。",
+          "en-US": "Domestic and international high school students. The FAQ lists ages 16–18, a minimum cumulative GPA of 3.0 and English proficiency. Confirm the age cutoff as the FAQ still refers to 2026."
+        },
         "sources": [
+          "rutgers-mock-trial-apply",
+          "rutgers-academy-faq",
           "rutgers-mock-trial-overview"
         ]
       },
@@ -13769,8 +14595,14 @@
     },
     {
       "id": "iowa-sstp",
-      "name": "Iowa SSTP",
-      "fullName": "Secondary Student Training Program",
+      "name": {
+        "zh-CN": "爱荷华大学中学生科研训练",
+        "en-US": "Iowa SSTP"
+      },
+      "fullName": {
+        "zh-CN": "爱荷华大学中学生科研训练",
+        "en-US": "Secondary Student Training Program"
+      },
       "applySource": "iowa-sstp-overview",
       "intro": {
         "overview": {
@@ -13786,9 +14618,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "University of Iowa",
+          "summary": {
+            "zh-CN": "爱荷华大学",
+            "en-US": "University of Iowa"
+          },
           "tags": [
-            "University of Iowa"
+            {
+              "zh-CN": "爱荷华大学",
+              "en-US": "University of Iowa"
+            }
           ],
           "description": {
             "zh-CN": "项目由 University of Iowa 承办。",
@@ -13944,8 +14782,14 @@
     },
     {
       "id": "cmu-ai-scholars",
-      "name": "CMU AI Scholars",
-      "fullName": "AI Scholars",
+      "name": {
+        "zh-CN": "卡内基梅隆大学人工智能学者",
+        "en-US": "CMU AI Scholars"
+      },
+      "fullName": {
+        "zh-CN": "卡内基梅隆大学人工智能学者",
+        "en-US": "AI Scholars"
+      },
       "applySource": "cmu-ai-scholars-apply",
       "intro": {
         "overview": {
@@ -13961,9 +14805,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Carnegie Mellon University",
+          "summary": {
+            "zh-CN": "卡内基梅隆大学",
+            "en-US": "Carnegie Mellon University"
+          },
           "tags": [
-            "Carnegie Mellon University"
+            {
+              "zh-CN": "卡内基梅隆大学",
+              "en-US": "Carnegie Mellon University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Carnegie Mellon University 承办。",
@@ -14037,7 +14887,12 @@
       },
       "eligibility": {
         "group": "us",
+        "description": {
+          "zh-CN": "申请时须就读 11 年级，开营时满 16 岁，且为美国公民或永久居民。",
+          "en-US": "U.S. citizens or permanent residents in grade 11 when applying, at least 16 by the program start."
+        },
         "sources": [
+          "cmu-ai-scholars-apply",
           "cmu-ai-scholars-overview"
         ]
       },
@@ -14123,8 +14978,14 @@
     },
     {
       "id": "emory-pre-med",
-      "name": "Emory Pre-Med",
-      "fullName": "Emory Pre-Med Institute: From Science to Medicine",
+      "name": {
+        "zh-CN": "埃默里大学医学预科研究院",
+        "en-US": "Emory Pre-Med"
+      },
+      "fullName": {
+        "zh-CN": "埃默里大学医学预科研究院：从科学到医学",
+        "en-US": "Emory Pre-Med Institute: From Science to Medicine"
+      },
       "applySource": "emory-pre-med-apply",
       "intro": {
         "overview": {
@@ -14143,9 +15004,15 @@
       },
       "fields": {
         "organizer": {
-          "summary": "Emory University",
+          "summary": {
+            "zh-CN": "埃默里大学",
+            "en-US": "Emory University"
+          },
           "tags": [
-            "Emory University"
+            {
+              "zh-CN": "埃默里大学",
+              "en-US": "Emory University"
+            }
           ],
           "description": {
             "zh-CN": "项目由 Emory University 承办。",
