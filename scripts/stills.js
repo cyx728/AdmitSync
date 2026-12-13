@@ -1,7 +1,7 @@
 import { startFlight } from "./flight.js?v=854519072c1a";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=35ffd2ddcf8d";
-import { startParallax } from "./parallax.js?v=6beeac2d25fd";
+import { startParallax } from "./parallax.js?v=65c81b97dcc6";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
 import { mountOrbit } from "./orbit.js?v=2d82885f89e2";
 

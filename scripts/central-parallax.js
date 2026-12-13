@@ -394,6 +394,12 @@ export function mountCentral(stage,install,reduced) {
       image.src=url+(large ? "-1920" : "")+".webp";
       await image.decode();
     }
+    // Decode ahead, but keep offscreen canvas work out of a chapter transition.
+    if (document.documentElement.hasAttribute("data-chapter-turn") && !stage.classList.contains("playing")) {
+      await new Promise(resolve => window.addEventListener("admitsync:chapter-settled", () => {
+        requestAnimationFrame(() => setTimeout(resolve, 0));
+      }, { once: true }));
+    }
     // Yield for input and first paint before preparing the other two shots.
     if(scene!==selected()) await new Promise(resolve=>{
       if(window.requestIdleCallback) window.requestIdleCallback(resolve,{timeout:600});
