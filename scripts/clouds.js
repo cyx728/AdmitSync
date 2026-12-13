@@ -1,17 +1,63 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 
+function vapourTrail(s) {
+  const mobile=s.key==="plane-mobile";
+  const trail=mobile ? [[54,262,67],[19,267,0],[8,260,-25],[14,248,-42],[53,235,-80]] :
+    [[-4,226,-82],[47,222,-55],[163,257,10],[228,262,98]];
+  const wakeTime={value:0},wakeFade={value:1};
+  Object.assign(s.scene.userData,{wakeTime,wakeFade});
+  for(let i=0;i<12;i++) {
+    const path=trail.map(([x,y,z],j)=>[x,y+(s.random()-.5)*(j===0?10:5),z+i*.3]);
+    const mist=new T.ShaderMaterial({
+      defines:{PORTRAIT:mobile?1:0},
+      transparent:true,depthWrite:false,
+      uniforms:{wakeTime,wakeFade,seed:{value:i*2.4},strength:{value:i ? .074 : .38},
+        amplitude:{value:mobile ? .55 : 1}},
+      vertexShader:`
+        uniform float wakeTime,seed,strength,amplitude;
+        varying float density;
+        void main() {
+          // Tube UVs run toward the aircraft. Carry each ripple away from
+          // the tail and let the outer filaments disperse as they age.
+          float age=1.-uv.x;
+          float phase=age*9.-wakeTime*1.65;
+          float swell=smoothstep(0.,.72,age);
+          float eddy=sin(phase*1.87+seed+.6*sin(phase*.72));
+          float loose=amplitude*swell;
+          vec3 p=position;
+          p.y+=loose*(2.6*sin(phase)+.85*sin(phase*1.43+.7)+1.5*eddy);
+          p.x+=loose*.8*cos(phase+seed);
+          density=strength*(1.-swell*(.28+.16*sin(phase*2.)+.12*eddy));
+          #if PORTRAIT
+            // The loop ends inside the portrait crop, in open sky.
+            density*=1.-smoothstep(.68,1.,age);
+          #endif
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+        }`,
+      fragmentShader:`
+        uniform float wakeFade;
+        varying float density;
+        void main() {
+          gl_FragColor=vec4(vec3(1.),density*wakeFade);
+        }`
+    });
+    s.pipe("Vapour trail",path,i?1.1:.65,60,mist);
+  }
+}
+
 // Advect a high-resolution cloud plate in two dimensions. The upper cutoff
 // follows the original folds so the old aircraft never moves with the cloud bank.
 export async function cloudBank(s) {
+  vapourTrail(s);
   const path=new URL("../assets/images/home/"+s.key+".webp",import.meta.url);
   const map=await new T.TextureLoader().loadAsync(path.href);
   map.colorSpace=T.SRGBColorSpace;
   map.wrapS=map.wrapT=T.MirroredRepeatWrapping;
-  const time={value:0},detail={value:1};
+  const time={value:0},driftTime={value:0},detail={value:1};
   const material=new T.ShaderMaterial({
     defines:{PORTRAIT:s.key==="plane-mobile"?1:0},
     transparent:true,depthWrite:false,
-    uniforms:{plate:{value:map},time,detail},
+    uniforms:{plate:{value:map},time,driftTime,detail},
     vertexShader:`
       varying vec2 st;
       void main(){
@@ -20,7 +66,7 @@ export async function cloudBank(s) {
       }`,
     fragmentShader:`
       uniform sampler2D plate;
-      uniform float time,detail;
+      uniform float time,driftTime,detail;
       varying vec2 st;
       float noise2(vec2 p) {
         vec2 i=floor(p),f=fract(p);
@@ -62,8 +108,6 @@ export async function cloudBank(s) {
         #endif
         float t=time;
         if(uv.y>.38) discard;
-        // Slow horizontal transport independently of cloud growth and light.
-        float driftTime=t*.85;
         float travel=driftTime*speed;
         float start=smoothstep(0.,.85,t);
         vec2 p=uv*metric;
@@ -115,5 +159,5 @@ export async function cloudBank(s) {
   layer.renderOrder=-1;
   layer.castShadow=layer.receiveShadow=false;
   material.addEventListener("dispose",()=>map.dispose());
-  Object.assign(s.scene.userData,{cloudTime:time,detail});
+  Object.assign(s.scene.userData,{cloudTime:time,driftTime,detail});
 }

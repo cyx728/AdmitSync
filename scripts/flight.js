@@ -1,6 +1,6 @@
 import { tiltControl } from "./tilt.js?v=2a4e81ef41a5";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=d041e037926b";
+import { flightModel } from "./dioramas.js?v=adc96f4073a0";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);

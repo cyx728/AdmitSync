@@ -1,6 +1,6 @@
-import { startFlight } from "./flight.js?v=b0945dcd5b7d";
+import { startFlight } from "./flight.js?v=7249c1639b8c";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=d041e037926b";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=adc96f4073a0";
 import { pin, medallions } from "./models.js";
 
 const scenes={intro:"plane",us:"america",hk:"hk",uk:"britain",other:"earth",summer:"summer"};
@@ -13,7 +13,8 @@ function fallback(section) {
 }
 
 function liveSky(section,flight) {
-  const cloudSpeed=0.5;
+  const mobileSky=matchMedia("(max-width:800px), (max-aspect-ratio:1/1), (pointer:coarse) and (max-height:550px)");
+  const driftSpeed=.2125; // Half the previous effective wind rate of .425.
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   const canvas=renderer.domElement;
@@ -21,17 +22,22 @@ function liveSky(section,flight) {
   canvas.setAttribute("aria-hidden","true");
   const gl=renderer.getContext();
   let fence;
-  let visible=false, current, frame, last=0, elapsed=0, revision=0;
+  let visible=false, current, frame, last=0, elapsed=0, evolution=0, revision=0;
 
   function draw(now) {
     if (!current) return;
     const {scene,camera}=current;
-    if(last) elapsed+=Math.min(now-last,500)/1000;
-    scene.userData.cloudTime.value=reduced.matches ? 0 : elapsed*cloudSpeed;
-    const trace=1-Math.min(1,scrollY/(innerHeight*.22));
-    for(const line of scene.getObjectByName("Vapour trail").children) {
-      line.material.opacity=line.material.userData.strength*trace;
+    // Keep wind and wake independent of cloud growth, even on rotation.
+    if(last) {
+      const dt=Math.min(now-last,500)/1000;
+      elapsed+=dt;
+      evolution+=dt*(mobileSky.matches ? .3 : .5);
     }
+    const time=reduced.matches ? 0 : elapsed;
+    scene.userData.cloudTime.value=reduced.matches ? 0 : evolution;
+    scene.userData.driftTime.value=time*driftSpeed;
+    scene.userData.wakeTime.value=time;
+    scene.userData.wakeFade.value=1-Math.min(1,scrollY/(innerHeight*.22));
     renderer.render(scene,camera);
     if(!last) canvas.dataset.triangles=renderer.info.render.triangles;
     if(!reduced.matches) fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);

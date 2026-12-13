@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=36064bec066a";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudBank } from "./clouds.js?v=74585edc0770";
+import { cloudBank } from "./clouds.js?v=4cc33e578147";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.
@@ -247,15 +247,6 @@ export function flightModel(mobile) {
 
 async function clouds(s) {
   const mobile=s.key==="plane-mobile";
-  const trail=mobile ? [[53,235,-80],[14,248,-42],[5,260,-25],[19,267,0],[54,262,67]] :
-    [[-4,226,-82],[47,222,-55],[163,257,10],[228,262,98]];
-  for (let i=0;i<12;i++) {
-    const path=trail.map(([x,y,z],j)=>[x,y+(s.random()-.5)*(j===0?10:5),z+i*.3]);
-    const mist=new T.MeshBasicMaterial({transparent:true,opacity:i ? .074 : .38,depthWrite:false});
-    mist.userData.strength=mist.opacity;
-    s.pipe("Vapour trail",path,i?1.1:.65,60,mist);
-  }
-
   await cloudBank(s);
   plane(s,outlineFor(mobile),160,mobile ? .68 : 1);
 }
