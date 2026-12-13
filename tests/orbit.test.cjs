@@ -93,25 +93,25 @@ test("both gliders point along the flight path even when banking", async () => {
   }
 });
 
-test("instant page turns and slow swipes show the same timed lap before descent", async () => {
+test("instant turns and slow swipes both cover 270 degrees in 2.1 seconds before descent", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
   const {orbitMotion,lapSeconds}=await orbit;
   const fast=globeDeparture(),slow=globeDeparture(),advance=orbitMotion();
   assert.equal(fast(280,700,true,0),null);
   for(const step of [fast,slow]) assert.equal(step(0,700,true,5),null);
   advance(lapSeconds,true,false);
-  for(let t=0;t<5400;t+=50) {
+  for(let t=0;t<3300;t+=50) {
     const frame=fast(700,700,true,10+t);
-    assert.deepEqual(frame,slow(Math.min(700,5+t*.2),700,true,10+t));
-    assert.equal(frame.lap,Math.min(1,t/4200));
-    assert.equal(frame.fly,Math.max(0,t-4200)/1200);
+    assert.deepEqual(frame,slow(Math.min(700,5+t*.4),700,true,10+t));
+    assert.equal(frame.lap,Math.min(.75,t*.75/2100));
+    assert.equal(frame.fly,Math.max(0,t-2100)/1200);
     assert.equal(advance(.05,true,false,frame.lap).progress,1+frame.lap);
   }
-  assert.equal(fast(700,700,true,5410),null);
+  assert.equal(fast(700,700,true,3310),null);
   assert.equal(fast(700,700,true,8000),null);
 });
 
-test("reversing, jumping past summer or reducing motion releases the floating globe", async () => {
+test("reversing, jumping past summer or reducing motion cancels the departure", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
   const step=globeDeparture();
   for(const [offset,enabled] of [[-50,true],[240,false],[600,true],[1400,true]]) {
@@ -127,37 +127,49 @@ test("a stalled drag lets the lap finish but cannot send the glider off screen",
   const read=globeDeparture();
   read(0,800,true,0);
   for(let t=10;t<6000;t+=100) assert.equal(read(80,800,true,t).fly,0);
-  assert.equal(read(80,800,true,6010).lap,1);
+  assert.equal(read(80,800,true,6010).lap,.75);
   assert.ok(read(800,800,true,6110).fly>0);
   assert.equal(read(0,800,true,6150),null);
   assert.equal(read(800,800,true,6200).lap,0);
-  assert.ok(read(800,800,true,50000).lap<.05);
+  assert.ok(read(800,800,true,50000).lap<.06);
 });
 
-test("the full orbit fits in the sky clear of the summer title and buttons", async () => {
-  const {summerGlobe}=await import("../scripts/flight.js");
-  for(const args of [[1280,760,56,924,335,443],[390,844,52,342,356,634],[320,568,52,295,235,431]]) {
-    const [width,height,top,right,bottom,landing]=args;
-    const [x,y,size]=summerGlobe(...args),r=size/2;
-    assert.ok(size>150 && x>=r && x+r<=width && y-r>=top && y+r<=height);
-    assert.ok(x-r>=right || y-r>=bottom);
-    assert.ok(y<landing);
+test("only the glider continues the arc in the viewport when Earth scrolls off screen", async () => {
+  const {departureFrame}=await import("../scripts/flight.js");
+  const path= (await orbit).orbitPath(await spinningEarth());
+  for(const [width,gap,right,launch] of [
+    [1280,704,924,[938,396,666/360]],
+    [390,792,342,[190,585,390/360]],
+    [320,516,295,[156,400,320/360]],
+  ]) {
+    const start=departureFrame(launch,width,right,20,gap,0);
+    assert.ok(start.shared);
+    assert.deepEqual([start.x,start.y,start.scale],[launch[0],launch[1]-20,launch[2]]);
+    for(let i=0;i<=150;i++) {
+      const lap=i*.005;
+      const frame=departureFrame(launch,width,right,gap,gap,lap);
+      assert.equal(frame.shared,false);
+      const p=path.getPointAt(lap);
+      const x=frame.x+p.x*frame.scale,y=frame.y-p.y*frame.scale;
+      assert.ok(x>0 && x<width && y>56 && y<gap+52);
+    }
   }
 });
 
 test("the flight renderer cannot intercept input or move the document", () => {
   const source=require("node:fs").readFileSync(require.resolve("../scripts/flight.js"),"utf8");
+  assert.doesNotMatch(source,/floatGlobe|overlay\.(?:prepend|append)\(globe\)/);
   assert.doesNotMatch(source,/\b(?:preventDefault|scrollTo|scrollBy|scrollIntoView)\s*\(/);
   assert.doesNotMatch(source,/addEventListener\(["'](?:wheel|touchmove|keydown)["']/);
 });
 
-test("a departure during entry starts at the current position and travels exactly one more turn", async () => {
+test("a departure during entry starts at the current position and travels exactly three quarters of a turn", async () => {
   const {orbitMotion}=await orbit;
   const motion=orbitMotion();
   const before=motion(1.2,true,false).progress;
   assert.equal(motion(.1,true,false,0).progress,before);
   assert.equal(motion(.9,true,false,.5).progress,before+.5);
-  assert.equal(motion(.9,true,false,1).progress,before+1);
+  assert.equal(motion(.9,true,false,.75).progress,before+.75);
   assert.equal(motion(0,false,false).progress,0);
 });
 
@@ -165,6 +177,7 @@ test("each visit starts exactly one lap without resetting the Earth or wake cloc
   const {orbitMotion,lapSeconds} = await orbit;
   const advance = orbitMotion();
   assert.equal(advance(1,false,false).progress,0);
+  assert.equal(lapSeconds,3.6);
   const firstFrame = advance(1/60,true,false);
   assert.ok(firstFrame.progress>.001);
   const halfway = advance(lapSeconds/2-1/60,true,false);

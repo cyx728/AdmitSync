@@ -3,7 +3,7 @@ import { flightModel } from "./dioramas.js?v=15d95a58098a";
 import { rotatingEarth } from "./globe.js?v=fb3acec1d77e";
 
 const tau=2*Math.PI;
-export const lapSeconds=5.4;
+export const lapSeconds=3.6;
 export const rotationSeconds=48;
 
 // Project the front-centre dock onto the spin axis. The resulting circle
@@ -161,10 +161,12 @@ async function compose() {
   const planes=pilots.map(pilot=>pilot.plane);
   scene.add(softShadow(),earth,wake.ribbon,...planes);
   const motion=orbitMotion();
-  const tangent=new T.Vector3();
-  let pitch=0,yaw=0,rest=0;
+  const tangent=new T.Vector3(),sample=new T.Vector3();
+  let pitch=0,yaw=0,rest=0,phase=0;
+  const point=delta=>curve.getPointAt(phase+delta,sample);
   function animate(dt,active,shared,mobile,quiet,tx,ty,departure) {
     const {seconds,progress}=motion(dt,active,quiet,departure);
+    phase=progress;
     earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
     planes[0].visible=shared && !mobile;
     planes[1].visible=shared && mobile;
@@ -185,9 +187,9 @@ async function compose() {
     plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
-    wake.update(progress,t,plane);
+    if(shared) wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,planes,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,planes,point,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
@@ -195,44 +197,33 @@ async function compose() {
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
   let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
-  function draw(now,force=false) {
+  function draw(now) {
     frame=0;
-    if(!renderer || (!visible && departure===null) || document.hidden || renderer.getContext().isContextLost()) return;
+    if(!renderer || !visible || document.hidden || renderer.getContext().isContextLost()) return;
     const quiet=reduced.matches;
-    // During departure the flight overlay supplies the animation frames,
-    // including after the Earth section has left the viewport.
-    if(!quiet && (departure===null || (departure===1 && shared))) frame=requestAnimationFrame(draw);
-    if(!force && last && now-last<1000/30-1) return;
+    if(!quiet) frame=requestAnimationFrame(draw);
+    if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
     view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departure);
     renderer.render(view.scene,view.camera);
-    if(!shared) notifyFlight?.();
+    if(!shared && departure===null) notifyFlight?.();
   }
   function resume() {
     cancelAnimationFrame(frame);
     last=0;
     draw(performance.now());
   }
-  let floatingWidth=null;
-  function fit() {
-    const width=floatingWidth ?? slot.clientWidth;
-    const pixels=T.MathUtils.clamp(Math.round(width*Math.max(1.35,devicePixelRatio)),512,1280);
-    if(renderer.domElement.width!==pixels) renderer.setSize(pixels,pixels,false);
-  }
-  function shareDepth(value,lap,width=null) {
-    const resized=floatingWidth!==width;
-    if(!resized && shared===value && departure===lap) return;
-    if(resized) {
-      floatingWidth=width;
-      fit();
-    }
-    const changed=resized || shared!==value || (lap===null)!==(departure===null) || (lap===1 && departure!==1);
+  function shareDepth(value,lap) {
+    if(shared===value && departure===lap) return;
+    const switched=shared!==value || (departure===null)!==(lap===null);
     departure=lap;
     shared=value;
     if(!visible && lap===null) view.resetLap();
-    cancelAnimationFrame(frame);
-    draw(performance.now(),changed);
+    // The cross-page renderer needs only the pilot pose. Keep the Earth
+    // canvas in its original slot and stop rendering it once off screen.
+    if(!shared && lap!==null) view.animate(0,true,false,mobile.matches,false,tx,ty,lap);
+    if(switched) resume();
   }
   async function load() {
     view=await compose();
@@ -245,7 +236,8 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     slot.append(canvas);
     section.querySelector("template").after(slot);
     const resize=new ResizeObserver(()=>{
-      fit();
+      const pixels=T.MathUtils.clamp(Math.round(slot.clientWidth*Math.max(1.35,devicePixelRatio)),512,1280);
+      if(canvas.width!==pixels) renderer.setSize(pixels,pixels,false);
       resume();
     });
     resize.observe(slot);
@@ -254,7 +246,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     document.addEventListener("visibilitychange",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);
+    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes,view.point);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{

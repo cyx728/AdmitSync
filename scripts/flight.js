@@ -120,10 +120,11 @@ export function harbourRoute(a,b,us,hk,width,seam) {
   };
 }
 
-const turnMs=4200, descentMs=1200;
+const turnMs=2100, descentMs=1200;
+const exitTurns=.75;
 
 // Scroll only starts or cancels the animation. A single-frame jump to
-// summer must leave just as much time for a full lap as a slow swipe.
+// summer leaves just as much time for the 270 degree arc as a slow swipe.
 export function globeDeparture() {
   let armed=false,previous=null,elapsed=0,descent=0,furthest=0;
   return (offset,gap,enabled,now)=>{
@@ -143,20 +144,26 @@ export function globeDeparture() {
       armed=false;
       return null;
     }
-    return {lap:elapsed/turnMs,settle:ease(clamp(elapsed/650)),fly:descent/descentMs};
+    return {lap:exitTurns*elapsed/turnMs,fly:descent/descentMs};
   };
 }
 
-// Fit the live globe beside the summer copy or, in portrait, below its
-// buttons. The centre of the aircraft orbit is slightly off the art centre.
-export function summerGlobe(width,height,top,right,bottom,landingY) {
-  const room=width-right;
-  if(width>height) {
-    const side=Math.min(Math.max(room-12,width*.21),(height-top)*.55);
-    return [width-Math.max(room/2,side/2+6),top+side*.5+10,side];
-  }
-  const side=Math.min(width*.7,Math.max(width*.39,(landingY-bottom)*.94),Math.max(88,height-bottom-12));
-  return [width*.53,Math.min(bottom+side*.5+4,height-side*.5-4),side];
+// Keep the plane on the real globe while they share the depth buffer.
+// As the globe scrolls away, carry only the aircraft's projected arc into
+// the free sky. Its angular position still comes from the flight clock.
+export function departureFrame(launch,width,right,offset,gap,lap) {
+  const [cx,cy,scale]=launch;
+  const free=T.MathUtils.smoothstep(offset/gap,.06,.40);
+  const drift=free*ease(clamp(lap/.24));
+  const landscape=width>gap;
+  const side=Math.min(scale*360,landscape ? Math.max(width*.30,width-right) : width*.94);
+  const gutter=landscape ? Math.min(52,width*.044) : 0;
+  return {
+    shared:free===0,
+    x:mix(cx,landscape ? width-gutter-side*.56 : width*.5,drift),
+    y:cy-offset*(1-free),
+    scale:mix(scale,side/360,drift),
+  };
 }
 
 function descentPath(start,end,width) {
@@ -183,7 +190,7 @@ export function startFlight() {
   const scenes=[...document.querySelectorAll(".scene")];
   const earthIndex=scenes.findIndex(section=>section.id==="other");
   const departure=globeDeparture();
-  let handOff,orbitPlanes,globe,home;
+  let handOff,orbitPlanes,orbitPoint;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
   const portrait=matchMedia("(max-aspect-ratio:4/5)");
@@ -192,7 +199,7 @@ export function startFlight() {
   const scene=new T.Scene();
   const models=[flightModel(false),flightModel(true)];
   scene.add(...models);
-  let stops=[],path=[],bounds=[],width,height,top,crossing,launch,perch;
+  let stops=[],path=[],bounds=[],width,height,top,crossing,launch;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
   let previousPose="",idleTimer,flightTime=0;
   const white=new T.Color(0xffffff),blue=new T.Color(0x275db7);
@@ -209,11 +216,8 @@ export function startFlight() {
       return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
     });
     crossing=harbourRoute(path[1],path[2],bounds[1],bounds[2],width,stops[2]+top);
-    const summer=earthIndex+1;
-    const [cx,cy,span]=path[earthIndex],scale=span/artwork.other[2];
-    launch=[cx+4*scale,cy+6*scale-stops[earthIndex],360*scale];
-    perch=summerGlobe(width,height,top,bounds[summer][1],
-      bounds[summer][3]-stops[summer],path[summer][1]-stops[summer]);
+    const [cx,cy,span]=path[earthIndex];
+    launch=[cx,cy-stops[earthIndex],span/artwork.other[2]];
     models[0].visible=!portrait.matches;
     models[1].visible=portrait.matches;
   }
@@ -261,23 +265,6 @@ export function startFlight() {
     for(const line of trail.children) line.setAttribute("d",d);
   }
 
-  // Reuse the live depth buffer in the non-interactive flight layer. Its
-  // original slot stays in the document for layout and resize measurements.
-  function floatGlobe(exit) {
-    if(!exit) {
-      if(globe?.parentNode===overlay) {
-        home.append(globe);
-        globe.style.removeProperty("transform");
-        globe.style.removeProperty("opacity");
-      }
-      return;
-    }
-    if(globe.parentNode!==overlay) overlay.prepend(globe);
-    const [x,y,side]=launch.map((n,i)=>mix(n,perch[i],exit.settle));
-    globe.style.transform="translate3d("+(x-side/2)+"px,"+(y-side/2)+"px,0) scale("+side/globe.width+")";
-    globe.style.opacity=1-ease(clamp(exit.fly/.45));
-  }
-
   function render(now) {
     frame=0;
     clearTimeout(idleTimer);
@@ -286,16 +273,11 @@ export function startFlight() {
     const y=Math.max(0,scrollY);
     const anchor=stops[earthIndex],gap=stops[earthIndex+1]-anchor;
     const exit=departure(y-anchor,gap,!!handOff && !reduced.matches,now);
+    const projection=exit && departureFrame(launch,width,bounds[earthIndex+1][1],y-anchor,gap,exit.lap);
     if(exit) {
-      handOff(exit.fly===0,exit.lap,exit.settle===1 ? perch[2] : null);
-      floatGlobe(exit);
-      if(exit.lap<1 || exit.fly>0 || y-anchor>=gap*.95) wake();
-      if(!exit.fly) {
-        planeCanvas.style.visibility="hidden";
-        trail.style.opacity="0";
-        return;
-      }
-    } else floatGlobe(null);
+      handOff(projection.shared,exit.lap);
+      if(exit.lap<exitTurns || exit.fly>0 || y-anchor>=gap*.95) wake();
+    }
     let i=0;
     while(i<stops.length-1 && stops[i+1]<=y) i++;
     if(exit) i=earthIndex;
@@ -303,15 +285,17 @@ export function startFlight() {
     const f=exit ? exit.fly : i===next?0:clamp((y-stops[i])/(stops[next]-stops[i]));
     const p=i+f, quiet=reduced.matches, arc=quiet?0:Math.sin(Math.PI*f);
     const blend=exit ? ease(f) : approach(quiet?Math.round(p):p);
-    const orbit=blend===0;
+    const orbit=exit ? projection.shared : blend===0;
     if(!exit) handOff?.(orbit,null);
     let sample=route;
     if(exit) {
-      const pos=orbitPlanes[Number(portrait.matches)].position;
-      const [cx,cy,side]=perch,scale=side/360;
-      const start=[cx+(pos.x-4)*scale,cy+y-(pos.y+6)*scale];
-      const glide=descentPath(start,path[next],width);
-      sample=t=>glide(t-earthIndex);
+      const {x:cx,y:cy,scale}=projection;
+      const arcPoint=delta=>{
+        const pos=orbitPoint(delta);
+        return [cx+pos.x*scale,cy+y-pos.y*scale];
+      };
+      const glide=descentPath(arcPoint(0),path[next],width);
+      sample=t=>t<earthIndex ? arcPoint(t-earthIndex) : glide(t-earthIndex);
     }
     const [x,worldY]=sample(quiet?Math.round(p):p);
     const size=ease(clamp(quiet?Math.round(f):i===0?f*1.8:f));
@@ -345,7 +329,7 @@ export function startFlight() {
     if(orbitPlanes && blend<1) {
       const pilot=orbitPlanes[Number(portrait.matches)];
       plane.quaternion.slerp(pilot.quaternion,1-(exit ? ease(clamp(f/.25)) : blend));
-      const scale=exit ? perch[2]/360 : path[earthIndex][2]/artwork.other[2];
+      const scale=exit ? Math.max(projection.scale,.8*launch[2]) : launch[2];
       span=mix(pilot.scale.x*scale,span,blend);
     }
     plane.children[0].material.color.copy(white).lerp(blue,1-ease(clamp(Math.abs(p-5)*1.75)));
@@ -359,7 +343,7 @@ export function startFlight() {
     overlay.classList.toggle("cruising",p>.72);
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc)*blend,sample);
+    drawTrail(p,y,quiet || orbit ? 0 : Math.min(1,p*3)*(.63-.22*arc)*(exit ? 1 : blend),sample);
     const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,plane.children[0].material.color.b].join("/");
     if(previousPose!==pose) {
       renderer.render(scene,camera);
@@ -396,9 +380,8 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
   function observe(image) { observer.observe(image);resize(); }
-  function observeOrbit(image,shareDepth,planes) {
-    home=image;
-    globe=image.firstElementChild;
+  function observeOrbit(image,shareDepth,planes,point) {
+    orbitPoint=point;
     handOff=shareDepth;
     orbitPlanes=planes;
     observe(image);
