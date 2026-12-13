@@ -8,14 +8,14 @@
       year: (year) => `${year} 年秋季本科新生`, missing: "请从地图上的院校弹窗打开时间线。",
       loadError: "暂时读不到申请时间线。请刷新页面重试。", noDates: "当前没有已核实的日期，请到学校招生官网确认。",
       genericDate: "日期由学校确认", loading: "正在读取申请时间线…",
-      fileError: "请通过 AdmitSync 网站或本地预览服务器打开申请时间线。",
+      fileError: "请通过 Flyn 飞临 网站或本地预览服务器打开申请时间线。",
     },
     "en-US": {
       title: "Admissions Timeline", back: "← Back to the school map", official: "Official admissions site ↗", catalog: (name) => `View the ${name} comparison ↗`,
       year: (year) => `Fall ${year} first-year admission`, missing: "Open a school’s timeline from its map popup.",
       loadError: "The timeline could not load. Reload the page to try again.", noDates: "Verified dates are unavailable here. Check the school’s admissions site.",
       genericDate: "Check with the school", loading: "Loading admissions timeline…",
-      fileError: "Open the timeline through AdmitSync or the local preview server.",
+      fileError: "Open the timeline through Flyn 飞临 or the local preview server.",
     },
   };
   const params = new URLSearchParams(location.search);
@@ -79,7 +79,7 @@
     if (!school) { status.textContent = t()[state]; return; }
     const name = document.documentElement.lang === "zh-CN" ? school.names.zh : school.names.en;
     heading.textContent = `${name} · ${t().title}`;
-    document.title = `${name} · ${t().title} | AdmitSync`;
+    document.title = `${name} · ${t().title} | Flyn 飞临`;
     const scope = school.catalog === "overseas" ? local(program?.intake)
       : program ? t().year(catalog.year) : local(school.admissions?.scope);
     meta.textContent = [local(school.location), scope].filter(Boolean).join(" · ");

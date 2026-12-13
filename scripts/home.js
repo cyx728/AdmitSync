@@ -126,7 +126,11 @@
     document.querySelectorAll("[data-name]").forEach((el) => { el.textContent = local(names[el.dataset.name]); });
     document.querySelector(".campuses").setAttribute("aria-label", local(copy.preview));
     chapters.setAttribute("aria-label", local(copy.chapters));
-    steps.forEach((step, index) => step.setAttribute("aria-label", scenes[index].querySelector("h1, h2").textContent));
+    steps.forEach((step, index) => {
+      const heading = scenes[index].querySelector("h1, h2");
+      const logo = heading.querySelector("img");
+      step.setAttribute("aria-label", [heading.textContent.trim(), logo?.alt].filter(Boolean).join(" "));
+    });
     translateMap();
     const pages = new URL('pages/', location.href);
     document.querySelectorAll('a[href]').forEach((link) => {

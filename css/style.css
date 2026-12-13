@@ -96,8 +96,11 @@ button {
   height: var(--mast);
   gap: clamp(20px, 2.4vw, 32px);
 }
-.brand { font-size: 20px; font-weight: 700; letter-spacing: -.035em; display: flex; align-items: center; gap: 7px; justify-self: start; }
-.brand svg { color: var(--blue); }
+.brand { display: flex; align-items: center; justify-self: start; min-height: 44px; }
+.brand img { display: block; width: auto; height: 40px; }
+.about-heading { display: flex; align-items: center; gap: .35em; }
+.home-page .about-heading { justify-content: center; }
+.about-heading img { display: block; width: auto; height: 1.45em; }
 #main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.1vw, 30px); }
 #main-nav a { font-size: 13px; font-weight: 500; white-space: nowrap; padding: 12px 0; }
 #main-nav a:hover, .credits a:hover { color: var(--blue); }
@@ -149,7 +152,7 @@ button {
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   :root { --mast: 52px; }
   .mast-inner { width: calc(100% - 32px); gap: 8px; }
-  .brand { font-size: 19px; }
+  .brand img { height: 36px; }
 }
 .entry-status {
   color: var(--secondary-text);
