@@ -1750,10 +1750,30 @@
         } : { defaultRegion: { undergraduate: "us", "hk-undergraduate": "hong-kong", "uk-undergraduate": "uk" }[catalogName] });
         compactFilters.before(outcomesFilters.root);
       }
-      restoreFilterSettings();
-      if (geographicRegion) outcomesFilters?.setRegion(geographicRegion);
       restoreApplicantStatus();
+      const params = new URLSearchParams(location.search);
+      const target = summer && catalog.programs.find(program => program.id === params.get("program"));
+      const subjectKey = params.get("subject");
+      const subject = !compareFlags && outcomesFilters && Object.hasOwn(outcomes.subjects, subjectKey)
+        && outcomes.subjects[subjectKey];
+      // A direct search result may be hidden by saved filters. Leave those preferences intact.
+      if (target) {
+        expandedPrograms.add(programKey(target));
+        const group = applicantGroup(target);
+        if (group !== "both" && !appliesToApplicant(group)) applicantStatus = "all";
+      } else if (subject) {
+        rankMode = "subject";
+        outcomesFilters.setSubject(local(subject.name));
+      } else {
+        restoreFilterSettings();
+        if (geographicRegion) outcomesFilters?.setRegion(geographicRegion);
+      }
       render();
+      if (target || subject) {
+        const destination = target ? document.getElementById(`details-${programKey(target)}`)?.previousElementSibling : comparison;
+        destination?.querySelector(".program-disclosure, .column-filter")?.focus({ preventScroll: true });
+        destination?.scrollIntoView({ block: "start" });
+      }
     } catch (error) {
       console.error(error);
       comparison.hidden = true;
