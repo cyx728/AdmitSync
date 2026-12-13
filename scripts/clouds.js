@@ -38,23 +38,73 @@ export async function cloudBank(s) {
           return .242-keel+.103*(1.-smoothstep(.056,.249,x))+.124*smoothstep(.59,.79,x);
         #endif
       }
+      // The two ends of the cloud bank overlap briefly. A soft, irregular
+      // join travels with the wind, avoiding mirrored edges or a visible reset.
+      vec3 drift(vec2 q,float travel,float seam) {
+        const float period=.84;
+        vec2 p=vec2(mod(q.x+travel,period),q.y);
+        // Explicit LOD avoids a false, very coarse mip at the wrap boundary.
+        vec3 incoming=textureLod(plate,p,0.).rgb;
+        if(p.x>=.16) return incoming;
+        vec3 outgoing=textureLod(plate,p+vec2(period,0.),0.).rgb;
+        float blend=smoothstep(.02,.14,p.x+.036*seam);
+        return mix(outgoing,incoming,blend);
+      }
       void main() {
         vec2 uv=st*vec2(1.,.41);
-        if(uv.y>skyline(uv.x)+.034) discard;
-        // Distant clouds drift more slowly. Broad swells move the edges while
-        // fine turbulence curls the sunlit wisps without blurring their detail.
-        float nearBank=1.-smoothstep(.0,.26,uv.y);
-        float t=time*.15;
-        vec2 p=uv*vec2(13.,10.);
-        vec2 shear=vec2(sin(t+p.y*.51)-sin(p.y*.51),cos(t*.78+p.x*.47)-cos(p.x*.47));
-        vec2 a=vec2(noise2(p+vec2(t,-t*.31)),noise2(p*1.7+vec2(-t*.3,t*.49)));
-        vec2 b=vec2(noise2(p*4.7+vec2(-t,t*.2)),noise2(p*6.3+vec2(t*.7,t*.3)));
-        vec2 wind=shear*vec2(.013,.0035)+a*vec2(.011,.005)+b*.0013;
-        vec2 q=uv+wind*(.37+nearBank*.92)*smoothstep(0.,.5,t);
-        float fade=1.-smoothstep(skyline(q.x)-.028,skyline(q.x),q.y);
-        vec3 cloud=texture2D(plate,q).rgb;
-        cloud*=1.+.026*a.y+.012*b.x;
-        gl_FragColor=vec4(cloud,fade*detail);
+        if(detail<.01) discard;
+        #if PORTRAIT
+          vec2 metric=vec2(.565,1.);
+          float speed=.055;
+        #else
+          vec2 metric=vec2(1.777,1.);
+          float speed=.036;
+        #endif
+        float t=time;
+        if(uv.y>.38) discard;
+        float travel=t*speed;
+        float start=smoothstep(0.,.85,t);
+        vec2 p=uv*metric;
+        // Coherent convection at three scales: lift a bank, curl the edge,
+        // then move the fine wisps at the boundary of the sunlit cloud.
+        vec2 flow=p+vec2(.022,-.008)*t;
+        float rise=noise2(flow*6.);
+        float curl=noise2(flow*15.+vec2(.13*t,rise));
+        float wisp=noise2(p*44.+vec2(.71,-.28)*t+curl);
+        vec2 warp=vec2(.018*curl+.004*wisp,
+                       .031*rise+.009*curl+.0025*wisp)*start;
+        // Keep the distant skyline near the horizon. The sample-space
+        // silhouette strips the original aircraft even during a strong gust.
+        vec2 farUV=uv+warp/metric;
+        farUV.x+=(.023*sin(.68*t)+.009*sin(1.14*t))/metric.x;
+        float cap=skyline(farUV.x);
+        float fade=(1.-smoothstep(cap-.032,cap,farUV.y))*(1.-smoothstep(.355,.38,uv.y));
+        vec3 cloud=textureLod(plate,farUV,0.).rgb;
+        // Suppress the blue margin of the source plate without losing the
+        // silver lining or the deeper blue shadows underneath the clouds.
+        float rim=smoothstep(.0,.18,cloud.r-.16*cloud.b);
+        fade*=mix(1.,rim,smoothstep(.172,.277,uv.y));
+        // Pass distinct cloud fronts over the distant layer. The foreground
+        // is confined below the lowest part of the source aircraft.
+        float border=rise*.035+curl*.017+wisp*.005;
+        if(uv.y<.169 && start>0.) {
+          float seam=noise2(vec2(uv.y*31.,t*.13));
+          vec2 mid=uv+warp*.65/metric;
+          mid.y=clamp(mid.y,.0,.165);
+          vec3 middle=drift(mid,travel*.46,seam);
+          float cover=1.-smoothstep(.093,.167,uv.y+border-.025*middle.r);
+          cover*=1.-smoothstep(.147,.169,uv.y);
+          cloud=mix(cloud,middle,cover*start);
+          vec2 nearUV=uv+vec2(-.008*curl,.007*wisp-.018*rise)/metric;
+          nearUV.y=abs(nearUV.y);
+          vec3 front=drift(nearUV,travel,-seam);
+          float edge=uv.y+.8*border-.041*front.r;
+          cloud=mix(cloud,front,(1.-smoothstep(.028,.087,edge))*start);
+        }
+        // Filtered highlights and cool, moving self-shadow on the lee side.
+        float light=start*(.12*rise+.068*curl+.022*wisp);
+        cloud*=1.+light*vec3(1.25,1.,.63);
+        gl_FragColor=vec4(cloud,fade);
         #include <colorspace_fragment>
       }`
   });

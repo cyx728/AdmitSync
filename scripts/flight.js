@@ -1,6 +1,6 @@
-import { tiltControl } from "./tilt.js?v=a61cedac1a17";
+import { tiltControl } from "./tilt.js?v=2a4e81ef41a5";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=ed23ead5a753";
+import { flightModel } from "./dioramas.js?v=777921ac7069";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -58,7 +58,9 @@ function landing(section,compact,portrait,top,height,width) {
 }
 
 export function startFlight() {
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
+  // Pose updates stop when steering settles. Keep the small transparent
+  // aircraft buffer intact while the independent cloud canvas repaints.
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
   const planeCanvas=renderer.domElement;
   const overlay=document.createElement("div");
   overlay.className="journey";

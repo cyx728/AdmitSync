@@ -1,6 +1,6 @@
-import { startFlight } from "./flight.js?v=d02fe24f5aa9";
+import { startFlight } from "./flight.js?v=0a5d0274f675";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=ed23ead5a753";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=777921ac7069";
 import { pin, medallions } from "./models.js";
 
 const scenes={intro:"plane",us:"america",hk:"hk",uk:"britain",other:"earth",summer:"summer"};
@@ -25,7 +25,7 @@ function liveSky(section,flight) {
   function draw(now) {
     if (!current) return;
     const {scene,camera}=current;
-    if(last) elapsed+=Math.min(now-last,250)/1000;
+    if(last) elapsed+=Math.min(now-last,500)/1000;
     scene.userData.cloudTime.value=reduced.matches ? 0 : elapsed;
     const trace=1-Math.min(1,scrollY/(innerHeight*.22));
     for(const line of scene.getObjectByName("Vapour trail").children) {
