@@ -122,9 +122,9 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 #intro .copy { flex: none; }
 #hk {
-  --tone: #211637; --button: #442783;
+  --paper: #dacbfc; --tone: #211637; --button: #442783;
   background: radial-gradient(ellipse 57% 24% at 70% 79%, #ffdbdf, transparent),
-    linear-gradient(#dacbfc, #e4cefb 48%, #fbd4ee 76%, #f5cfed);
+    linear-gradient(var(--paper), #e4cefb 48%, #fbd4ee 76%, #f5cfed);
 }
 #summer { --paper: #ffb185; --tone: #36180d; --button: #371b13; }
 #summer .art { object-position: center 35%; }
@@ -137,7 +137,7 @@ button:active, .actions a:active { transform: scale(.97); }
 .reverse { justify-content: flex-end; }
 .reverse .art { left: 0; }
 .night { --tone: white; --button: white; --label: #101636; }
-#us { background: radial-gradient(ellipse at 82% 55%,#0a327a,transparent 55%),linear-gradient(125deg,#020a32,#03134c); }
+#us { --paper: #020a32; background: radial-gradient(ellipse at 82% 55%,#0a327a,transparent 55%),linear-gradient(125deg,var(--paper),#03134c); }
 #us .eyebrow { color: #a9c7ff; }
 #uk { --paper: #fff2db; --tone: #331e11; --button: #4d2810; }
 #uk .art { mask-image: linear-gradient(to left, transparent, black 18%); }

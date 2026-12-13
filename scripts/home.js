@@ -144,16 +144,25 @@
   select(selected);
   translate();
 
-  // Native snap handles scrolling. Observe the middle of the viewport for navigation only.
+  // The sticky header sits over the previous chapter at a snap point.
+  // Tint its glass from the active chapter, including direct anchor visits.
+  const mast = document.querySelector(".mast");
+  function showChapter(target) {
+    const night = target.classList.contains("night");
+    mast.style.setProperty("--nav-paper", getComputedStyle(target).getPropertyValue("--paper"));
+    mast.toggleAttribute("data-night", night);
+    chapters.classList.toggle("light", night);
+    steps.forEach((step, i) => {
+      if (scenes[i] === target) step.setAttribute("aria-current", "location");
+      else step.removeAttribute("aria-current");
+    });
+  }
+  showChapter(scenes.find(scene => scene.id === location.hash.slice(1)) || scenes[0]);
+
   if ("IntersectionObserver" in window) {
     const current = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        steps.forEach((step, i) => {
-          if (scenes[i] === target) step.setAttribute("aria-current", "location");
-          else step.removeAttribute("aria-current");
-        });
-        chapters.classList.toggle("light", target.classList.contains("night"));
+        if (isIntersecting) showChapter(target);
       }
     }, { rootMargin: "-49% 0px -49%" });
     const reveal = new IntersectionObserver((entries) => {
