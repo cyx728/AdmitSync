@@ -157,21 +157,8 @@ const universityOutcomes = (() => {
     return section;
   }
 
-  function createFilters(data, onChange, { regions, institutionIds, defaultRegion } = {}) {
+  function createFilters(data, { regions, institutionIds, defaultRegion } = {}) {
     const root = node("section", "outcomes-controls");
-    const form = node("div", "outcomes-filter");
-    const label = node("label");
-    const searchText = node("span");
-    const input = node("input");
-    input.type = "search";
-    input.autocomplete = "off";
-    input.setAttribute("list", "ranked-subjects");
-    const options = node("datalist");
-    options.id = "ranked-subjects";
-    const feedback = node("p", "outcomes-scope");
-    feedback.setAttribute("role", "status");
-    label.append(searchText, input);
-    form.append(label, options, feedback);
 
     const book = node("details", "outcomes-ranking");
     const summary = node("summary");
@@ -190,7 +177,7 @@ const universityOutcomes = (() => {
     const table = node("table", "outcomes-rank-table");
     groupLabel.append(groupText, select);
     book.append(summary, regionLabel, groupLabel, salaryScope, coverage, table, missing);
-    root.append(form, book);
+    root.append(book);
 
     const choices = Object.entries(data.subjects).map(([key, subject]) => [key,
       [...Object.values(subject.name), ...(subject.aliases ?? [])].map(normalize)]);
@@ -202,6 +189,7 @@ const universityOutcomes = (() => {
     let selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
     let selected;
     let matches;
+    let subject = "";
 
     function renderMeasures() {
       const available = groups.filter(([, group]) => group.geographicRegion === selectedRegion);
@@ -252,27 +240,19 @@ const universityOutcomes = (() => {
       table.replaceChildren(head, body);
     }
 
-    function updateSubject() {
-      const query = normalize(input.value);
-      const exact = query && choices.filter(([, names]) => names.includes(query));
-      matches = query ? new Set((exact.length ? exact : choices.filter(([, names]) => names.some((name) => name.includes(query))))
-        .map(([key]) => key)) : undefined;
-    }
-
-    function updateStatus(count) {
-      if (!matches) {
-        feedback.textContent = "";
+    function setSubject(value) {
+      subject = value.trim();
+      if (!subject) {
+        matches = undefined;
         return;
       }
-      const subjects = matches.size === 1 ? "subject" : "subjects";
-      const schools = count === 1 ? "institution" : "institutions";
-      feedback.textContent = message(`匹配 ${matches.size} 个学科 · ${count} 所院校`, `${matches.size} ${subjects} · ${count} ${schools}`);
+      const query = normalize(subject);
+      const exact = choices.filter(([, names]) => names.includes(query));
+      const matching = exact.length || !query ? exact : choices.filter(([, names]) => names.some((name) => name.includes(query)));
+      matches = new Set(matching.map(([key]) => key));
     }
 
     function renderLanguage() {
-      searchText.textContent = message("专业排名", "Subject rankings");
-      input.placeholder = message("例如：计算机、经济学", "e.g. Computer Science, Economics");
-      options.replaceChildren(...Object.values(data.subjects).map(({ name }) => new Option(local(name))));
       summary.textContent = message("地区薪资排名", "Regional earnings rankings");
       regionText.textContent = message("收入地区", "Earnings region");
       groupText.textContent = message("统计口径", "Statistical measure");
@@ -281,15 +261,6 @@ const universityOutcomes = (() => {
       renderMeasures();
     }
 
-    function handleInput() {
-      updateSubject();
-      onChange();
-    }
-
-    input.addEventListener("input", (event) => {
-      if (!event.isComposing) handleInput();
-    });
-    input.addEventListener("compositionend", handleInput);
     regionSelect.addEventListener("change", () => {
       selectedRegion = regionSelect.value;
       renderMeasures();
@@ -298,10 +269,11 @@ const universityOutcomes = (() => {
 
     return {
       root,
+      get subject() { return subject; },
       get matches() { return matches; },
+      setSubject,
       reset() {
-        input.value = "";
-        updateSubject();
+        setSubject("");
         selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
         renderLanguage();
       },
@@ -311,10 +283,9 @@ const universityOutcomes = (() => {
         renderLanguage();
       },
       renderLanguage,
-      updateStatus,
       ranks(id) { return matches ? subjectRanking(data, id, matches, true) : []; },
     };
   }
 
-  return { load, profile, createFilters, subjectText, compareRankings };
+  return { load, profile, createFilters, subjectText, compareRankings, sortRank };
 })();

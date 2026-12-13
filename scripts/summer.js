@@ -118,6 +118,7 @@
   let filterField;
   let applicantStatus = "all";
   let sorting;
+  let rankMode = "overall";
   let subjectColors;
   let usRoundPlans;
   let simulation;
@@ -148,10 +149,10 @@
     header.append(button);
     return { field, header, button, label: button.firstElementChild.dataset.i18n };
   });
-  const fieldNames = filterControls.map(({ field }) => field).filter((field) => field !== "program" && field !== "flag");
+  const fieldNames = filterControls.map(({ field }) => field).filter((field) => !["program", "flag", "rank"].includes(field));
   const fieldLabels = new Map(filterControls.map(({ field, label }) => [field, label]));
   const hasApplicantFilter = fieldNames.includes("applicants");
-  const canSortField = (field) => field !== "flag" && field !== "applicants";
+  const canSortField = (field) => !["flag", "applicants", "rank"].includes(field);
 
   function restoreApplicantStatus() {
     if (!hasApplicantFilter) return;
@@ -301,7 +302,7 @@
     if (catalog.geographicRegions?.[saved.geographicRegion]) geographicRegion = saved.geographicRegion;
 
     for (const { field } of filterControls) {
-      if (field === "applicants") continue;
+      if (field === "applicants" || field === "rank") continue;
       const stored = saved.selections?.[field];
       if (!Array.isArray(stored)) continue;
       const entries = filterEntries(field);
@@ -412,15 +413,54 @@
     return index < 0 ? difficultyOrder.length : direction * index;
   }
 
+  function renderRankOptions() {
+    const modeLabel = element("label", "rank-filter-field");
+    const mode = element("select");
+    mode.name = "rank-mode";
+    mode.append(
+      new Option(message("总排名（默认顺序）", "Overall rankings (default order)"), "overall"),
+      new Option(message("总排名（按 QS 名次）", "Overall rankings (by QS rank)"), "qs"),
+    );
+    if (outcomesFilters) mode.append(new Option(message("专业排名", "Subject rankings"), "subject"));
+    mode.value = rankMode;
+    modeLabel.append(element("span", "", message("排名方式", "Ranking mode")), mode);
+    filterOptions.replaceChildren(modeLabel);
+    if (!outcomesFilters) return;
+
+    const subjectLabel = element("label", "rank-filter-field");
+    const subject = element("input");
+    subject.type = "search";
+    subject.name = "rank-subject";
+    subject.autocomplete = "off";
+    subject.placeholder = message("例如：计算机、经济学", "e.g. Computer Science, Economics");
+    subject.value = outcomesFilters.subject;
+    const suggestions = element("datalist");
+    suggestions.id = "ranked-subjects";
+    for (const { name } of Object.values(outcomes.subjects)) suggestions.append(new Option(local(name)));
+    subject.setAttribute("list", suggestions.id);
+    subjectLabel.append(element("span", "", message("搜索专业", "Search subjects")), subject);
+    filterOptions.append(subjectLabel, suggestions);
+
+    function updateSubjectInput() {
+      const show = mode.value === "subject";
+      subjectLabel.hidden = !show;
+      subject.disabled = !show;
+      subject.required = show;
+    }
+    mode.addEventListener("change", updateSubjectInput);
+    updateSubjectInput();
+  }
+
   function openColumnFilter(field) {
     filterField = field;
     filterDialog.classList.toggle("subject-filter", field === "subject");
     hidePopover();
     const byApplicant = field === "applicants";
-    const legend = byApplicant ? "applicantIdentity" : "filterLabels";
+    const byRank = field === "rank";
+    const legend = byApplicant ? "applicantIdentity" : byRank ? "collegeRank" : "filterLabels";
     filterLegend.dataset.i18n = legend;
     filterLegend.textContent = admitSync.translate(legend);
-    filterSelectionActions.hidden = byApplicant;
+    filterSelectionActions.hidden = byApplicant || byRank;
     if (byApplicant) {
       const options = Object.entries(applicantOptions).map(([value, key]) => {
         const label = element("label", "filter-option");
@@ -433,6 +473,8 @@
         return label;
       });
       filterOptions.replaceChildren(...options);
+    } else if (byRank) {
+      renderRankOptions();
     } else {
       renderLabelOptions(field);
     }
@@ -461,6 +503,19 @@
     const form = new FormData(filterForm);
     if (filterField === "applicants") {
       saveApplicantStatus(form.get("applicant") ?? "all");
+    } else if (filterField === "rank") {
+      const subject = form.get("rank-subject")?.trim() ?? "";
+      const mode = form.get("rank-mode");
+      if (mode === "subject" && !subject) {
+        const input = filterForm.elements.namedItem("rank-subject");
+        input.value = "";
+        input.reportValidity();
+        return;
+      }
+      rankMode = mode;
+      outcomesFilters?.setSubject(rankMode === "subject" ? subject : "");
+      sorting = undefined;
+      saveFilterSettings();
     } else {
       const selected = new Set(form.getAll("label"));
       if (selected.size === filterOptions.querySelectorAll('input[name="label"]').length) filters.delete(filterField);
@@ -536,6 +591,9 @@
     } else if (outcomesFilters?.matches) {
       const rank = (program) => outcomesFilters.ranks(outcomesId(program))[0];
       programs.sort((first, second) => universityOutcomes.compareRankings(rank(first), rank(second)));
+    } else if (rankMode === "qs") {
+      programs.sort((first, second) => universityOutcomes.sortRank(overallQsRank(first)) -
+        universityOutcomes.sortRank(overallQsRank(second)));
     }
     return programs;
   }
@@ -563,21 +621,27 @@
   }
 
   function filterIsActive(field) {
+    if (field === "rank") return rankMode !== "overall";
     return field === "applicants" ? applicantStatus !== "all" : filters.has(field);
   }
 
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
     if (searchInput) searchInput.placeholder = admitSync.translate("summerSearchHint");
-    resetFilters.disabled = !geographicRegion && !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && applicantStatus === "all";
+    resetFilters.disabled = !geographicRegion && rankMode === "overall" && !searchInput?.value && !filters.size && !sorting && applicantStatus === "all";
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
-      const order = sorting?.field === field ? sorting.order : undefined;
+      const order = sorting?.field === field ? sorting.order : !sorting && field === "rank"
+        ? { qs: "ascending", subject: "other" }[rankMode] : undefined;
       const name = field === "flag" ? message("Flag 状态", "flag status") : admitSync.translate(labelKey);
       const label = canSortField(field) ? message(`${name}筛选和排序`, `Filter and sort by ${name}`)
         : message(`${name}筛选`, `Filter by ${name}`);
       button.setAttribute("aria-label", label);
+      if (field === "rank") {
+        button.title = rankMode === "subject" ? outcomesFilters.subject
+          : rankMode === "qs" ? message("按 QS 总排名", "Sorted by overall QS rank") : "";
+      }
       button.toggleAttribute("data-active", filterIsActive(field) || Boolean(order));
       if (order) header.setAttribute("aria-sort", order);
       else header.removeAttribute("aria-sort");
@@ -1407,13 +1471,33 @@
     return row;
   }
 
+  function overallQsRank(program) {
+    return program.rankSource === "us-news" ? program.qsRank : program.rank;
+  }
+
   function rankCell(program, index, compact) {
     const cell = compact ? element("span", "compact-program-index") : element("td", "index-cell");
+    if (rankMode === "subject") {
+      cell.classList.add("ranking-cell", "subject-ranking-cell");
+      for (const entry of outcomesFilters.ranks(outcomesId(program)).slice(0, 2)) {
+        const [key, rank, other] = entry;
+        const line = element("span", "ranking-line");
+        const title = universityOutcomes.subjectText(outcomes, entry);
+        const url = outcomes.sources[other?.source ?? outcomes.subjectSource]?.url;
+        const value = rank && url ? externalLink(url, rank) : element("span", "", rank ?? "—");
+        value.title = title;
+        value.setAttribute("aria-label", title);
+        line.append(element("small", "", local(outcomes.subjects[key].name)), value);
+        cell.append(line);
+      }
+      return cell;
+    }
+
     if (programCatalog(program) === "summer") {
       cell.textContent = compareFlags ? "—" : index + 1;
       return cell;
     }
-    const qsRank = program.rankSource === "us-news" ? program.qsRank : program.rank;
+    const qsRank = overallQsRank(program);
     const qsSource = program.qsRankSource ?? (program.rankSource === "us-news" ? "qs-us" : program.rankSource);
     const rankings = [["QS", qsRank, qsSource, "2027"]];
     if (programCatalog(program) === "undergraduate") {
@@ -1434,12 +1518,6 @@
       cell.append(line);
     }
     return cell;
-  }
-
-  function appendSubjectMatch(parent, program) {
-    const ranked = outcomesFilters?.ranks(outcomesId(program)) ?? [];
-    if (!ranked.length) return;
-    parent.append(element("p", "subject-match", ranked.slice(0, 2).map((rank) => universityOutcomes.subjectText(outcomes, rank)).join(" · ")));
   }
 
   function programRows(program, index) {
@@ -1501,9 +1579,7 @@
       heading.append(rankCell(program, index, true), identity, flag);
       const fields = element("div", "compact-fields");
       fields.append(...fieldNames.map((field) => fieldCell(program, field, true)));
-      summary.append(heading);
-      appendSubjectMatch(summary, program);
-      summary.append(fields);
+      summary.append(heading, fields);
       timeline.prepend(summary);
       row.append(timeline);
       return [row, details];
@@ -1512,7 +1588,6 @@
     const nameCell = element("th", "program-cell");
     nameCell.scope = "row";
     nameCell.append(identity);
-    appendSubjectMatch(nameCell, program);
     const flagCell = element("td", "flag-cell");
     flagCell.append(flag);
     row.append(
@@ -1526,14 +1601,13 @@
   }
 
   function renderProgramRows() {
+    comparison.toggleAttribute("data-subject-rank", rankMode === "subject");
     const gutter = parseFloat(getComputedStyle(timelineHeading).getPropertyValue("--track-gutter")) || 0;
     const trackWidth = Math.max(1, timelineHeading.getBoundingClientRect().width - 2 * gutter);
     markerGap = (domain.end - domain.start) * 18 / trackWidth;
     hidePopover();
     renderFilterControls();
     const matching = matchingPrograms();
-    if (outcomesFilters?.matches) outcomesFilters.updateStatus(new Set(matching.map(outcomesId)).size);
-    else outcomesFilters?.updateStatus(0);
     if (searchStatus) searchStatus.textContent = admitSync.translate("summerSearchResults").replace("{count}", matching.length);
     const rows = matching.flatMap(programRows);
     if (!rows.length) {
@@ -1670,7 +1744,7 @@
       }
       outcomes = await outcomeRequest;
       if (outcomes && !summer) {
-        outcomesFilters = universityOutcomes.createFilters(outcomes, renderProgramRows, catalog.geographicRegions ? {
+        outcomesFilters = universityOutcomes.createFilters(outcomes, catalog.geographicRegions ? {
           regions: Object.keys(catalog.geographicRegions),
           institutionIds: catalog.programs.map((program) => program.id),
         } : { defaultRegion: { undergraduate: "us", "hk-undergraduate": "hong-kong", "uk-undergraduate": "uk" }[catalogName] });
@@ -1716,6 +1790,7 @@
     if (searchInput) searchInput.value = "";
     geographicRegion = "";
     outcomesFilters?.reset();
+    rankMode = "overall";
     renderGeographicRegions();
     filters.clear();
     sorting = undefined;

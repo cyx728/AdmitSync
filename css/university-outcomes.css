@@ -1,8 +1,4 @@
 .outcomes-controls {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr);
-  align-items: start;
-  gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   font-size: 12px;
@@ -16,8 +12,8 @@
   font-weight: 650;
 }
 
-.outcomes-controls input,
-.outcomes-controls select {
+.outcomes-controls select,
+.rank-filter-field :is(input, select) {
   max-width: 100%;
   min-height: 32px;
   padding: 4px 7px;
@@ -27,6 +23,12 @@
   color: inherit;
   font: inherit;
   font-weight: 400;
+}
+
+.rank-filter-field {
+  display: grid;
+  gap: 4px;
+  font-weight: 650;
 }
 
 .outcomes-ranking > summary,
@@ -146,16 +148,17 @@
   min-height: 49px;
 }
 
-.subject-match {
-  margin: 3px 0;
-  color: var(--blue);
-  font-size: 10px;
-  line-height: 1.35;
+.comparison[data-subject-rank] .program-table {
+  --index-width: 75px;
+}
+
+.subject-ranking-cell .ranking-line small {
+  max-width: 9ch;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 660px) {
-  .outcomes-controls,
   .university-outcomes {
     grid-template-columns: minmax(0, 1fr);
   }
