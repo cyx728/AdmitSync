@@ -53,7 +53,8 @@
 
   function summerEntries({ programs }) {
     return programs.map(({ id, name, fullName, fields, searchTerms = [], tracks = [] }) => ({
-      title: () => local(name), detail: () => local(name) === local(fullName) ? local(fields.organizer.summary) : local(fullName),
+      title: () => local(admitSync.summerName(name)),
+      detail: () => local(name) === local(fullName) ? local(fields.organizer.summary) : local(fullName),
       type: () => admitSync.translate("navSummer"),
       names: terms([id, name, fullName, ...searchTerms]),
       tags: terms([...labels("navSummer"), "夏校", ...tracks.map(track => track.name),

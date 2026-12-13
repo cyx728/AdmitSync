@@ -488,5 +488,9 @@ const admitSync = (() => {
     }
   }
 
-  return { readPreference, writePreference, translate, track, trackLink };
+  function summerName(name, shortName = name) {
+    return { ...name, "zh-CN": `${name["zh-CN"]} (${shortName["en-US"]})` };
+  }
+
+  return { readPreference, writePreference, translate, track, trackLink, summerName };
 })();

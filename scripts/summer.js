@@ -1758,6 +1758,13 @@
           Object.assign(data.sources, extra.sources);
           data.notes.push(...extra.notes);
         }
+        if (name === "summer") {
+          data.programs = data.programs.map(program => ({
+            ...program,
+            name: admitSync.summerName(program.name),
+            fullName: admitSync.summerName(program.fullName, program.name),
+          }));
+        }
         loadedCatalogs.set(name, data);
       });
       const results = await Promise.allSettled(requests);

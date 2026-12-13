@@ -457,6 +457,11 @@
   display: block;
 }
 
+:lang(zh-CN)[data-catalog-id="summer"] .program-name-text {
+  display: block;
+  padding-block: 3px;
+}
+
 .program-full-name {
   font-size: 10.5px;
   font-weight: 400;
@@ -1165,7 +1170,7 @@
 }
 
 .compact-program-heading {
-  height: calc(var(--program-name-lines) * var(--program-name-line-height));
+  min-height: calc(var(--program-name-lines) * var(--program-name-line-height));
   display: flex;
   align-items: center;
   gap: 6px;
