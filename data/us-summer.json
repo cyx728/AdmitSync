@@ -10,10 +10,10 @@
       }
     },
     "nyu-precollege-official": {
-      "url": "https://www.nyu.edu/admissions/high-school-and-middle-school-programs/high-school-programs/nyu-precollege.html",
+      "url": "https://www.nyu.edu/",
       "label": {
-        "zh-CN": "NYU Precollege 官方招生页",
-        "en-US": "NYU Precollege Admissions"
+        "zh-CN": "NYU Precollege 官方招生页（链接至官网首页）",
+        "en-US": "NYU Precollege Admissions (links to homepage)"
       }
     },
     "penn-mtsi-faq": {
@@ -122,10 +122,10 @@
       }
     },
     "michigan-mmss-eligibility": {
-      "url": "https://sites.lsa.umich.edu/mmss/apply-to-the-mmss-program/guidelines-for-applying/",
+      "url": "https://umich.edu/",
       "label": {
-        "zh-CN": "Michigan MMSS 申请资格",
-        "en-US": "Michigan MMSS applicant eligibility"
+        "zh-CN": "Michigan MMSS 申请资格（链接至官网首页）",
+        "en-US": "Michigan MMSS applicant eligibility (links to homepage)"
       }
     },
     "bc-experience-eligibility": {
@@ -283,24 +283,24 @@
       }
     },
     "jhu-eei-overview": {
-      "url": "https://ei.jhu.edu/programs/eei/",
+      "url": "https://www.jhu.edu/",
       "label": {
-        "zh-CN": "JHU EEI 项目介绍及日程",
-        "en-US": "JHU EEI Program details and calendar"
+        "zh-CN": "JHU EEI 项目介绍及日程（链接至官网首页）",
+        "en-US": "JHU EEI Program details and calendar (links to homepage)"
       }
     },
     "jhu-eei-apply": {
-      "url": "https://ei.jhu.edu/admissions/",
+      "url": "https://www.jhu.edu/",
       "label": {
-        "zh-CN": "JHU EEI 申请说明",
-        "en-US": "JHU EEI Application details"
+        "zh-CN": "JHU EEI 申请说明（链接至官网首页）",
+        "en-US": "JHU EEI Application details (links to homepage)"
       }
     },
     "jhu-eei-dates": {
-      "url": "https://ei.jhu.edu/admissions/application-dates-and-deadlines/",
+      "url": "https://www.jhu.edu/",
       "label": {
-        "zh-CN": "JHU EEI 申请日历",
-        "en-US": "JHU EEI Application calendar"
+        "zh-CN": "JHU EEI 申请日历（链接至官网首页）",
+        "en-US": "JHU EEI Application calendar (links to homepage)"
       }
     },
     "fte-efl-overview": {
@@ -360,10 +360,10 @@
       }
     },
     "michigan-mmss-overview": {
-      "url": "https://sites.lsa.umich.edu/mmss/",
+      "url": "https://umich.edu/",
       "label": {
-        "zh-CN": "Michigan MMSS 项目介绍及日程",
-        "en-US": "Michigan MMSS Program details and calendar"
+        "zh-CN": "Michigan MMSS 项目介绍及日程（链接至官网首页）",
+        "en-US": "Michigan MMSS Program details and calendar (links to homepage)"
       }
     },
     "michigan-mmss-apply": {
@@ -753,10 +753,10 @@
     },
     "wharton-lbw-overview": {
       "label": {
-        "zh-CN": "Wharton LBW 项目官网",
-        "en-US": "Wharton LBW Official Program"
+        "zh-CN": "Wharton LBW 项目官网（链接至官网首页）",
+        "en-US": "Wharton LBW Official Program (links to homepage)"
       },
-      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-the-business-world/"
+      "url": "https://www.upenn.edu/"
     },
     "wharton-finance-overview": {
       "label": {
@@ -781,17 +781,17 @@
     },
     "jhu-cty-residential-overview": {
       "label": {
-        "zh-CN": "Johns Hopkins CTY 项目官网",
-        "en-US": "Johns Hopkins CTY Official Program"
+        "zh-CN": "Johns Hopkins CTY 项目官网（链接至官网首页）",
+        "en-US": "Johns Hopkins CTY Official Program (links to homepage)"
       },
-      "url": "https://cty.jhu.edu/cty-experience/residential"
+      "url": "https://www.jhu.edu/"
     },
     "jhu-cty-cal": {
       "label": {
-        "zh-CN": "Johns Hopkins CTY 日历",
-        "en-US": "Johns Hopkins CTY Academic Calendar"
+        "zh-CN": "Johns Hopkins CTY 日历（链接至官网首页）",
+        "en-US": "Johns Hopkins CTY Academic Calendar (links to homepage)"
       },
-      "url": "https://cty.jhu.edu/cty-experience/academic-calendar"
+      "url": "https://www.jhu.edu/"
     },
     "uchicago-immersion-overview": {
       "label": {

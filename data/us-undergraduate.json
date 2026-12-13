@@ -13,7 +13,7 @@
     "uc-dates": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/dates-and-deadlines.html","label":{"zh-CN":"加州大学 2027 申请日程","en-US":"University of California fall 2027 dates"}},
     "uc-decisions": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/after-you-apply/admissions-decisions.html","label":{"zh-CN":"加州大学放榜与入学确认","en-US":"University of California decision and reply dates"}},
     "mit-ea": {"url":"https://mitadmissions.org/blogs/entry/mit-ea-decisions-2026/","label":{"zh-CN":"MIT 2026 EA 放榜公告","en-US":"MIT's December 2026 EA decision announcement"}},
-    "columbia-cds": {"url":"https://opir.columbia.edu/cds","label":{"zh-CN":"哥伦比亚大学官方 Common Data Set","en-US":"Columbia's official Common Data Set"}},
+    "columbia-cds": {"url":"https://www.columbia.edu/","label":{"zh-CN":"哥伦比亚大学官方 Common Data Set（链接至官网首页）","en-US":"Columbia's official Common Data Set (links to homepage)"}},
     "columbia-common": {"url":"https://www.commonapp.org/explore/columbia-university/","label":{"zh-CN":"哥伦比亚大学 Common App 页面","en-US":"Columbia's Common App profile"}},
     "nyu-deadlines": {"url":"https://connect.nyu.edu/register/ugadmfaq","label":{"zh-CN":"纽约大学 2027 申请日期表","en-US":"NYU fall 2027 application dates"}},
     "ut-decisions": {"url":"https://admissions.utexas.edu/apply/review-decision-process/","label":{"zh-CN":"UT Austin 审核与通知日期","en-US":"UT Austin review and notification dates"}},
@@ -23,11 +23,11 @@
     "purdue-counselor": {"url":"https://admissions.purdue.edu/support-your-student/counselors/need-to-know/","label":{"zh-CN":"普渡大学关键日期","en-US":"Purdue key first-year dates"}},
     "washu-scholars": {"url":"https://admissions.washu.edu/whats-new-at-washu/","label":{"zh-CN":"WashU 2027 年秋季招生更新","en-US":"WashU fall 2027 admissions updates"}},
     "asu-rolling": {"url":"https://admission.asu.edu/apply/first-year","label":{"zh-CN":"ASU 新生申请及滚动录取","en-US":"ASU first-year and rolling admission"}},
-    "umass-decisions": {"url":"https://www.umass.edu/admissions/apply/admission-decision","label":{"zh-CN":"UMass Amherst 放榜安排","en-US":"UMass Amherst decision schedule"}},
+    "umass-decisions": {"url":"https://www.umass.edu/","label":{"zh-CN":"UMass Amherst 放榜安排（链接至官网首页）","en-US":"UMass Amherst decision schedule (links to homepage)"}},
     "pitt-international": {"url":"https://admissions.pitt.edu/international/","label":{"zh-CN":"匹兹堡大学国际新生及奖学金","en-US":"Pitt international admission and scholarships"}},
     "swarthmore-facts": {"url":"https://www.swarthmore.edu/sites/default/files/assets/documents/admissions-aid/5.2025_FactSheet-Domestic_Final.pdf#page=2","label":{"zh-CN":"斯沃斯莫尔学院招生简表","en-US":"Swarthmore admission fact sheet"}},
     "hmc-release": {"url":"https://www.hmc.edu/admission/","label":{"zh-CN":"Harvey Mudd 2027 ED I 放榜公告","en-US":"Harvey Mudd fall 2027 ED I release notice"}},
-    "wellesley-faq": {"url":"https://www.wellesley.edu/admission-aid/faqs","label":{"zh-CN":"韦尔斯利学院招生常见问题","en-US":"Wellesley admission FAQs"}},
+    "wellesley-faq": {"url":"https://www.wellesley.edu/","label":{"zh-CN":"韦尔斯利学院招生常见问题（链接至官网首页）","en-US":"Wellesley admission FAQs (links to homepage)"}},
     "vassar-cds": {"url":"https://offices.vassar.edu/institutional-research/wp-content/uploads/sites/23/2026/03/Vassar_College_CDS_2025-2026.pdf","label":{"zh-CN":"瓦萨学院 2025–26 Common Data Set","en-US":"Vassar 2025–26 Common Data Set"}},
     "hamilton-ed": {"url":"https://www.hamilton.edu/admission/apply/early-decision/early-decision","label":{"zh-CN":"汉密尔顿学院 ED 日期","en-US":"Hamilton Early Decision dates"}},
     "hamilton-rd": {"url":"https://www.hamilton.edu/admission/apply/first-year","label":{"zh-CN":"汉密尔顿学院新生和 RD 日期","en-US":"Hamilton first-year and RD dates"}},
@@ -55,14 +55,14 @@
     "columbia-admission": {"url":"https://undergrad.admissions.columbia.edu/apply/firstyear","label":{"zh-CN":"哥伦比亚大学招生时间","en-US":"Columbia first-year admissions dates"}},
     "northwestern-admission": {"url":"https://admissions.northwestern.edu/apply/application-deadlines.html","label":{"zh-CN":"西北大学招生时间","en-US":"Northwestern first-year admissions dates"}},
     "ucla-admission": {"url":"https://admission.ucla.edu/apply/first-year","label":{"zh-CN":"加州大学洛杉矶分校招生时间","en-US":"UCLA first-year admissions dates"}},
-    "michigan-admission": {"url":"https://admissions.umich.edu/apply/first-year-applicants/first-year-application-plans","label":{"zh-CN":"密歇根大学安娜堡分校招生时间","en-US":"Michigan first-year admissions dates"}},
+    "michigan-admission": {"url":"https://umich.edu/","label":{"zh-CN":"密歇根大学安娜堡分校招生时间（链接至官网首页）","en-US":"Michigan first-year admissions dates (links to homepage)"}},
     "cmu-admission": {"url":"https://www.cmu.edu/admission/admission/application-plans-deadlines","label":{"zh-CN":"卡内基梅隆大学招生时间","en-US":"Carnegie Mellon first-year admissions dates"}},
-    "nyu-admission": {"url":"https://meet.nyu.edu/advice/submitted-my-application-now-what/","label":{"zh-CN":"纽约大学招生时间","en-US":"NYU first-year admissions dates"}},
-    "nyu-apply": {"url":"https://www.nyu.edu/admissions/undergraduate-admissions/how-to-apply/first-year-applicants.html","label":{"zh-CN":"纽约大学本科申请","en-US":"NYU first-year application"}},
+    "nyu-admission": {"url":"https://www.nyu.edu/","label":{"zh-CN":"纽约大学招生时间（链接至官网首页）","en-US":"NYU first-year admissions dates (links to homepage)"}},
+    "nyu-apply": {"url":"https://www.nyu.edu/","label":{"zh-CN":"纽约大学本科申请（链接至官网首页）","en-US":"NYU first-year application (links to homepage)"}},
     "brown-admission": {"url":"https://admission.brown.edu/first-year/application-checklist","label":{"zh-CN":"布朗大学招生时间","en-US":"Brown first-year admissions dates"}},
     "duke-admission": {"url":"https://admissions.duke.edu/first-year-applicants/","label":{"zh-CN":"杜克大学招生时间","en-US":"Duke first-year admissions dates"}},
     "ut-austin-admission": {"url":"https://admissions.utexas.edu/apply/freshman/","label":{"zh-CN":"得克萨斯大学奥斯汀分校招生时间","en-US":"UT Austin first-year admissions dates"}},
-    "uiuc-admission": {"url":"https://www.admissions.illinois.edu/first-year-dates/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校招生时间","en-US":"UIUC first-year admissions dates"}},
+    "uiuc-admission": {"url":"https://illinois.edu/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校招生时间（链接至官网首页）","en-US":"UIUC first-year admissions dates (links to homepage)"}},
     "ucsd-admission": {"url":"https://admissions.ucsd.edu/first-year/planning-ahead.html","label":{"zh-CN":"加州大学圣迭戈分校招生时间","en-US":"UC San Diego first-year admissions dates"}},
     "penn-state-admission": {"url":"https://www.psu.edu/resources/international-students/deadlines","label":{"zh-CN":"宾夕法尼亚州立大学招生时间","en-US":"Penn State first-year admissions dates"}},
     "uw-admission": {"url":"https://admit.washington.edu/apply/first-year/how-to-apply/","label":{"zh-CN":"华盛顿大学西雅图分校招生时间","en-US":"UW Seattle first-year admissions dates"}},
@@ -92,16 +92,16 @@
     "uci-apply": {"url":"https://www.admissions.uci.edu/apply/first-year-students/index.php","label":{"zh-CN":"加州大学欧文分校本科申请","en-US":"UC Irvine first-year application"}},
     "maryland-admission": {"url":"https://admissions.umd.edu/apply/application-deadlines","label":{"zh-CN":"马里兰大学帕克分校招生时间","en-US":"Maryland first-year admissions dates"}},
     "maryland-apply": {"url":"https://admissions.umd.edu/apply/freshman-applicants","label":{"zh-CN":"马里兰大学帕克分校本科申请","en-US":"Maryland first-year application"}},
-    "minnesota-admission": {"url":"https://admissions.tc.umn.edu/apply/application-checklist/application-checklist-freshman","label":{"zh-CN":"明尼苏达大学双城分校招生时间","en-US":"Minnesota Twin Cities first-year admissions dates"}},
-    "minnesota-nursing": {"url":"https://admissions.tc.umn.edu/academics/special-programs/freshman-nursing-program","label":{"zh-CN":"明尼苏达大学护理专业 EA I 申请时间","en-US":"Minnesota nursing program EA I deadlines"}},
-    "umass-admission": {"url":"https://www.umass.edu/admissions/important-dates-deadlines","label":{"zh-CN":"马萨诸塞大学阿默斯特分校招生时间","en-US":"UMass Amherst first-year admissions dates"}},
+    "minnesota-admission": {"url":"https://twin-cities.umn.edu/","label":{"zh-CN":"明尼苏达大学双城分校招生时间（链接至官网首页）","en-US":"Minnesota Twin Cities first-year admissions dates (links to homepage)"}},
+    "minnesota-nursing": {"url":"https://twin-cities.umn.edu/","label":{"zh-CN":"明尼苏达大学护理专业 EA I 申请时间（链接至官网首页）","en-US":"Minnesota nursing program EA I deadlines (links to homepage)"}},
+    "umass-admission": {"url":"https://www.umass.edu/","label":{"zh-CN":"马萨诸塞大学阿默斯特分校招生时间（链接至官网首页）","en-US":"UMass Amherst first-year admissions dates (links to homepage)"}},
     "vanderbilt-admission": {"url":"https://admissions.vanderbilt.edu/apply","label":{"zh-CN":"范德堡大学招生时间","en-US":"Vanderbilt first-year admissions dates"}},
-    "uva-admission": {"url":"https://admission.virginia.edu/admission/deadlines-instructions","label":{"zh-CN":"弗吉尼亚大学招生时间","en-US":"UVA first-year admissions dates"}},
+    "uva-admission": {"url":"https://www.virginia.edu/","label":{"zh-CN":"弗吉尼亚大学招生时间（链接至官网首页）","en-US":"UVA first-year admissions dates (links to homepage)"}},
     "dartmouth-admission": {"url":"https://admissions.dartmouth.edu/apply-dartmouth","label":{"zh-CN":"达特茅斯学院招生时间","en-US":"Dartmouth first-year admissions dates"}},
-    "pitt-admission": {"url":"https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27481","label":{"zh-CN":"匹兹堡大学招生时间","en-US":"Pitt first-year admissions dates"}},
+    "pitt-admission": {"url":"https://www.pitt.edu/","label":{"zh-CN":"匹兹堡大学招生时间（链接至官网首页）","en-US":"Pitt first-year admissions dates (links to homepage)"}},
     "pitt-apply": {"url":"https://admissions.pitt.edu/international/","label":{"zh-CN":"匹兹堡大学本科申请","en-US":"Pitt first-year application"}},
     "georgetown-admission": {"url":"https://uadmissions.georgetown.edu/apply/first-year-applicants/","label":{"zh-CN":"乔治城大学招生时间","en-US":"Georgetown first-year admissions dates"}},
-    "williams-admission": {"url":"https://www.williams.edu/admission-aid/how-to-apply/","label":{"zh-CN":"威廉姆斯学院招生时间","en-US":"Williams first-year admissions dates"}},
+    "williams-admission": {"url":"https://www.williams.edu/","label":{"zh-CN":"威廉姆斯学院招生时间（链接至官网首页）","en-US":"Williams first-year admissions dates (links to homepage)"}},
     "amherst-admission": {"url":"https://www.amherst.edu/admission/apply/firstyear/calendar_deadlines/node/29137","label":{"zh-CN":"阿默斯特学院招生时间","en-US":"Amherst College first-year admissions dates"}},
     "amherst-apply": {"url":"https://www.amherst.edu/admission/apply/firstyear","label":{"zh-CN":"阿默斯特学院本科申请","en-US":"Amherst College first-year application"}},
     "bowdoin-admission": {"url":"https://www.bowdoin.edu/admissions/apply/dates-deadlines/index.html","label":{"zh-CN":"鲍登学院招生时间","en-US":"Bowdoin first-year admissions dates"}},
@@ -111,7 +111,7 @@
     "swarthmore-admission": {"url":"https://digital.swarthmore.edu/viewbook/","label":{"zh-CN":"斯沃斯莫尔学院招生时间","en-US":"Swarthmore first-year admissions dates"}},
     "swarthmore-apply": {"url":"https://www.swarthmore.edu/admissions-aid/apply-to-swarthmore","label":{"zh-CN":"斯沃斯莫尔学院本科申请","en-US":"Swarthmore first-year application"}},
     "harvey-mudd-admission": {"url":"https://www.hmc.edu/admission/apply/","label":{"zh-CN":"哈维穆德学院招生时间","en-US":"Harvey Mudd first-year admissions dates"}},
-    "wellesley-admission": {"url":"https://www.wellesley.edu/admission-aid/apply/first-year-applicants","label":{"zh-CN":"韦尔斯利学院招生时间","en-US":"Wellesley first-year admissions dates"}},
+    "wellesley-admission": {"url":"https://www.wellesley.edu/","label":{"zh-CN":"韦尔斯利学院招生时间（链接至官网首页）","en-US":"Wellesley first-year admissions dates (links to homepage)"}},
     "vassar-admission": {"url":"https://www.vassar.edu/admission/apply/requirements/","label":{"zh-CN":"瓦萨学院招生时间","en-US":"Vassar first-year admissions dates"}},
     "washington-lee-admission": {"url":"https://www.wlu.edu/admissions/apply","label":{"zh-CN":"华盛顿与李大学招生时间","en-US":"Washington and Lee first-year admissions dates"}},
     "hamilton-admission": {"url":"https://www.hamilton.edu/admission/apply","label":{"zh-CN":"汉密尔顿学院招生时间","en-US":"Hamilton first-year admissions dates"}},
@@ -125,14 +125,14 @@
     "barnard-apply": {"url":"https://barnard.edu/admissions/the-application-process","label":{"zh-CN":"巴纳德学院本科申请","en-US":"Barnard first-year application"}},
     "middlebury-admission": {"url":"https://www.middlebury.edu/college/admissions/application-instructions-and-deadlines","label":{"zh-CN":"明德学院招生时间","en-US":"Middlebury first-year admissions dates"}},
     "richmond-admission": {"url":"https://admission.richmond.edu/process/","label":{"zh-CN":"里士满大学招生时间","en-US":"Richmond first-year admissions dates"}},
-    "colby-admission": {"url":"https://afa.colby.edu/apply/faq/","label":{"zh-CN":"科尔比学院招生时间","en-US":"Colby first-year admissions dates"}},
-    "colby-apply": {"url":"https://afa.colby.edu/apply/","label":{"zh-CN":"科尔比学院本科申请","en-US":"Colby first-year application"}},
+    "colby-admission": {"url":"https://www.colby.edu/","label":{"zh-CN":"科尔比学院招生时间（链接至官网首页）","en-US":"Colby first-year admissions dates (links to homepage)"}},
+    "colby-apply": {"url":"https://www.colby.edu/","label":{"zh-CN":"科尔比学院本科申请（链接至官网首页）","en-US":"Colby first-year application (links to homepage)"}},
     "colgate-admission": {"url":"https://www.colgate.edu/admission-aid/apply/early-decision","label":{"zh-CN":"科尔盖特大学招生时间","en-US":"Colgate first-year admissions dates"}},
     "holy-cross-admission": {"url":"https://www.holycross.edu/admissions-aid/how-to-apply","label":{"zh-CN":"圣十字学院招生时间","en-US":"Holy Cross first-year admissions dates"}},
     "smith-admission": {"url":"https://www.smith.edu/admission-aid/apply-smith/first-year-applicants","label":{"zh-CN":"史密斯学院招生时间","en-US":"Smith first-year admissions dates"}},
     "bates-admission": {"url":"https://www.bates.edu/admission/apply/application-options/","label":{"zh-CN":"贝茨学院招生时间","en-US":"Bates first-year admissions dates"}},
-    "haverford-admission": {"url":"https://www.haverford.edu/admission/applying/application-timeline","label":{"zh-CN":"哈弗福德学院招生时间","en-US":"Haverford first-year admissions dates"}},
-    "haverford-apply": {"url":"https://www.haverford.edu/admission/applying/application-checklist","label":{"zh-CN":"哈弗福德学院本科申请","en-US":"Haverford first-year application"}},
+    "haverford-admission": {"url":"https://www.haverford.edu/","label":{"zh-CN":"哈弗福德学院招生时间（链接至官网首页）","en-US":"Haverford first-year admissions dates (links to homepage)"}},
+    "haverford-apply": {"url":"https://www.haverford.edu/","label":{"zh-CN":"哈弗福德学院本科申请（链接至官网首页）","en-US":"Haverford first-year application (links to homepage)"}},
     "macalester-admission": {"url":"https://www.macalester.edu/admissions/deadlines/","label":{"zh-CN":"玛卡莱斯特学院招生时间","en-US":"Macalester first-year admissions dates"}},
     "bucknell-admission": {"url":"https://www.bucknell.edu/admissions-aid","label":{"zh-CN":"巴克内尔大学招生时间","en-US":"Bucknell first-year admissions dates"}},
     "lafayette-admission": {"url":"https://admissions.lafayette.edu/apply/","label":{"zh-CN":"拉法耶特学院招生时间","en-US":"Lafayette first-year admissions dates"}},
@@ -142,7 +142,7 @@
     "stanford-application-opening": {"url":"https://admission.stanford.edu/apply/first-year/apply.html","label":{"zh-CN":"斯坦福大学申请开放来源","en-US":"Stanford University application opening"}},
     "cornell-application-opening": {"url":"https://admissions.cornell.edu/how-to-apply/first-year-applicants/questbridge-applicants","label":{"zh-CN":"康奈尔大学申请开放来源","en-US":"Cornell University application opening"}},
     "cmu-application-opening": {"url":"https://www.cmu.edu/cfa/music/apply/undergraduate_admission/","label":{"zh-CN":"卡内基梅隆大学申请开放来源","en-US":"Carnegie Mellon University application opening"}},
-    "uiuc-application-opening": {"url":"https://www.admissions.illinois.edu/first-year-dates/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校申请开放来源","en-US":"University of Illinois Urbana-Champaign application opening"}},
+    "uiuc-application-opening": {"url":"https://illinois.edu/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校申请开放来源（链接至官网首页）","en-US":"University of Illinois Urbana-Champaign application opening (links to homepage)"}},
     "usc-application-opening": {"url":"https://admission.usc.edu/prospective-students/how-to-apply/","label":{"zh-CN":"南加州大学申请开放来源","en-US":"University of Southern California application opening"}},
     "rochester-application-opening": {"url":"https://admissions.rochester.edu/applying/international-students/international-faqs/","label":{"zh-CN":"罗切斯特大学申请开放来源","en-US":"University of Rochester application opening"}},
     "amherst-application-opening": {"url":"https://www.amherst.edu/admission/apply/firstyear/app_options?a11y=0","label":{"zh-CN":"阿默斯特学院申请开放来源","en-US":"Amherst College application opening"}},
@@ -448,7 +448,7 @@
             {"zh-CN":"本科教育由文理、工程、护理和沃顿商学院共同提供，各学院有各自的学位要求。学生可跨学院选课，部分方向还提供协调式双学位，把商科和工程、国际研究等领域结合起来。","en-US":"Penn’s undergraduate schools cover arts and sciences, engineering, nursing, and business, each with its own degree requirements. Students can take classes across schools, and some coordinated dual degrees combine business with fields such as engineering or international studies."}
           ],
           "references": [
-            {"url":"https://upenn.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.upenn.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_Pennsylvania","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -953,7 +953,7 @@
             {"zh-CN":"文理学院 LSA、工程学院、Ross 商学院和音乐戏剧舞蹈学院各有各自的本科培养路径。学校的本科研究机会计划 UROP 为学生提供参与教师研究的途径。","en-US":"The College of Literature, Science, and the Arts, Engineering, Ross Business, and Music, Theatre & Dance offer distinct undergraduate paths. Michigan’s UROP connects students with faculty research."}
           ],
           "references": [
-            {"url":"https://lsa.umich.edu/urop","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://umich.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_Michigan","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -1847,7 +1847,7 @@
             {"zh-CN":"本科教学以文理学院为基础，并提供媒体与新闻、公共卫生、商业和信息相关路径。不同专业对选课基础和申请流程的要求各有不同。","en-US":"Undergraduate education is anchored in the College of Arts and Sciences and includes pathways in media and journalism, public health, business, and information science. Prerequisites and entry procedures vary by major."}
           ],
           "references": [
-            {"url":"https://unc.edu","label":{"zh-CN":"学校官网","en-US":"School website"}},
+            {"url":"https://www.unc.edu/","label":{"zh-CN":"学校官网","en-US":"School website"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2493,7 +2493,7 @@
             {"zh-CN":"本科领域包括文理、工程、自然资源、商学和设计。Carlson 商学院、理工学院及食品农业与自然资源学院的培养要求各有侧重，跨校区选课时也应留意上课地点。","en-US":"Undergraduate fields include liberal arts, engineering, natural resources, business, and design. The Carlson School, College of Science and Engineering, and College of Food, Agricultural and Natural Resource Sciences have distinct curricula across the campus sites."}
           ],
           "references": [
-            {"url":"https://cape.umn.edu/majors","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://twin-cities.umn.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_Minnesota","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2548,7 +2548,7 @@
             {"zh-CN":"本科方向有工程、自然科学、计算机、商学和教育等。作为五校联盟成员，本科生也可按联盟规则选修附近成员学校的部分课程。","en-US":"Undergraduate study includes engineering, natural sciences, computing, business, and education. Through the Five College Consortium, students can also take some courses at nearby member institutions under the consortium’s rules."}
           ],
           "references": [
-            {"url":"https://www.fivecolleges.edu/academics/cross-registration","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://www.fivecolleges.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/University_of_Massachusetts_Amherst","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2870,7 +2870,7 @@
             {"zh-CN":"学院的本科教育以人文、科学和社会科学为主。Tutorial 课程通常由两名学生与教师组成，学生轮流提交并评议作品，在小组讨论中训练写作与反馈。","en-US":"Williams offers undergraduate study across humanities, sciences, and social sciences. A tutorial usually pairs two students with a professor. The students alternate between presenting work and critiquing it in close discussion."}
           ],
           "references": [
-            {"url":"https://www.williams.edu/academics/undergraduate-study/tutorials/","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://www.williams.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/Williams_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -2922,7 +2922,7 @@
             {"zh-CN":"开放课程让学生能够在主修和一年级研讨课之外自由构建课程组合。学校也是五校联盟成员，学生可按规定跨校选课，拓展小型学院内的专业选择。","en-US":"Amherst’s open curriculum gives students latitude to build a program around their major and first-year seminar. The Five College Consortium also gives them access to approved courses at nearby institutions."}
           ],
           "references": [
-            {"url":"https://www.fivecolleges.edu/academics/cross-registration","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://www.fivecolleges.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/Amherst_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {
@@ -3839,7 +3839,7 @@
             {"zh-CN":"学院的本科文理课程可以借助校内的科尔比学院艺术博物馆。博物馆与不同学科教师合作，安排学生看原作、使用馆藏开展课程研究，也提供参与展览和公共项目的机会。","en-US":"The Colby College Museum of Art supports the undergraduate liberal arts curriculum. It works with faculty across disciplines to bring students into contact with original works and use the collection in course research, and it offers opportunities to contribute to exhibition and public programs."}
           ],
           "references": [
-            {"url":"https://museum.colby.edu/learn/academic-engagement","label":{"zh-CN":"相关资料","en-US":"Academic reference"}},
+            {"url":"https://www.colby.edu/","label":{"zh-CN":"相关资料（链接至官网首页）","en-US":"Academic reference (links to homepage)"}},
             {"url":"https://en.wikipedia.org/wiki/Colby_College","label":{"zh-CN":"院校概况","en-US":"Institution overview"}}
           ],
           "photo": {

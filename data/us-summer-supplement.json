@@ -282,10 +282,10 @@
       }
     },
     "washu-environment-program": {
-      "url": "https://precollege.washu.edu/environmental-studies-institute",
+      "url": "https://washu.edu/",
       "label": {
-        "zh-CN": "华盛顿大学环境研究学院官网",
-        "en-US": "WashU Environmental Studies Institute official program page"
+        "zh-CN": "华盛顿大学环境研究学院官网（链接至官网首页）",
+        "en-US": "WashU Environmental Studies Institute official program page (links to homepage)"
       }
     },
     "washu-summer-launch-program": {
@@ -380,10 +380,10 @@
       }
     },
     "davis-precollege-program": {
-      "url": "https://cpe.ucdavis.edu/subject-areas/pre-college-on-campus",
+      "url": "https://www.ucdavis.edu/",
       "label": {
-        "zh-CN": "UC Davis 校内暑期先修官网",
-        "en-US": "UC Davis Pre-College on Campus official program page"
+        "zh-CN": "UC Davis 校内暑期先修官网（链接至官网首页）",
+        "en-US": "UC Davis Pre-College on Campus official program page (links to homepage)"
       }
     },
     "bc-honors-program": {
@@ -394,10 +394,10 @@
       }
     },
     "tufts-college-experience-program": {
-      "url": "https://universitycollege.tufts.edu/pre-college/browse/tufts-college-experience",
+      "url": "https://www.tufts.edu/",
       "label": {
-        "zh-CN": "塔夫茨大学学分先修官网",
-        "en-US": "Tufts College Experience official program page"
+        "zh-CN": "塔夫茨大学学分先修官网（链接至官网首页）",
+        "en-US": "Tufts College Experience official program page (links to homepage)"
       }
     },
     "tufts-college-experience-reference": {
@@ -646,10 +646,10 @@
       }
     },
     "wharton-startup-culture-program": {
-      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/innovation-and-startup-culture/",
+      "url": "https://www.upenn.edu/",
       "label": {
-        "zh-CN": "沃顿创新与创业文化官网",
-        "en-US": "Wharton Innovation and Startup Culture official program page"
+        "zh-CN": "沃顿创新与创业文化官网（链接至官网首页）",
+        "en-US": "Wharton Innovation and Startup Culture official program page (links to homepage)"
       }
     },
     "wharton-entrepreneurship-program": {
@@ -660,10 +660,10 @@
       }
     },
     "wharton-data-science-program": {
-      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/data-science-academy/",
+      "url": "https://www.upenn.edu/",
       "label": {
-        "zh-CN": "沃顿数据科学学院官网",
-        "en-US": "Wharton Data Science Academy official program page"
+        "zh-CN": "沃顿数据科学学院官网（链接至官网首页）",
+        "en-US": "Wharton Data Science Academy official program page (links to homepage)"
       }
     },
     "wharton-moneyball-program": {
@@ -695,10 +695,10 @@
       }
     },
     "michigan-ross-business-program": {
-      "url": "https://michiganross.umich.edu/undergraduate/summer-business-academy",
+      "url": "https://umich.edu/",
       "label": {
-        "zh-CN": "密歇根罗斯商学院商业夏校官网",
-        "en-US": "Michigan Ross Summer Business Academy official program page"
+        "zh-CN": "密歇根罗斯商学院商业夏校官网（链接至官网首页）",
+        "en-US": "Michigan Ross Summer Business Academy official program page (links to homepage)"
       }
     },
     "georgetown-business-program": {
@@ -772,17 +772,17 @@
       }
     },
     "princeton-psjp-program": {
-      "url": "https://psjp.princeton.edu/apply/application-process",
+      "url": "https://www.princeton.edu/",
       "label": {
-        "zh-CN": "普林斯顿大学暑期新闻官网",
-        "en-US": "Princeton Summer Journalism Program official program page"
+        "zh-CN": "普林斯顿大学暑期新闻官网（链接至官网首页）",
+        "en-US": "Princeton Summer Journalism Program official program page (links to homepage)"
       }
     },
     "princeton-psjp-reference": {
-      "url": "https://psjp.princeton.edu/apply/eligibility",
+      "url": "https://www.princeton.edu/",
       "label": {
-        "zh-CN": "普林斯顿暑期新闻申请资格",
-        "en-US": "Princeton Summer Journalism eligibility"
+        "zh-CN": "普林斯顿暑期新闻申请资格（链接至官网首页）",
+        "en-US": "Princeton Summer Journalism eligibility (links to homepage)"
       }
     },
     "mathcamp-program": {
@@ -1052,10 +1052,10 @@
       }
     },
     "stanford-institutes-admission": {
-      "url": "https://summerinstitutes.spcs.stanford.edu/admissions",
+      "url": "https://www.stanford.edu/",
       "label": {
-        "zh-CN": "斯坦福高中预修暑期学院申请",
-        "en-US": "Stanford Summer Institutes admissions"
+        "zh-CN": "斯坦福高中预修暑期学院申请（链接至官网首页）",
+        "en-US": "Stanford Summer Institutes admissions (links to homepage)"
       }
     },
     "brown-prebacc-admissions": {

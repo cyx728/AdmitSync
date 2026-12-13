@@ -25,17 +25,17 @@
       }
     },
     "melbourne-admissions": {
-      "url": "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications",
+      "url": "https://www.unimelb.edu.au/",
       "label": {
-        "zh-CN": "墨尔本大学招生官网",
-        "en-US": "The University of Melbourne admissions"
+        "zh-CN": "墨尔本大学招生官网（链接至官网首页）",
+        "en-US": "The University of Melbourne admissions (links to homepage)"
       }
     },
     "melbourne-dates-2": {
-      "url": "https://study.unimelb.edu.au/connect-with-us/international/singapore/polytechnic-pathways",
+      "url": "https://www.unimelb.edu.au/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "usyd-admissions": {
@@ -67,17 +67,17 @@
       }
     },
     "monash-admissions": {
-      "url": "https://www.monash.edu/admissions/apply/international-ug",
+      "url": "https://www.monash.edu/",
       "label": {
-        "zh-CN": "莫纳什大学招生官网",
-        "en-US": "Monash University admissions"
+        "zh-CN": "莫纳什大学招生官网（链接至官网首页）",
+        "en-US": "Monash University admissions (links to homepage)"
       }
     },
     "monash-dates-1": {
-      "url": "https://www.monash.edu/study/how-to-apply/application-process/international-students/monash-college-monash-university-diploma-students-outside-australia",
+      "url": "https://www.monash.edu/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "uwa-admissions": {
@@ -116,17 +116,17 @@
       }
     },
     "macquarie-admissions": {
-      "url": "https://www.mq.edu.au/study/admissions-and-entry/apply/international",
+      "url": "https://www.mq.edu.au/",
       "label": {
-        "zh-CN": "麦考瑞大学招生官网",
-        "en-US": "Macquarie University admissions"
+        "zh-CN": "麦考瑞大学招生官网（链接至官网首页）",
+        "en-US": "Macquarie University admissions (links to homepage)"
       }
     },
     "macquarie-dates-1": {
-      "url": "https://www.mq.edu.au/study/admissions-and-entry/rpl/how-to-apply",
+      "url": "https://www.mq.edu.au/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "auckland-admissions": {
@@ -144,24 +144,24 @@
       }
     },
     "otago-admissions": {
-      "url": "https://www.otago.ac.nz/international/future-students/prepare-for-otago/key-dates-for-new-international-students",
+      "url": "https://www.otago.ac.nz/",
       "label": {
-        "zh-CN": "奥塔哥大学招生官网",
-        "en-US": "University of Otago admissions"
+        "zh-CN": "奥塔哥大学招生官网（链接至官网首页）",
+        "en-US": "University of Otago admissions (links to homepage)"
       }
     },
     "wellington-admissions": {
-      "url": "https://www.wgtn.ac.nz/international/applying/how-to-apply/application-deadlines",
+      "url": "https://www.wgtn.ac.nz/",
       "label": {
-        "zh-CN": "惠灵顿维多利亚大学招生官网",
-        "en-US": "Victoria University of Wellington admissions"
+        "zh-CN": "惠灵顿维多利亚大学招生官网（链接至官网首页）",
+        "en-US": "Victoria University of Wellington admissions (links to homepage)"
       }
     },
     "wellington-dates-1": {
-      "url": "https://www.wgtn.ac.nz/explore/degrees/science/apply?international=true",
+      "url": "https://www.wgtn.ac.nz/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "canterbury-admissions": {
@@ -172,24 +172,24 @@
       }
     },
     "lincoln-nz-admissions": {
-      "url": "https://www.lincoln.ac.nz/study/apply-and-enrol/apply/",
+      "url": "https://www.lincoln.ac.nz/",
       "label": {
-        "zh-CN": "林肯大学招生官网",
-        "en-US": "Lincoln University admissions"
+        "zh-CN": "林肯大学招生官网（链接至官网首页）",
+        "en-US": "Lincoln University admissions (links to homepage)"
       }
     },
     "lincoln-nz-dates-1": {
-      "url": "https://www.lincoln.ac.nz/study/key-dates/2027-academic-key-dates/",
+      "url": "https://www.lincoln.ac.nz/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "nus-admissions": {
-      "url": "https://www.nus.edu.sg/oam/admissions/important-dates",
+      "url": "https://www.nus.edu.sg/",
       "label": {
-        "zh-CN": "新加坡国立大学（NUS）招生官网",
-        "en-US": "National University of Singapore admissions"
+        "zh-CN": "新加坡国立大学（NUS）招生官网（链接至官网首页）",
+        "en-US": "National University of Singapore admissions (links to homepage)"
       }
     },
     "sg-aid": {
@@ -207,10 +207,10 @@
       }
     },
     "smu-admissions": {
-      "url": "https://admissions.smu.edu.sg/admissions-requirements/international-and-other-qualifications",
+      "url": "https://www.smu.edu.sg/",
       "label": {
-        "zh-CN": "新加坡管理大学（SMU）招生官网",
-        "en-US": "Singapore Management University admissions"
+        "zh-CN": "新加坡管理大学（SMU）招生官网（链接至官网首页）",
+        "en-US": "Singapore Management University admissions (links to homepage)"
       }
     },
     "sutd-admissions": {
@@ -221,17 +221,17 @@
       }
     },
     "suss-admissions": {
-      "url": "https://www.suss.edu.sg/admissions/application-process/how-to-apply/full-time-undergraduate-application-guide",
+      "url": "https://www.suss.edu.sg/",
       "label": {
-        "zh-CN": "新加坡社会科学大学（SUSS）招生官网",
-        "en-US": "Singapore University of Social Sciences admissions"
+        "zh-CN": "新加坡社会科学大学（SUSS）招生官网（链接至官网首页）",
+        "en-US": "Singapore University of Social Sciences admissions (links to homepage)"
       }
     },
     "sit-admissions": {
-      "url": "https://www.singaporetech.edu.sg/admissions/undergraduate",
+      "url": "https://www.singaporetech.edu.sg/",
       "label": {
-        "zh-CN": "新加坡理工大学（SIT）招生官网",
-        "en-US": "Singapore Institute of Technology admissions"
+        "zh-CN": "新加坡理工大学（SIT）招生官网（链接至官网首页）",
+        "en-US": "Singapore Institute of Technology admissions (links to homepage)"
       }
     },
     "utokyo-admissions": {
@@ -382,10 +382,10 @@
       }
     },
     "skku-dates-1": {
-      "url": "https://skb.skku.edu/oiss/admission_undergraduate.do?articleNo=227497&attachNo=204363&mode=download#page=13",
+      "url": "https://www.skku.edu/eng/index.do",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "hanyang-admissions": {
@@ -459,10 +459,10 @@
       }
     },
     "alberta-admissions": {
-      "url": "https://www.ualberta.ca/en/admissions/how-to-apply/dates-deadlines/index.html",
+      "url": "https://www.ualberta.ca/en/index.html",
       "label": {
-        "zh-CN": "阿尔伯塔大学招生官网",
-        "en-US": "University of Alberta admissions"
+        "zh-CN": "阿尔伯塔大学招生官网（链接至官网首页）",
+        "en-US": "University of Alberta admissions (links to homepage)"
       }
     },
     "queens-ca-admissions": {
@@ -697,17 +697,17 @@
       }
     },
     "mbzuai-admissions": {
-      "url": "https://mbzuai.ac.ae/admissions-aid",
+      "url": "https://mbzuai.ac.ae/",
       "label": {
-        "zh-CN": "穆罕默德·本·扎耶德人工智能大学（MBZUAI）招生官网",
-        "en-US": "Mohamed bin Zayed University of Artificial Intelligence admissions"
+        "zh-CN": "穆罕默德·本·扎耶德人工智能大学（MBZUAI）招生官网（链接至官网首页）",
+        "en-US": "Mohamed bin Zayed University of Artificial Intelligence admissions (links to homepage)"
       }
     },
     "mbzuai-dates-1": {
-      "url": "https://mbzuai.ac.ae/research/divisions/undergraduate-studies-division/curriculum",
+      "url": "https://mbzuai.ac.ae/",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "官方日程或专业简章（链接至官网首页）",
+        "en-US": "Official calendar or programme guide (links to homepage)"
       }
     },
     "khalifa-admissions": {

@@ -73,10 +73,10 @@
       }
     },
     "admission-oxford": {
-      "url": "https://www.ox.ac.uk/admissions/undergraduate/applying/guide-for-applicants",
+      "url": "https://www.ox.ac.uk/",
       "label": {
-        "zh-CN": "牛津大学本科申请",
-        "en-US": "University of Oxford undergraduate admissions"
+        "zh-CN": "牛津大学本科申请（链接至官网首页）",
+        "en-US": "University of Oxford undergraduate admissions (links to homepage)"
       }
     },
     "admission-cambridge": {
@@ -87,10 +87,10 @@
       }
     },
     "admission-ucl": {
-      "url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/how-apply/ucas-explained",
+      "url": "https://www.ucl.ac.uk/",
       "label": {
-        "zh-CN": "伦敦大学学院本科申请",
-        "en-US": "University College London undergraduate admissions"
+        "zh-CN": "伦敦大学学院本科申请（链接至官网首页）",
+        "en-US": "University College London undergraduate admissions (links to homepage)"
       }
     },
     "admission-edinburgh": {
@@ -248,10 +248,10 @@
       }
     },
     "admission-cardiff": {
-      "url": "https://www.cardiff.ac.uk/study/undergraduate/applying/how-to-apply",
+      "url": "https://www.cardiff.ac.uk/",
       "label": {
-        "zh-CN": "卡迪夫大学本科申请",
-        "en-US": "Cardiff University undergraduate admissions"
+        "zh-CN": "卡迪夫大学本科申请（链接至官网首页）",
+        "en-US": "Cardiff University undergraduate admissions (links to homepage)"
       }
     },
     "admission-reading": {
@@ -297,10 +297,10 @@
       }
     },
     "admission-leicester": {
-      "url": "https://le.ac.uk/study/undergraduates/how-to-apply/applications",
+      "url": "https://le.ac.uk/",
       "label": {
-        "zh-CN": "莱斯特大学本科申请",
-        "en-US": "University of Leicester undergraduate admissions"
+        "zh-CN": "莱斯特大学本科申请（链接至官网首页）",
+        "en-US": "University of Leicester undergraduate admissions (links to homepage)"
       }
     },
     "admission-swansea": {
@@ -332,10 +332,10 @@
       }
     },
     "admission-city-st-georges": {
-      "url": "https://www.citystgeorges.ac.uk/prospective-students/apply/how-to-apply/undergraduate",
+      "url": "https://www.citystgeorges.ac.uk/",
       "label": {
-        "zh-CN": "伦敦大学城市圣乔治学院本科申请",
-        "en-US": "City St George's, University of London undergraduate admissions"
+        "zh-CN": "伦敦大学城市圣乔治学院本科申请（链接至官网首页）",
+        "en-US": "City St George's, University of London undergraduate admissions (links to homepage)"
       }
     },
     "admission-uea": {
@@ -360,10 +360,10 @@
       }
     },
     "admission-aston": {
-      "url": "https://www.aston.ac.uk/study/undergraduate/how-to-apply",
+      "url": "https://www.aston.ac.uk/",
       "label": {
-        "zh-CN": "阿斯顿大学本科申请",
-        "en-US": "Aston University undergraduate admissions"
+        "zh-CN": "阿斯顿大学本科申请（链接至官网首页）",
+        "en-US": "Aston University undergraduate admissions (links to homepage)"
       }
     },
     "admission-essex": {
@@ -374,10 +374,10 @@
       }
     },
     "admission-dundee": {
-      "url": "https://www.dundee.ac.uk/guides/how-apply-course",
+      "url": "https://www.dundee.ac.uk/",
       "label": {
-        "zh-CN": "邓迪大学本科申请",
-        "en-US": "University of Dundee undergraduate admissions"
+        "zh-CN": "邓迪大学本科申请（链接至官网首页）",
+        "en-US": "University of Dundee undergraduate admissions (links to homepage)"
       }
     },
     "admission-soas": {
