@@ -16,7 +16,7 @@ test("the circle stays in the equatorial plane throughout a full rotation", asyn
   const earth = await spinningEarth();
   const path = orbitPath(earth);
   const start = path.getPointAt(0);
-  assert.ok(start.z>0 && Math.hypot(start.x,start.y)>132);
+  assert.ok(start.z>0 && start.x<0);
   assert.ok(start.distanceTo(path.getPointAt(1)) < 1e-6);
   assert.ok(path.getTangentAt(0).dot(path.getTangentAt(1)) > .999);
   let front = false, back = false, turns = 0;
@@ -61,9 +61,30 @@ test("the path follows the model axis even when the globe tilt changes", async (
   }
 });
 
+test("one equatorial lap glides smoothly to the projected centre in front of the globe", async () => {
+  const {orbitPath,flightPath} = await orbit;
+  const earth=await spinningEarth();
+  const circle=orbitPath(earth), path=flightPath(earth);
+  const {lapEnd}=path;
+  assert.ok(lapEnd>0 && lapEnd<1);
+  for(let i=-60;i<=100;i++) {
+    const u=i/100;
+    assert.ok(path.getPointAt(u*lapEnd).distanceTo(circle.getPointAt(u))<1e-6);
+  }
+  assert.ok(path.getTangentAt(lapEnd).dot(path.getTangentAt(lapEnd+.00001))>.99999);
+  for(let i=0;i<=100;i++) {
+    const p=path.getPointAt(lapEnd+(1-lapEnd)*i/100);
+    assert.ok(p.length()>150);
+  }
+  const dock=path.getPointAt(1);
+  assert.equal(dock.x,0);
+  assert.equal(dock.y,0);
+  assert.ok(dock.z>150);
+});
+
 test("both gliders point along the flight path even when banking", async () => {
-  const {orbitPath,orbitPilot} = await orbit;
-  const path = orbitPath(await spinningEarth());
+  const {flightPath,orbitPilot} = await orbit;
+  const path = flightPath(await spinningEarth());
   for(const mobile of [false,true]) {
     const {plane,aim} = orbitPilot(mobile);
     const keel = plane.getObjectByName("Keel").geometry.attributes.position;

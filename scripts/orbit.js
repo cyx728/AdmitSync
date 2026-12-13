@@ -6,13 +6,13 @@ const tau=2*Math.PI;
 export const lapSeconds=5.4;
 export const rotationSeconds=48;
 
-// Local +Y is the model's spin axis. Start on the visible, right-hand
-// part of its equator and travel in the same direction as the Earth.
+// Local +Y is the model's spin axis. Enter the circle on the near left,
+// leaving room to glide towards the centre once the full lap is complete.
 export function orbitPath(earth) {
   const axis=new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
   const start=new T.Vector3(axis.y,-axis.x,0);
   if(start.lengthSq()<1e-10) start.set(1,0,0);
-  start.setLength(161).applyAxisAngle(axis,T.MathUtils.degToRad(-32));
+  start.setLength(161).applyAxisAngle(axis,T.MathUtils.degToRad(-116));
   const quarter=new T.Vector3().crossVectors(axis,start);
   return {
     length:tau*start.length(),
@@ -23,6 +23,30 @@ export function orbitPath(earth) {
     getTangentAt(u,target=new T.Vector3()) {
       const angle=(u%1)*tau;
       return target.copy(quarter).multiplyScalar(Math.cos(angle)).addScaledVector(start,-Math.sin(angle)).normalize();
+    },
+  };
+}
+
+// The camera looks down onto the equator. A tangent exit after one full
+// revolution brings the glider to the projected centre, above the surface.
+export function flightPath(earth) {
+  const circle=orbitPath(earth);
+  const join=circle.getPointAt(1);
+  const centre=new T.Vector3(0,0,join.length());
+  const glide=new T.CubicBezierCurve3(join,
+    join.clone().addScaledVector(circle.getTangentAt(1),26),
+    centre.clone().add(new T.Vector3(-26,-7,0)),centre);
+  const length=circle.length+glide.getLength();
+  const lapEnd=circle.length/length;
+  return {
+    length,lapEnd,
+    getPointAt(u,target) {
+      return u<=lapEnd ? circle.getPointAt(u/lapEnd,target)
+        : glide.getPointAt((u-lapEnd)/(1-lapEnd),target);
+    },
+    getTangentAt(u,target) {
+      return u<=lapEnd ? circle.getTangentAt(u/lapEnd,target)
+        : glide.getTangentAt((u-lapEnd)/(1-lapEnd),target);
     },
   };
 }
@@ -114,9 +138,11 @@ function vapour(curve) {
     time.value=seconds;
     tail.set(-.405,-.048,0).applyQuaternion(plane.quaternion)
       .multiplyScalar(plane.scale.x).add(plane.position);
-    const start=(1+progress-.405*plane.scale.x/curve.length)%1;
+    // Negative samples continue around the equator behind the starting
+    // point. Wrapping the entire path would include the final glide twice.
+    const start=progress-.405*plane.scale.x/curve.length;
     for(let i=0;i<=segments;i++) {
-      const age=i/segments,u=(1+start-age*.59)%1;
+      const age=i/segments,u=start-age*.59*curve.lapEnd;
       curve.getPointAt(u,centres[i]).lerp(tail,1-T.MathUtils.smoothstep(age,0,.12));
     }
     // Derive the width after attaching the wake to the moving tail so its
@@ -150,7 +176,7 @@ async function compose() {
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
-  const curve=orbitPath(earth),wake=vapour(curve);
+  const curve=flightPath(earth),wake=vapour(curve);
   const pilots=[orbitPilot(false),orbitPilot(true)];
   const planes=pilots.map(pilot=>pilot.plane);
   scene.add(softShadow(),earth,wake.ribbon,...planes);
