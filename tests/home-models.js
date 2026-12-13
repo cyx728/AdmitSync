@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=777921ac7069";
+import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=d041e037926b";
 
 // Luminance SSIM, Gaussian window (11x11, sigma 1.5), valid pixels only.
 // Compute the five local moments with a separable filter and an 11-row ring.

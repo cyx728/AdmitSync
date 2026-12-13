@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=36064bec066a";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudBank } from "./clouds.js?v=4d9c683dd123";
+import { cloudBank } from "./clouds.js?v=74585edc0770";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.

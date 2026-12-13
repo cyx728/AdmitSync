@@ -62,7 +62,9 @@ export async function cloudBank(s) {
         #endif
         float t=time;
         if(uv.y>.38) discard;
-        float travel=t*speed;
+        // Slow horizontal transport independently of cloud growth and light.
+        float driftTime=t*.85;
+        float travel=driftTime*speed;
         float start=smoothstep(0.,.85,t);
         vec2 p=uv*metric;
         // Coherent convection at three scales: lift a bank, curl the edge,
@@ -76,7 +78,7 @@ export async function cloudBank(s) {
         // Keep the distant skyline near the horizon. The sample-space
         // silhouette strips the original aircraft even during a strong gust.
         vec2 farUV=uv+warp/metric;
-        farUV.x+=(.023*sin(.68*t)+.009*sin(1.14*t))/metric.x;
+        farUV.x+=(.023*sin(.68*driftTime)+.009*sin(1.14*driftTime))/metric.x;
         float cap=skyline(farUV.x);
         float fade=(1.-smoothstep(cap-.032,cap,farUV.y))*(1.-smoothstep(.355,.38,uv.y));
         vec3 cloud=textureLod(plate,farUV,0.).rgb;

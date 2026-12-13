@@ -1,6 +1,6 @@
 import { tiltControl } from "./tilt.js?v=2a4e81ef41a5";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=777921ac7069";
+import { flightModel } from "./dioramas.js?v=d041e037926b";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -58,8 +58,7 @@ function landing(section,compact,portrait,top,height,width) {
 }
 
 export function startFlight() {
-  // Pose updates stop when steering settles. Keep the small transparent
-  // aircraft buffer intact while the independent cloud canvas repaints.
+  // Keep the aircraft buffer intact between low-frequency idle updates.
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
   const planeCanvas=renderer.domElement;
   const overlay=document.createElement("div");
@@ -80,7 +79,7 @@ export function startFlight() {
   scene.add(...models);
   let stops=[],path=[],bounds=[],width,height,top;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
-  let previousPose="";
+  let previousPose="",idleTimer,flightTime=0;
   const white=new T.Color(0xffffff),blue=new T.Color(0x275db7);
   function layout() {
     dirty=false;
@@ -126,6 +125,7 @@ export function startFlight() {
 
   function render(now) {
     frame=0;
+    clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
     if(dirty) layout();
     const y=Math.max(0,scrollY);
@@ -147,10 +147,18 @@ export function startFlight() {
     my+=follow*(ty-my);
     const aim=quiet?0:1-ease(clamp(p*2.8));
     const turn=ease(clamp(arc*1.45));
+    // Keep the current steering pose as the centre of three slow oscillations.
+    // Accumulating visible time avoids a sudden change after switching tabs.
+    if(aim) flightTime+=dt/1000;
+    const drift=aim*Math.PI/180;
     // Bank around the fuselage and gently aim the nose, without translating
     // the aircraft toward the pointer. Screen y and model y are opposite.
-    const z=-(heading+.36)*turn+aim*(.054*mx-.127*my);
-    plane.rotation.set(.27*arc+.10*aim*my,.22*arc+.17*aim*mx,z,"ZXY");
+    const z=-(heading+.36)*turn+aim*(.054*mx-.127*my)+drift*.42*Math.sin(flightTime*1.19);
+    plane.rotation.set(
+      .27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93),
+      .22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76),
+      z,"ZXY"
+    );
     plane.children[0].material.color.copy(white).lerp(blue,1-ease(clamp(Math.abs(p-5)*1.75)));
 
     const side=span*1.28;
@@ -168,7 +176,10 @@ export function startFlight() {
       renderer.render(scene,camera);
       previousPose=pose;
     }
-    if(!quiet && aim && Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
+    if(aim && ready) {
+      if(Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
+      else idleTimer=setTimeout(wake,32);
+    }
   }
 
   function wake() {

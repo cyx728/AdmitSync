@@ -1,6 +1,6 @@
-import { startFlight } from "./flight.js?v=0a5d0274f675";
+import { startFlight } from "./flight.js?v=b0945dcd5b7d";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=777921ac7069";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=d041e037926b";
 import { pin, medallions } from "./models.js";
 
 const scenes={intro:"plane",us:"america",hk:"hk",uk:"britain",other:"earth",summer:"summer"};
