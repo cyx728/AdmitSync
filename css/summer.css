@@ -43,7 +43,7 @@
 
 .comparison {
   --index-width: 36px;
-  --program-width: clamp(136px, 10vw, 178px);
+  --program-width: clamp(194px, 14vw, 236px);
   --organizer-width: clamp(73px, 5.8vw, 103px);
   --format-width: clamp(57px, 4.5vw, 80px);
   --subject-width: clamp(72px, 5.7vw, 101px);
@@ -218,7 +218,7 @@
 }
 
 [data-catalog="flags"] .comparison:not(.is-compact) .program-table {
-  --program-width: clamp(146px, 13vw, 220px);
+  --program-width: clamp(204px, 17vw, 278px);
   --organizer-width: clamp(94px, 10vw, 150px);
   --format-width: clamp(68px, 8vw, 120px);
   --information-width: calc(var(--index-width) + var(--program-width) + var(--organizer-width) + var(--format-width));

@@ -4,6 +4,7 @@
   const { catalogs, getMap, getCatalog, local, node, externalLink } = campusData;
   const copy = {
     "zh-CN": {
+      apply: "去申请", closure: "停办公告 ↗",
       title: "申请时间线", back: "← 返回院校地图", official: "学校招生官网 ↗", catalog: (name) => `查看${name}比较表 ↗`,
       year: (year) => `${year} 年秋季本科新生`, missing: "请从地图上的院校弹窗打开时间线。",
       loadError: "暂时读不到申请时间线。请刷新页面重试。", noDates: "当前没有已核实的日期，请到学校招生官网确认。",
@@ -11,6 +12,7 @@
       fileError: "请通过 Flyn 飞临 网站或本地预览服务器打开申请时间线。",
     },
     "en-US": {
+      apply: "Apply", closure: "Closure notice ↗",
       title: "Admissions Timeline", back: "← Back to the school map", official: "Official admissions site ↗", catalog: (name) => `View the ${name} comparison ↗`,
       year: (year) => `Fall ${year} first-year admission`, missing: "Open a school’s timeline from its map popup.",
       loadError: "The timeline could not load. Reload the page to try again.", noDates: "Verified dates are unavailable here. Check the school’s admissions site.",
@@ -78,7 +80,8 @@
     status.hidden = false;
     if (!school) { status.textContent = t()[state]; return; }
     const name = document.documentElement.lang === "zh-CN" ? school.names.zh : school.names.en;
-    heading.textContent = `${name} · ${t().title}`;
+    const homepage = outcomes?.institutions[school.id]?.homepage;
+    heading.replaceChildren(homepage ? externalLink(homepage, name) : name, ` · ${t().title}`);
     document.title = `${name} · ${t().title} | Flyn 飞临`;
     const scope = school.catalog === "overseas" ? local(program?.intake)
       : program ? t().year(catalog.year) : local(school.admissions?.scope);
@@ -86,7 +89,12 @@
     const source = catalog?.sources[program?.applySource];
     const official = school.admissions?.url ?? source?.url ?? school.admissionsUrl;
     links.replaceChildren();
-    if (official) links.append(externalLink(official, t().official));
+    if (official) {
+      const closed = school.id === "hampshire";
+      const link = externalLink(official, closed ? t().closure : t().apply);
+      if (!closed) link.className = "apply-link";
+      links.append(link);
+    }
     if (program) {
       const { file, label } = catalogs[school.catalog];
       links.append(externalLink(`${file}.html`, t().catalog(admitSync.translate(label))));

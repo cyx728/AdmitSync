@@ -49,6 +49,22 @@ test("catalog IDs, citations, calendar dates, time zones and interval boundaries
   }
 });
 
+test("school and summer homepages are separate from application links", () => {
+  const { institutions, summerHosts } = load("university-outcomes");
+  for (const school of load("university-map").universities) {
+    const home = new URL(institutions[school.id].homepage);
+    assert.equal(home.protocol, "https:", school.id);
+    assert.notEqual(home.href, new URL(school.admissions?.url ?? school.admissionsUrl).href, school.id);
+  }
+  for (const catalog of summer) {
+    for (const program of catalog.programs) {
+      const home = new URL(program.homepage ?? institutions[summerHosts[program.id]]?.homepage);
+      assert.equal(home.protocol, "https:", program.id);
+      assert.notEqual(home.href, new URL(catalog.sources[program.applySource].url).href, program.id);
+    }
+  }
+});
+
 test("map, admissions, summer hosts and outcomes resolve to the same institutions", () => {
   const map = load("university-map");
   const outcomes = load("university-outcomes");

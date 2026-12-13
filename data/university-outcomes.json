@@ -1952,6 +1952,7 @@
   },
   "institutions": {
     "mit": {
+      "homepage": "https://www.mit.edu/",
       "name": {
         "zh-CN": "麻省理工学院",
         "en-US": "Massachusetts Institute of Technology (MIT)"
@@ -2016,6 +2017,7 @@
       "geographicRegion": "us"
     },
     "stanford": {
+      "homepage": "https://www.stanford.edu/",
       "name": {
         "zh-CN": "斯坦福大学",
         "en-US": "Stanford University"
@@ -2085,6 +2087,7 @@
       "geographicRegion": "us"
     },
     "harvard": {
+      "homepage": "https://www.harvard.edu/",
       "name": {
         "zh-CN": "哈佛大学",
         "en-US": "Harvard University"
@@ -2154,6 +2157,7 @@
       "geographicRegion": "us"
     },
     "caltech": {
+      "homepage": "https://www.caltech.edu/",
       "name": {
         "zh-CN": "加州理工学院",
         "en-US": "California Institute of Technology (Caltech)"
@@ -2197,6 +2201,7 @@
       "geographicRegion": "us"
     },
     "penn": {
+      "homepage": "https://www.upenn.edu/",
       "name": {
         "zh-CN": "宾夕法尼亚大学",
         "en-US": "University of Pennsylvania"
@@ -2267,6 +2272,7 @@
       "geographicRegion": "us"
     },
     "cornell": {
+      "homepage": "https://www.cornell.edu/",
       "name": {
         "zh-CN": "康奈尔大学",
         "en-US": "Cornell University"
@@ -2340,6 +2346,7 @@
       "geographicRegion": "us"
     },
     "yale": {
+      "homepage": "https://www.yale.edu/",
       "name": {
         "zh-CN": "耶鲁大学",
         "en-US": "Yale University"
@@ -2412,6 +2419,7 @@
       "geographicRegion": "us"
     },
     "hopkins": {
+      "homepage": "https://www.jhu.edu/",
       "name": {
         "zh-CN": "约翰斯·霍普金斯大学",
         "en-US": "Johns Hopkins University"
@@ -2481,6 +2489,7 @@
       "geographicRegion": "us"
     },
     "berkeley": {
+      "homepage": "https://www.berkeley.edu/",
       "name": {
         "zh-CN": "加州大学伯克利分校",
         "en-US": "University of California, Berkeley (UCB)"
@@ -2556,6 +2565,7 @@
       "geographicRegion": "us"
     },
     "uchicago": {
+      "homepage": "https://www.uchicago.edu/",
       "name": {
         "zh-CN": "芝加哥大学",
         "en-US": "University of Chicago"
@@ -2622,6 +2632,7 @@
       "geographicRegion": "us"
     },
     "princeton": {
+      "homepage": "https://www.princeton.edu/",
       "name": {
         "zh-CN": "普林斯顿大学",
         "en-US": "Princeton University"
@@ -2687,6 +2698,7 @@
       "geographicRegion": "us"
     },
     "columbia": {
+      "homepage": "https://www.columbia.edu/",
       "name": {
         "zh-CN": "哥伦比亚大学",
         "en-US": "Columbia University"
@@ -2762,6 +2774,7 @@
       "geographicRegion": "us"
     },
     "northwestern": {
+      "homepage": "https://www.northwestern.edu/",
       "name": {
         "zh-CN": "西北大学",
         "en-US": "Northwestern University"
@@ -2828,6 +2841,7 @@
       "geographicRegion": "us"
     },
     "ucla": {
+      "homepage": "https://www.ucla.edu/",
       "name": {
         "zh-CN": "加州大学洛杉矶分校",
         "en-US": "University of California, Los Angeles (UCLA)"
@@ -2901,6 +2915,7 @@
       "geographicRegion": "us"
     },
     "michigan": {
+      "homepage": "https://umich.edu/",
       "name": {
         "zh-CN": "密歇根大学安娜堡分校",
         "en-US": "University of Michigan-Ann Arbor"
@@ -2976,6 +2991,7 @@
       "geographicRegion": "us"
     },
     "cmu": {
+      "homepage": "https://www.cmu.edu/",
       "name": {
         "zh-CN": "卡内基梅隆大学",
         "en-US": "Carnegie Mellon University"
@@ -3032,6 +3048,7 @@
       "geographicRegion": "us"
     },
     "nyu": {
+      "homepage": "https://www.nyu.edu/",
       "name": {
         "zh-CN": "纽约大学",
         "en-US": "New York University (NYU)"
@@ -3105,6 +3122,7 @@
       "geographicRegion": "us"
     },
     "brown": {
+      "homepage": "https://www.brown.edu/",
       "name": {
         "zh-CN": "布朗大学",
         "en-US": "Brown University"
@@ -3169,6 +3187,7 @@
       "geographicRegion": "us"
     },
     "duke": {
+      "homepage": "https://www.duke.edu/",
       "name": {
         "zh-CN": "杜克大学",
         "en-US": "Duke University"
@@ -3235,6 +3254,7 @@
       "geographicRegion": "us"
     },
     "ut-austin": {
+      "homepage": "https://www.utexas.edu/",
       "name": {
         "zh-CN": "得克萨斯大学奥斯汀分校",
         "en-US": "University of Texas at Austin"
@@ -3306,6 +3326,7 @@
       "geographicRegion": "us"
     },
     "uiuc": {
+      "homepage": "https://www.illinois.edu/",
       "name": {
         "zh-CN": "伊利诺伊大学厄巴纳-香槟分校",
         "en-US": "University of Illinois Urbana-Champaign"
@@ -3373,6 +3394,7 @@
       "geographicRegion": "us"
     },
     "ucsd": {
+      "homepage": "https://www.ucsd.edu/",
       "name": {
         "zh-CN": "加州大学圣迭戈分校",
         "en-US": "University of California, San Diego (UCSD)"
@@ -3439,6 +3461,7 @@
       "geographicRegion": "us"
     },
     "penn-state": {
+      "homepage": "https://www.psu.edu/",
       "name": {
         "zh-CN": "宾夕法尼亚州立大学",
         "en-US": "Pennsylvania State University (University Park)"
@@ -3515,6 +3538,7 @@
       "geographicRegion": "us"
     },
     "uw": {
+      "homepage": "https://www.washington.edu/",
       "name": {
         "zh-CN": "华盛顿大学西雅图分校",
         "en-US": "University of Washington (Seattle)"
@@ -3585,6 +3609,7 @@
       "geographicRegion": "us"
     },
     "bu": {
+      "homepage": "https://www.bu.edu/",
       "name": {
         "zh-CN": "波士顿大学",
         "en-US": "Boston University"
@@ -3657,6 +3682,7 @@
       "geographicRegion": "us"
     },
     "purdue": {
+      "homepage": "https://www.purdue.edu/",
       "name": {
         "zh-CN": "普渡大学",
         "en-US": "Purdue University (West Lafayette)"
@@ -3719,6 +3745,7 @@
       "geographicRegion": "us"
     },
     "rice": {
+      "homepage": "https://www.rice.edu/",
       "name": {
         "zh-CN": "莱斯大学",
         "en-US": "Rice University"
@@ -3777,6 +3804,7 @@
       "geographicRegion": "us"
     },
     "wisconsin": {
+      "homepage": "https://www.wisc.edu/",
       "name": {
         "zh-CN": "威斯康星大学麦迪逊分校",
         "en-US": "University of Wisconsin-Madison"
@@ -3847,6 +3875,7 @@
       "geographicRegion": "us"
     },
     "uc-davis": {
+      "homepage": "https://www.ucdavis.edu/",
       "name": {
         "zh-CN": "加州大学戴维斯分校",
         "en-US": "University of California, Davis"
@@ -3911,6 +3940,7 @@
       "geographicRegion": "us"
     },
     "georgia-tech": {
+      "homepage": "https://www.gatech.edu/",
       "name": {
         "zh-CN": "佐治亚理工学院",
         "en-US": "Georgia Institute of Technology"
@@ -3966,6 +3996,7 @@
       "geographicRegion": "us"
     },
     "usc": {
+      "homepage": "https://www.usc.edu/",
       "name": {
         "zh-CN": "南加州大学",
         "en-US": "University of Southern California"
@@ -4035,6 +4066,7 @@
       "geographicRegion": "us"
     },
     "unc": {
+      "homepage": "https://www.unc.edu/",
       "name": {
         "zh-CN": "北卡罗来纳大学教堂山分校",
         "en-US": "University of North Carolina at Chapel Hill"
@@ -4100,6 +4132,7 @@
       "geographicRegion": "us"
     },
     "washu": {
+      "homepage": "https://www.washu.edu/",
       "name": {
         "zh-CN": "圣路易斯华盛顿大学",
         "en-US": "Washington University in St. Louis"
@@ -4157,6 +4190,7 @@
       "geographicRegion": "us"
     },
     "tamu": {
+      "homepage": "https://www.tamu.edu/",
       "name": {
         "zh-CN": "得克萨斯农工大学",
         "en-US": "Texas A&M University"
@@ -4223,6 +4257,7 @@
       "geographicRegion": "us"
     },
     "asu": {
+      "homepage": "https://www.asu.edu/",
       "name": {
         "zh-CN": "亚利桑那州立大学",
         "en-US": "Arizona State University (Tempe)"
@@ -4290,6 +4325,7 @@
       "geographicRegion": "us"
     },
     "ucsb": {
+      "homepage": "https://www.ucsb.edu/",
       "name": {
         "zh-CN": "加州大学圣塔芭芭拉分校",
         "en-US": "University of California, Santa Barbara (UCSB)"
@@ -4345,6 +4381,7 @@
       "geographicRegion": "us"
     },
     "msu": {
+      "homepage": "https://www.msu.edu/",
       "name": {
         "zh-CN": "密歇根州立大学",
         "en-US": "Michigan State University"
@@ -4416,6 +4453,7 @@
       "geographicRegion": "us"
     },
     "emory": {
+      "homepage": "https://www.emory.edu/",
       "name": {
         "zh-CN": "埃默里大学",
         "en-US": "Emory University"
@@ -4467,6 +4505,7 @@
       "geographicRegion": "us"
     },
     "ohio-state": {
+      "homepage": "https://www.osu.edu/",
       "name": {
         "zh-CN": "俄亥俄州立大学",
         "en-US": "The Ohio State University (Columbus)"
@@ -4537,6 +4576,7 @@
       "geographicRegion": "us"
     },
     "florida": {
+      "homepage": "https://www.ufl.edu/",
       "name": {
         "zh-CN": "佛罗里达大学",
         "en-US": "University of Florida"
@@ -4604,6 +4644,7 @@
       "geographicRegion": "us"
     },
     "rochester": {
+      "homepage": "https://www.rochester.edu/",
       "name": {
         "zh-CN": "罗切斯特大学",
         "en-US": "University of Rochester"
@@ -4648,6 +4689,7 @@
       "geographicRegion": "us"
     },
     "uci": {
+      "homepage": "https://www.uci.edu/",
       "name": {
         "zh-CN": "加州大学欧文分校",
         "en-US": "University of California, Irvine"
@@ -4709,6 +4751,7 @@
       "geographicRegion": "us"
     },
     "maryland": {
+      "homepage": "https://www.umd.edu/",
       "name": {
         "zh-CN": "马里兰大学帕克分校",
         "en-US": "University of Maryland, College Park"
@@ -4770,6 +4813,7 @@
       "geographicRegion": "us"
     },
     "minnesota": {
+      "homepage": "https://twin-cities.umn.edu/",
       "name": {
         "zh-CN": "明尼苏达大学双城分校",
         "en-US": "University of Minnesota Twin Cities"
@@ -4837,6 +4881,7 @@
       "geographicRegion": "us"
     },
     "umass": {
+      "homepage": "https://www.umass.edu/",
       "name": {
         "zh-CN": "马萨诸塞大学阿默斯特分校",
         "en-US": "University of Massachusetts Amherst"
@@ -4900,6 +4945,7 @@
       "geographicRegion": "us"
     },
     "vanderbilt": {
+      "homepage": "https://www.vanderbilt.edu/",
       "name": {
         "zh-CN": "范德堡大学",
         "en-US": "Vanderbilt University"
@@ -4952,6 +4998,7 @@
       "geographicRegion": "us"
     },
     "uva": {
+      "homepage": "https://www.virginia.edu/",
       "name": {
         "zh-CN": "弗吉尼亚大学",
         "en-US": "University of Virginia"
@@ -5014,6 +5061,7 @@
       "geographicRegion": "us"
     },
     "dartmouth": {
+      "homepage": "https://www.dartmouth.edu/",
       "name": {
         "zh-CN": "达特茅斯学院",
         "en-US": "Dartmouth College"
@@ -5061,6 +5109,7 @@
       "geographicRegion": "us"
     },
     "pitt": {
+      "homepage": "https://www.pitt.edu/",
       "name": {
         "zh-CN": "匹兹堡大学",
         "en-US": "University of Pittsburgh (Pittsburgh campus)"
@@ -5123,6 +5172,7 @@
       "geographicRegion": "us"
     },
     "georgetown": {
+      "homepage": "https://www.georgetown.edu/",
       "name": {
         "zh-CN": "乔治城大学",
         "en-US": "Georgetown University"
@@ -5173,6 +5223,7 @@
       "geographicRegion": "us"
     },
     "williams": {
+      "homepage": "https://www.williams.edu/",
       "name": {
         "zh-CN": "威廉姆斯学院",
         "en-US": "Williams College"
@@ -5200,6 +5251,7 @@
       "geographicRegion": "us"
     },
     "amherst": {
+      "homepage": "https://www.amherst.edu/",
       "name": {
         "zh-CN": "阿默斯特学院",
         "en-US": "Amherst College"
@@ -5227,6 +5279,7 @@
       "geographicRegion": "us"
     },
     "bowdoin": {
+      "homepage": "https://www.bowdoin.edu/",
       "name": {
         "zh-CN": "鲍登学院",
         "en-US": "Bowdoin College"
@@ -5254,6 +5307,7 @@
       "geographicRegion": "us"
     },
     "claremont-mckenna": {
+      "homepage": "https://www.cmc.edu/",
       "name": {
         "zh-CN": "克莱蒙特麦肯纳学院",
         "en-US": "Claremont McKenna College"
@@ -5281,6 +5335,7 @@
       "geographicRegion": "us"
     },
     "pomona": {
+      "homepage": "https://www.pomona.edu/",
       "name": {
         "zh-CN": "波莫纳学院",
         "en-US": "Pomona College"
@@ -5308,6 +5363,7 @@
       "geographicRegion": "us"
     },
     "swarthmore": {
+      "homepage": "https://www.swarthmore.edu/",
       "name": {
         "zh-CN": "斯沃斯莫尔学院",
         "en-US": "Swarthmore College"
@@ -5335,6 +5391,7 @@
       "geographicRegion": "us"
     },
     "harvey-mudd": {
+      "homepage": "https://www.hmc.edu/",
       "name": {
         "zh-CN": "哈维穆德学院",
         "en-US": "Harvey Mudd College"
@@ -5374,6 +5431,7 @@
       "geographicRegion": "us"
     },
     "wellesley": {
+      "homepage": "https://www.wellesley.edu/",
       "name": {
         "zh-CN": "韦尔斯利学院",
         "en-US": "Wellesley College"
@@ -5401,6 +5459,7 @@
       "geographicRegion": "us"
     },
     "vassar": {
+      "homepage": "https://www.vassar.edu/",
       "name": {
         "zh-CN": "瓦萨学院",
         "en-US": "Vassar College"
@@ -5428,6 +5487,7 @@
       "geographicRegion": "us"
     },
     "washington-lee": {
+      "homepage": "https://www.wlu.edu/",
       "name": {
         "zh-CN": "华盛顿与李大学",
         "en-US": "Washington and Lee University"
@@ -5455,6 +5515,7 @@
       "geographicRegion": "us"
     },
     "hamilton": {
+      "homepage": "https://www.hamilton.edu/",
       "name": {
         "zh-CN": "汉密尔顿学院",
         "en-US": "Hamilton College"
@@ -5482,6 +5543,7 @@
       "geographicRegion": "us"
     },
     "wesleyan": {
+      "homepage": "https://www.wesleyan.edu/",
       "name": {
         "zh-CN": "卫斯理大学",
         "en-US": "Wesleyan University"
@@ -5509,6 +5571,7 @@
       "geographicRegion": "us"
     },
     "carleton": {
+      "homepage": "https://www.carleton.edu/",
       "name": {
         "zh-CN": "卡尔顿学院",
         "en-US": "Carleton College"
@@ -5536,6 +5599,7 @@
       "geographicRegion": "us"
     },
     "davidson": {
+      "homepage": "https://www.davidson.edu/",
       "name": {
         "zh-CN": "戴维森学院",
         "en-US": "Davidson College"
@@ -5563,6 +5627,7 @@
       "geographicRegion": "us"
     },
     "grinnell": {
+      "homepage": "https://www.grinnell.edu/",
       "name": {
         "zh-CN": "格林内尔学院",
         "en-US": "Grinnell College"
@@ -5590,6 +5655,7 @@
       "geographicRegion": "us"
     },
     "barnard": {
+      "homepage": "https://barnard.edu/",
       "name": {
         "zh-CN": "巴纳德学院",
         "en-US": "Barnard College"
@@ -5617,6 +5683,7 @@
       "geographicRegion": "us"
     },
     "middlebury": {
+      "homepage": "https://www.middlebury.edu/",
       "name": {
         "zh-CN": "明德学院",
         "en-US": "Middlebury College"
@@ -5640,6 +5707,7 @@
       "geographicRegion": "us"
     },
     "richmond": {
+      "homepage": "https://www.richmond.edu/",
       "name": {
         "zh-CN": "里士满大学",
         "en-US": "University of Richmond"
@@ -5667,6 +5735,7 @@
       "geographicRegion": "us"
     },
     "colby": {
+      "homepage": "https://www.colby.edu/",
       "name": {
         "zh-CN": "科尔比学院",
         "en-US": "Colby College"
@@ -5694,6 +5763,7 @@
       "geographicRegion": "us"
     },
     "colgate": {
+      "homepage": "https://www.colgate.edu/",
       "name": {
         "zh-CN": "科尔盖特大学",
         "en-US": "Colgate University"
@@ -5721,6 +5791,7 @@
       "geographicRegion": "us"
     },
     "holy-cross": {
+      "homepage": "https://www.holycross.edu/",
       "name": {
         "zh-CN": "圣十字学院",
         "en-US": "College of the Holy Cross"
@@ -5748,6 +5819,7 @@
       "geographicRegion": "us"
     },
     "smith": {
+      "homepage": "https://www.smith.edu/",
       "name": {
         "zh-CN": "史密斯学院",
         "en-US": "Smith College"
@@ -5775,6 +5847,7 @@
       "geographicRegion": "us"
     },
     "bates": {
+      "homepage": "https://www.bates.edu/",
       "name": {
         "zh-CN": "贝茨学院",
         "en-US": "Bates College"
@@ -5802,6 +5875,7 @@
       "geographicRegion": "us"
     },
     "haverford": {
+      "homepage": "https://www.haverford.edu/",
       "name": {
         "zh-CN": "哈弗福德学院",
         "en-US": "Haverford College"
@@ -5829,6 +5903,7 @@
       "geographicRegion": "us"
     },
     "macalester": {
+      "homepage": "https://www.macalester.edu/",
       "name": {
         "zh-CN": "玛卡莱斯特学院",
         "en-US": "Macalester College"
@@ -5856,6 +5931,7 @@
       "geographicRegion": "us"
     },
     "bucknell": {
+      "homepage": "https://www.bucknell.edu/",
       "name": {
         "zh-CN": "巴克内尔大学",
         "en-US": "Bucknell University"
@@ -5883,6 +5959,7 @@
       "geographicRegion": "us"
     },
     "lafayette": {
+      "homepage": "https://www.lafayette.edu/",
       "name": {
         "zh-CN": "拉法耶特学院",
         "en-US": "Lafayette College"
@@ -5910,6 +5987,7 @@
       "geographicRegion": "us"
     },
     "bryn-mawr": {
+      "homepage": "https://www.brynmawr.edu/",
       "name": {
         "zh-CN": "布林莫尔学院",
         "en-US": "Bryn Mawr College"
@@ -5933,6 +6011,7 @@
       "geographicRegion": "us"
     },
     "denison": {
+      "homepage": "https://denison.edu/",
       "name": {
         "zh-CN": "丹尼森大学",
         "en-US": "Denison University"
@@ -5960,6 +6039,7 @@
       "geographicRegion": "us"
     },
     "trinity-college": {
+      "homepage": "https://www.trincoll.edu/",
       "name": {
         "zh-CN": "三一学院",
         "en-US": "Trinity College (Hartford)"
@@ -5987,6 +6067,7 @@
       "geographicRegion": "us"
     },
     "hku": {
+      "homepage": "https://www.hku.hk/",
       "name": {
         "zh-CN": "香港大学",
         "en-US": "The University of Hong Kong"
@@ -6065,6 +6146,7 @@
       "geographicRegion": "hong-kong"
     },
     "cuhk": {
+      "homepage": "https://www.cuhk.edu.hk/",
       "name": {
         "zh-CN": "香港中文大学",
         "en-US": "The Chinese University of Hong Kong"
@@ -6132,6 +6214,7 @@
       "geographicRegion": "hong-kong"
     },
     "hkust": {
+      "homepage": "https://www.hkust.edu.hk/",
       "name": {
         "zh-CN": "香港科技大学",
         "en-US": "The Hong Kong University of Science and Technology"
@@ -6169,6 +6252,7 @@
       "geographicRegion": "hong-kong"
     },
     "polyu": {
+      "homepage": "https://www.polyu.edu.hk/",
       "name": {
         "zh-CN": "香港理工大学",
         "en-US": "The Hong Kong Polytechnic University"
@@ -6228,6 +6312,7 @@
       "geographicRegion": "hong-kong"
     },
     "cityuhk": {
+      "homepage": "https://www.cityu.edu.hk/",
       "name": {
         "zh-CN": "香港城市大学",
         "en-US": "City University of Hong Kong"
@@ -6282,6 +6367,7 @@
       "geographicRegion": "hong-kong"
     },
     "hkbu": {
+      "homepage": "https://www.hkbu.edu.hk/",
       "name": {
         "zh-CN": "香港浸会大学",
         "en-US": "Hong Kong Baptist University"
@@ -6326,6 +6412,7 @@
       "geographicRegion": "hong-kong"
     },
     "eduhk": {
+      "homepage": "https://www.eduhk.hk/",
       "name": {
         "zh-CN": "香港教育大学",
         "en-US": "The Education University of Hong Kong"
@@ -6347,6 +6434,7 @@
       "geographicRegion": "hong-kong"
     },
     "lingnan": {
+      "homepage": "https://www.ln.edu.hk/",
       "name": {
         "zh-CN": "岭南大学",
         "en-US": "Lingnan University"
@@ -6371,6 +6459,7 @@
       "geographicRegion": "hong-kong"
     },
     "imperial": {
+      "homepage": "https://www.imperial.ac.uk/",
       "name": {
         "zh-CN": "伦敦帝国理工学院",
         "en-US": "Imperial College London"
@@ -6424,6 +6513,7 @@
       "geographicRegion": "uk"
     },
     "oxford": {
+      "homepage": "https://www.ox.ac.uk/",
       "name": {
         "zh-CN": "牛津大学",
         "en-US": "University of Oxford"
@@ -6493,6 +6583,7 @@
       "geographicRegion": "uk"
     },
     "cambridge": {
+      "homepage": "https://www.cam.ac.uk/",
       "name": {
         "zh-CN": "剑桥大学",
         "en-US": "University of Cambridge"
@@ -6566,6 +6657,7 @@
       "geographicRegion": "uk"
     },
     "ucl": {
+      "homepage": "https://www.ucl.ac.uk/",
       "name": {
         "zh-CN": "伦敦大学学院",
         "en-US": "University College London"
@@ -6638,6 +6730,7 @@
       "geographicRegion": "uk"
     },
     "edinburgh": {
+      "homepage": "https://www.ed.ac.uk/",
       "name": {
         "zh-CN": "爱丁堡大学",
         "en-US": "University of Edinburgh"
@@ -6712,6 +6805,7 @@
       "geographicRegion": "uk"
     },
     "kcl": {
+      "homepage": "https://www.kcl.ac.uk/",
       "name": {
         "zh-CN": "伦敦国王学院",
         "en-US": "King's College London"
@@ -6778,6 +6872,7 @@
       "geographicRegion": "uk"
     },
     "manchester": {
+      "homepage": "https://www.manchester.ac.uk/",
       "name": {
         "zh-CN": "曼彻斯特大学",
         "en-US": "University of Manchester"
@@ -6850,6 +6945,7 @@
       "geographicRegion": "uk"
     },
     "bristol": {
+      "homepage": "https://www.bristol.ac.uk/",
       "name": {
         "zh-CN": "布里斯托大学",
         "en-US": "University of Bristol"
@@ -6919,6 +7015,7 @@
       "geographicRegion": "uk"
     },
     "lse": {
+      "homepage": "https://www.lse.ac.uk/",
       "name": {
         "zh-CN": "伦敦政治经济学院",
         "en-US": "London School of Economics and Political Science"
@@ -6962,6 +7059,7 @@
       "geographicRegion": "uk"
     },
     "warwick": {
+      "homepage": "https://warwick.ac.uk/",
       "name": {
         "zh-CN": "华威大学",
         "en-US": "University of Warwick"
@@ -7022,6 +7120,7 @@
       "geographicRegion": "uk"
     },
     "birmingham": {
+      "homepage": "https://www.birmingham.ac.uk/",
       "name": {
         "zh-CN": "伯明翰大学",
         "en-US": "University of Birmingham"
@@ -7093,6 +7192,7 @@
       "geographicRegion": "uk"
     },
     "leeds": {
+      "homepage": "https://www.leeds.ac.uk/",
       "name": {
         "zh-CN": "利兹大学",
         "en-US": "University of Leeds"
@@ -7168,6 +7268,7 @@
       "geographicRegion": "uk"
     },
     "glasgow": {
+      "homepage": "https://www.gla.ac.uk/",
       "name": {
         "zh-CN": "格拉斯哥大学",
         "en-US": "University of Glasgow"
@@ -7240,6 +7341,7 @@
       "geographicRegion": "uk"
     },
     "sheffield": {
+      "homepage": "https://sheffield.ac.uk/",
       "name": {
         "zh-CN": "谢菲尔德大学",
         "en-US": "University of Sheffield"
@@ -7310,6 +7412,7 @@
       "geographicRegion": "uk"
     },
     "durham": {
+      "homepage": "https://www.durham.ac.uk/",
       "name": {
         "zh-CN": "杜伦大学",
         "en-US": "Durham University"
@@ -7372,6 +7475,7 @@
       "geographicRegion": "uk"
     },
     "nottingham": {
+      "homepage": "https://www.nottingham.ac.uk/",
       "name": {
         "zh-CN": "诺丁汉大学",
         "en-US": "University of Nottingham"
@@ -7443,6 +7547,7 @@
       "geographicRegion": "uk"
     },
     "qmul": {
+      "homepage": "https://www.qmul.ac.uk/",
       "name": {
         "zh-CN": "伦敦玛丽女王大学",
         "en-US": "Queen Mary University of London"
@@ -7499,6 +7604,7 @@
       "geographicRegion": "uk"
     },
     "southampton": {
+      "homepage": "https://www.southampton.ac.uk/",
       "name": {
         "zh-CN": "南安普顿大学",
         "en-US": "University of Southampton"
@@ -7562,6 +7668,7 @@
       "geographicRegion": "uk"
     },
     "st-andrews": {
+      "homepage": "https://www.st-andrews.ac.uk/",
       "name": {
         "zh-CN": "圣安德鲁斯大学",
         "en-US": "University of St Andrews"
@@ -7616,6 +7723,7 @@
       "geographicRegion": "uk"
     },
     "bath": {
+      "homepage": "https://www.bath.ac.uk/",
       "name": {
         "zh-CN": "巴斯大学",
         "en-US": "University of Bath"
@@ -7669,6 +7777,7 @@
       "geographicRegion": "uk"
     },
     "exeter": {
+      "homepage": "https://www.exeter.ac.uk/",
       "name": {
         "zh-CN": "埃克塞特大学",
         "en-US": "University of Exeter"
@@ -7733,6 +7842,7 @@
       "geographicRegion": "uk"
     },
     "liverpool": {
+      "homepage": "https://www.liverpool.ac.uk/",
       "name": {
         "zh-CN": "利物浦大学",
         "en-US": "University of Liverpool"
@@ -7798,6 +7908,7 @@
       "geographicRegion": "uk"
     },
     "newcastle": {
+      "homepage": "https://www.ncl.ac.uk/",
       "name": {
         "zh-CN": "纽卡斯尔大学",
         "en-US": "Newcastle University"
@@ -7865,6 +7976,7 @@
       "geographicRegion": "uk"
     },
     "york": {
+      "homepage": "https://www.york.ac.uk/",
       "name": {
         "zh-CN": "约克大学",
         "en-US": "University of York"
@@ -7918,6 +8030,7 @@
       "geographicRegion": "uk"
     },
     "lancaster": {
+      "homepage": "https://www.lancaster.ac.uk/",
       "name": {
         "zh-CN": "兰卡斯特大学",
         "en-US": "Lancaster University"
@@ -7975,6 +8088,7 @@
       "geographicRegion": "uk"
     },
     "qub": {
+      "homepage": "https://www.qub.ac.uk/",
       "name": {
         "zh-CN": "贝尔法斯特女王大学",
         "en-US": "Queen's University Belfast"
@@ -8024,6 +8138,7 @@
       "geographicRegion": "uk"
     },
     "cardiff": {
+      "homepage": "https://www.cardiff.ac.uk/",
       "name": {
         "zh-CN": "卡迪夫大学",
         "en-US": "Cardiff University"
@@ -8085,6 +8200,7 @@
       "geographicRegion": "uk"
     },
     "reading": {
+      "homepage": "https://www.reading.ac.uk/",
       "name": {
         "zh-CN": "雷丁大学",
         "en-US": "University of Reading"
@@ -8136,6 +8252,7 @@
       "geographicRegion": "uk"
     },
     "loughborough": {
+      "homepage": "https://www.lboro.ac.uk/",
       "name": {
         "zh-CN": "拉夫堡大学",
         "en-US": "Loughborough University"
@@ -8192,6 +8309,7 @@
       "geographicRegion": "uk"
     },
     "strathclyde": {
+      "homepage": "https://www.strath.ac.uk/",
       "name": {
         "zh-CN": "斯特拉斯克莱德大学",
         "en-US": "University of Strathclyde"
@@ -8243,6 +8361,7 @@
       "geographicRegion": "uk"
     },
     "surrey": {
+      "homepage": "https://www.surrey.ac.uk/",
       "name": {
         "zh-CN": "萨里大学",
         "en-US": "University of Surrey"
@@ -8295,6 +8414,7 @@
       "geographicRegion": "uk"
     },
     "sussex": {
+      "homepage": "https://www.sussex.ac.uk/",
       "name": {
         "zh-CN": "萨塞克斯大学",
         "en-US": "University of Sussex"
@@ -8344,6 +8464,7 @@
       "geographicRegion": "uk"
     },
     "aberdeen": {
+      "homepage": "https://www.abdn.ac.uk/",
       "name": {
         "zh-CN": "阿伯丁大学",
         "en-US": "University of Aberdeen"
@@ -8403,6 +8524,7 @@
       "geographicRegion": "uk"
     },
     "leicester": {
+      "homepage": "https://le.ac.uk/",
       "name": {
         "zh-CN": "莱斯特大学",
         "en-US": "University of Leicester"
@@ -8452,6 +8574,7 @@
       "geographicRegion": "uk"
     },
     "swansea": {
+      "homepage": "https://www.swansea.ac.uk/",
       "name": {
         "zh-CN": "斯旺西大学",
         "en-US": "Swansea University"
@@ -8504,6 +8627,7 @@
       "geographicRegion": "uk"
     },
     "heriot-watt": {
+      "homepage": "https://hw.ac.uk/",
       "name": {
         "zh-CN": "赫瑞瓦特大学",
         "en-US": "Heriot-Watt University"
@@ -8549,6 +8673,7 @@
       "geographicRegion": "uk"
     },
     "brunel": {
+      "homepage": "https://www.brunel.ac.uk/",
       "name": {
         "zh-CN": "布鲁内尔大学",
         "en-US": "Brunel University of London"
@@ -8590,6 +8715,7 @@
       "geographicRegion": "uk"
     },
     "birkbeck": {
+      "homepage": "https://www.bbk.ac.uk/",
       "name": {
         "zh-CN": "伦敦大学伯贝克学院",
         "en-US": "Birkbeck, University of London"
@@ -8621,6 +8747,7 @@
       "geographicRegion": "uk"
     },
     "city-st-georges": {
+      "homepage": "https://www.citystgeorges.ac.uk/",
       "name": {
         "zh-CN": "伦敦大学城市圣乔治学院",
         "en-US": "City St George's, University of London"
@@ -8663,6 +8790,7 @@
       "geographicRegion": "uk"
     },
     "uea": {
+      "homepage": "https://www.uea.ac.uk/",
       "name": {
         "zh-CN": "东安格利亚大学",
         "en-US": "University of East Anglia"
@@ -8708,6 +8836,7 @@
       "geographicRegion": "uk"
     },
     "oxford-brookes": {
+      "homepage": "https://www.brookes.ac.uk/",
       "name": {
         "zh-CN": "牛津布鲁克斯大学",
         "en-US": "Oxford Brookes University"
@@ -8756,6 +8885,7 @@
       "geographicRegion": "uk"
     },
     "kent": {
+      "homepage": "https://www.kent.ac.uk/",
       "name": {
         "zh-CN": "肯特大学",
         "en-US": "University of Kent"
@@ -8797,6 +8927,7 @@
       "geographicRegion": "uk"
     },
     "aston": {
+      "homepage": "https://www.aston.ac.uk/",
       "name": {
         "zh-CN": "阿斯顿大学",
         "en-US": "Aston University"
@@ -8834,6 +8965,7 @@
       "geographicRegion": "uk"
     },
     "essex": {
+      "homepage": "https://www.essex.ac.uk/",
       "name": {
         "zh-CN": "埃塞克斯大学",
         "en-US": "University of Essex"
@@ -8872,6 +9004,7 @@
       "geographicRegion": "uk"
     },
     "dundee": {
+      "homepage": "https://www.dundee.ac.uk/",
       "name": {
         "zh-CN": "邓迪大学",
         "en-US": "University of Dundee"
@@ -8906,6 +9039,7 @@
       "geographicRegion": "uk"
     },
     "soas": {
+      "homepage": "https://www.soas.ac.uk/",
       "name": {
         "zh-CN": "伦敦大学亚非学院",
         "en-US": "SOAS University of London"
@@ -8947,6 +9081,7 @@
       "geographicRegion": "uk"
     },
     "rhul": {
+      "homepage": "https://www.royalholloway.ac.uk/",
       "name": {
         "zh-CN": "伦敦大学皇家霍洛威学院",
         "en-US": "Royal Holloway, University of London"
@@ -8986,6 +9121,7 @@
       "geographicRegion": "uk"
     },
     "bradford": {
+      "homepage": "https://www.bradford.ac.uk/",
       "name": {
         "zh-CN": "布拉德福德大学",
         "en-US": "University of Bradford"
@@ -9012,6 +9148,7 @@
       "geographicRegion": "uk"
     },
     "huddersfield": {
+      "homepage": "https://www.hud.ac.uk/",
       "name": {
         "zh-CN": "哈德斯菲尔德大学",
         "en-US": "University of Huddersfield"
@@ -9045,6 +9182,7 @@
       "geographicRegion": "uk"
     },
     "northumbria": {
+      "homepage": "https://www.northumbria.ac.uk/",
       "name": {
         "zh-CN": "诺森比亚大学",
         "en-US": "Northumbria University"
@@ -9078,6 +9216,7 @@
       "geographicRegion": "uk"
     },
     "anu": {
+      "homepage": "https://www.anu.edu.au/",
       "name": {
         "zh-CN": "澳大利亚国立大学（ANU）",
         "en-US": "Australian National University"
@@ -9144,6 +9283,7 @@
       "geographicRegion": "australia"
     },
     "melbourne": {
+      "homepage": "https://www.unimelb.edu.au/",
       "name": {
         "zh-CN": "墨尔本大学",
         "en-US": "The University of Melbourne"
@@ -9222,6 +9362,7 @@
       "geographicRegion": "australia"
     },
     "usyd": {
+      "homepage": "https://www.sydney.edu.au/",
       "name": {
         "zh-CN": "悉尼大学",
         "en-US": "The University of Sydney"
@@ -9301,6 +9442,7 @@
       "geographicRegion": "australia"
     },
     "unsw": {
+      "homepage": "https://www.unsw.edu.au/",
       "name": {
         "zh-CN": "新南威尔士大学（UNSW）",
         "en-US": "UNSW Sydney"
@@ -9374,6 +9516,7 @@
       "geographicRegion": "australia"
     },
     "uq": {
+      "homepage": "https://www.uq.edu.au/",
       "name": {
         "zh-CN": "昆士兰大学（UQ）",
         "en-US": "The University of Queensland"
@@ -9451,6 +9594,7 @@
       "geographicRegion": "australia"
     },
     "monash": {
+      "homepage": "https://www.monash.edu/",
       "name": {
         "zh-CN": "莫纳什大学",
         "en-US": "Monash University"
@@ -9525,6 +9669,7 @@
       "geographicRegion": "australia"
     },
     "uwa": {
+      "homepage": "https://www.uwa.edu.au/",
       "name": {
         "zh-CN": "西澳大学",
         "en-US": "The University of Western Australia"
@@ -9591,6 +9736,7 @@
       "geographicRegion": "australia"
     },
     "adelaide-university": {
+      "homepage": "https://adelaide.edu.au/",
       "name": {
         "zh-CN": "阿德莱德大学",
         "en-US": "Adelaide University"
@@ -9655,6 +9801,7 @@
       "geographicRegion": "australia"
     },
     "uts": {
+      "homepage": "https://www.uts.edu.au/",
       "name": {
         "zh-CN": "悉尼科技大学（UTS）",
         "en-US": "University of Technology Sydney"
@@ -9714,6 +9861,7 @@
       "geographicRegion": "australia"
     },
     "macquarie": {
+      "homepage": "https://www.mq.edu.au/",
       "name": {
         "zh-CN": "麦考瑞大学",
         "en-US": "Macquarie University"
@@ -9782,6 +9930,7 @@
       "geographicRegion": "australia"
     },
     "auckland": {
+      "homepage": "https://www.auckland.ac.nz/",
       "name": {
         "zh-CN": "奥克兰大学",
         "en-US": "The University of Auckland"
@@ -9843,6 +9992,7 @@
       "geographicRegion": "new-zealand"
     },
     "otago": {
+      "homepage": "https://www.otago.ac.nz/",
       "name": {
         "zh-CN": "奥塔哥大学",
         "en-US": "University of Otago"
@@ -9889,6 +10039,7 @@
       "geographicRegion": "new-zealand"
     },
     "wellington": {
+      "homepage": "https://www.wgtn.ac.nz/",
       "name": {
         "zh-CN": "惠灵顿维多利亚大学",
         "en-US": "Victoria University of Wellington"
@@ -9932,6 +10083,7 @@
       "geographicRegion": "new-zealand"
     },
     "canterbury": {
+      "homepage": "https://www.canterbury.ac.nz/",
       "name": {
         "zh-CN": "坎特伯雷大学",
         "en-US": "University of Canterbury"
@@ -9974,6 +10126,7 @@
       "geographicRegion": "new-zealand"
     },
     "lincoln-nz": {
+      "homepage": "https://www.lincoln.ac.nz/",
       "name": {
         "zh-CN": "林肯大学",
         "en-US": "Lincoln University"
@@ -9987,6 +10140,7 @@
       "geographicRegion": "new-zealand"
     },
     "nus": {
+      "homepage": "https://www.nus.edu.sg/",
       "name": {
         "zh-CN": "新加坡国立大学（NUS）",
         "en-US": "National University of Singapore"
@@ -10057,6 +10211,7 @@
       "geographicRegion": "singapore"
     },
     "ntu-sg": {
+      "homepage": "https://www.ntu.edu.sg/",
       "name": {
         "zh-CN": "南洋理工大学（NTU）",
         "en-US": "Nanyang Technological University"
@@ -10128,6 +10283,7 @@
       "geographicRegion": "singapore"
     },
     "smu": {
+      "homepage": "https://www.smu.edu.sg/",
       "name": {
         "zh-CN": "新加坡管理大学（SMU）",
         "en-US": "Singapore Management University"
@@ -10162,6 +10318,7 @@
       "geographicRegion": "singapore"
     },
     "sutd": {
+      "homepage": "https://www.sutd.edu.sg/",
       "name": {
         "zh-CN": "新加坡科技设计大学（SUTD）",
         "en-US": "Singapore University of Technology and Design"
@@ -10190,6 +10347,7 @@
       "geographicRegion": "singapore"
     },
     "suss": {
+      "homepage": "https://www.suss.edu.sg/",
       "name": {
         "zh-CN": "新加坡社会科学大学（SUSS）",
         "en-US": "Singapore University of Social Sciences"
@@ -10210,6 +10368,7 @@
       "geographicRegion": "singapore"
     },
     "sit": {
+      "homepage": "https://www.singaporetech.edu.sg/",
       "name": {
         "zh-CN": "新加坡理工大学（SIT）",
         "en-US": "Singapore Institute of Technology"
@@ -10235,6 +10394,7 @@
       "geographicRegion": "singapore"
     },
     "utokyo": {
+      "homepage": "https://www.u-tokyo.ac.jp/",
       "name": {
         "zh-CN": "东京大学",
         "en-US": "The University of Tokyo"
@@ -10299,6 +10459,7 @@
       "geographicRegion": "east-asia"
     },
     "kyoto": {
+      "homepage": "https://www.kyoto-u.ac.jp/",
       "name": {
         "zh-CN": "京都大学",
         "en-US": "Kyoto University"
@@ -10362,6 +10523,7 @@
       "geographicRegion": "east-asia"
     },
     "osaka": {
+      "homepage": "https://www.osaka-u.ac.jp/",
       "name": {
         "zh-CN": "大阪大学",
         "en-US": "The University of Osaka"
@@ -10410,6 +10572,7 @@
       "geographicRegion": "east-asia"
     },
     "tohoku": {
+      "homepage": "https://www.tohoku.ac.jp/",
       "name": {
         "zh-CN": "东北大学",
         "en-US": "Tohoku University"
@@ -10457,6 +10620,7 @@
       "geographicRegion": "east-asia"
     },
     "nagoya": {
+      "homepage": "https://www.nagoya-u.ac.jp/",
       "name": {
         "zh-CN": "名古屋大学",
         "en-US": "Nagoya University"
@@ -10502,6 +10666,7 @@
       "geographicRegion": "east-asia"
     },
     "kyushu": {
+      "homepage": "https://www.kyushu-u.ac.jp/",
       "name": {
         "zh-CN": "九州大学",
         "en-US": "Kyushu University"
@@ -10547,6 +10712,7 @@
       "geographicRegion": "east-asia"
     },
     "hokkaido": {
+      "homepage": "https://www.hokudai.ac.jp/",
       "name": {
         "zh-CN": "北海道大学",
         "en-US": "Hokkaido University"
@@ -10588,6 +10754,7 @@
       "geographicRegion": "east-asia"
     },
     "waseda": {
+      "homepage": "https://www.waseda.jp/",
       "name": {
         "zh-CN": "早稻田大学",
         "en-US": "Waseda University"
@@ -10638,6 +10805,7 @@
       "geographicRegion": "east-asia"
     },
     "keio": {
+      "homepage": "https://www.keio.ac.jp/",
       "name": {
         "zh-CN": "庆应义塾大学",
         "en-US": "Keio University"
@@ -10679,6 +10847,7 @@
       "geographicRegion": "east-asia"
     },
     "sophia": {
+      "homepage": "https://www.sophia.ac.jp/",
       "name": {
         "zh-CN": "上智大学",
         "en-US": "Sophia University"
@@ -10694,6 +10863,7 @@
       "geographicRegion": "east-asia"
     },
     "snu": {
+      "homepage": "https://en.snu.ac.kr/",
       "name": {
         "zh-CN": "首尔国立大学",
         "en-US": "Seoul National University"
@@ -10757,6 +10927,7 @@
       "geographicRegion": "east-asia"
     },
     "yonsei": {
+      "homepage": "https://www.yonsei.ac.kr/",
       "name": {
         "zh-CN": "延世大学",
         "en-US": "Yonsei University"
@@ -10819,6 +10990,7 @@
       "geographicRegion": "east-asia"
     },
     "korea-university": {
+      "homepage": "https://www.korea.ac.kr/",
       "name": {
         "zh-CN": "高丽大学",
         "en-US": "Korea University"
@@ -10874,6 +11046,7 @@
       "geographicRegion": "east-asia"
     },
     "skku": {
+      "homepage": "https://www.skku.edu/",
       "name": {
         "zh-CN": "成均馆大学",
         "en-US": "Sungkyunkwan University"
@@ -10925,6 +11098,7 @@
       "geographicRegion": "east-asia"
     },
     "hanyang": {
+      "homepage": "https://www.hanyang.ac.kr/",
       "name": {
         "zh-CN": "汉阳大学",
         "en-US": "Hanyang University"
@@ -10974,6 +11148,7 @@
       "geographicRegion": "east-asia"
     },
     "kaist": {
+      "homepage": "https://www.kaist.ac.kr/",
       "name": {
         "zh-CN": "韩国科学技术院（KAIST）",
         "en-US": "KAIST"
@@ -10988,6 +11163,7 @@
       "geographicRegion": "east-asia"
     },
     "utoronto": {
+      "homepage": "https://www.utoronto.ca/",
       "name": {
         "zh-CN": "多伦多大学",
         "en-US": "University of Toronto"
@@ -11054,6 +11230,7 @@
       "geographicRegion": "canada"
     },
     "ubc": {
+      "homepage": "https://www.ubc.ca/",
       "name": {
         "zh-CN": "不列颠哥伦比亚大学（UBC）",
         "en-US": "The University of British Columbia"
@@ -11141,6 +11318,7 @@
       "geographicRegion": "canada"
     },
     "mcgill": {
+      "homepage": "https://www.mcgill.ca/",
       "name": {
         "zh-CN": "麦吉尔大学",
         "en-US": "McGill University"
@@ -11206,6 +11384,7 @@
       "geographicRegion": "canada"
     },
     "mcmaster": {
+      "homepage": "https://www.mcmaster.ca/",
       "name": {
         "zh-CN": "麦克马斯特大学",
         "en-US": "McMaster University"
@@ -11252,6 +11431,7 @@
       "geographicRegion": "canada"
     },
     "waterloo": {
+      "homepage": "https://uwaterloo.ca/",
       "name": {
         "zh-CN": "滑铁卢大学",
         "en-US": "University of Waterloo"
@@ -11302,6 +11482,7 @@
       "geographicRegion": "canada"
     },
     "alberta": {
+      "homepage": "https://www.ualberta.ca/",
       "name": {
         "zh-CN": "阿尔伯塔大学",
         "en-US": "University of Alberta"
@@ -11363,6 +11544,7 @@
       "geographicRegion": "canada"
     },
     "queens-ca": {
+      "homepage": "https://www.queensu.ca/",
       "name": {
         "zh-CN": "女王大学",
         "en-US": "Queen’s University at Kingston"
@@ -11411,6 +11593,7 @@
       "geographicRegion": "canada"
     },
     "western": {
+      "homepage": "https://www.uwo.ca/",
       "name": {
         "zh-CN": "西安大略大学（Western）",
         "en-US": "Western University"
@@ -11466,6 +11649,7 @@
       "geographicRegion": "canada"
     },
     "sfu": {
+      "homepage": "https://www.sfu.ca/",
       "name": {
         "zh-CN": "西蒙菲莎大学（SFU）",
         "en-US": "Simon Fraser University"
@@ -11514,6 +11698,7 @@
       "geographicRegion": "canada"
     },
     "tu-delft": {
+      "homepage": "https://www.tudelft.nl/",
       "name": {
         "zh-CN": "代尔夫特理工大学",
         "en-US": "Delft University of Technology"
@@ -11553,6 +11738,7 @@
       "geographicRegion": "eu"
     },
     "leiden": {
+      "homepage": "https://www.universiteitleiden.nl/",
       "name": {
         "zh-CN": "莱顿大学",
         "en-US": "Leiden University"
@@ -11598,6 +11784,7 @@
       "geographicRegion": "eu"
     },
     "groningen": {
+      "homepage": "https://www.rug.nl/",
       "name": {
         "zh-CN": "格罗宁根大学",
         "en-US": "University of Groningen"
@@ -11650,6 +11837,7 @@
       "geographicRegion": "eu"
     },
     "amsterdam": {
+      "homepage": "https://www.uva.nl/",
       "name": {
         "zh-CN": "阿姆斯特丹大学",
         "en-US": "University of Amsterdam"
@@ -11706,6 +11894,7 @@
       "geographicRegion": "eu"
     },
     "kth": {
+      "homepage": "https://www.kth.se/",
       "name": {
         "zh-CN": "皇家理工学院（KTH）",
         "en-US": "KTH Royal Institute of Technology"
@@ -11739,6 +11928,7 @@
       "geographicRegion": "eu"
     },
     "lund": {
+      "homepage": "https://www.lunduniversity.lu.se/",
       "name": {
         "zh-CN": "隆德大学",
         "en-US": "Lund University"
@@ -11798,6 +11988,7 @@
       "geographicRegion": "eu"
     },
     "aalto": {
+      "homepage": "https://www.aalto.fi/",
       "name": {
         "zh-CN": "阿尔托大学（Aalto）",
         "en-US": "Aalto University"
@@ -11834,6 +12025,7 @@
       "geographicRegion": "eu"
     },
     "tum": {
+      "homepage": "https://www.tum.de/",
       "name": {
         "zh-CN": "慕尼黑工业大学",
         "en-US": "Technical University of Munich"
@@ -11876,6 +12068,7 @@
       "geographicRegion": "eu"
     },
     "rwth": {
+      "homepage": "https://www.rwth-aachen.de/",
       "name": {
         "zh-CN": "亚琛工业大学",
         "en-US": "RWTH Aachen University"
@@ -11912,6 +12105,7 @@
       "geographicRegion": "eu"
     },
     "heidelberg": {
+      "homepage": "https://www.uni-heidelberg.de/",
       "name": {
         "zh-CN": "海德堡大学",
         "en-US": "Heidelberg University"
@@ -11956,6 +12150,7 @@
       "geographicRegion": "eu"
     },
     "sorbonne": {
+      "homepage": "https://www.sorbonne-universite.fr/",
       "name": {
         "zh-CN": "索邦大学",
         "en-US": "Sorbonne University"
@@ -12008,6 +12203,7 @@
       "geographicRegion": "eu"
     },
     "psl": {
+      "homepage": "https://psl.eu/",
       "name": {
         "zh-CN": "巴黎文理研究大学（PSL）",
         "en-US": "Université PSL"
@@ -12065,6 +12261,7 @@
       "geographicRegion": "eu"
     },
     "sciences-po": {
+      "homepage": "https://www.sciencespo.fr/",
       "name": {
         "zh-CN": "巴黎政治学院（Sciences Po）",
         "en-US": "Sciences Po"
@@ -12090,6 +12287,7 @@
       "geographicRegion": "eu"
     },
     "eth": {
+      "homepage": "https://ethz.ch/",
       "name": {
         "zh-CN": "苏黎世联邦理工学院（ETH）",
         "en-US": "ETH Zurich"
@@ -12133,6 +12331,7 @@
       "geographicRegion": "switzerland"
     },
     "epfl": {
+      "homepage": "https://www.epfl.ch/",
       "name": {
         "zh-CN": "洛桑联邦理工学院（EPFL）",
         "en-US": "EPFL"
@@ -12167,6 +12366,7 @@
       "geographicRegion": "switzerland"
     },
     "mbzuai": {
+      "homepage": "https://mbzuai.ac.ae/",
       "name": {
         "zh-CN": "穆罕默德·本·扎耶德人工智能大学（MBZUAI）",
         "en-US": "Mohamed bin Zayed University of Artificial Intelligence"
@@ -12182,6 +12382,7 @@
       "geographicRegion": "middle-east"
     },
     "khalifa": {
+      "homepage": "https://www.ku.ac.ae/",
       "name": {
         "zh-CN": "哈利法大学",
         "en-US": "Khalifa University"
@@ -12209,6 +12410,7 @@
       "geographicRegion": "middle-east"
     },
     "kaust": {
+      "homepage": "https://www.kaust.edu.sa/",
       "name": {
         "zh-CN": "阿卜杜拉国王科技大学（KAUST）",
         "en-US": "King Abdullah University of Science and Technology"
@@ -12239,6 +12441,7 @@
       "geographicRegion": "middle-east"
     },
     "technion": {
+      "homepage": "https://www.technion.ac.il/",
       "name": {
         "zh-CN": "以色列理工学院（Technion）",
         "en-US": "Technion – Israel Institute of Technology"
@@ -12267,6 +12470,7 @@
       "geographicRegion": "middle-east"
     },
     "tel-aviv": {
+      "homepage": "https://www.tau.ac.il/",
       "name": {
         "zh-CN": "特拉维夫大学",
         "en-US": "Tel Aviv University"
@@ -12307,6 +12511,7 @@
       "geographicRegion": "middle-east"
     },
     "hebrew-university": {
+      "homepage": "https://www.huji.ac.il/",
       "name": {
         "zh-CN": "希伯来大学",
         "en-US": "The Hebrew University of Jerusalem"
@@ -12346,6 +12551,7 @@
       "geographicRegion": "middle-east"
     },
     "hbku": {
+      "homepage": "https://www.hbku.edu.qa/",
       "name": {
         "zh-CN": "哈马德·本·哈利法大学（HBKU）",
         "en-US": "Hamad Bin Khalifa University"
@@ -12360,6 +12566,7 @@
       "geographicRegion": "middle-east"
     },
     "notre-dame": {
+      "homepage": "https://www.nd.edu/",
       "name": {
         "zh-CN": "圣母大学",
         "en-US": "University of Notre Dame"
@@ -12412,6 +12619,7 @@
       "geographicRegion": "us"
     },
     "boston-college": {
+      "homepage": "https://www.bc.edu/",
       "name": {
         "zh-CN": "波士顿学院",
         "en-US": "Boston College"
@@ -12454,6 +12662,7 @@
       "geographicRegion": "us"
     },
     "tufts": {
+      "homepage": "https://www.tufts.edu/",
       "name": {
         "zh-CN": "塔夫茨大学",
         "en-US": "Tufts University"
@@ -12499,6 +12708,7 @@
       "geographicRegion": "us"
     },
     "wake-forest": {
+      "homepage": "https://www.wfu.edu/",
       "name": {
         "zh-CN": "维克森林大学",
         "en-US": "Wake Forest University"
@@ -12525,6 +12735,7 @@
       "geographicRegion": "us"
     },
     "villanova": {
+      "homepage": "https://www.villanova.edu/",
       "name": {
         "zh-CN": "维拉诺瓦大学",
         "en-US": "Villanova University"
@@ -12548,6 +12759,7 @@
       "geographicRegion": "us"
     },
     "rutgers": {
+      "homepage": "https://www.rutgers.edu/",
       "name": {
         "zh-CN": "罗格斯大学新布朗斯维克分校",
         "en-US": "Rutgers University–New Brunswick"
@@ -12610,6 +12822,7 @@
       "geographicRegion": "us"
     },
     "case-western": {
+      "homepage": "https://case.edu/",
       "name": {
         "zh-CN": "凯斯西储大学",
         "en-US": "Case Western Reserve University"
@@ -12650,6 +12863,7 @@
       "geographicRegion": "us"
     },
     "rockefeller": {
+      "homepage": "https://www.rockefeller.edu/",
       "name": {
         "zh-CN": "洛克菲勒大学",
         "en-US": "Rockefeller University"
@@ -12664,6 +12878,7 @@
       "geographicRegion": "us"
     },
     "rose-hulman": {
+      "homepage": "https://rose-hulman.edu/",
       "name": {
         "zh-CN": "罗斯霍曼理工学院",
         "en-US": "Rose–Hulman Institute of Technology"
@@ -12703,6 +12918,7 @@
       "geographicRegion": "us"
     },
     "wpi": {
+      "homepage": "https://www.wpi.edu/",
       "name": {
         "zh-CN": "伍斯特理工学院",
         "en-US": "Worcester Polytechnic Institute"
@@ -12727,6 +12943,7 @@
       "geographicRegion": "us"
     },
     "stevens": {
+      "homepage": "https://www.stevens.edu/",
       "name": {
         "zh-CN": "史蒂文斯理工学院",
         "en-US": "Stevens Institute of Technology"
@@ -12750,6 +12967,7 @@
       "geographicRegion": "us"
     },
     "iowa": {
+      "homepage": "https://www.uiowa.edu/",
       "name": {
         "zh-CN": "爱荷华大学",
         "en-US": "University of Iowa"
@@ -12794,6 +13012,7 @@
       "geographicRegion": "us"
     },
     "colorado-college": {
+      "homepage": "https://www.coloradocollege.edu/",
       "name": {
         "zh-CN": "科罗拉多学院",
         "en-US": "Colorado College"
@@ -12821,6 +13040,7 @@
       "geographicRegion": "us"
     },
     "kenyon": {
+      "homepage": "https://www.kenyon.edu/",
       "name": {
         "zh-CN": "凯尼恩学院",
         "en-US": "Kenyon College"
@@ -12848,6 +13068,7 @@
       "geographicRegion": "us"
     },
     "hampshire": {
+      "homepage": "https://www.hampshire.edu/",
       "name": {
         "zh-CN": "汉普郡学院",
         "en-US": "Hampshire College"
@@ -12875,6 +13096,7 @@
       "geographicRegion": "us"
     },
     "babson": {
+      "homepage": "https://www.babson.edu/",
       "name": {
         "zh-CN": "巴布森学院",
         "en-US": "Babson College"
@@ -12899,6 +13121,7 @@
       "geographicRegion": "us"
     },
     "risd": {
+      "homepage": "https://www.risd.edu/",
       "name": {
         "zh-CN": "罗德岛设计学院",
         "en-US": "Rhode Island School of Design"
@@ -12924,6 +13147,7 @@
       "geographicRegion": "us"
     },
     "pratt": {
+      "homepage": "https://www.pratt.edu/",
       "name": {
         "zh-CN": "普拉特学院",
         "en-US": "Pratt Institute"
@@ -12949,6 +13173,7 @@
       "geographicRegion": "us"
     },
     "saic": {
+      "homepage": "https://www.saic.edu/",
       "name": {
         "zh-CN": "芝加哥艺术学院",
         "en-US": "School of the Art Institute of Chicago"
@@ -12973,6 +13198,7 @@
       "geographicRegion": "us"
     },
     "ceu-cardenal-herrera": {
+      "homepage": "https://www.uchceu.es/",
       "name": {
         "zh-CN": "CEU 卡德纳尔埃雷拉大学",
         "en-US": "CEU Cardenal Herrera University"
@@ -12987,6 +13213,7 @@
       "geographicRegion": "eu"
     },
     "stony-brook": {
+      "homepage": "https://www.stonybrook.edu/",
       "name": {
         "zh-CN": "纽约州立大学石溪分校",
         "en-US": "Stony Brook University"
@@ -13026,6 +13253,7 @@
       "geographicRegion": "us"
     },
     "sewanee": {
+      "homepage": "https://new.sewanee.edu/",
       "name": {
         "zh-CN": "南方大学（塞沃尼）",
         "en-US": "Sewanee: The University of the South"
@@ -13053,6 +13281,7 @@
       "geographicRegion": "us"
     },
     "texas-tech": {
+      "homepage": "https://www.ttu.edu/",
       "name": {
         "zh-CN": "得克萨斯理工大学",
         "en-US": "Texas Tech University"
@@ -13088,6 +13317,7 @@
       "geographicRegion": "us"
     },
     "berklee": {
+      "homepage": "https://college.berklee.edu/",
       "name": {
         "zh-CN": "伯克利音乐学院",
         "en-US": "Berklee College of Music"
@@ -13115,6 +13345,7 @@
       "geographicRegion": "us"
     },
     "parsons": {
+      "homepage": "https://www.newschool.edu/",
       "name": {
         "zh-CN": "帕森斯设计学院（新学院）",
         "en-US": "Parsons School of Design at The New School"

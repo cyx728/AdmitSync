@@ -1765,6 +1765,7 @@
     },
     {
       "id": "ssp",
+      "homepage": "https://ssp.org/",
       "name": "SSP",
       "fullName": "Summer Science Program (SSP)",
       "applySource": "ssp-applicant-portal",
@@ -5889,6 +5890,7 @@
     },
     {
       "id": "interlochen-writing",
+      "homepage": "https://www.interlochen.org/",
       "name": "Interlochen Writing",
       "fullName": "Interlochen Arts Camp High School Creative Writing",
       "applySource": "interlochen-entry",
@@ -11156,6 +11158,7 @@
     },
     {
       "id": "fte-efl",
+      "homepage": "https://fte.org/",
       "name": "FTE EFL",
       "fullName": "Economics for Leaders",
       "applySource": "fte-efl-apply",
@@ -11869,6 +11872,7 @@
     },
     {
       "id": "awesomemath",
+      "homepage": "https://www.awesomemath.org/",
       "name": "AwesomeMath",
       "fullName": "AwesomeMath Summer Program",
       "applySource": "awesomemath-admit",
@@ -13178,6 +13182,7 @@
     },
     {
       "id": "md-anderson-hssp",
+      "homepage": "https://www.mdanderson.org/",
       "name": "MD Anderson HSSP",
       "fullName": "Carl B. & Florence E. King Foundation High School Summer Program",
       "applySource": "md-anderson-hssp-overview",

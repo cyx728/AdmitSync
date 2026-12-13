@@ -10,7 +10,7 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 ## 浏览时间线
 
-- 展开项目行可以阅读双语介绍和集中列出的原文来源。点击带 ↗ 的项目名称可以打开承办方的申请入口。
+- 展开项目行可以阅读双语介绍和集中列出的原文来源。点击名称访问院校或主办方主页，点击「去申请」打开申请页。
 - 项目类型、学科类型和申请难度用胶囊标签显示。悬停或点按标签、线段和节点可查看出处。表格随整页滚动，在窄屏上把项目字段排到相应时间线上方。
 - 节点显示项目本地时间、浏览器本地时间和绝对时间差。差值少于 3 天时标红，3 天至不足 7 天时标黄。
 - 使用 Flag 可以标记感兴趣的项目。标记保存在当前浏览器，Flag 表头可单独筛选已标记或未标记的项目。
@@ -112,7 +112,7 @@ Umami Cloud 统计页面浏览量及下表中的操作。统计脚本在 `https:
 | --- | --- | --- |
 | `site-navigation-click` | 点击顶栏导航或首页入口 | `destination`（站内路径）、`entry`（入口位置） |
 | `language-change` | 切换中英文 | `language` |
-| `summer-application-click` | 点击夏校项目名称进入申请页 | `programId`、`sourceId` |
+| `summer-application-click` | 点击夏校「去申请」进入申请页 | `programId`、`sourceId` |
 | `summer-source-click` | 点击项目介绍、资料说明或时间线浮窗中的来源链接 | `sourceId`，链接属于具体项目时附 `programId` |
 | `summer-program-expand` | 展开项目介绍 | `programId` |
 | `summer-flag-change` | 设置或取消项目标记 | `programId`、`flagged`（当前状态） |

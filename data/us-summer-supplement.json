@@ -785,6 +785,13 @@
         "en-US": "Princeton Summer Journalism eligibility"
       }
     },
+    "mathcamp-apply": {
+      "url": "https://www.mathcamp.org/admission/",
+      "label": {
+        "zh-CN": "数学营申请与资助",
+        "en-US": "Mathcamp admission and aid"
+      }
+    },
     "mathcamp-program": {
       "url": "https://www.mathcamp.org/",
       "label": {
@@ -2320,6 +2327,7 @@
     },
     {
       "id": "idtech-caltech",
+      "homepage": "https://www.idtech.com/",
       "name": {
         "zh-CN": "iD Tech 加州理工校区",
         "en-US": "iD Tech"
@@ -2446,6 +2454,7 @@
     },
     {
       "id": "davinci-camp",
+      "homepage": "https://www.davinci-camp.com/",
       "name": {
         "zh-CN": "DaVinci 暑期学院",
         "en-US": "DaVinci Camp"
@@ -14425,6 +14434,7 @@
     },
     {
       "id": "launchx-entrepreneurship",
+      "homepage": "https://www.launchx.com/",
       "name": {
         "zh-CN": "LaunchX 创业项目",
         "en-US": "LaunchX"
@@ -16669,6 +16679,7 @@
     },
     {
       "id": "ross-math",
+      "homepage": "https://rossprogram.org/",
       "name": {
         "zh-CN": "罗斯数学营",
         "en-US": "Ross Math"
@@ -18796,6 +18807,7 @@
     },
     {
       "id": "mathcamp",
+      "homepage": "https://www.mathcamp.org/",
       "name": {
         "zh-CN": "加拿大／美国数学营",
         "en-US": "Mathcamp"
@@ -18804,7 +18816,7 @@
         "zh-CN": "加拿大／美国数学营",
         "en-US": "Canada/USA Mathcamp"
       },
-      "applySource": "mathcamp-program",
+      "applySource": "mathcamp-apply",
       "intro": {
         "overview": {
           "zh-CN": "面向全球 13–18 岁学生的进阶数学营，课程和解题活动以数学探索为主。",
@@ -21347,6 +21359,7 @@
     },
     {
       "id": "nyt-summer",
+      "homepage": "https://nytedu.com/",
       "name": {
         "zh-CN": "纽约时报学院暑期课程",
         "en-US": "NYT Summer Academy"

@@ -1573,7 +1573,9 @@
     const englishName = fullName.endsWith(acronym) ? fullName.slice(0, -acronym.length) : fullName;
     const fullNameSuffix = englishName === name ? "" : ` (${englishName})`;
     const displayName = name + fullNameSuffix;
-    const application = sourceLink(program.applySource ?? program.intro.applicationSource, "", {
+    const homepage = program.homepage ?? outcomes?.institutions[outcomesId(program)]?.homepage;
+    const title = homepage ? externalLink(homepage, "") : element("span");
+    const application = sourceLink(program.applySource ?? program.intro.applicationSource, message("去申请", "Apply"), {
       program,
       application: true,
     });
@@ -1582,13 +1584,18 @@
       element("span", "program-short-name", name),
       element("span", "program-full-name", fullNameSuffix),
     );
-    application.className = "program-name";
-    application.title = displayName;
+    title.className = "program-name";
+    title.title = displayName;
+    title.append(nameText);
+    application.className = "apply-link";
     application.setAttribute("aria-label", message(`${displayName} 申请入口（新标签页）`, `${displayName} application portal (opens in a new tab)`));
-    const external = element("span", "program-external-arrow", "↗");
-    external.setAttribute("aria-hidden", "true");
-    application.append(nameText, external);
-    identity.append(disclosure, application);
+    if (homepage) {
+      title.setAttribute("aria-label", message(`${displayName} 官网（新标签页）`, `${displayName} homepage (opens in a new tab)`));
+      const external = element("span", "program-external-arrow", "↗");
+      external.setAttribute("aria-hidden", "true");
+      title.append(external);
+    }
+    identity.append(disclosure, title, application);
 
     const flag = makeFlag(program, name);
     const timeline = timelineCell(program, items);
