@@ -42,6 +42,14 @@
     跨学科: [167, 56],
     商科: [7, 67],
   };
+  // Use the catalog IDs, since names and ID prefixes alone do not identify the field.
+  const rankSubjectGroups = {
+    "F-ART": ["ARC01", "ARC02", "ART01", "CLA01", "ENG07", "HIS01", "HIS02", "LIN01", "MOD01", "MUS01", "PER01", "PHI01", "THE01"],
+    "F-ENG": ["COM02", "DAT01", "ENG01", "ENG02", "ENG03", "ENG05", "ENG06", "PET01"],
+    "F-LIF": ["AGR01", "ANA01", "BIO01", "DEN01", "MED01", "NUR01", "PHA01", "PSY01", "VET01"],
+    "F-NAT": ["CHE01", "EAR01", "ENV01", "GEO01", "GEO02", "GEO03", "MET01", "MAT01", "PHY01"],
+    "F-SOC": ["ACC01", "ANT01", "BUS01", "COM01", "DEV01", "ECO01", "EDU01", "HOS01", "LAW01", "LIB01", "MAR01", "POL01", "SOC01", "SOC03", "SPO01", "STA01"],
+  };
   const difficultyColors = {
     中低: "#155438",
     中: "#465a21",
@@ -323,7 +331,7 @@
     const root = new Map();
     for (const [key, text] of entries) {
       let siblings = root;
-      const path = field === "subject" ? text.split(/:\s+|\s+\/\s+/) : [text];
+      const path = Array.isArray(text) ? text : field === "subject" ? text.split(/:\s+|\s+\/\s+/) : [text];
       for (const [index, part] of path.entries()) {
         if (!siblings.has(part)) siblings.set(part, { children: new Map(), keys: [] });
         const node = siblings.get(part);
@@ -362,7 +370,11 @@
       const children = element("div", "filter-children");
       disclosure.type = "button";
       disclosure.setAttribute("aria-label", message(`展开或折叠 ${text}`, `Toggle subcategories for ${text}`));
-      disclosure.setAttribute("aria-expanded", "true");
+      children.setAttribute("role", "group");
+      children.setAttribute("aria-label", text);
+      children.append(...filterTreeOptions(node.children, selected));
+      children.hidden = filterField === "rank" && !children.querySelector("input:checked");
+      disclosure.setAttribute("aria-expanded", String(!children.hidden));
       disclosure.addEventListener("click", () => {
         children.hidden = !children.hidden;
         disclosure.setAttribute("aria-expanded", String(!children.hidden));
@@ -373,7 +385,6 @@
         summary.hidden = true;
         heading.append(summary);
       }
-      children.append(...filterTreeOptions(node.children, selected));
       branch.append(heading, children);
       return [branch];
     });
@@ -391,6 +402,7 @@
       // Match a branch's own summary when all its subcategories are selected.
       for (const summary of heading.querySelectorAll('input[name="label"]')) summary.checked = input.checked;
     }
+    if (filterField === "rank") syncRankOptions();
   }
 
   function showSortOptions(field) {
@@ -420,6 +432,28 @@
     filterApply.disabled = show && !filterOptions.querySelector("input:checked");
   }
 
+  function rankedSubjectTree(selected) {
+    const subjects = outcomes?.subjects ?? {};
+    const groups = new Map();
+    for (const [field, keys] of Object.entries(rankSubjectGroups)) {
+      groups.set(field, field);
+      for (const key of keys) groups.set(key, field);
+    }
+    const collator = new Intl.Collator(language());
+    const entries = Object.entries(subjects).map(([key, subject]) => {
+      const field = groups.get(key);
+      const group = subjects[field] ? local(subjects[field].name) : message("其他学科", "Other subjects");
+      // Broad-field rankings are searchable in their own right, separate from selecting every child.
+      const label = key === field ? message("大类排名", "Broad field ranking") : local(subject.name);
+      return [key, [group, label]];
+    });
+    entries.sort(([keyA, [, a]], [keyB, [, b]]) =>
+      Number(selected.has(keyB)) - Number(selected.has(keyA)) ||
+      Number(keyB === groups.get(keyB)) - Number(keyA === groups.get(keyA)) ||
+      collator.compare(a, b));
+    return filterTree(entries, "rank");
+  }
+
   function renderRankOptions() {
     const modeLabel = element("label", "rank-filter-field");
     const mode = element("select");
@@ -433,14 +467,9 @@
     modeLabel.append(element("span", "", message("排名方式", "Ranking mode")), mode);
     filterSelectionActions.before(modeLabel);
     const selected = outcomesFilters?.matches ?? new Set();
-    const collator = new Intl.Collator(language());
-    const subjects = Object.entries(outcomes?.subjects ?? {})
-      .map(([key, subject]) => [key, local(subject.name)])
-      .sort(([keyA, nameA], [keyB, nameB]) =>
-        Number(selected.has(keyB)) - Number(selected.has(keyA)) || collator.compare(nameA, nameB));
-    filterOptions.replaceChildren(...subjects.map(([key, name]) => filterOption(name, key, selected)));
+    filterOptions.replaceChildren(...filterTreeOptions(rankedSubjectTree(selected), selected));
     mode.addEventListener("change", syncRankOptions);
-    syncRankOptions();
+    syncFilterGroups();
   }
 
   function openColumnFilter(field) {
@@ -1812,7 +1841,6 @@
   });
   filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
   filterOptions.addEventListener("change", (event) => {
-    if (filterField === "rank") return syncRankOptions();
     const input = event.target;
     if (input.hasAttribute("data-filter-group")) {
       const leaves = input.closest(".filter-branch").querySelectorAll('input[name="label"]');
@@ -1825,8 +1853,7 @@
       for (const checkbox of filterOptions.querySelectorAll('input[name="label"]')) {
         checkbox.checked = button.dataset.selectLabels === "all";
       }
-      if (filterField === "rank") syncRankOptions();
-      else syncFilterGroups();
+      syncFilterGroups();
     });
   }
 

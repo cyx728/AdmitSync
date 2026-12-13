@@ -51,6 +51,21 @@
   border-radius: 6px;
 }
 
+.rank-filter .filter-branch-heading .filter-option {
+  flex: 1;
+  font-weight: 650;
+}
+
+.rank-filter .filter-disclosure {
+  width: 32px;
+  height: 34px;
+  color: inherit;
+}
+
+.rank-filter .filter-children {
+  margin-left: 16px;
+}
+
 .rank-filter .filter-option:is(:hover, :focus-within, :has(:checked)) {
   background: var(--hover);
 }
