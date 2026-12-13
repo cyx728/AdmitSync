@@ -208,7 +208,9 @@
     close.addEventListener("click", closeDetails);
     heading.append(node("h2", null, displayName(point)), close);
     popup.append(heading, node("p", "map-popup-alt", document.documentElement.lang === "zh-CN" ? point.names.en : point.names.zh));
-    popup.append(node("p", "map-popup-location", local(point.location)));
+    const locationLine = node("p", "map-popup-location", local(point.location));
+    locationLine.append(" · ", neighborhood.mapsLink(point, displayName(point)));
+    popup.append(locationLine);
     if (kind === "airport") {
       popup.append(node("p", "map-popup-codes", `IATA ${point.iata} · ICAO ${point.icao}`));
       return popup;
@@ -353,7 +355,8 @@
       const main = node("strong", null, displayName(point));
       if (point.iata) main.append(node("span", "map-airport-code", `${point.iata} / ${point.icao}`));
       names.append(main, node("small", null, alt));
-      item.append(names, node("span", "map-distance", toText("distance", new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 }).format(km))));
+      const distance = toText("distance", new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 1 }).format(km));
+      item.append(names, neighborhood.distanceLink(point, displayName(point), distance));
       list.append(item);
     }
     section.append(list);
@@ -388,8 +391,10 @@
     placePin = L.circleMarker(center, {
       radius: 9, weight: 3, fillOpacity: 1, color: "#fff", fillColor: "#c4492f",
     }).addTo(map);
-    placePin.bindTooltip(node("strong", null, name), {
-      permanent: true, direction: "top", offset: [0, -12], className: "poi-label",
+    const link = neighborhood.mapsLink(place, name, name);
+    L.DomEvent.disableClickPropagation(link);
+    placePin.bindTooltip(link, {
+      permanent: true, interactive: true, direction: "top", offset: [0, -12], className: "poi-label",
     });
     map.setView(center, 16, { animate: false });
     const shift = handset.matches ? [0, nearby.offsetHeight / 2 - 26] : [nearby.offsetWidth / 2, 0];
@@ -398,7 +403,7 @@
 
   function renderNearby(initial) {
     nearbyTitle.textContent = displayName(selected);
-    nearbyLocation.textContent = local(selected.location);
+    nearbyLocation.replaceChildren(local(selected.location), " · ", neighborhood.mapsLink(selected, displayName(selected)));
     const airports = withinRadius(data.airports, selected.coordinates);
     const cities = withinRadius(data.cities, selected.coordinates);
     const travel = [

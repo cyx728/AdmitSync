@@ -25,7 +25,23 @@ const neighborhood = (() => {
     WB: ["国家级故意杀人受害人数／每十万人","National intentional homicides per 100,000","https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"],
   };
   const label = p => (document.documentElement.lang === "zh-CN" ? p.zh : p.en) || p.name;
-  const osm = p => "https://www.openstreetmap.org/" + (p.ref || ("?mlat="+p.lat+"&mlon="+p.lon+"#map=18/"+p.lat+"/"+p.lon));
+  function mapsLink(point, name, caption = text("Google 地图", "Google Maps")) {
+    const [lat, lon] = point.coordinates ?? [point.lat, point.lon];
+    const params = new URLSearchParams({ api: "1", query: lat + "," + lon });
+    const link = externalLink("https://www.google.com/maps/search/?" + params, caption + " ↗");
+    link.className = "google-maps-link";
+    link.title = text("在 Google 地图中查看" + name, "View " + name + " on Google Maps");
+    link.setAttribute("aria-label", link.title);
+    return link;
+  }
+
+  function distanceLink(point, name, distance) {
+    const link = mapsLink(point, name);
+    link.classList.add("map-distance");
+    link.prepend(node("span", null, distance));
+    link.setAttribute("aria-label", distance + " · " + link.title);
+    return link;
+  }
   let request;
   let school;
   let tab="travel", category="food";
@@ -46,9 +62,7 @@ const neighborhood = (() => {
       const button=node("button","poi-locate",label(p));
       if (p.allDay) button.append(node("small","poi-hours","24 h"));
       button.addEventListener("click",()=>showPoint(p,label(p)));
-      const link=externalLink(osm(p),p.m+" m ↗");
-      link.setAttribute("aria-label",label(p)+" · "+p.m+" m · OpenStreetMap");
-      item.append(button,link);
+      item.append(button,distanceLink(p,label(p),p.m+" m"));
       list.append(item);
     }
     container.append(list);
@@ -80,7 +94,7 @@ const neighborhood = (() => {
       options.append(b);
     }
     filter();
-    container.append(options,list,node("p","poi-muted",text("校区点 2.5 公里内的部分地点，按直线距离排序。点名称定位，点距离查看来源。出发前请确认营业时间。","Selected places within 2.5 km, by straight-line distance. Select a name to locate or distance for the source. Check hours before visiting.")));
+    container.append(options,list,node("p","poi-muted",text("校区周边 2.5 公里内的部分地点，按直线距离排序。点名称在本站定位，点右侧链接在 Google 地图中查看。出发前请确认营业时间。","Selected places within 2.5 km, by straight-line distance. Select a name to locate it here or use the link on the right to open Google Maps. Check hours before visiting.")));
   }
 
   function region(container,record) {
@@ -125,7 +139,7 @@ const neighborhood = (() => {
       paths.add(id);
       const subject=db.subjects[id];
       const row=node("p");
-      row.append(local(subject.name)+" · ",externalLink(osm(p),label(p)+" ↗"),node("br"),local(subject.careers));
+      row.append(local(subject.name)+" · ",mapsLink(p,label(p),label(p)),node("br"),local(subject.careers));
       block.append(row);
     }
     if(!paths.size) block.append(node("p",null,text("暂未找到行业标签与本校学科直接匹配的机构。","No local industry tag matches a listed subject yet.")));
@@ -206,5 +220,5 @@ const neighborhood = (() => {
     }
     update();
   }
-  return { render };
+  return { render, mapsLink, distanceLink };
 })();

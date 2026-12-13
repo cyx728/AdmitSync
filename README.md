@@ -67,7 +67,9 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 ### 校园周边数据
 
-[生活设施与机构样本](data/campus-places.json)以校区坐标为中心，筛选直线距离不超过 2.5 公里的具名地点。使用 [OpenStreetMap](https://www.openstreetmap.org/copyright) 的 Overpass 查询结果及 [OpenFreeMap](https://openfreemap.org/) 提供的 [OpenMapTiles](https://openmaptiles.org/) 矢量数据。© OpenStreetMap contributors，衍生地点数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。地图内附地点对象或坐标链接。
+[生活设施与机构样本](data/campus-places.json)以校区坐标为中心，筛选直线距离不超过 2.5 公里的具名地点。点名称可在站内定位，点右侧的「Google 地图 ↗」可按经纬度打开对应位置。院校、机场和城市也提供 Google 地图链接。
+
+周边数据来自 [OpenStreetMap](https://www.openstreetmap.org/copyright) 的 Overpass 查询结果及 [OpenFreeMap](https://openfreemap.org/) 提供的 [OpenMapTiles](https://openmaptiles.org/) 矢量数据。© OpenStreetMap contributors，衍生地点数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 
 - 每校每类列出至多 5 条记录，公司与机构至多 9 条。按类别优先保留医院、商场、轨道交通等，按名称去重，按直线距离展示。面状地点采用数据源的代表点，实际步行距离会有差异。
 - 仅当便利店明确标注 `opening_hours=24/7` 时才纳入全天筛选。数据为 2026 年 12 月整理的静态样本，未收录不代表当地没有该设施。
