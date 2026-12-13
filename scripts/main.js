@@ -8,29 +8,54 @@ const admitSync = (() => {
     && navigator.doNotTrack !== "1"
     && navigator.globalPrivacyControl !== true;
 
-  const menu = document.querySelector(".menu");
   const mast = document.querySelector(".mast");
-  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+  const menu = mast.querySelector(".menu");
+  const navigation = mast.querySelector("#main-nav");
+  const compact = matchMedia("(max-width: 1120px)");
+
+  function setMenu(open) {
+    mast.toggleAttribute("data-compact", compact.matches);
+    menu.setAttribute("aria-expanded", String(open));
+    navigation.inert = compact.matches && !open;
+  }
+
+  function resetMenu() {
+    const focused = document.activeElement;
+    setMenu(false);
+    if (compact.matches && navigation.contains(focused)) {
+      menu.focus({ preventScroll: true });
+    } else if (!compact.matches && focused === menu) {
+      navigation.querySelector("a").focus({ preventScroll: true });
+    }
+  }
+
+  setMenu(false);
   menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
-    if (menu.getAttribute("aria-expanded") === "true") mast.querySelector("nav a").focus();
+    const open = menu.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+    if (open) navigation.querySelector("a").focus({ preventScroll: true });
   });
   document.addEventListener("click", (event) => {
-    if (!mast.contains(event.target) || event.target.closest("a")) closeMenu();
+    if (!mast.contains(event.target) || event.target.closest("a")) setMenu(false);
   });
   mast.addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !mast.contains(event.relatedTarget)) closeMenu();
+    if (event.relatedTarget && !mast.contains(event.relatedTarget)) setMenu(false);
   });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menu.focus();
+      setMenu(false);
+      menu.focus({ preventScroll: true });
     }
+  });
+  compact.addEventListener("change", resetMenu);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) resetMenu();
   });
 
   const translations = {
     "zh-CN": {
       navigation: "主导航",
+      menu: "导航菜单",
       navUs: "美国本科",
       navHk: "香港本科",
       navUk: "英国本科",
@@ -190,6 +215,7 @@ const admitSync = (() => {
     },
     "en-US": {
       navigation: "Primary navigation",
+      menu: "Navigation menu",
       navUs: "U.S. Colleges",
       navHk: "Hong Kong",
       navUk: "UK",
