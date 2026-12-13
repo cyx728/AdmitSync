@@ -238,7 +238,6 @@ button:active, .actions a:active { transform: scale(.97); }
   white-space: normal; width: max-content; max-width: min(100cqw - 96px, 365px);
   font-size: 13px; text-align: center;
 }
-#preview-map .leaflet-tile-pane { filter: saturate(.45); }
 #preview-map .leaflet-control-attribution { font-size: 10px; }
 #map-status {
   margin: 0; position: absolute; bottom: 32px; left: 10%; width: 80%; z-index: 800;
@@ -271,7 +270,6 @@ button:active, .actions a:active { transform: scale(.97); }
 [data-time="night"] .campuses button:hover { background: #29292c; }
 [data-time="night"] .campuses button[aria-pressed="true"] { background: #ebebef; color: #101011; }
 [data-time="night"] #preview-map { background: #19191a; }
-[data-time="night"] #preview-map .leaflet-tile-pane { filter: saturate(.5) brightness(.7); }
 [data-time="night"] #map-status { background: #101011ed; color: #f4f4f5; }
 [data-time="night"] #about .about-heading img { filter: brightness(0) invert(1); }
 [data-time="night"] .credits { color: #b1b1b6; }
