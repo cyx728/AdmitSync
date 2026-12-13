@@ -7,7 +7,7 @@
   const mast = document.querySelector(".mast");
   const scenes = [...document.querySelectorAll(".scene")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 1050;
+  const duration = 800;
   const threshold = 48;
   let frame = 0;
   let direction = 0;
@@ -41,7 +41,8 @@
       elapsed += Math.max(0, Math.min(90, now - previous));
       previous = now;
       const t = Math.min(1, elapsed / time);
-      const progress = t * t * (3 - 2 * t);
+      // Quintic smootherstep keeps velocity and acceleration at zero at both ends.
+      const progress = t * t * t * (10 + t * (6 * t - 15));
       window.scrollTo({ top: from + (to - from) * progress, behavior: "instant" });
       if (t < 1) frame = requestAnimationFrame(step);
       else stop();
