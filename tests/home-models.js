@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=adc96f4073a0";
+import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=dbbcb817d265";
 
 // Luminance SSIM, Gaussian window (11x11, sigma 1.5), valid pixels only.
 // Compute the five local moments with a separable filter and an 11-row ring.
@@ -40,7 +40,7 @@ const reference=document.querySelector("#reference");
 const canvas=document.querySelector("canvas");
 const output=document.querySelector("output");
 const color=document.querySelector("#color"), clay=document.querySelector("#clay");
-const names={plane:"纸飞机","plane-mobile":"纸飞机竖版",america:"美国",hk:"香港",britain:"英国",earth:"地球",summer:"夏校"};
+const names={plane:"纸飞机","plane-mobile":"纸飞机竖版",britain:"英国",earth:"地球",summer:"夏校"};
 const highlight = new T.MeshStandardMaterial({color:0xeeeae1,roughness:.78,side:T.DoubleSide});
 const plainButton=document.querySelector("#plain");
 const overview=document.querySelector("#overview");

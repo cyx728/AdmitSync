@@ -20,13 +20,14 @@ function mobileDevice() {
 
 // Compare orientations in the phone's initial coordinate frame. This avoids
 // jumps at the beta/gamma wraparound when a phone is held upright.
-export function tiltControl(intro,reduced,steer) {
+export function tiltControl(reduced,steer,viewport) {
   const api=window.DeviceOrientationEvent;
   if(!window.isSecureContext || !api || !mobileDevice()) return;
-  const button=intro.querySelector(".tilt");
+  const button=document.querySelector("#intro .tilt");
   const canRequest=typeof api.requestPermission==="function";
   const angles=new Euler(0,0,0,"ZXY"),attitude=new Quaternion(),normal=new Vector3();
-  let origin=null,visible=false,enabled=true,granted=false;
+  const visible=new Set();
+  let origin=null,enabled=true,granted=false;
   let manual=false;
   let listening=false,state="off",timer,asking=false;
 
@@ -60,7 +61,7 @@ export function tiltControl(intro,reduced,steer) {
     steer(response(c*normal.x-s*normal.y),response(-s*normal.x-c*normal.y));
   }
   function sync() {
-    const active=visible && enabled && !reduced.matches && !document.hidden;
+    const active=visible.size>0 && enabled && !reduced.matches && !document.hidden;
     if(active!==listening) {
       listening=active;
       calibrate();
@@ -113,10 +114,14 @@ export function tiltControl(intro,reduced,steer) {
     state=enabled?"waiting":"off";
     sync();
   });
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
     sync();
-  }).observe(intro);
+  },viewport);
+  for(const section of document.querySelectorAll("#intro,#us,#hk")) observer.observe(section);
   reduced.addEventListener("change",sync);
   document.addEventListener("visibilitychange",sync);
   window.addEventListener("admitsync:language",label);

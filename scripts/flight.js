@@ -1,6 +1,5 @@
-import { tiltControl } from "./tilt.js?v=2a4e81ef41a5";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=adc96f4073a0";
+import { flightModel } from "./dioramas.js?v=dbbcb817d265";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -8,21 +7,37 @@ const mix=(a,b,t)=>a+(b-a)*t;
 
 // Resting points for chapters without an aircraft in the illustration.
 const anchors={
-  hk:[.22,.56,.087], flags:[.84,.31,.074], map:[.16,.245,.074], about:[.84,.29,.07],
+  flags:[.84,.31,.074], map:[.16,.245,.074], about:[.84,.29,.07],
 };
 const smallAnchors={
-  hk:[.21,.63,.15], flags:[.86,.095,.115], map:[.12,.08,.108], about:[.84,.285,.13],
+  flags:[.86,.095,.115], map:[.12,.08,.108], about:[.84,.285,.13],
 };
 // Model-space aircraft centres and spans. Convert through the actual CSS
 // object-fit crop so the glider arrives at the orbit and the vapour trail.
 const artwork={
   intro:[321.5,241.5,257,640,360.19], portrait:[107,224,166,202,358.93],
-  us:[349.5,40,27,390,390], uk:[287,90,24,390,390],
+  uk:[287,90,24,390,390],
   other:[307.5,54,57,360,360], summer:[202.5,204,85,660,371.45],
 };
 
 function landing(section,compact,portrait,top,height,width) {
   const {id}=section;
+  if(id==="us" || id==="hk") {
+    const art=section.querySelector(".depth-scene").getBoundingClientRect();
+    const copy=section.querySelector(".copy").getBoundingClientRect();
+    if(id==="us") {
+      const span=Math.min(106,width*(compact ? .152 : .057));
+      const y=art.top+scrollY+art.height*.105;
+      return [Math.min(width-span*.82,art.left+art.width*.864),Math.max(y,top+span*.75),span];
+    }
+    const span=Math.min(132,width*(compact ? .17 : .083));
+    const skyline=art.bottom+scrollY-art.height*(compact ? .5 : .4);
+    const y=Math.max((copy.bottom+scrollY+skyline)/2,copy.bottom+scrollY+span*.43+16);
+    // Leave room for the IFC spire when a short portrait screen crops the harbour.
+    const tower=art.left+art.width*.68;
+    const x=compact ? clamp(tower+span*1.14,width*.39,width*.61) : width*.225;
+    return [x,y,span];
+  }
   const image=section.querySelector("canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
   if(!image || !point) {
@@ -57,6 +72,37 @@ function landing(section,compact,portrait,top,height,width) {
   return [px,clamp(py,minimum,top+height-size*.23),size];
 }
 
+// An S turn in document space. Descend on the right of the US copy,
+// cross under it, then follow the free left margin past the HK heading.
+export function harbourRoute(a,b,us,hk,width,seam) {
+  const gutter=Math.min(width*.12,(hk[0]+12)*.54);
+  const radius=Math.min(width*.066,Math.max(0,(hk[0]-gutter)*.52));
+  const crossY=(Math.max(us[3],a[1])+seam)*.5;
+  const bend=[width*.62,crossY];
+  const entry=[gutter+radius,hk[2]];
+  const exit=[gutter+radius*.45,hk[3]];
+  const handle=(exit[1]-entry[1])*.32;
+  const curve=(p,q,r,s,t)=>{
+    const v=1-t;
+    return [0,1].map(i=>v*v*v*p[i]+3*v*v*t*q[i]+3*v*t*t*r[i]+t*t*t*s[i]);
+  };
+  return {
+    span:Math.min(a[2],gutter*1.65),
+    at(t) {
+      if(t<.36) return curve(a,[width*.975,mix(a[1],crossY,.51)],
+        [width*.8,crossY-(seam-crossY)*.26],bend,t/.36);
+      if(t<.64) return curve(bend,[width*.44,crossY+(seam-crossY)*.26],
+        [entry[0]+radius*1.4,entry[1]-handle],entry,(t-.36)/.28);
+      if(t<.84) return curve(entry,[gutter-radius*.4,entry[1]+handle],
+        [gutter-radius*.24,exit[1]-handle],exit,(t-.64)/.2);
+      const rise=Math.max(0,b[1]-exit[1]);
+      const turn=Math.min(rise,handle*.62);
+      return curve(exit,[exit[0]+radius*.69*turn/handle,exit[1]+turn],
+        [mix(gutter,b[0],.6),b[1]+rise*.26],b,(t-.84)/.16);
+    },
+  };
+}
+
 export function startFlight() {
   // Keep the aircraft buffer intact between low-frequency idle updates.
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
@@ -77,7 +123,7 @@ export function startFlight() {
   const scene=new T.Scene();
   const models=[flightModel(false),flightModel(true)];
   scene.add(...models);
-  let stops=[],path=[],bounds=[],width,height,top;
+  let stops=[],path=[],bounds=[],width,height,top,crossing;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
   let previousPose="",idleTimer,flightTime=0;
   const white=new T.Color(0xffffff),blue=new T.Color(0x275db7);
@@ -93,11 +139,13 @@ export function startFlight() {
       const b=s.querySelector(".copy").getBoundingClientRect();
       return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
     });
+    crossing=harbourRoute(path[1],path[2],bounds[1],bounds[2],width,stops[2]+top);
     models[0].visible=!portrait.matches;
     models[1].visible=portrait.matches;
   }
 
   function route(p) {
+    if(p>=1 && p<=2) return crossing.at(p-1);
     const i=clamp(Math.floor(p),0,path.length-2),u=clamp(p-i);
     const a=path[i],b=path[i+1];
     const wave=u*(1-u)*(1-2*u);
@@ -113,7 +161,10 @@ export function startFlight() {
     const length=Math.min(p,compact.matches ? .31 : .42);
     for(let j=0;j<=40;j++) {
       const [x,h]=route(p-length*(1-j/40));
-      if(bounds.some(([l,r,a,b])=>x>l && x<r && h>a && h<b)) {
+      if(bounds.some(([l,r,a,b],i)=>{
+        const pad=i===2 ? 9 : 0;
+        return x>l+pad && x<r-pad && h>a && h<b;
+      })) {
         pen="M";
         continue;
       }
@@ -136,7 +187,11 @@ export function startFlight() {
     const p=i+f, quiet=reduced.matches, arc=quiet?0:Math.sin(Math.PI*f);
     const [x,worldY]=route(quiet?Math.round(p):p);
     const size=ease(clamp(quiet?Math.round(f):i===0?f*1.8:f));
-    const span=mix(path[i][2],path[next][2],size)*(1-.12*arc);
+    let span=mix(path[i][2],path[next][2],size)*(1-.12*arc);
+    if(i===1 && !quiet) {
+      const tuck=ease(clamp((f-.38)/.21))*ease(clamp((.99-f)/.15));
+      span=mix(span,crossing.span,tuck);
+    }
     const plane=models[Number(portrait.matches)];
     const [px,py]=route(p-.005),[nx,ny]=route(p+.005);
     const heading=Math.atan2(ny-py,nx-px);
@@ -192,17 +247,9 @@ export function startFlight() {
     ty=y;
     wake();
   }
-  function reset() { tx=ty=0;wake(); }
-  tiltControl(scenes[0],reduced,steer);
-  addEventListener("pointermove",e=>{
-    if(reduced.matches || e.pointerType==="touch" || scrollY>height*.6) return;
-    steer(clamp(2*e.clientX/width-1,-1,1),clamp(2*e.clientY/height-1,-1,1));
-  },{passive:true});
-  document.documentElement.addEventListener("pointerleave",reset);
-  addEventListener("blur",reset);
   addEventListener("scroll",wake,{passive:true});
   addEventListener("resize",resize);
-  reduced.addEventListener("change",reset);
+  reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
   const observer=new ResizeObserver(resize);
   for(const section of scenes) {
@@ -214,5 +261,5 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextlost",()=>{overlay.hidden=true;});
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
-  return image=>{observer.observe(image);resize();};
+  return {steer,observe(image){observer.observe(image);resize();}};
 }

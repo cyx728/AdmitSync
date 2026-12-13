@@ -1,11 +1,15 @@
-import { startFlight } from "./flight.js?v=7249c1639b8c";
+import { startFlight } from "./flight.js?v=6e6ff340d384";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=adc96f4073a0";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=dbbcb817d265";
 import { pin, medallions } from "./models.js";
+import { startParallax } from "./parallax.js?v=1558acffeca4";
+import { tiltControl } from "./tilt.js?v=9308742b9f95";
 
-const scenes={intro:"plane",us:"america",hk:"hk",uk:"britain",other:"earth",summer:"summer"};
+const scenes={intro:"plane",uk:"britain",other:"earth",summer:"summer"};
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const sceneKey=id=>id==="intro" && portrait.matches ? "plane-mobile" : scenes[id];
+// Ignore the fixed mast and the shared edge of two snapped sections.
+const viewport={rootMargin:"-"+(document.querySelector(".mast").offsetHeight+2)+"px 0px -2px"};
 
 function fallback(section) {
   const template=section.querySelector("template.fallback");
@@ -74,7 +78,7 @@ function liveSky(section,flight) {
       section.querySelector("picture.art")?.remove();
       section.querySelector("template").after(canvas);
     }
-    flight?.(canvas);
+    flight?.observe(canvas);
     resume();
   }
   function refresh() {
@@ -88,7 +92,7 @@ function liveSky(section,flight) {
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     resume();
-  }).observe(section);
+  },viewport).observe(section);
   document.addEventListener("visibilitychange",resume);
   renderer.domElement.addEventListener("webglcontextlost",()=>{
     cancelAnimationFrame(frame);
@@ -102,10 +106,7 @@ function liveSky(section,flight) {
 
 
 // The static sections share a separate context and release geometry after rendering.
-function mount(renderer) {
-  let flight;
-  try { flight=startFlight(); }
-  catch(error) { console.warn("Using fixed paper planes",error); }
+function mount(renderer,flight) {
   const cache = new WeakMap();
   const nearby = new Set();
   const compact = matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
@@ -174,7 +175,7 @@ function mount(renderer) {
       else if (model) section.querySelector("template.fallback").after(still);
       else section.prepend(still);
       if (poster) poster.dataset.poster = "";
-      if(model) flight?.(still);
+      if(model) flight?.observe(still);
       cache.set(section,{source,still});
     } finally {
       disposeScene(scene);
@@ -199,18 +200,37 @@ function mount(renderer) {
       }
     }
   },{rootMargin:"350px 0px"});
-  for (const section of document.querySelectorAll(".scene:not(#intro)")) observer.observe(section);
+  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk)")) observer.observe(section);
   const intro = document.getElementById("intro");
   try { liveSky(intro,flight); } catch { fallback(intro); }
   compact.addEventListener("change",()=>nearby.forEach(show));
   renderer.domElement.addEventListener("webglcontextrestored",()=>nearby.forEach(show));
 }
 
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const pan=startParallax(reduced,viewport);
+let flight;
+function steer(x,y) {
+  pan(x,y);
+  if(scrollY<innerHeight*.65) flight?.steer(x,y);
+}
+function reset() { steer(0,0); }
+tiltControl(reduced,steer,viewport);
+addEventListener("pointermove",e=>{
+  if(reduced.matches || e.pointerType==="touch") return;
+  steer(2*e.clientX/innerWidth-1,2*e.clientY/innerHeight-1);
+},{passive:true});
+document.documentElement.addEventListener("pointerleave",reset);
+addEventListener("blur",reset);
+reduced.addEventListener("change",reset);
+
 try {
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
-  mount(renderer);
+  try { flight=startFlight(); }
+  catch(error) { console.warn("Using fixed paper planes",error); }
+  mount(renderer,flight);
 } catch(error) {
   console.warn("WebGL unavailable",error);
   document.querySelectorAll(".scene").forEach(fallback);

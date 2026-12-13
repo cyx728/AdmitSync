@@ -8,33 +8,18 @@ const pi = Math.PI;
 const point = ([x,y,z]) => new T.Vector3(x,-y,z);
 const sizes = {
   plane:[1672,941,640], "plane-mobile":[941,1672,202],
-  america:[1254,1254,390], britain:[1254,1254,390], earth:[1254,1254,360],
-  hk:[1672,941,660], summer:[1672,941,660],
+  britain:[1254,1254,390], earth:[1254,1254,360],
+  summer:[1672,941,660],
 };
 const skies = {
   plane:[0xb9e0fc,0x60b4f8,0xe8f4ff],
   "plane-mobile":[0x90ceff,0x49a7fb,0xe4f6ff],
-  america:[0x000a36,0x021148,0x061b5f],
   britain:[0xe8b887,0xf8d3a7,0xffdfab],
-  hk:[0xd9cafc,0xe7d2fa,0xffcee9],
   summer:[0xffac80,0xffb487,0xe68757],
   earth:[0xc8def4,0xc6dcf1,0xcde6fa],
 };
 
 const finishes = {
-  america:{
-    "Hall":0xb5b1bb, "Window recesses":0x0e2249, "Mullions":0x787d98, "Transoms":0x888da6,
-    "Drum":0x8d8fa8, "Clerestory":0xe9e8ed, "Great Dome":0xf4f2ff,
-    "Dome ribs":0xdeddec, "Entablature":0xe4deec, "Steps":0xd5ced9,
-    "Frieze":0xa59fb9, "Coffering":0x69627a, "Step risers":0x9691ae,
-  },
-  hk:{
-    "Bank of China":0x8972b9, "Two IFC":0xb196cd,"Curtain wall":0xe4d9ef,
-    "Central Plaza":0xb394d1,"Central Plaza crown":0xc8b1db,"Trusses":0xfff5fa,
-    "Junk hull":0x96718b,"Masts":0x7f4764,"Crimson sails":0xf72350,
-    "Cabin roof":0x833b54,"Cabin posts":0x663a62,"Cabin":0xf7d4ae,
-    "Bamboo battens":0xff7396,"Gunnel":0xfce0da,"Glazing":0xffe3f6,
-  },
   summer:{
     "Sun":0xffc537,"Sunbeams":0xffd151,"Brick wings":0xb53520,"Chimneys":0xc53a20,
     "Windows":0x582023,"Arches":0x582023,"Entrance":0x72281d,"Pediment":0xe15a32,
@@ -60,10 +45,9 @@ function studio(key) {
   camera.position.z=1000;
   const scene=new T.Scene();
   const warm=key==="britain" || key==="summer";
-  const night=key==="america";
   if(key==="britain") scene.background=new T.Color(0xefc69a);
-  const skyLight=new T.HemisphereLight(warm?0xffeddf:0xfaf7ff,warm?0xd4936d:0x839ed9,night ? .99 : key==="hk" ? 2.35 : 1.39);
-  const sun=new T.DirectionalLight(warm?0xffdfb1:0xfff6f3,night ? 2.42 : key==="hk" ? 1.25 : 2.65);
+  const skyLight=new T.HemisphereLight(warm?0xffeddf:0xfaf7ff,warm?0xd4936d:0x839ed9,1.39);
+  const sun=new T.DirectionalLight(warm?0xffdfb1:0xfff6f3,2.65);
   const dx=warm || key==="earth" ? .68 : -.57;
   sun.target.position.set(width/2,-height/2,0);
   sun.position.copy(sun.target.position).add(new T.Vector3(dx*700,560,560));
@@ -75,7 +59,7 @@ function studio(key) {
   sun.shadow.normalBias=.38;
   sun.shadow.bias=-.00012;
   sun.shadow.radius=3;
-  const rim=new T.DirectionalLight(night?0x136dff:warm?0xffc68a:0xb3ddff,night ? 4.6 : 1.1);
+  const rim=new T.DirectionalLight(warm?0xffc68a:0xb3ddff,1.1);
   rim.position.set(-dx*2,.45,-.5);
   scene.add(skyLight,sun,sun.target,rim);
   const parts=new Map(), materials=new Map();
@@ -89,24 +73,6 @@ function studio(key) {
     if (!materials.has(hex)) {
       const material=new T.MeshStandardMaterial({color:hex,roughness:.86,side:T.DoubleSide});
       material.onBeforeCompile=grain;
-      if(night) {
-        // Blue reflected light along the right elevation and the recessed stairs.
-        material.onBeforeCompile=shader=>{
-          grain(shader);
-          shader.vertexShader="varying vec3 facade;\n"+shader.vertexShader.replace("#include <project_vertex>", `
-            #include <project_vertex>
-            facade=(modelMatrix*vec4(transformed,1.)).xyz;
-          `);
-          shader.fragmentShader="varying vec3 facade;\n"+shader.fragmentShader.replace("#include <opaque_fragment>", `
-            float edge=smoothstep(185.,382.,facade.x);
-            float inner=smoothstep(128.,218.,-facade.y)*(1.-smoothstep(210.,299.,-facade.y));
-            outgoingLight*=1.-.45*inner*(1.-smoothstep(0.,120.,facade.z));
-            outgoingLight*=mix(vec3(1.14,1.08,1.),vec3(.16,.25,.65),edge*.87);
-            outgoingLight+=vec3(0.,.07,.53)*edge*smoothstep(-132.,-40.,facade.y);
-            #include <opaque_fragment>
-          `);
-        };
-      }
       materials.set(hex,material);
     }
     return materials.get(hex);
@@ -269,150 +235,9 @@ function windowFrame(s,x,y,z,w,h,arched=false,angle=0) {
   }
 }
 
-function portico(s) {
-  s.add("Great Dome",new T.SphereGeometry(1,80,28,0,2*pi,0,pi/2).scale(125,100,125),195,134,-55);
-  for(let i=-8;i<=8;i++) {
-    const angle=i*pi/18;
-    const rib=[];
-    for(let j=0;j<=12;j++) {
-      const t=j*pi/24;
-      rib.push([195+125*Math.sin(angle)*Math.sin(t),134-100*Math.cos(t),-55+125*Math.cos(angle)*Math.sin(t)]);
-    }
-    s.pipe("Dome ribs",rib,1.05,16);
-  }
-  // Tilt the circular drum to expose the underside of the projecting cornices.
-  const drum=new T.Group();
-  drum.position.set(195,-122,-45);
-  drum.rotation.x=-.29;
-  s.scene.add(drum);
-  function course(mesh) {
-    mesh.position.sub(drum.position);
-    drum.add(mesh);
-  }
-  for(const [y,r,h,ink] of [[142,131,45,0xc1bcca],[118,129,3,0xeff0ff],[109,126,16,0x555777],
-      [102,126,4,0xe7e5ef],[100,124,2,0xada5b0],[97,123,4,0xf1eff6]]) {
-    course(s.column("Drum",195,y,-45,r,r+1,h,112,ink));
-  }
-
-  for(let i=-10;i<=10;i++) {
-    const a=i*pi/24;
-    course(s.column("Clerestory",195+126*Math.sin(a),110,-45+126*Math.cos(a),3,3,14,8));
-  }
-  s.block("Hall",195,255,-78,400,188,108);
-  for(let floor=0;floor<3;floor++) for(let i=0;i<9;i++) {
-    const x=12+i*46;
-    s.block("Window recesses",x,232+floor*40,-22,24,28,6);
-    for(const offset of [-8,0,8]) s.block("Mullions",x+offset,232+floor*40,-18,1,28,3);
-    s.block("Transoms",x,232+floor*40,-18,24,1.5,3);
-    s.block("Sills",x,247+floor*40,-18,28,3,5);
-  }
-  for(const [y,w,h,z] of [[160,400,8,3],[127,304,13,90],[139,330,12,98],[154,351,18,95],[168,340,11,102]]) {
-    s.block("Entablature",195,y,z,w,h,32);
-  }
-  for(const [y,w,z,h] of [[119,305,109,2],[130,319,115,3],[136,333,117,2],[141,330,119,2],
-      [150,305,117,2],[164,351,117,3],[168,346,120,1],[171,343,121,2]]) {
-    s.block("Mouldings",195,y,z,w,h,4);
-    s.block("Frieze",195,y+h/2+1,z-1,w,1.5,3);
-  }
-  for (let x=40;x<352;x+=10) s.block("Dentils",x,145,114,5,4,5);
-  s.block("Coffering",195,191,8,330,36,22);
-  for (let j=0;j<5;j++) s.block("Coffering",195,175+j*6,80-j*14,328,1.8,6,0x787487);
-  for(const side of [-1,1]) {
-    for(let j=0;j<6;j++) s.block("Return cornices",195+side*179,161+j*6,5,36,3,18,0xc8c1d3);
-  }
-  for(let i=0;i<8;i++) {
-    const x=46+42.6*i, dx=(i-3.5)*4.45;
-    const center=x+dx/2;
-    const shaft=new T.CylinderGeometry(8.5,12,151,120,1);
-    const p=shaft.attributes.position;
-    for(let j=0;j<p.count;j++) {
-      const a=Math.atan2(p.getX(j),p.getZ(j));
-      const flute=1+.027*Math.cos(20*a);
-      p.setXYZ(j,p.getX(j)*flute-dx*p.getY(j)/151,p.getY(j),p.getZ(j)*flute);
-    }
-    shaft.computeVertexNormals();
-    s.add("Fluted shafts",shaft,center,255,102);
-    s.block("Abacus",x,175,102,26,4,28);
-    for(const [y,r] of [[178,10],[181,9],[324,13],[328,14],[331,15]]) {
-      s.column("Fillets",x+dx*(y-179)/151,y,102,r,r+.4,1.7,40);
-    }
-    for (const sign of [-1,1]) {
-      s.add("Ionic volutes",new T.TorusGeometry(3.2,1.1,8,20),x+sign*9,179,114);
-    }
-    for(const sign of [-1,1]) {
-      s.pipe("Scrolls",Array.from({length:25},(_,j)=>[x+sign*(9+Math.cos(j*.47)*j*.108),179+Math.sin(j*.47)*j*.108,115]),.38,26);
-    }
-    s.column("Bases",x+dx,331,103,13,16,14);
-    s.block("Plinths",x+dx,340,103,33,7,33);
-  }
-  for(let i=0;i<10;i++) {
-    const y=342+i*5.2,z=130+8*i;
-    s.block("Steps",195,y,z,326+i*9,5.3,15,0xbeb8c9);
-    s.block("Treads",195,y-2,z+8,326+i*9,1.1,2);
-    s.block("Step risers",195,y+2,z+8,326+i*9,.75,1);
-    for(const side of [-1,1]) s.block("Cheeks",195+side*(172+4*i),y-3,z,18,10,15);
-  }
-  plane(s,[[336,39],[346,37],[342,42],[342,47],[346,44],[351,46],[363,33]],25,.095);
-}
-
 function college(s) {
   oxford(s);
   plane(s,[[275,90],[283,88],[280,92],[280,97],[284,94],[289,95],[299,84]],40,.08);
-}
-
-function victoria(s) {
-  const panels=[0xab8ac5,0xc7a8ce,0xc2a1dc,0x927fbb,0xe5c6e4,0xf4cbe8];
-  function highrise(name,x,y,z,w,h,d) {
-    const ink=panels[Math.floor(s.random()*panels.length)];
-    s.block(name,x,y,z,w,h,d,ink);
-    for(let i=1;i<w/2;i++) s.block("Glazing",x-w/2+i*2,y,z+d/2,.44,h,.4,0xffddf5);
-    for(let i=1;i<h/3;i++) s.block("Mullion bands",x,y-h/2+3*i,z+d/2,w,.55,.6,0x927abb);
-    s.block("Rooftop plant",x,y-h/2-1,z,w*.7,2,d*.7,ink);
-  }
-  for (let row=0;row<3;row++) {
-    const ridge=Array.from({length:61},(_,i)=>[11*i,264+row*10+16*Math.cos(i/6)+3*Math.sin(i*3+row)-8*Math.exp(-(((i-28)/3)**2))]);
-    s.cut("Victoria Peak",[[0,350],...ridge,[660,350]],-220+row*32,18,[0xe2c8ed,0xc9b1e4,0xa992cc][row]);
-  }
-  for (let i=0;i<49;i++) {
-    const h=32+36*Math.sin(3*i+.3)**2;
-    highrise("Waterfront",i*14,343-h/2,-90+22*Math.sin(i),12+s.random()*6,h,22);
-  }
-  for(let i=0;i<34;i++) {
-    const x=i*20;
-    const h=18+29*Math.cos(i*5)**2;
-    highrise("Piers",x,344-h/2,-22+14*Math.sin(i*3),14+s.random()*7,h,15);
-  }
-  s.cut("Bank of China",[[153,342],[153,259],[162,239],[176,255],[176,342]],28,27);
-  for(const x of [162,169]) s.column("Antennae",x,242,14,.48,.48,34);
-  for(let j=0;j<3;j++) for(const sign of [-1,1]) {
-    s.pipe("Trusses",[[164-11*sign,258+26*j,29],[164+11*sign,284+26*j,29]],.9,2);
-  }
-  s.cut("Two IFC",[[435,342],[435,222],[439,195],[443,188],[456,188],[462,209],[464,342]],34,30);
-  for(let x=440;x<461;x+=3) s.block("Curtain wall",x,273,35,1,131,2);
-  for(let y=208;y<341;y+=2) s.block("IFC floors",449,y,36,23,.45,1,0x765494);
-  s.block("Central Plaza",520,300,18,18,84,22);
-  s.column("Central Plaza crown",520,248,18,0,12,20,4);
-  for(let y=260;y<340;y+=3) s.block("Plaza floors",520,y,30,18,.55,1);
-  for(let i=0;i<26;i++) s.block("Glass piers",227+3*i,337,46,2,13,3,0x78578c);
-  s.grid("Convention Centre",54,8,(u,v)=>[225+84*u,329+4*Math.sin(10*u)+v*10,48+v*20]);
-  for(let i=0;i<4;i++) {
-    s.grid("Harbour waves",180,9,(u,v)=>[660*u,342+8*i+3*Math.sin(31*u+i*2)+v*18,72+i*19+v*11+4*Math.sin(30*u+v*4)],[0xdfc2ed,0xc5a7e4,0xcca2db,0xae8bc6][i]);
-  }
-  s.cut("Junk hull",[[485,344],[517,351],[592,351],[619,342],[598,360],[563,366],[504,362]],160,22);
-  s.pipe("Gunnel",[[485,344,161],[517,351,161],[592,351,161],[619,342,161]],1.1);
-  s.block("Cabin",559,346,146,59,12,19);
-  s.block("Cabin roof",559,339,146,66,3,24);
-  for(let x=533;x<=586;x+=6) s.column("Cabin posts",x,345,157,.75,.75,10,8);
-  for(const [x,y,w] of [[514,305,30],[573,280,53],[613,313,22]]) {
-    s.column("Masts",x-w*.69,(350+y)/2,159,.7,1.1,360-y);
-    const sail=(u,v)=>{
-      const curve=Math.sin(pi*u);
-      return [x+w*(u-.92+.13*v),y+(1-u)*w*.47+v*(337-y-(1-u)*w*.47)-curve*3,
-        148+curve*w*.25+Math.sin(10*pi*v)*.67];
-    };
-    s.grid("Crimson sails",24,40,sail);
-    for(let j=0;j<=5;j++) s.pipe("Bamboo battens",Array.from({length:9},(_,i)=>sail(i/8,j/5)),.48,9);
-  }
 }
 
 async function atlas(s) {
@@ -505,13 +330,6 @@ function popUp(s) {
 // Only the listed meshes receive surface detail. The back and side faces
 // use their base materials. The reference never becomes a scene background.
 const surfaceGroups={
-  america:[
-    ["Great Dome","Dome ribs","Drum","Clerestory"],
-    ["Hall","Window recesses","Mullions","Transoms","Sills","Coffering","Return cornices"],
-    ["Steps","Treads","Step risers","Cheeks"],
-    ["Dentils","Entablature","Mouldings","Frieze"],
-    ["Fluted shafts","Abacus","Ionic volutes","Bases","Scrolls","Fillets","Plinths"],
-  ],
   britain:[[
     "College masonry","Tower masonry","Slate roofs","Tile seams","Merlons","Parapets","Course","Turrets",
     "Dormers","Dormer","Chimney","Chimney cornice","Pots","Ridge","Buttresses","Spire base","Spire ribs",
@@ -519,8 +337,6 @@ const surfaceGroups={
     "Sills","Tracery","Rose windows","Glazing","Lancet glass","Casements","Reveals","Carved mouldings",
     "Dome piers","Dome ribs","Cupola","Lantern","Oculi","Oculus glass","Balustrade piers","Dentils",
   ]],
-  hk:[["Harbour waves","Waterfront","Piers","Glazing","Mullion bands","Two IFC","Central Plaza","Bank of China","Victoria Peak",
-    "Curtain wall","IFC floors","Plaza floors","Rooftop plant","Glass piers","Convention Centre","Trusses"]],
   summer:[["Gilt edges","Curled pages","Page block","Cloth binding","Binding trim","Brick wings","Roof","Windows","Arches","Pediment","Entrance","Chimneys","Chapel lantern",
     "Casements","Lintels","Eaves","Cornice","Portico","Gable","Transoms","Doors","Fanlight","Stairway","Hills","Arcade","Chapel cornice","Lantern pillars","Chimney pots","Arcade pillars","Round arch"]],
 };
@@ -633,7 +449,7 @@ function batchBlocks(scene) {
   }
 }
 
-const builders={plane:clouds,"plane-mobile":clouds,america:portico,hk:victoria,britain:college,earth:atlas,summer:popUp};
+const builders={plane:clouds,"plane-mobile":clouds,britain:college,earth:atlas,summer:popUp};
 
 export async function buildDiorama(key,{includePlane=true}={}) {
   const s=studio(key);
