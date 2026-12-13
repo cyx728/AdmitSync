@@ -88,19 +88,20 @@ button {
   box-shadow: 0 1px 0 #00102c0a;
 }
 .mast-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   width: min(100% - 72px, 1220px);
   margin-inline: auto;
   height: var(--mast);
-  gap: clamp(24px, 4vw, 72px);
+  gap: clamp(20px, 2.4vw, 32px);
 }
-.brand { font-size: 20px; font-weight: 700; letter-spacing: -.035em; display: flex; align-items: center; gap: 7px; }
+.brand { font-size: 20px; font-weight: 700; letter-spacing: -.035em; display: flex; align-items: center; gap: 7px; justify-self: start; }
 .brand svg { color: var(--blue); }
-#main-nav { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 10px; }
+#main-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.1vw, 30px); }
 #main-nav a { font-size: 13px; font-weight: 500; white-space: nowrap; padding: 12px 0; }
 #main-nav a:hover, .credits a:hover { color: var(--blue); }
-.locale { display: flex; padding: 3px; background: #eceef2; border-radius: 22px; margin-left: auto; }
+.locale { display: flex; padding: 3px; background: #eceef2; border-radius: 22px; justify-self: end; }
 .locale button { padding: 0; width: 34px; height: 25px; border-radius: 18px; font-size: 12px; color: #454854; }
 .locale button[aria-pressed="true"] { background: white; color: #111; box-shadow: 0 1px 4px #20284824; }
 .menu { display: none; }
@@ -122,8 +123,9 @@ button {
   }
   #main-nav:not(:focus-within) { display: none; }
   .mast:has(.menu[aria-expanded="true"]) #main-nav { display: grid; gap: 0; }
-  #main-nav a, #main-nav:lang(en) a { font-size: 18px; padding: 11px 0; }
-  .mast-inner { gap: 12px; }
+  #main-nav a, #main-nav:lang(en) a { font-size: 18px; padding: 11px 0; text-align: center; }
+  .mast-inner { display: flex; gap: 12px; }
+  .locale { margin-inline-start: auto; }
   .mast:has(.menu[aria-expanded="true"]) { background: white; }
 }
 
