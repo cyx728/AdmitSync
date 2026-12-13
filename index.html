@@ -8,12 +8,12 @@
     <link rel="stylesheet" href="css/style.css?v=94435a4026d4" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=e43db6af04ab" />
+    <link rel="stylesheet" href="css/home.css?v=e60d3e6881be" />
     <script src="scripts/main.js?v=7003a84145ae" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
     <script src="scripts/home.js?v=40f56f42577d" defer></script>
-    <script type="module" src="scripts/flight.js?v=d87164d72198"></script>
+    <script type="module" src="scripts/stills.js?v=5dd7dab49c31"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -41,10 +41,6 @@
         <button class="menu" type="button" data-i18n-label="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="main-nav"></button>
       </div>
     </header>
-    <div class="journey" aria-hidden="true">
-      <canvas id="world"></canvas>
-      <svg id="flight-path"><path/><path/></svg>
-    </div>
     <nav class="chapters" aria-label="页面章节"></nav>
     <main>
       <section id="intro" class="scene panorama" aria-labelledby="home-title">
@@ -84,10 +80,7 @@
         </div>
       </section>
       <section id="hk" class="scene panorama" aria-labelledby="hk-title">
-        <picture class="art">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/home/harbour-780.webp" />
-          <img src="assets/images/home/harbour-1680.webp" loading="lazy" alt="" />
-        </picture>
+        <img class="art" src="assets/images/home/hk.webp" loading="lazy" alt="" />
         <div class="copy">
           <p class="eyebrow" data-home="hkNote">2027 秋季入学 · 8 所院校</p>
           <h2 id="hk-title" data-i18n="hkUndergraduate">香港本科</h2>

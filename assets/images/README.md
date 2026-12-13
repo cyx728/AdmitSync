@@ -21,7 +21,16 @@ in `home/crest-layout.json`, in the same pixel coordinates. The artwork is used
 as a texture atlas and doubles as the fallback poster. The marks remain the
 property of their respective institutions.
 
-The harbour posters are still renders of the site's own low-poly ferry and
-skyline. The globe projects [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)
-from `home/land.json` onto a sphere. Three.js r180 is vendored under
+The seven WebP plates from commit `600690a` are unchanged. The six fixed
+views in `scripts/dioramas.js` use plane (with a separate mobile composition),
+america, hk, britain, earth and summer. Their orthographic UVs bake the original
+view onto the geometry. Fine surface details and lighting come from the plates.
+Changing the camera would require additional material and geometry work.
+
+The home page renders each scene once on demand, using a shared WebGL 2
+context. Open `tests/home-models.html` through the static server to compare
+the seven full-resolution renders and inspect the untextured geometry.
+
+The earlier flight rig, harbour posters and Natural Earth 1:110m polygons
+in `home/land.json` are retained for reference. Three.js r180 is vendored under
 `assets/vendor/three/` with its MIT license.
