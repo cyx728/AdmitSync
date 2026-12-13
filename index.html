@@ -13,7 +13,7 @@
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
     <script src="scripts/home.js?v=40f56f42577d" defer></script>
-    <script type="module" src="scripts/stills.js?v=5dd7dab49c31"></script>
+    <script type="module" src="scripts/stills.js?v=026299b9db27"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -44,10 +44,12 @@
     <nav class="chapters" aria-label="页面章节"></nav>
     <main>
       <section id="intro" class="scene panorama" aria-labelledby="home-title">
-        <picture class="art">
-          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/home/plane-mobile.webp" />
-          <img src="assets/images/home/plane.webp" fetchpriority="high" alt="" />
-        </picture>
+        <template class="fallback">
+          <picture class="art">
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/home/plane-mobile.webp" />
+            <img src="assets/images/home/plane.webp" fetchpriority="high" alt="" />
+          </picture>
+        </template>
         <div class="copy">
           <h1 id="home-title" tabindex="-1">AdmitSync</h1>
           <p data-home="introLead">全球本科与夏校申请，一条时间线看清。</p>
@@ -68,7 +70,9 @@
         <a class="next" href="#us" aria-label="美国本科" data-i18n-label="undergraduate"></a>
       </section>
       <section id="us" class="scene split night" aria-labelledby="us-title">
-        <img class="art" src="assets/images/home/america.webp" loading="lazy" alt="" />
+        <template class="fallback">
+          <img class="art" src="assets/images/home/america.webp" loading="lazy" alt="" />
+        </template>
         <div class="copy">
           <p class="eyebrow" data-home="usNote">2027 秋季入学 · 80 所院校</p>
           <h2 id="us-title" data-i18n="undergraduate">美国本科</h2>
@@ -80,7 +84,9 @@
         </div>
       </section>
       <section id="hk" class="scene panorama" aria-labelledby="hk-title">
-        <img class="art" src="assets/images/home/hk.webp" loading="lazy" alt="" />
+        <template class="fallback">
+          <img class="art" src="assets/images/home/hk.webp" loading="lazy" alt="" />
+        </template>
         <div class="copy">
           <p class="eyebrow" data-home="hkNote">2027 秋季入学 · 8 所院校</p>
           <h2 id="hk-title" data-i18n="hkUndergraduate">香港本科</h2>
@@ -92,7 +98,9 @@
         </div>
       </section>
       <section id="uk" class="scene split reverse" aria-labelledby="uk-title">
-        <img class="art" src="assets/images/home/britain.webp" loading="lazy" alt="" />
+        <template class="fallback">
+          <img class="art" src="assets/images/home/britain.webp" loading="lazy" alt="" />
+        </template>
         <div class="copy">
           <p class="eyebrow" data-home="ukNote">2027 秋季入学 · 50 所院校</p>
           <h2 id="uk-title" data-i18n="ukUndergraduate">英国本科</h2>
@@ -104,7 +112,9 @@
         </div>
       </section>
       <section id="other" class="scene split" aria-labelledby="other-title">
-        <img class="art" src="assets/images/home/earth.webp" loading="lazy" alt="" />
+        <template class="fallback">
+          <img class="art" src="assets/images/home/earth.webp" loading="lazy" alt="" />
+        </template>
         <div class="copy">
           <p class="eyebrow" data-home="otherNote">8 个地区 · 68 所院校</p>
           <h2 id="other-title" data-home="other">其他海外本科</h2>
@@ -116,7 +126,9 @@
         </div>
       </section>
       <section id="summer" class="scene panorama" aria-labelledby="summer-title">
-        <img class="art" src="assets/images/home/summer.webp" loading="lazy" alt="" />
+        <template class="fallback">
+          <img class="art" src="assets/images/home/summer.webp" loading="lazy" alt="" />
+        </template>
         <div class="copy">
           <p class="eyebrow" data-home="summerNote">185 个项目</p>
           <h2 id="summer-title" data-i18n="summer">美国夏校</h2>

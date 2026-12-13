@@ -21,16 +21,16 @@ in `home/crest-layout.json`, in the same pixel coordinates. The artwork is used
 as a texture atlas and doubles as the fallback poster. The marks remain the
 property of their respective institutions.
 
-The seven WebP plates from commit `600690a` are unchanged. The six fixed
-views in `scripts/dioramas.js` use plane (with a separate mobile composition),
-america, hk, britain, earth and summer. Their orthographic UVs bake the original
-view onto the geometry. Fine surface details and lighting come from the plates.
-Changing the camera would require additional material and geometry work.
+The seven WebP illustrations from commit `600690a` are unchanged. They serve
+as fallback posters, references, and source textures for selected surfaces.
+The homepage renders the paper plane and volumetric cloud bank in a live
+WebGL 2 context. Other sections share a renderer that draws once on demand.
 
-The home page renders each scene once on demand, using a shared WebGL 2
-context. Open `tests/home-models.html` through the static server to compare
-the seven full-resolution renders and inspect the untextured geometry.
+The Oxford diorama uses façade detail and shallow parallax near the original
+view. The globe combines the visible paper relief with worldwide Natural Earth
+1:110m coastlines from `home/land.json`. Its unobserved hemisphere is a
+reconstruction. Open `tests/home-models.html` through the static server to
+inspect the material, untextured and clay views. The initial SSIM score
+includes the contribution from the reference textures.
 
-The earlier flight rig, harbour posters and Natural Earth 1:110m polygons
-in `home/land.json` are retained for reference. Three.js r180 is vendored under
-`assets/vendor/three/` with its MIT license.
+Three.js r180 is vendored under `assets/vendor/three/` with its MIT license.

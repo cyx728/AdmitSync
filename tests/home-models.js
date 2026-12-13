@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama } from "../scripts/dioramas.js";
+import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=91bb35ce2169";
 
 // Luminance SSIM, Gaussian window (11x11, sigma 1.5), valid pixels only.
 // Compute the five local moments with a separable filter and an 11-row ring.
@@ -42,15 +42,52 @@ const output=document.querySelector("output");
 const color=document.querySelector("#color"), clay=document.querySelector("#clay");
 const names={plane:"纸飞机","plane-mobile":"纸飞机竖版",america:"美国",hk:"香港",britain:"英国",earth:"地球",summer:"夏校"};
 const highlight = new T.MeshStandardMaterial({color:0xeeeae1,roughness:.78,side:T.DoubleSide});
+const plainButton=document.querySelector("#plain");
+const overview=document.querySelector("#overview");
+const back=document.querySelector("#back");
+const yaw=document.querySelector("#yaw");
 let renderer, current, version=0;
 function display(plain) {
+  const {scene}=current;
+  if(scene.userData.puffs) {
+    let bank=scene.getObjectByName("Cloud lobes");
+    if(plain && !bank) {
+      const {puffs}=scene.userData;
+      bank=new T.InstancedMesh(new T.SphereGeometry(1,12,8),highlight,puffs.length);
+      puffs.forEach(([x,y,z,r],i)=>bank.setMatrixAt(i,new T.Matrix4().makeScale(r,r*.84,r*1.32).setPosition(x,-y,z)));
+      bank.name="Cloud lobes";
+      scene.add(bank);
+    }
+    if(bank) bank.visible=plain;
+    scene.getObjectByName("Sunlit cloud volume").visible=!plain;
+  }
+  plainButton.hidden=!scene.userData.detail;
+  if(scene.userData.detail) {
+    const enabled=plainButton.getAttribute("aria-pressed")!=="true";
+    scene.userData.detail.value=enabled ? 1 : 0;
+  }
   current.scene.overrideMaterial=plain?highlight:null;
   current.scene.fog=plain ? new T.Fog(0x8293ae,780,1420) : null;
-  renderer.shadowMap.enabled=plain;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const {camera,cx,cy}=current;
+  const t=yaw.valueAsNumber*Math.PI/180;
+  const wide=overview.getAttribute("aria-pressed")==="true";
+  const elevation=wide ? .78 : 0;
+  const y=wide ? -268 : cy;
+  camera.zoom=wide ? .454 : 1;
+  camera.far=2500;
+  camera.updateProjectionMatrix();
+  camera.position.set(cx+1000*Math.sin(t)*Math.cos(elevation),y+1000*Math.sin(elevation),1000*Math.cos(t)*Math.cos(elevation));
+  camera.lookAt(cx,y,0);
+  scene.getObjectByName("Sky").visible=!wide && Math.abs(yaw.valueAsNumber)<60;
+  if(current.key==="earth") scene.background=new T.Color(0xc8def4);
+  document.querySelector("#angle").textContent=yaw.value+"°";
   renderer.render(current.scene,current.camera);
-  color.setAttribute("aria-pressed",String(!plain));
+  color.setAttribute("aria-pressed",String(!plain && plainButton.getAttribute("aria-pressed")!=="true"));
   clay.setAttribute("aria-pressed",String(plain));
-  document.querySelector("#caption").textContent=plain?"无纹理白模":"静态 3D 渲染";
+  const mode=plain?"白模":scene.userData.detail?.value===0?"无局部贴图":"模型材质";
+  document.querySelector("#caption").textContent=mode+" / "+(wide?"鸟瞰 ": "")+yaw.value+"°";
 }
 async function select(key) {
   const ticket=++version;
@@ -61,35 +98,29 @@ async function select(key) {
   reference.src="../assets/images/home/"+key+".webp";
   await reference.decode();
   if (ticket!==version) return;
-  renderer ??= new T.WebGLRenderer({canvas,alpha:true,preserveDrawingBuffer:true});
+  renderer ??= new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
   const w=reference.naturalWidth,h=reference.naturalHeight;
   renderer.setSize(w,h,false);
-  const resources=new Set();
-  current?.scene.traverse(o=>{
-    if(o.isMesh) resources.add(o.geometry).add(o.material).add(o.material.map);
-    if(o.shadow) o.shadow.dispose();
-  });
-  for (const resource of resources) resource.dispose();
-  current=buildDiorama(reference);
-  const keyLight=new T.DirectionalLight(0xffffff,2.3);
-  const {right:wScene,bottom}=current.camera;
-  const range=Math.max(wScene,-bottom);
-  keyLight.position.set(wScene/2-260,bottom/2+460,940);
-  keyLight.target.position.set(wScene/2,bottom/2,0);
-  keyLight.castShadow=true;
-  keyLight.shadow.mapSize.set(2048,2048);
-  Object.assign(keyLight.shadow.camera,{left:-range,right:range,top:range,bottom:-range,near:5,far:2000});
-  keyLight.shadow.camera.updateProjectionMatrix();
-  keyLight.shadow.normalBias=.55;
-  current.scene.traverse(o=>{
-    if (o.isMesh) {
-      o.castShadow=true;
-      o.receiveShadow=o.parent.name!=="Sky";
-    }
-  });
-  current.scene.add(keyLight.target);
-
-  current.scene.add(keyLight,new T.HemisphereLight(0xffffff,0x8aa7ce,1.45));
+  const next=await buildDiorama(key);
+  if(ticket!==version) {
+    disposeScene(next.scene);
+    return;
+  }
+  if(current) disposeScene(current.scene);
+  current=next;
+  current.key=key;
+  overview.hidden=key!=="britain";
+  back.hidden=key!=="earth";
+  overview.setAttribute("aria-pressed","false");
+  yaw.max=key==="earth" || key==="britain" ? "180" : "20";
+  yaw.min="-"+yaw.max;
+  const {camera}=current;
+  const cx=camera.right/2,cy=camera.bottom/2;
+  Object.assign(current,{cx,cy});
+  Object.assign(camera,{left:-cx,right:cx,top:-cy,bottom:cy});
+  camera.updateProjectionMatrix();
+  yaw.value="0";
+  plainButton.setAttribute("aria-pressed","false");
   display(false);
   const probe=document.createElement("canvas");
   probe.width=w; probe.height=h;
@@ -100,7 +131,7 @@ async function select(key) {
     return ctx.getImageData(0,0,w,h).data;
   }
   const score=similarity(pixels(reference),pixels(canvas),w,h);
-  output.textContent="SSIM  "+score.toFixed(3)+" / 100　"+w+" × "+h+"　"+renderer.info.render.triangles.toLocaleString()+" 个三角形";
+  output.textContent="初始正面 SSIM  "+score.toFixed(3)+" / 100　"+w+" × "+h+"　"+renderer.info.render.triangles.toLocaleString()+" 个三角形";
 }
 function choose(key) {
   select(key).catch(e=>{
@@ -111,9 +142,34 @@ for(const [key,label] of Object.entries(names)) {
   const button=document.createElement("button");
   button.dataset.key=key;
   button.textContent=label;
-  button.onclick=()=>choose(key);
+  button.onclick=()=>{
+    history.replaceState(null,"","#"+key);
+    choose(key);
+  };
   document.querySelector("nav").append(button);
 }
-color.onclick=()=>current&&display(false);
+color.onclick=()=>{
+  plainButton.setAttribute("aria-pressed","false");
+  if(current) display(false);
+};
+plainButton.onclick=()=>{
+  plainButton.setAttribute("aria-pressed",String(plainButton.getAttribute("aria-pressed")!=="true"));
+  if(current) display(false);
+};
 clay.onclick=()=>current&&display(true);
-choose("plane");
+yaw.oninput=()=>current&&display(!!current.scene.overrideMaterial);
+overview.onclick=()=>{
+  overview.setAttribute("aria-pressed",String(overview.getAttribute("aria-pressed")!=="true"));
+  yaw.oninput();
+};
+back.onclick=()=>{
+  yaw.value="180";
+  yaw.oninput();
+};
+document.querySelector("#center").onclick=()=>{
+  overview.setAttribute("aria-pressed","false");
+  yaw.value="0";
+  yaw.oninput();
+};
+const initial=location.hash.slice(1);
+choose(Object.hasOwn(names,initial)?initial:"plane");
