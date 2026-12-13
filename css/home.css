@@ -140,7 +140,6 @@ button:active, .actions a:active { transform: scale(.97); }
 #us { --paper: #020a32; background: radial-gradient(ellipse at 82% 55%,#0a327a,transparent 55%),linear-gradient(125deg,var(--paper),#03134c); }
 #us .eyebrow { color: #a9c7ff; }
 #uk { --paper: #fff2db; --tone: #331e11; --button: #4d2810; }
-#uk .art { mask-image: linear-gradient(to left, transparent, black 18%); }
 #other { --paper: #e5f1ff; --tone: #0e234b; }
 #other .art {
   width: min(52vw, var(--screen)); height: auto; aspect-ratio: 1; top: 50%; translate: 0 -50%;
@@ -209,8 +208,6 @@ button:active, .actions a:active { transform: scale(.97); }
 @media (max-width: 1120px) {
   .split .actions { gap: 12px 18px; }
   .split .art { max-height: 72vw; }
-  #uk .art { mask-image: linear-gradient(transparent, #000 13%), linear-gradient(to left, transparent, black 15%); mask-composite: intersect; }
-
 }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .chapters { display: none; }
@@ -355,9 +352,17 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 .depth-scene img { width: 100%; height: 100%; object-fit: cover; }
 .depth-scene .junk { transform-origin: 50% 88%; }
+#us .depth-scene, #uk .depth-scene {
+  bottom: max(-1.2vw, -2svh); width: min(54.5vw, var(--screen)); height: auto;
+  aspect-ratio: 1; overflow: hidden;
+}
 #us .depth-scene {
-  right: -1.8%; bottom: -1.2vw; width: min(54.5vw, var(--screen)); height: auto;
-  aspect-ratio: 1; mask-image: linear-gradient(to right, transparent 2%, black 15%);
+  right: -1.8%; mask-image: linear-gradient(to right, transparent 2%, black 15%);
+}
+#uk .depth-scene {
+  left: -1.8%;
+  mask-image: linear-gradient(transparent, black 15%), linear-gradient(to left, transparent 2%, black 18%);
+  mask-composite: intersect;
 }
 /* The skyline occupies the lower half of the SVG. Fit that half in the
    space left by the translated copy, leaving room for the glider. */

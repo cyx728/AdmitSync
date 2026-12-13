@@ -16,19 +16,19 @@ const smallAnchors={
 // object-fit crop so the glider arrives at the orbit and the vapour trail.
 const artwork={
   intro:[321.5,241.5,257,640,360.19], portrait:[107,224,166,202,358.93],
-  uk:[287,90,24,390,390],
   other:[176,174,57,360,360], summer:[202.5,204,85,660,371.45],
 };
 
 function landing(section,compact,portrait,top,height,width) {
   const {id}=section;
-  if(id==="us" || id==="hk") {
+  if(id==="us" || id==="uk" || id==="hk") {
     const art=section.querySelector(".depth-scene").getBoundingClientRect();
     const copy=section.querySelector(".copy").getBoundingClientRect();
-    if(id==="us") {
+    if(id==="us" || id==="uk") {
       const span=Math.min(106,width*(compact ? .152 : .057),art.width*.15);
-      const y=art.top+scrollY+art.height*.105;
-      return [Math.min(width-span*.82,art.left+art.width*.864),Math.max(y,top+span*.75),span];
+      const x=art.left+art.width*(id==="us" ? .864 : .765);
+      const y=art.top+scrollY+art.height*(id==="us" ? .105 : .21);
+      return [Math.min(width-span*.82,x),Math.max(y,top+span*.75),span];
     }
     const portraitHarbour=width<=innerHeight;
     const span=Math.min(132,width*(portraitHarbour ? .17 : .083),(art.bottom-copy.bottom)*.25);

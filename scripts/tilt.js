@@ -121,7 +121,7 @@ export function tiltControl(reduced,steer,viewport) {
     }
     sync();
   },viewport);
-  for(const section of document.querySelectorAll("#intro,#us,#hk,#other")) observer.observe(section);
+  for(const section of document.querySelectorAll("#intro,#us,#hk,#uk,#other")) observer.observe(section);
   reduced.addEventListener("change",sync);
   document.addEventListener("visibilitychange",sync);
   window.addEventListener("admitsync:language",label);

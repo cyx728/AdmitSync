@@ -1,17 +1,19 @@
 import { harbour } from "./harbour.js?v=269370aa38fd";
+import { cameraProjection, oxford, rotunda } from "./architecture.js?v=34c4c8308868";
 
-// The US layers sample the original plate. The harbour is entirely vector.
-// Both use local art coordinates and only move in the compositor.
+// Architecture uses the photographs' shared optical centre. The harbour
+// keeps its independent, wide vector coordinate system.
 function planes(stage,image) {
   const w=image?.naturalWidth ?? 1672,h=image?.naturalHeight ?? 941;
-  const scale=Math.min(2,Math.max(1,stage.clientWidth*devicePixelRatio/w));
+  const scale=Math.min(1.5,Math.max(1,stage.clientWidth*devicePixelRatio/w));
   const layers=[];
-  function add(element,name,depth,x,y,width,height) {
+  function add(element,name,depth,x,y,width,height,slope=0) {
     element.setAttribute("class",name);
     Object.assign(element.style,{left:x/w*100+"%",top:y/h*100+"%",width:width/w*100+"%",height:height/h*100+"%"});
-    layers.push({element,depth,name});
+    if(image) element.style.transformOrigin=(w/2-x)/width*100+"% "+(h/2-y)/height*100+"%";
+    layers.push({element,depth,name,slope});
   }
-  function paint(name,depth,x,y,width,height,draw) {
+  function paint(name,depth,x,y,width,height,draw,slope) {
     const canvas=document.createElement("canvas");
     canvas.width=Math.ceil(width*scale);
     canvas.height=Math.ceil(height*scale);
@@ -20,7 +22,7 @@ function planes(stage,image) {
     ctx.translate(-x,-y);
     ctx.imageSmoothingQuality="high";
     draw(ctx);
-    add(canvas,name,depth,x,y,width,height);
+    add(canvas,name,depth,x,y,width,height,slope);
   }
   function vector(name,depth,x,y,width,height,art) {
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -29,65 +31,13 @@ function planes(stage,image) {
     svg.innerHTML=art;
     add(svg,name,depth,x,y,width,height);
   }
-  function cut(ctx,outline) {
-    ctx.save();
-    ctx.clip(new Path2D(outline));
-    ctx.drawImage(image,0,0);
-    ctx.restore();
-  }
-  if(image) rotunda(paint,cut);
+  if(stage.closest("#uk")) {
+    oxford(paint,image);
+    layers.reverse();
+  } else if(image) rotunda(paint,image);
   else harbour(vector);
   stage.replaceChildren(...layers.map(l=>l.element));
-  return {layers,width:w,scale:stage.clientWidth/w};
-}
-
-function rotunda(paint,cut) {
-  // The sky is independent of the photograph so there is only one aircraft.
-  paint("stars",-36,0,0,1254,520,c=>{
-    for(let i=0;i<105;i++) {
-      const x=(i*593.36)%1254,y=(293*i*i+7.13*i)%520;
-      const r=i%9===0 ? 1.8 : .65+i%5*.15;
-      c.fillStyle=i%4 ? "#ccdeff99" : "#ffffffed";
-      c.beginPath();
-      c.arc(x,y,r,0,2*Math.PI);
-      c.fill();
-      if(i%9===0) {
-        c.fillRect(x-.45,y-5,1,10);
-        c.fillRect(x-4,y-.45,8,1);
-      }
-    }
-  });
-  paint("dome",-21,194,98,868,322,c=>{
-    // Extend the base under the cornice, including at maximum tilt.
-    c.translate(0,-5);
-    c.scale(1,1.045);
-    cut(c,"M202 394 Q201 331 297 272 C460 56 786 55 954 272 Q1042 318 1050 394Z");
-  });
-  // Keep the capitals, coffers and the wall behind them registered at
-  // extreme tilt. Their narrow occlusions are part of the same photograph.
-  paint("portico",16,0,378,1254,738,c=>{
-    cut(c,`M0 506H51V495H70V485H79L84 448L79 434H98V430H115V416H140L138 382
-      H1116L1114 416H1140V423L1159 426L1156 434H1175L1170 448L1175 485
-      H1187V495H1206V506H1254V1116H0Z`);
-  });
-  paint("reflections",16,325,700,604,205,c=>{
-    // A soft reflection in the recessed glass stops at each muntin.
-    for(const [x,y,cols,rows] of [[353,708,1,3],[477,808,2,3],[594,708,3,3],[594,808,3,3],[740,708,2,3],[877,808,1,3]]) {
-      const light=c.createLinearGradient(x,y,x+65,y+82);
-      light.addColorStop(0,"#87bbff08");
-      light.addColorStop(.6,"#84baff75");
-      light.addColorStop(1,"#a7daff1a");
-      c.fillStyle=light;
-      for(let col=0;col<cols;col++) {
-        for(let row=0;row<rows;row++) c.fillRect(x+col*25,y+row*29,21,23);
-      }
-    }
-  });
-  paint("stair",28,-18,1090,1290,164,c=>{
-    c.translate(-18,0);
-    c.scale(1290/1254,1);
-    cut(c,"M0 1093H1254V1254H0Z");
-  });
+  return {layers,width:w,scale:stage.clientWidth/w,architecture:!!image};
 }
 
 export function startParallax(reduced,viewport) {
@@ -110,11 +60,16 @@ export function startParallax(reduced,viewport) {
     const t=quiet ? 0 : time;
     for(const stage of visible) {
       const scene=scenes.get(stage);
-      if(!scene) continue;
+      if(!scene?.scale) continue;
       const {layers,scale}=scene;
       const wind=x+.072*Math.sin(t*.37);
       const lift=y+.074*Math.sin(t*.51);
-      for(const {element,depth,name} of layers) {
+      const project=scene.architecture && cameraProjection(wind,lift,scale);
+      for(const {element,depth,name,slope} of layers) {
+        if(project) {
+          element.style.transform="matrix3d("+project(depth,slope).join(",")+")";
+          continue;
+        }
         let dx=-wind*depth,dy=-lift*depth*.38,roll=0;
         if(name.startsWith("swell")) {
           dx+=26*Math.sin(t*.37+depth);

@@ -1,12 +1,12 @@
-import { startFlight } from "./flight.js?v=6f24b8016418";
+import { startFlight } from "./flight.js?v=41db8fe118b0";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=0ca9f98e8970";
 import { pin, medallions } from "./models.js";
-import { startParallax } from "./parallax.js?v=0e41de408765";
-import { tiltControl } from "./tilt.js?v=2554c5e3c490";
+import { startParallax } from "./parallax.js?v=68e06838eeff";
+import { tiltControl } from "./tilt.js?v=3d56a511288b";
 import { mountOrbit } from "./orbit.js?v=1b1339adc65f";
 
-const scenes={intro:"plane",uk:"britain",summer:"summer"};
+const scenes={intro:"plane",summer:"summer"};
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const sceneKey=id=>id==="intro" && portrait.matches ? "plane-mobile" : scenes[id];
 // Ignore the fixed mast and the shared edge of two snapped sections.
@@ -201,7 +201,7 @@ function mount(renderer,flight) {
       }
     }
   },{rootMargin:"350px 0px"});
-  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk,#other)")) observer.observe(section);
+  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk,#uk,#other)")) observer.observe(section);
   const intro = document.getElementById("intro");
   try { liveSky(intro,flight); } catch { fallback(intro); }
   compact.addEventListener("change",()=>nearby.forEach(show));
