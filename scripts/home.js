@@ -108,6 +108,8 @@
       tiles.on("tileload", () => { loaded++; status.hidden = true; });
       tiles.on("load", () => { status.hidden = loaded > 0 || !!preview.querySelector(".leaflet-tile-loaded"); });
       tiles.addTo(map);
+      // A translation can change the available map height without a viewport resize.
+      new ResizeObserver(() => map.invalidateSize({ animate: false })).observe(preview);
       select(selected);
       translateMap();
     } catch {

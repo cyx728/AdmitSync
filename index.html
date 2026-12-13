@@ -8,12 +8,12 @@
     <link rel="stylesheet" href="css/style.css?v=454b52204050" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=3c35f60e7f03" />
+    <link rel="stylesheet" href="css/home.css?v=50daebdb5c39" />
     <script src="scripts/main.js?v=7003a84145ae" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-    <script src="scripts/home.js?v=9581e88e3b9d" defer></script>
-    <script type="module" src="scripts/stills.js?v=94e8dcfec0a2"></script>
+    <script src="scripts/home.js?v=610c25225abd" defer></script>
+    <script type="module" src="scripts/stills.js?v=1d6d5b8958b7"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -77,8 +77,10 @@
         <a class="next" href="#us" aria-label="美国本科" data-i18n-label="undergraduate"></a>
       </section>
       <section id="us" class="scene split night" aria-labelledby="us-title">
-        <div class="art depth-scene" aria-hidden="true">
-          <img src="assets/images/home/america.webp" loading="lazy" alt="" />
+        <div class="scene-visual" aria-hidden="true">
+          <div class="art depth-scene">
+            <img src="assets/images/home/america.webp" loading="lazy" alt="" />
+          </div>
         </div>
         <div class="copy">
           <p class="eyebrow" data-home="usNote">2027 秋季入学 · 80 所院校</p>
@@ -105,9 +107,11 @@
         </div>
       </section>
       <section id="uk" class="scene split reverse" aria-labelledby="uk-title">
-        <template class="fallback">
-          <img class="art" src="assets/images/home/britain.webp" loading="lazy" alt="" />
-        </template>
+        <div class="scene-visual" aria-hidden="true">
+          <template class="fallback">
+            <img class="art" src="assets/images/home/britain.webp" loading="lazy" alt="" />
+          </template>
+        </div>
         <div class="copy">
           <p class="eyebrow" data-home="ukNote">2027 秋季入学 · 50 所院校</p>
           <h2 id="uk-title" data-i18n="ukUndergraduate">英国本科</h2>
@@ -119,9 +123,11 @@
         </div>
       </section>
       <section id="other" class="scene split" aria-labelledby="other-title">
-        <template class="fallback">
-          <img class="art" src="assets/images/home/earth.webp" loading="lazy" alt="" />
-        </template>
+        <div class="scene-visual" aria-hidden="true">
+          <template class="fallback">
+            <img class="art" src="assets/images/home/earth.webp" loading="lazy" alt="" />
+          </template>
+        </div>
         <div class="copy">
           <p class="eyebrow" data-home="otherNote">8 个地区 · 68 所院校</p>
           <h2 id="other-title" data-home="other">其他海外本科</h2>
@@ -174,14 +180,16 @@
           <h2 id="map-title" data-home="mapTitle">校园周边，有什么？</h2>
           <p data-home="mapLead">探索 231 所院校周边的交通、生活设施与就业方向，了解所在地区。</p>
         </div>
-        <div class="campuses" role="group" aria-label="预览院校">
-          <button data-name="mit" aria-pressed="true">麻省理工学院 (MIT)</button>
-          <button data-name="hku" aria-pressed="false">香港大学 (HKU)</button>
-          <button data-name="oxford" aria-pressed="false">牛津大学</button>
-          <button data-name="nus" aria-pressed="false">新加坡国立大学 (NUS)</button>
-        </div>
-        <div id="preview-map" role="region" data-i18n-label="campusMap">
-          <p id="map-status" role="status" hidden></p>
+        <div class="map-preview">
+          <div class="campuses" role="group" aria-label="预览院校">
+            <button data-name="mit" aria-pressed="true">麻省理工学院 (MIT)</button>
+            <button data-name="hku" aria-pressed="false">香港大学 (HKU)</button>
+            <button data-name="oxford" aria-pressed="false">牛津大学</button>
+            <button data-name="nus" aria-pressed="false">新加坡国立大学 (NUS)</button>
+          </div>
+          <div id="preview-map" role="region" data-i18n-label="campusMap">
+            <p id="map-status" role="status" hidden></p>
+          </div>
         </div>
         <div class="actions">
           <a class="primary" id="full-map" href="pages/university-map.html" data-home="openMap">打开院校地图</a>
@@ -193,7 +201,9 @@
           <h2 id="about-title" data-i18n="aboutHeading">关于 AdmitSync</h2>
           <p data-home="sources">申请日期和项目说明来自各校公开资料。点开时间节点，即可查阅原始出处。</p>
         </div>
-        <img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" />
+        <div class="crest-frame" aria-hidden="true">
+          <img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" />
+        </div>
         <div class="credits">
           <p data-home="privacy">网站由 GitHub Pages 托管，使用 Umami 统计访问量，不使用统计 Cookie。</p>
           <div>

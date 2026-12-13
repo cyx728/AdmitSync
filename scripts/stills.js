@@ -1,4 +1,4 @@
-import { startFlight } from "./flight.js?v=52a5652b1f0d";
+import { startFlight } from "./flight.js?v=4ffa2915b127";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=dbbcb817d265";
 import { pin, medallions } from "./models.js";

@@ -26,7 +26,7 @@ function landing(section,compact,portrait,top,height,width) {
     const art=section.querySelector(".depth-scene").getBoundingClientRect();
     const copy=section.querySelector(".copy").getBoundingClientRect();
     if(id==="us") {
-      const span=Math.min(106,width*(compact ? .152 : .057));
+      const span=Math.min(106,width*(compact ? .152 : .057),art.width*.15);
       const y=art.top+scrollY+art.height*.105;
       return [Math.min(width-span*.82,art.left+art.width*.864),Math.max(y,top+span*.75),span];
     }
@@ -45,6 +45,20 @@ function landing(section,compact,portrait,top,height,width) {
   if(!image || !point) {
     const [x,y,span]=(compact?smallAnchors:anchors)[id] ?? [.5,.67,.08];
     const copy=section.querySelector(".copy").getBoundingClientRect();
+    // In narrow or two-column layouts, the space below the copy belongs
+    // to the map controls or schedule. Rest beside the eyebrow instead.
+    if(section.classList.contains("feature") && (compact || innerHeight<=540)) {
+      const size=Math.min(width*span,52,copy.width*.17);
+      const eyebrow=section.querySelector(".eyebrow");
+      if(eyebrow) {
+        const line=eyebrow.getBoundingClientRect();
+        const px=id==="map" ? copy.left+size*.72 : copy.right-size*.72;
+        return [px,copy.top+scrollY+line.height*.5,size];
+      }
+      const crest=section.querySelector(".crest-frame").getBoundingClientRect();
+      const py=Math.min(crest.top,copy.top)+scrollY-size*.32-6;
+      return [width*.88,Math.max(top+size*.4,py),size];
+    }
     const size=span*width;
     let py=top+height*y;
     // Place the plane in open space when the heading or translation wraps.
@@ -68,7 +82,7 @@ function landing(section,compact,portrait,top,height,width) {
   const px=clamp(left+x*sx,size*.53,width-size*.53-rightMargin);
   const py=box.top+scrollY+(box.height-h*sy)*v+y*sy;
   const text=section.querySelector(".copy").getBoundingClientRect();
-  if(pinned) return [width*.78,top+height-64,size];
+  if(pinned) return [width*.74,top+height-44,size];
   const aboveCopy=px+size*.5>text.left && px-size*.5<text.right;
   const minimum=aboveCopy ? text.bottom+scrollY+size*.21+9 : top+size*.23;
   return [px,clamp(py,minimum,top+height-size*.23),size];
