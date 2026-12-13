@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=dbbcb817d265";
+import { flightModel } from "./dioramas.js?v=0ca9f98e8970";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -40,7 +40,7 @@ function landing(section,compact,portrait,top,height,width) {
     const x=portraitHarbour ? clamp(tower+span*1.14,width*.39,width*.61) : Math.min(width*.225,bank-span*.73);
     return [x,y,span];
   }
-  const image=section.querySelector("canvas.art");
+  const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
   if(!image || !point) {
     const [x,y,span]=(compact?smallAnchors:anchors)[id] ?? [.5,.67,.08];
@@ -71,6 +71,7 @@ function landing(section,compact,portrait,top,height,width) {
   }
   const [x,y,span,w,h]=point;
   const box=image.getBoundingClientRect(),css=getComputedStyle(image);
+  if(id==="other") return [box.left+x*box.width/w,box.top+scrollY+y*box.height/h,span*box.width/w];
   const [u,v]=css.objectPosition.split(" ").map(t=>parseFloat(t)/100);
   let sx=box.width/w,sy=box.height/h;
   if(css.objectFit==="cover") sx=sy=Math.max(sx,sy);
@@ -131,6 +132,8 @@ export function startFlight() {
   document.body.append(overlay);
   const trail=overlay.querySelector("svg");
   const scenes=[...document.querySelectorAll(".scene")];
+  const earthIndex=scenes.findIndex(section=>section.id==="other");
+  let handOff;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
   const portrait=matchMedia("(max-aspect-ratio:4/5)");
@@ -239,9 +242,14 @@ export function startFlight() {
     if(planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(worldY-y-side/2)+"px,0) scale("+side/pixels+")";
     overlay.classList.toggle("cruising",p>.72);
-    const ready=scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art");
+    // Inside the Earth scene the glider shares its depth buffer with the
+    // planet. During a scroll the full-page renderer takes it back.
+    const orbit=Math.abs(y-stops[earthIndex])<2;
+    handOff?.(orbit);
+    const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc));
+    const approach=T.MathUtils.smoothstep(Math.abs(p-earthIndex),0,.2);
+    drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc)*approach);
     const pose=[plane.id,plane.rotation.x,plane.rotation.y,z,planeCanvas.width,plane.children[0].material.color.b].join("/");
     if(previousPose!==pose) {
       renderer.render(scene,camera);
@@ -277,5 +285,6 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextlost",()=>{overlay.hidden=true;});
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
-  return {steer,observe(image){observer.observe(image);resize();}};
+  function observe(image) { observer.observe(image);resize(); }
+  return {steer,observe,observeOrbit(image,dock){handOff=dock;observe(image);}};
 }

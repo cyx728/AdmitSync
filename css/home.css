@@ -146,6 +146,7 @@ button:active, .actions a:active { transform: scale(.97); }
   width: min(52vw, var(--screen)); height: auto; aspect-ratio: 1; top: 50%; translate: 0 -50%;
   mask-image: radial-gradient(ellipse closest-side, black 79%, transparent 100%);
 }
+#other canvas.art { mask-image: none; }
 #other .copy { width: 49%; }
 #other .copy h2 { font-size: clamp(42px, 5vw, 80px); }
 

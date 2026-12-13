@@ -1,11 +1,12 @@
-import { startFlight } from "./flight.js?v=4ffa2915b127";
+import { startFlight } from "./flight.js?v=49ec61d0c8c6";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=dbbcb817d265";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=0ca9f98e8970";
 import { pin, medallions } from "./models.js";
 import { startParallax } from "./parallax.js?v=0e41de408765";
-import { tiltControl } from "./tilt.js?v=9308742b9f95";
+import { tiltControl } from "./tilt.js?v=2554c5e3c490";
+import { mountOrbit } from "./orbit.js?v=7f266ecf3439";
 
-const scenes={intro:"plane",uk:"britain",other:"earth",summer:"summer"};
+const scenes={intro:"plane",uk:"britain",summer:"summer"};
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const sceneKey=id=>id==="intro" && portrait.matches ? "plane-mobile" : scenes[id];
 // Ignore the fixed mast and the shared edge of two snapped sections.
@@ -200,7 +201,7 @@ function mount(renderer,flight) {
       }
     }
   },{rootMargin:"350px 0px"});
-  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk)")) observer.observe(section);
+  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk,#other)")) observer.observe(section);
   const intro = document.getElementById("intro");
   try { liveSky(intro,flight); } catch { fallback(intro); }
   compact.addEventListener("change",()=>nearby.forEach(show));
@@ -209,9 +210,10 @@ function mount(renderer,flight) {
 
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const pan=startParallax(reduced,viewport);
-let flight;
+let flight,steerOrbit;
 function steer(x,y) {
   pan(x,y);
+  steerOrbit?.(x,y);
   if(scrollY<innerHeight*.65) flight?.steer(x,y);
 }
 function reset() { steer(0,0); }
@@ -231,6 +233,7 @@ try {
   try { flight=startFlight(); }
   catch(error) { console.warn("Using fixed paper planes",error); }
   mount(renderer,flight);
+  steerOrbit=mountOrbit(document.getElementById("other"),flight,reduced,viewport,fallback);
 } catch(error) {
   console.warn("WebGL unavailable",error);
   document.querySelectorAll(".scene").forEach(fallback);
