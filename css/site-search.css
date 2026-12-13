@@ -118,7 +118,8 @@
 }
 #site-results a[aria-selected="true"], #site-results a:hover { background: var(--hover); }
 #site-results strong { font-weight: 500; }
-#site-results span { color: var(--search-accent); font-size: 12px; }
+#site-results a > span { color: var(--search-accent); font-size: 12px; }
+#site-results .summer-abbreviation { font-weight: 400; }
 #site-results small { grid-column: 1 / -1; font-size: 12px; opacity: .74; }
 
 @media (min-width: 1121px) {

@@ -1453,8 +1453,10 @@
     const cell = element("td");
     cell.colSpan = tableColumnCount();
     const content = element("div", "detail-content");
+    const heading = element("h3", "", local(program.fullName));
+    if (programCatalog(program) === "summer") admitSync.styleSummerName(heading, program.name);
     const overview = [
-      element("h3", "", local(program.fullName)),
+      heading,
       element("p", "", local(intro.overview)),
     ];
     const application = [];
@@ -1591,10 +1593,9 @@
       application: true,
     });
     const nameText = element("span", "program-name-text");
-    nameText.append(
-      element("span", "program-short-name", name),
-      element("span", "program-full-name", fullNameSuffix),
-    );
+    const shortName = element("span", "program-short-name", name);
+    if (!isUndergraduate) admitSync.styleSummerName(shortName, program.name);
+    nameText.append(shortName, element("span", "program-full-name", fullNameSuffix));
     title.className = "program-name";
     title.title = isUndergraduate ? displayName : local(program.fullName);
     title.append(nameText);

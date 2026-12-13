@@ -54,6 +54,7 @@
   function summerEntries({ programs }) {
     return programs.map(({ id, name, fullName, fields, searchTerms = [], tracks = [] }) => ({
       title: () => local(admitSync.summerName(name)),
+      summerName: name,
       detail: () => local(name) === local(fullName) ? local(fields.organizer.summary) : local(fullName),
       type: () => admitSync.translate("navSummer"),
       names: terms([id, name, fullName, ...searchTerms]),
@@ -163,6 +164,7 @@
     link.setAttribute("aria-selected", "false");
     const title = document.createElement("strong");
     title.textContent = item.title();
+    if (item.summerName) admitSync.styleSummerName(title, item.summerName);
     const type = document.createElement("span");
     type.textContent = item.type?.() ?? message("页面", "Page");
     link.append(title, type);

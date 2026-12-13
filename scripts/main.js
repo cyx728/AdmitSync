@@ -492,5 +492,16 @@ const admitSync = (() => {
     return { ...name, "zh-CN": `${name["zh-CN"]} (${shortName["en-US"]})` };
   }
 
-  return { readPreference, writePreference, translate, track, trackLink, summerName };
+  function styleSummerName(title, name) {
+    if (document.documentElement.lang !== "zh-CN") return;
+    const suffix = ` (${name["en-US"]})`;
+    if (!title.textContent.endsWith(suffix)) return;
+    const abbreviation = document.createElement("span");
+    abbreviation.className = "summer-abbreviation";
+    abbreviation.lang = "en";
+    abbreviation.textContent = suffix;
+    title.replaceChildren(title.textContent.slice(0, -suffix.length), abbreviation);
+  }
+
+  return { readPreference, writePreference, translate, track, trackLink, summerName, styleSummerName };
 })();
