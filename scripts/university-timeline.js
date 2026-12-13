@@ -98,6 +98,7 @@
     if (program) {
       const { file, label } = catalogs[school.catalog];
       links.append(externalLink(`${file}.html`, t().catalog(admitSync.translate(label))));
+      links.append(externalLink(`admission-cases.html?school=${school.id}&lang=${document.documentElement.lang}`, admitSync.translate("navCases")));
     }
     const list = program?.timeline ?? school.admissions?.events ?? [];
     const dates = [...list].sort((a, b) => chronology(a.start).localeCompare(chronology(b.start)));

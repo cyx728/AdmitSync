@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="按申请地区、入学年份和录取院校查看 2024–2026 年公开本科录取案例、成绩、活动与材料出处。" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/flyn-en.svg" />
+    <title data-i18n="casesTitle">真实录取案例 | Flyn 飞临</title>
+    <script src="../scripts/daylight.js?v=899a38a99e9e"></script>
+    <link rel="stylesheet" href="../css/style.css?v=68601c907a28" />
+    <script src="../scripts/main.js?v=e7ab3cc0e833" defer></script>
+    <link rel="stylesheet" href="../css/site-search.css?v=3b70fcd12b88" />
+    <script src="../scripts/site-search.js?v=c58c0c3183a9" defer></script>
+    <script src="../scripts/campus-data.js?v=cab28d5d97f2" defer></script>
+    <script src="../scripts/admission-cases.js?v=209b6c241e70" defer></script>
+    <link rel="stylesheet" href="../css/admission-cases.css?v=1392ee3f2955" />
+    <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
+  </head>
+  <body>
+    <header class="mast site-header">
+      <div class="mast-inner">
+        <a class="brand" href="../index.html" data-site-link>
+          <img src="../assets/images/flyn-en.svg" width="1100" height="630" alt="Flyn" />
+        </a>
+        <nav id="main-nav" data-i18n-label="navigation" aria-label="主导航">
+          <a href="us-undergraduate.html" data-site-link data-i18n="navUs">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="navHk">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="navUk">英国本科</a>
+          <a href="overseas-undergraduate.html" data-site-link data-i18n="navOther">其他海外本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="navSummer">美国夏校</a>
+          <a href="flags.html" data-site-link data-i18n="navFlags">标记对比</a>
+          <a href="admission-cases.html" aria-current="page" data-site-link data-i18n="navCases">录取案例</a>
+          <a href="university-map.html" data-site-link data-i18n="campusMap">院校地图</a>
+          <a href="about.html" data-site-link data-i18n="about">关于</a>
+        </nav>
+        <div class="locale" role="group" aria-label="语言" data-i18n-label="language">
+          <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+          <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+        </div>
+        <button class="menu" type="button" data-i18n-label="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="main-nav"></button>
+      </div>
+    </header>
+
+    <main class="simple-page cases">
+      <h1>真实录取案例</h1>
+      <p id="case-intro"></p>
+      <details class="case-method">
+        <summary></summary>
+        <p></p>
+        <a href="../data/admission-cases.json" download></a>
+      </details>
+      <section class="case-controls" hidden>
+        <div id="origins" class="case-tabs" role="group"></div>
+        <div id="subregions" class="case-tabs" role="group"></div>
+        <div class="case-inputs">
+          <label><span></span><input type="search" id="q" autocomplete="off" /></label>
+          <label><span></span><select id="year"></select></label>
+          <label><span></span><select id="dest"></select></label>
+          <label><span></span><select id="school"></select></label>
+          <label><span></span><select id="source"></select></label>
+        </div>
+        <div class="case-options">
+          <label><input type="checkbox" id="academics" /><span></span></label>
+          <label><input type="checkbox" id="honors" /><span></span></label>
+          <label><input type="checkbox" id="application" /><span></span></label>
+          <label><input type="checkbox" id="essay" /><span></span></label>
+        </div>
+        <details class="case-picks">
+          <summary></summary>
+          <div></div>
+        </details>
+      </section>
+      <aside id="regional-note" hidden></aside>
+      <div class="case-results">
+        <span role="status" id="case-status">正在读取案例…</span>
+        <button id="case-reset" type="button" hidden></button>
+      </div>
+      <div id="case-list"></div>
+      <noscript>请启用 JavaScript 查看录取案例。</noscript>
+    </main>
+  </body>
+</html>

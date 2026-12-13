@@ -125,6 +125,8 @@
 @media (min-width: 1121px) {
   .mast-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .mast-tools { white-space: nowrap; }
+  #main-nav { gap: clamp(14px, 1.55vw, 22px); }
+  #main-nav:lang(en) { gap: clamp(12px, 1.3vw, 18px); }
 }
 
 @media (max-width: 950px) {

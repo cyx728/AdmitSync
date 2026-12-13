@@ -1,0 +1,100 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { profiles, intakes, prioritySchools, regionalReports } = require("../data/admission-cases.json");
+const map = require("../data/university-map.json");
+const programs = ["us", "uk", "hk", "overseas"].flatMap(region =>
+  require("../data/" + region + "-undergraduate.json").programs);
+const schools = new Set(map.universities.filter(s => s.catalog).map(s => s.id));
+
+function translated(text) {
+  assert.match(text["zh-CN"], /\p{Script=Han}/u);
+  assert.match(text["en-US"], /[a-z]/i);
+  assert.doesNotMatch(text["en-US"], /\p{Script=Han}/u);
+}
+
+test("case records have traceable school offers and bilingual summaries", () => {
+  assert.deepEqual(intakes, [2026, 2025, 2024]);
+  assert.equal(new Set(profiles.map(p => p.id)).size, profiles.length);
+  const records = new Set();
+  const sources = new Set();
+  for (const p of profiles) {
+    assert.ok(intakes.includes(p.year), p.id);
+    assert.match(p.origin, /^(US|BJ|SH|SZ|CN|HK|MO|TW|SG|GB|CA|AU|CH|GR|AE|UN)$/);
+    assert.ok(["agency", "school", "media", "self"].includes(p.sourceType));
+    assert.ok(p.publisher && p.offers.length);
+    translated(p.focus);
+    translated(p.summary);
+    if (p.honors) translated(p.honors);
+    if (p.application) translated(p.application);
+    if (p.essay) {
+      assert.equal(p.sourceType, "school");
+      assert.ok(p.application && p.offers.length === 1);
+      assert.ok(new URL(p.offers[0].sources[0]).hostname.endsWith(".edu"));
+    }
+    if (typeof p.academics === "object") translated(p.academics);
+    assert.doesNotMatch(JSON.stringify(p.academics ?? ""), /19\d\d-\d\d-|00:00:00/);
+    const fingerprint = JSON.stringify([p.year, p.origin, p.summary]);
+    assert.ok(!records.has(fingerprint), p.id);
+    records.add(fingerprint);
+    assert.equal(new Set(p.offers.map(o => o.school)).size, p.offers.length, p.id);
+    for (const offer of p.offers) {
+      assert.ok(schools.has(offer.school), offer.school);
+      if (offer.subjects) translated(offer.subjects);
+      if (offer.route) translated(offer.route);
+      assert.ok(offer.sources.length);
+      for (const href of offer.sources) {
+        const url = new URL(href);
+        assert.equal(url.protocol, "https:");
+        // Agency pages from this collection represent one applicant and one offer each.
+        if (url.hostname === "www.middlebury.cn") {
+          assert.match(url.pathname, /^\/benkeliuxueluquanli\/\d+\.html$/);
+          assert.ok(!sources.has(href), href);
+          sources.add(href);
+        }
+      }
+    }
+  }
+});
+
+test("each listed QS and US News national top 20 school has three distinct applicants", () => {
+  const rank = value => Number(value?.replace(/^=/, "")) || Infinity;
+  const boards = {
+    qs2027: p => p.rankSource.startsWith("qs") ? rank(p.rank) : Infinity,
+    usNewsNational2027: p => p.usNews?.category === "national" ? rank(p.usNews.rank) : Infinity,
+  };
+  for (const [key, score] of Object.entries(boards)) {
+    const ids = programs.filter(p => score(p) <= 20).sort((a, b) => score(a) - score(b)).map(p => p.id);
+    assert.deepEqual(prioritySchools[key], ids);
+    for (const id of ids) {
+      const rows = profiles.filter(p => p.offers.some(o => o.school === id));
+      assert.ok(rows.length >= 3, id);
+    }
+  }
+});
+
+test("intakes and applicant areas stay represented separately from aggregate reports", () => {
+  for (const year of intakes) assert.ok(profiles.some(p => p.year === year));
+  for (const origin of ["US", "BJ", "SH", "SZ", "CN", "HK", "TW"]) {
+    assert.ok(profiles.some(p => p.origin === origin), origin);
+  }
+  for (const report of regionalReports) {
+    assert.ok(intakes.includes(report.year));
+    translated(report.summary);
+    assert.equal(new URL(report.url).protocol, "https:");
+    assert.ok(!profiles.some(p => p.offers.some(o => o.sources.includes(report.url))));
+  }
+});
+
+test("all site headers lead to the case page", () => {
+  const root = path.resolve(__dirname, "..");
+  const pages = fs.readdirSync(path.join(root, "pages")).filter(file => file.endsWith(".html"));
+  for (const file of ["index.html", ...pages.map(f => "pages/" + f)]) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    const links = html.match(/<a [^>]*data-i18n="navCases"[^>]*>/g);
+    assert.equal(links?.length, 1, file);
+    assert.ok(links[0].includes('href="' + (file === "index.html" ? "pages/" : "") + 'admission-cases.html"'));
+    assert.equal(links[0].includes("aria-current"), file.endsWith("admission-cases.html"));
+  }
+});
