@@ -7,7 +7,7 @@
     usNote: ["2027 秋季入学 · 80 所院校", "Fall 2027 · 80 institutions"],
     usLead: ["提前申请还是常规申请？对照各校的截止日、放榜日和录取答复期限，排好申请顺序。", "Early or regular? Compare application deadlines, decision dates and reply deadlines across schools."],
     hkNote: ["2027 秋季入学 · 8 所院校", "Fall 2027 · 8 institutions"],
-    hkLead: ["用国际学历直申香港，先看首轮截止日，再查推荐信和补件期限。", "Applying with international qualifications? Check first-round deadlines, references and supporting documents."],
+    hkLead: ["用国际学历直申香港，先看首轮截止日，\n再查推荐信和补件期限。", "Applying with international qualifications? Check first-round deadlines, references and supporting documents."],
     ukNote: ["2027 秋季入学 · 50 所院校", "Fall 2027 · 50 institutions"],
     ukLead: ["从 UCAS 递交到录取答复，按课程确认申请批次，给入学考试和面试留足时间。", "Check which UCAS deadline applies to your course and leave time for tests and interviews."],
     other: ["其他海外本科", "More destinations"],
@@ -147,7 +147,10 @@
   // The sticky header sits over the previous chapter at a snap point.
   // Tint its glass from the active chapter, including direct anchor visits.
   const mast = document.querySelector(".mast");
+  let active;
   function showChapter(target) {
+    if (active === target) return;
+    active = target;
     const night = target.classList.contains("night");
     mast.style.setProperty("--nav-paper", getComputedStyle(target).getPropertyValue("--paper"));
     mast.toggleAttribute("data-night", night);
@@ -159,12 +162,24 @@
   }
   showChapter(scenes.find(scene => scene.id === location.hash.slice(1)) || scenes[0]);
 
+  // A resize can move several chapters through the viewport in one frame.
+  // Read the new boundaries together, then use only scrollY during flight.
+  let bottoms = [], centre = 0;
+  function syncChapter() {
+    const index = bottoms.findIndex(y => y > scrollY + centre);
+    if (index >= 0) showChapter(scenes[index]);
+  }
+  function measureChapters() {
+    centre = (innerHeight + mast.offsetHeight) / 2;
+    bottoms = scenes.map(scene => scene.getBoundingClientRect().bottom + scrollY);
+    syncChapter();
+  }
+  const layout = new ResizeObserver(measureChapters);
+  for (const scene of scenes) layout.observe(scene);
+  layout.observe(mast);
+  window.addEventListener("scroll", syncChapter, { passive: true });
+
   if ("IntersectionObserver" in window) {
-    const current = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) showChapter(target);
-      }
-    }, { rootMargin: "-49% 0px -49%" });
     const reveal = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (target.id==="about") target.classList.toggle("floating",isIntersecting);
@@ -174,7 +189,7 @@
         if(target.id!=="about") reveal.unobserve(target);
       }
     }, { threshold: .08 });
-    scenes.forEach((scene) => { current.observe(scene); reveal.observe(scene); });
+    scenes.forEach((scene) => reveal.observe(scene));
   } else {
     loadMap();
   }

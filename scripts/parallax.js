@@ -1,18 +1,14 @@
-import { harbour } from "./harbour.js?v=9836b799a29e";
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
 
-// Architecture uses the photographs' shared optical centre. The harbour
-// keeps its independent, wide vector coordinate system.
 function planes(stage,image,sheet,displayWidth) {
-  const w=image?.naturalWidth ?? image?.width ?? 1672,h=image?.naturalHeight ?? image?.height ?? 941;
+  const w=image.naturalWidth ?? image.width,h=image.naturalHeight ?? image.height;
   const scale=Math.min(1.5,Math.max(1,Math.round(displayWidth)*devicePixelRatio/w));
-  const layers=[],pending=new Set();
-  let plates;
+  const layers=[];
   function add(element,name,depth,x,y,width,height,slope=0) {
     element.setAttribute("class",name);
     Object.assign(element.style,{left:x/w*100+"%",top:y/h*100+"%",width:width/w*100+"%",height:height/h*100+"%"});
-    if(image) element.style.transformOrigin=(w/2-x)/width*100+"% "+(h/2-y)/height*100+"%";
-    layers.push({element,depth,name,slope});
+    element.style.transformOrigin=(w/2-x)/width*100+"% "+(h/2-y)/height*100+"%";
+    layers.push({element,depth,slope});
   }
   function paint(name,depth,x,y,width,height,draw,slope) {
     const canvas=document.createElement("canvas");
@@ -25,29 +21,12 @@ function planes(stage,image,sheet,displayWidth) {
     draw(ctx);
     add(canvas,name,depth,x,y,width,height,slope);
   }
-  function vector(name,depth,x,y,width,height,art) {
-    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox",[x,y,width,height].join(" "));
-    svg.setAttribute("preserveAspectRatio","none");
-    if(typeof art==="function") {
-      // Share one download. Parsing five external <use> documents was
-      // costly on mobile, even when the host SVGs were cheap to create.
-      const paint=content=>{
-        if(pending.delete(paint)) svg.innerHTML=content || art();
-      };
-      pending.add(paint);
-      plates ??= import("../assets/images/home/baked/vh-plates.js");
-      plates.then(module=>paint(module.default[name]),()=>paint());
-    } else svg.innerHTML=art;
-    add(svg,name,depth,x,y,width,height);
-  }
   if(stage.closest("#uk")) {
     oxford(paint,image,sheet);
     layers.reverse();
-  } else if(image) rotunda(paint,image,sheet);
-  else harbour(vector,{defer:true});
+  } else rotunda(paint,image,sheet);
   stage.replaceChildren(...layers.map(l=>l.element));
-  return {layers,pending,width:w,scale:displayWidth/w,architecture:!!image};
+  return {layers,width:w,scale:displayWidth/w};
 }
 
 // drawImage can synchronously decode WebP again even after img.decode().
@@ -78,12 +57,6 @@ export function startParallax(reduced,viewport) {
   const visible=new Set();
   const scenes=new Map();
   const widths=new WeakMap();
-  // On a direct jump, or if an SVG is still in flight, draw just the
-  // missing planes from the same source before the next visible frame.
-  function finish(stage) {
-    const scene=scenes.get(stage);
-    if(scene && visible.has(stage)) for(const draw of scene.pending) draw();
-  }
   let x=0,y=0,tx=0,ty=0,frame=0,last=0,time=0;
   function draw(now) {
     frame=0;
@@ -105,22 +78,9 @@ export function startParallax(reduced,viewport) {
       const {layers,scale}=scene;
       const wind=x+.072*Math.sin(t*.37);
       const lift=y+.074*Math.sin(t*.51);
-      const project=scene.architecture && cameraProjection(wind,lift,scale);
-      for(const {element,depth,name,slope} of layers) {
-        if(project) {
-          element.style.transform="matrix3d("+project(depth,slope).join(",")+")";
-          continue;
-        }
-        let dx=-wind*depth,dy=-lift*depth*.38,roll=0;
-        if(name.startsWith("swell")) {
-          dx+=26*Math.sin(t*.37+depth);
-          dy+=1.8*Math.sin(t*.77+depth);
-        } else if(name==="junk") {
-          dx+=9*Math.sin(t*.28);
-          dy=dy*.52+3.2*Math.sin(t*1.07);
-          roll=.86*Math.sin(t*.91);
-        }
-        element.style.transform="translate3d("+dx*scale+"px,"+dy*scale+"px,0) rotate("+roll+"deg)";
+      const project=cameraProjection(wind,lift,scale);
+      for(const {element,depth,slope} of layers) {
+        element.style.transform="matrix3d("+project(depth,slope).join(",")+")";
       }
     }
   }
@@ -142,12 +102,11 @@ export function startParallax(reduced,viewport) {
       if(!isIntersecting) continue;
       prepare.unobserve(stage);
       const image=stage.querySelector("img:not(.depth-atlas)");
-      const ready=image ? campusLayers(image,stage.querySelector(".depth-atlas")) : Promise.resolve([]);
+      const ready=campusLayers(image,stage.querySelector(".depth-atlas"));
       ready.then(([source,sheet])=>{
         // Avoid forcing layout while inserting a stack of new canvases.
         try {
           scenes.set(stage,planes(stage,source || image,sheet,widths.get(stage) ?? boundingClientRect.width));
-          finish(stage);
         } finally {
           source?.close();
           sheet?.close();
@@ -158,21 +117,31 @@ export function startParallax(reduced,viewport) {
   },{rootMargin:"550px 0px"});
   const exposure=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries) {
-      if(isIntersecting) {
-        visible.add(target);
-        finish(target);
-      }
+      if(isIntersecting) visible.add(target);
       else visible.delete(target);
       target.classList.toggle("playing",isIntersecting);
     }
     wake();
   },viewport);
-  for(const stage of document.querySelectorAll(".depth-scene")) {
+  for(const stage of document.querySelectorAll("#us .depth-scene, #uk .depth-scene")) {
     resize.observe(stage);
     prepare.observe(stage);
     exposure.observe(stage);
   }
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
+  // Do not download the harbour geometry or allocate a WebGL context on
+  // first paint. Keep the photograph in place until the first live frame.
+  const harbour=document.querySelector("#hk .depth-scene");
+  const prepareHarbour=new IntersectionObserver(entries=>{
+    if(!entries.at(-1).isIntersecting) return;
+    prepareHarbour.disconnect();
+    const image=harbour.querySelector("img");
+    image.loading="eager";
+    Promise.all([import("./victoria.js?v=dcd337bbe8cf"),image.decode()])
+      .then(([module])=>module.mountHarbour(harbour,image,reduced,viewport,()=>[tx,ty]))
+      .catch(error=>console.warn("Using the static Central view",error));
+  },{rootMargin:"550px 0px"});
+  prepareHarbour.observe(harbour);
   return (a,b)=>{tx=a;ty=b;};
 }

@@ -30,15 +30,12 @@ function landing(section,compact,portrait,top,height,width) {
       const y=art.top+scrollY+art.height*(id==="us" ? .105 : .21);
       return [Math.min(width-span*.82,x),Math.max(y,top+span*.75),span];
     }
-    const portraitHarbour=width<=innerHeight;
-    const span=Math.min(132,width*(portraitHarbour ? .17 : .083),(art.bottom-copy.bottom)*.25);
-    const skyline=art.bottom+scrollY-art.height*(portraitHarbour ? .5 : .4);
-    const y=Math.max((copy.bottom+scrollY+skyline)/2,copy.bottom+scrollY+span*.43+16);
-    // Leave room for the IFC spire when a short portrait screen crops the harbour.
-    const tower=art.left+art.width*.68;
-    const bank=art.left+art.width*.25;
-    const x=portraitHarbour ? clamp(tower+span*1.14,width*.39,width*.61) : Math.min(width*.225,bank-span*.73);
-    return [x,y,span];
+    const wide=copy.right<width*.56;
+    const span=Math.min(109,width*(wide ? .068 : .155),Math.max(0,art.bottom-copy.bottom)*.26);
+    // In landscape the sky is open between the copy and Two IFC. In
+    // portrait use the gap below the buttons, left of the tower crown.
+    return wide ? [width*.604,top+height*.23,span] :
+      [width*.36,copy.bottom+scrollY+span*.65+17,span];
   }
   const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
@@ -90,7 +87,7 @@ function landing(section,compact,portrait,top,height,width) {
 }
 
 // An S turn in document space. Descend on the right of the US copy,
-// cross under it, then follow the free left margin past the HK heading.
+// cross under it, then follow the open side of the HK heading.
 export function harbourRoute(a,b,us,hk,width,seam) {
   const gutter=Math.min(width*.12,(hk[0]+12)*.54);
   const radius=Math.min(width*.066,Math.max(0,(hk[0]-gutter)*.52));
@@ -103,6 +100,17 @@ export function harbourRoute(a,b,us,hk,width,seam) {
     const v=1-t;
     return [0,1].map(i=>v*v*v*p[i]+3*v*v*t*q[i]+3*v*t*t*r[i]+t*t*t*s[i]);
   };
+  if(hk[1]<width*.58) {
+    const corridor=[width*.568,seam];
+    return {
+      span:Math.min(a[2],b[2]),
+      at(t) {
+        if(t<.7) return curve(a,[width*.975,crossY],[width*.596,crossY],corridor,t/.7);
+        return curve(corridor,[width*.556,mix(seam,b[1],.54)],
+          [width*.565,b[1]],b,(t-.7)/.3);
+      },
+    };
+  }
   return {
     span:Math.min(a[2],gutter*1.65),
     at(t) {

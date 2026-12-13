@@ -1,4 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
+import { createHarbour } from "../scripts/victoria.js?v=dcd337bbe8cf";
 import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=a5cceb827579";
 
 // Luminance SSIM, Gaussian window (11x11, sigma 1.5), valid pixels only.
@@ -40,7 +41,7 @@ const reference=document.querySelector("#reference");
 const canvas=document.querySelector("canvas");
 const output=document.querySelector("output");
 const color=document.querySelector("#color"), clay=document.querySelector("#clay");
-const names={plane:"纸飞机","plane-mobile":"纸飞机竖版",britain:"英国",earth:"地球",summer:"夏校"};
+const names={plane:"纸飞机","plane-mobile":"纸飞机竖版",britain:"英国",earth:"地球",summer:"夏校",central:"维港中环"};
 const highlight = new T.MeshStandardMaterial({color:0xeeeae1,roughness:.78,side:T.DoubleSide});
 const plainButton=document.querySelector("#plain");
 const overview=document.querySelector("#overview");
@@ -49,6 +50,16 @@ const yaw=document.querySelector("#yaw");
 let renderer, current, version=0;
 function display(plain) {
   const {scene}=current;
+  if(current.key==="central") {
+    const wide=overview.getAttribute("aria-pressed")==="true";
+    const clayView=wide || plain;
+    current.render(undefined,yaw.valueAsNumber/100,0,0,clayView,wide);
+    document.querySelector("#angle").textContent=yaw.value+"%";
+    document.querySelector("#caption").textContent=wide ? "三维街区俯视图" : clayView ? "中环白模" : "实景投影";
+    color.setAttribute("aria-pressed",String(!clayView));
+    clay.setAttribute("aria-pressed",String(clayView));
+    return;
+  }
   const clouds=scene.getObjectByName("Cloud bank");
   if(clouds) clouds.visible=!plain;
   plainButton.hidden=!scene.userData.detail;
@@ -85,30 +96,36 @@ async function select(key) {
   for (const button of document.querySelectorAll("[data-key]")) {
     button.setAttribute("aria-pressed",String(button.dataset.key===key));
   }
-  reference.src="../assets/images/home/"+key+".webp";
+  const central=key==="central";
+  reference.src="../assets/images/home/"+key+(central?".png":".webp");
   await reference.decode();
   if (ticket!==version) return;
   renderer ??= new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
   const w=reference.naturalWidth,h=reference.naturalHeight;
   renderer.setSize(w,h,false);
-  const next=await buildDiorama(key);
+  const next=central ? createHarbour(renderer,reference) : await buildDiorama(key);
   if(ticket!==version) {
-    disposeScene(next.scene);
+    if(next.dispose) next.dispose();
+    else disposeScene(next.scene);
     return;
   }
-  if(current) disposeScene(current.scene);
+  if(current?.dispose) current.dispose();
+  else if(current) disposeScene(current.scene);
   current=next;
   current.key=key;
-  overview.hidden=key!=="britain";
+  overview.hidden=!central && key!=="britain";
+  plainButton.hidden=central;
   back.hidden=key!=="earth";
   overview.setAttribute("aria-pressed","false");
-  yaw.max=key==="earth" || key==="britain" ? "180" : "20";
+  yaw.max=central ? "100" : key==="earth" || key==="britain" ? "180" : "20";
   yaw.min="-"+yaw.max;
-  const {camera}=current;
-  const cx=camera.right/2,cy=camera.bottom/2;
-  Object.assign(current,{cx,cy});
-  Object.assign(camera,{left:-cx,right:cx,top:-cy,bottom:cy});
-  camera.updateProjectionMatrix();
+  if(!central) {
+    const {camera}=current;
+    const cx=camera.right/2,cy=camera.bottom/2;
+    Object.assign(current,{cx,cy});
+    Object.assign(camera,{left:-cx,right:cx,top:-cy,bottom:cy});
+    camera.updateProjectionMatrix();
+  }
   yaw.value="0";
   plainButton.setAttribute("aria-pressed","false");
   display(false);
@@ -140,6 +157,7 @@ for(const [key,label] of Object.entries(names)) {
 }
 color.onclick=()=>{
   plainButton.setAttribute("aria-pressed","false");
+  overview.setAttribute("aria-pressed","false");
   if(current) display(false);
 };
 plainButton.onclick=()=>{

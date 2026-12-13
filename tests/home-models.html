@@ -22,7 +22,7 @@
   @media(max-width:640px){ main { grid-template-columns: 1fr; } }
 </style>
 <h1>主页模型比对</h1>
-<p>左侧为旧版原图，右侧为同机位 WebGL 渲染。可关闭局部贴图或查看白模，拖动视角可检查窗格和柱身。云层固定在初始时刻。分数始终比较初始正面渲染与原图，包含原图提供的材质细节。</p>
+<p>左侧是参考图，右侧是同机位 WebGL 渲染。分数只比较原始机位的静止画面，包含取自参考图的纹理。中环使用单张照片投影，滑杆控制相机平移。切换白模或鸟瞰可检查楼体、码头和船体，遮挡区域和纵深均为估算。</p>
 <nav aria-label="选择模型"></nav>
 <output aria-live="polite">正在载入模型…</output>
 <nav aria-label="选择材质">
@@ -35,8 +35,8 @@
   <button id="center">回到正面</button>
 </nav>
 <main>
-  <figure><figcaption>旧版原图</figcaption><img alt="参考图" id="reference"></figure>
+  <figure><figcaption>参考图</figcaption><img alt="参考图" id="reference"></figure>
   <figure><figcaption id="caption">静态 3D 渲染</figcaption><canvas></canvas></figure>
 </main>
-<script type="module" src="home-models.js?v=f2aedf528d75"></script>
+<script type="module" src="home-models.js?v=86e58cd3b8bc"></script>
 </html>
