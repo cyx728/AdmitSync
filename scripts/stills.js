@@ -1,9 +1,9 @@
-import { startFlight } from "./flight.js?v=b5921b0eec91";
+import { startFlight } from "./flight.js?v=fccdaa00adc5";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=15d95a58098a";
-import { startParallax } from "./parallax.js?v=29b4af4fc453";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=a5cceb827579";
+import { startParallax } from "./parallax.js?v=6f508ffb8dc8";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=86db84dea0f3";
+import { mountOrbit } from "./orbit.js?v=b12c96aaa1de";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -24,6 +24,11 @@ function liveSky(section,flight) {
   canvas.className="art";
   canvas.setAttribute("aria-hidden","true");
   const gl=renderer.getContext();
+  function prepare(scene,camera) {
+    if(!gl.isContextLost() && renderer.extensions.has("KHR_parallel_shader_compile")) {
+      renderer.compile(scene,camera);
+    }
+  }
   let fence;
   let visible=false, current, frame, last=0, elapsed=0, evolution=0, revision=0;
 
@@ -68,7 +73,7 @@ function liveSky(section,flight) {
   }
   async function load() {
     const ticket=++revision;
-    const model=await buildDiorama(skyKey(),{includePlane:!flight});
+    const model=await buildDiorama(skyKey(),{includePlane:!flight,prepare});
     if(ticket!==revision) return disposeScene(model.scene);
     if(current) disposeScene(current.scene);
     current=model;

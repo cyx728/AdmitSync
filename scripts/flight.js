@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=15d95a58098a";
+import { flightModel } from "./dioramas.js?v=a5cceb827579";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -174,8 +174,20 @@ export function startFlight() {
   const camera=new T.OrthographicCamera(-.64,.64,.64,-.64,.1,10);
   camera.position.z=3;
   const scene=new T.Scene();
-  const models=[flightModel(false),flightModel(true)];
-  scene.add(...models);
+  const models=[];
+  function currentPlane() {
+    const key=Number(portrait.matches);
+    if(!models[key]) {
+      models[key]=flightModel(portrait.matches);
+      scene.add(models[key]);
+    }
+    if(models[1-key]) models[1-key].visible=false;
+    models[key].visible=true;
+    return models[key];
+  }
+  // Queue the active material while the sky and its texture are prepared.
+  currentPlane();
+  if(renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compile(scene,camera);
   let stops=[],path=[],bounds=[],width,height,top,crossing,launch;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
   let previousPose="",idleTimer,flightTime=0;
@@ -195,8 +207,6 @@ export function startFlight() {
     crossing=harbourRoute(path[1],path[2],bounds[1],bounds[2],width,stops[2]+top);
     const [cx,cy,span]=path[earthIndex];
     launch=[cx,cy-stops[earthIndex],span/artwork.other[2]];
-    models[0].visible=!portrait.matches;
-    models[1].visible=portrait.matches;
   }
 
   // The Earth anchor is the centre of the illustration. Follow the live
@@ -278,7 +288,7 @@ export function startFlight() {
       const tuck=ease(clamp((f-.38)/.21))*ease(clamp((.99-f)/.15));
       span=mix(span,crossing.span,tuck);
     }
-    const plane=models[Number(portrait.matches)];
+    const plane=currentPlane();
     const [px,py]=sample(p-.005),[nx,ny]=sample(p+.005);
     const heading=Math.atan2(ny-py,nx-px);
     const dt=last?Math.min(now-last,80):16;
@@ -311,14 +321,14 @@ export function startFlight() {
     // Quantize the buffer size. Large, CSS-downscaled WebGL buffers otherwise
     // alias badly on the small resting aircraft in the later chapters.
     const pixels=clamp(Math.ceil(side*devicePixelRatio/64)*64,64,1536);
-    if(planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
+    const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
+    if(ready && planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(worldY-y-side/2)+"px,0) scale("+side/pixels+")";
     overlay.classList.toggle("cruising",p>.72);
-    const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
     drawTrail(p,y,quiet || orbit ? 0 : Math.min(1,p*3)*(.63-.22*arc)*(exit ? 1 : blend),sample);
     const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,plane.children[0].material.color.b].join("/");
-    if(previousPose!==pose) {
+    if(ready && previousPose!==pose) {
       renderer.render(scene,camera);
       previousPose=pose;
     }

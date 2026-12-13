@@ -1,5 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 
 async function draw() {
   const { harbour } = await import("../scripts/harbour.js");
@@ -44,4 +46,28 @@ test("the skyline has independently timed window lights", async () => {
   for (const [,period,offset] of lights) {
     assert.ok(Number(period) >= 5000 && Number(offset) < Number(period));
   }
+});
+
+test("baked harbour plates preserve the inline art, depth order and local paints", async () => {
+  const { harbour, harbourArtwork } = await import("../scripts/harbour.js");
+  const original = await draw();
+  const plates = [];
+  let i = 0;
+  harbour((name,depth,x,y,width,height,art) => {
+    const deferred = typeof art === "function";
+    const svg = deferred ? art() : art;
+    assert.deepEqual({name,depth,x,y,width,height,svg},original[i++]);
+    if (!deferred) return;
+    plates.push(name);
+    const file = path.join(__dirname, "../assets/images/home/baked", "vh-"+name+".svg");
+    const baked = fs.readFileSync(file,"utf8").replaceAll("\r\n","\n");
+    assert.equal(baked,harbourArtwork(name,x,y,width,height,svg),"Rebuild vh-"+name+".svg");
+    assert.match(baked,/<g id="plate">/);
+    assert.doesNotMatch(baked,/harbour-lamps|<image|href=|<script/);
+    for (const [,id] of baked.matchAll(/url\(#([^)]+)\)/g)) {
+      assert.ok(baked.includes('id="'+id+'"'),name+" lacks "+id);
+    }
+  },{defer:true});
+  assert.deepEqual(plates,["hills","peak","district","midrise","quay"]);
+  assert.equal(i,13);
 });

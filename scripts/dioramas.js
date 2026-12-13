@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=fb3acec1d77e";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudBank } from "./clouds.js?v=d02e29e56054";
+import { cloudBank } from "./clouds.js?v=ca7604f851ea";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.
@@ -457,9 +457,10 @@ function batchBlocks(scene) {
 
 const builders={plane:clouds,"plane-mobile":clouds,britain:college,earth:atlas,summer:popUp};
 
-export async function buildDiorama(key,{includePlane=true}={}) {
+export async function buildDiorama(key,{includePlane=true,prepare}={}) {
   const s=studio(key);
   s.includePlane=includePlane;
+  s.prepare=prepare;
   await builders[key](s);
   if (surfaceGroups[key]) await addSurfaceDetail(s);
   batchBlocks(s.scene);

@@ -333,15 +333,20 @@ function junk() {
     line("M1242 916Q1376 924 1495 913","#6b4c74",1.4);
 }
 
-export function harbour(layer) {
-  layer("hills",-44,left,545,right-left,355,
+// Only these planes have no independently moving parts. Keep the window
+// lights in the live city so they still sit behind the correct roof lines.
+export function harbour(layer,{defer=false}={}) {
+  function plate(name,depth,x,y,w,h,paint) {
+    layer(name,depth,x,y,w,h,defer ? paint : paint());
+  }
+  plate("hills",-44,left,545,right-left,355,()=>
     ridge(0,[697,699,675,707,667,683,648,668,676,636,640,678,666,679,715,726],["#d8bce5","#f5d6ee"])+
     ridge(1,[719,743,711,681,704,691,651,662,693,705,678,698,708,721,734,750],["#c8abdb","#efd4ec"]));
-  layer("peak",-32,left,584,right-left,316,
+  plate("peak",-32,left,584,right-left,316,()=>
     peak()+ridge(2,[756,737,707,668,684,697,668,623,671,703,694,677,721,738,704,736],["#a287c3","#c4a2d8","#ecd0eb"])+
     ridge(3,[790,761,752,721,727,705,685,658,689,722,727,702,752,785,742,769],["#9173b4","#b89acc","#edc2e0"]));
-  layer("district",-22,left,624,right-left,262,materials()+district(123,701,83,22,.61));
-  layer("midrise",-13,left,648,right-left,238,district(207,733,74,26,.36));
+  plate("district",-22,left,624,right-left,262,()=> district(123,701,83,22,.61));
+  plate("midrise",-13,left,648,right-left,238,()=> district(207,733,74,26,.36));
   const random=randomSource(73);
   const towers=[
     [-34,771,47,2],[21,759,46,4],[74,775,50,5],[128,743,49,0],[169,775,36,3],
@@ -352,9 +357,15 @@ export function harbour(layer) {
     [1494,752,43,2],[1553,770,38,1],[1607,785,49,4],[1660,778,68,0],
   ];
   layer("city",-4,left,446,right-left,440,
-    towers.map(t=>block(...t,random)).join("")+bank()+financeCentre()+plaza());
-  layer("quay",11,left,786,right-left,103,
+    materials()+towers.map(t=>block(...t,random)).join("")+bank()+financeCentre()+plaza());
+  plate("quay",11,left,786,right-left,103,()=>
     district(415,836,22,35,.06)+conventionCentre()+promenade());
   swells.forEach(([y],i)=>layer("swell swell-"+i,14+i*5,left,y-16,right-left,120,water(i)));
   layer("junk",51,1178,682,398,256,junk());
+}
+
+// Standalone SVG images need their own paint servers.
+export function harbourArtwork(name,x,y,width,height,art) {
+  const defs=["district","midrise","quay"].includes(name) ? materials() : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" preserveAspectRatio="none"><g id="plate">${defs}${art}</g></svg>\n`;
 }

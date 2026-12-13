@@ -1,4 +1,4 @@
-import { harbour } from "./harbour.js?v=269370aa38fd";
+import { harbour } from "./harbour.js?v=0de2f0fac4c6";
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
 
 // Architecture uses the photographs' shared optical centre. The harbour
@@ -6,7 +6,7 @@ import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116
 function planes(stage,image,sheet,displayWidth) {
   const w=image?.naturalWidth ?? image?.width ?? 1672,h=image?.naturalHeight ?? image?.height ?? 941;
   const scale=Math.min(1.5,Math.max(1,Math.round(displayWidth)*devicePixelRatio/w));
-  const layers=[];
+  const layers=[],pending=new Set();
   function add(element,name,depth,x,y,width,height,slope=0) {
     element.setAttribute("class",name);
     Object.assign(element.style,{left:x/w*100+"%",top:y/h*100+"%",width:width/w*100+"%",height:height/h*100+"%"});
@@ -28,16 +28,26 @@ function planes(stage,image,sheet,displayWidth) {
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
     svg.setAttribute("viewBox",[x,y,width,height].join(" "));
     svg.setAttribute("preserveAspectRatio","none");
-    svg.innerHTML=art;
+    if(typeof art==="function") {
+      const use=document.createElementNS(svg.namespaceURI,"use");
+      const fallback=()=>{
+        if(pending.delete(fallback)) svg.innerHTML=art();
+      };
+      pending.add(fallback);
+      use.addEventListener("load",()=>pending.delete(fallback),{once:true});
+      use.addEventListener("error",fallback,{once:true});
+      use.setAttribute("href",new URL("../assets/images/home/baked/vh-"+name+".svg#plate",import.meta.url));
+      svg.append(use);
+    } else svg.innerHTML=art;
     add(svg,name,depth,x,y,width,height);
   }
   if(stage.closest("#uk")) {
     oxford(paint,image,sheet);
     layers.reverse();
   } else if(image) rotunda(paint,image,sheet);
-  else harbour(vector);
+  else harbour(vector,{defer:true});
   stage.replaceChildren(...layers.map(l=>l.element));
-  return {layers,width:w,scale:displayWidth/w,architecture:!!image};
+  return {layers,pending,width:w,scale:displayWidth/w,architecture:!!image};
 }
 
 // drawImage can synchronously decode WebP again even after img.decode().
@@ -68,6 +78,12 @@ export function startParallax(reduced,viewport) {
   const visible=new Set();
   const scenes=new Map();
   const widths=new WeakMap();
+  // On a direct jump, or if an SVG is still in flight, draw just the
+  // missing planes from the same source before the next visible frame.
+  function finish(stage) {
+    const scene=scenes.get(stage);
+    if(scene && visible.has(stage)) for(const draw of scene.pending) draw();
+  }
   let x=0,y=0,tx=0,ty=0,frame=0,last=0,time=0;
   function draw(now) {
     frame=0;
@@ -131,6 +147,7 @@ export function startParallax(reduced,viewport) {
         // Avoid forcing layout while inserting a stack of new canvases.
         try {
           scenes.set(stage,planes(stage,source || image,sheet,widths.get(stage) ?? boundingClientRect.width));
+          finish(stage);
         } finally {
           source?.close();
           sheet?.close();
@@ -141,7 +158,10 @@ export function startParallax(reduced,viewport) {
   },{rootMargin:"550px 0px"});
   const exposure=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries) {
-      if(isIntersecting) visible.add(target);
+      if(isIntersecting) {
+        visible.add(target);
+        finish(target);
+      }
       else visible.delete(target);
       target.classList.toggle("playing",isIntersecting);
     }

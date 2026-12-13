@@ -1,3 +1,4 @@
+import { takeSkyBitmap } from "./sky-texture.js?v=848ff9756a18";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 function vapourTrail(s) {
@@ -45,22 +46,27 @@ function vapourTrail(s) {
   }
 }
 
+async function cloudTexture(path) {
+  const bitmap=await takeSkyBitmap(path.href);
+  if(!bitmap) return new T.TextureLoader().loadAsync(path.href);
+  const texture=new T.Texture(bitmap);
+  texture.needsUpdate=true;
+  texture.addEventListener("dispose",()=>bitmap.close());
+  return texture;
+}
+
 // Advect a high-resolution cloud plate in two dimensions. The upper cutoff
 // follows the original folds so the old aircraft never moves with the cloud bank.
 export async function cloudBank(s) {
-  vapourTrail(s);
   const path=new URL("../assets/images/home/"+s.key+".webp",import.meta.url);
-  const map=await new T.TextureLoader().loadAsync(path.href);
-  map.colorSpace=T.SRGBColorSpace;
-  // All cloud samples explicitly read level zero, including at the seam.
-  map.generateMipmaps=false;
-  map.minFilter=T.LinearFilter;
-  map.wrapS=map.wrapT=T.MirroredRepeatWrapping;
+  const pending=cloudTexture(path);
+  vapourTrail(s);
+  const plate={value:null};
   const time={value:0},driftTime={value:0},detail={value:1};
   const material=new T.ShaderMaterial({
     defines:{PORTRAIT:s.key==="plane-mobile"?1:0},
     transparent:true,depthWrite:false,
-    uniforms:{plate:{value:map},time,driftTime,detail},
+    uniforms:{plate,time,driftTime,detail},
     vertexShader:`
       varying vec2 st;
       void main(){
@@ -161,6 +167,16 @@ export async function cloudBank(s) {
     s.width/2,s.height*.795,-260,material);
   layer.renderOrder=-1;
   layer.castShadow=layer.receiveShadow=false;
+  // Start linking all three sky programs while the plate is decoding.
+  // The sampler uniform can be assigned after linking, before the first draw.
+  s.prepare?.(s.scene,s.camera);
+  const map=await pending;
+  map.colorSpace=T.SRGBColorSpace;
+  // All cloud samples explicitly read level zero, including at the seam.
+  map.generateMipmaps=false;
+  map.minFilter=T.LinearFilter;
+  map.wrapS=map.wrapT=T.MirroredRepeatWrapping;
+  plate.value=map;
   material.addEventListener("dispose",()=>map.dispose());
   Object.assign(s.scene.userData,{cloudTime:time,driftTime,detail});
 }
