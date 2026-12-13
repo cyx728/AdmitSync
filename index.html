@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="AdmitSync 汇集美国、香港、英国及其他海外本科和美国夏校的申请时间线。" />
     <title>AdmitSync</title>
-    <link rel="stylesheet" href="css/style.css?v=d3e7cfee3296" />
+    <link rel="stylesheet" href="css/style.css?v=b1b5c691ca9f" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=e78f5e754de3" />
-    <script src="scripts/main.js?v=6c3863deaaad" defer></script>
+    <link rel="stylesheet" href="css/home.css?v=e43db6af04ab" />
+    <script src="scripts/main.js?v=faaedbee078a" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-    <script src="scripts/home.js?v=dceff792a81f" defer></script>
+    <script src="scripts/home.js?v=40f56f42577d" defer></script>
+    <script type="module" src="scripts/flight.js?v=d87164d72198"></script>
   </head>
   <body class="home-page">
-    <header class="mast">
+    <header class="mast site-header">
       <div class="mast-inner">
         <a class="brand" href="#intro" aria-label="AdmitSync">
           <svg width="25" height="25" aria-hidden="true" viewBox="0 0 28 28" fill="currentColor">
@@ -24,12 +25,12 @@
           AdmitSync
         </a>
         <nav id="main-nav" data-i18n-label="navigation" aria-label="主导航">
-          <a href="pages/us-undergraduate.html" data-site-link data-home="navUs">美国本科</a>
-          <a href="pages/hk-undergraduate.html" data-site-link data-home="navHk">香港本科</a>
-          <a href="pages/uk-undergraduate.html" data-site-link data-home="navUk">英国本科</a>
-          <a href="pages/overseas-undergraduate.html" data-site-link data-home="navOther">其他海外本科</a>
-          <a href="pages/us-summer.html" data-site-link data-home="navSummer">美国夏校</a>
-          <a href="pages/flags.html" data-site-link data-home="flags">标记对比</a>
+          <a href="pages/us-undergraduate.html" data-site-link data-i18n="navUs">美国本科</a>
+          <a href="pages/hk-undergraduate.html" data-site-link data-i18n="navHk">香港本科</a>
+          <a href="pages/uk-undergraduate.html" data-site-link data-i18n="navUk">英国本科</a>
+          <a href="pages/overseas-undergraduate.html" data-site-link data-i18n="navOther">其他海外本科</a>
+          <a href="pages/us-summer.html" data-site-link data-i18n="navSummer">美国夏校</a>
+          <a href="pages/flags.html" data-site-link data-i18n="navFlags">标记对比</a>
           <a href="pages/university-map.html" data-site-link data-i18n="campusMap">院校地图</a>
           <a href="#about" data-i18n="about">关于</a>
         </nav>
@@ -40,6 +41,10 @@
         <button class="menu" type="button" data-i18n-label="navigation" aria-label="主导航" aria-expanded="false" aria-controls="main-nav"></button>
       </div>
     </header>
+    <div class="journey" aria-hidden="true">
+      <canvas id="world"></canvas>
+      <svg id="flight-path"><path/><path/></svg>
+    </div>
     <nav class="chapters" aria-label="页面章节"></nav>
     <main>
       <section id="intro" class="scene panorama" aria-labelledby="home-title">
@@ -79,7 +84,10 @@
         </div>
       </section>
       <section id="hk" class="scene panorama" aria-labelledby="hk-title">
-        <img class="art" src="assets/images/home/hk.webp" loading="lazy" alt="" />
+        <picture class="art">
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/home/harbour-780.webp" />
+          <img src="assets/images/home/harbour-1680.webp" loading="lazy" alt="" />
+        </picture>
         <div class="copy">
           <p class="eyebrow" data-home="hkNote">2027 秋季入学 · 8 所院校</p>
           <h2 id="hk-title" data-i18n="hkUndergraduate">香港本科</h2>
@@ -152,7 +160,7 @@
         <div class="copy">
           <p class="eyebrow" data-i18n="campusMap">院校地图</p>
           <h2 id="map-title" data-home="mapTitle">校园周边，有什么？</h2>
-          <p data-home="mapLead">在 231 所院校中找到你的目的地，查看校区周边的城市和国际机场。</p>
+          <p data-home="mapLead">探索 231 所院校周边的交通、生活设施与就业方向，了解所在地区。</p>
         </div>
         <div class="campuses" role="group" aria-label="预览院校">
           <button data-name="mit" aria-pressed="true">麻省理工学院 (MIT)</button>
@@ -173,7 +181,7 @@
           <h2 id="about-title" data-i18n="aboutHeading">关于 AdmitSync</h2>
           <p data-home="sources">申请日期和项目说明来自各校公开资料。点开时间节点，即可查阅原始出处。</p>
         </div>
-        <img class="crests" src="assets/images/university-constellation.svg?v=1796925549" alt="" loading="lazy" />
+        <img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" />
         <div class="credits">
           <p data-home="privacy">网站由 GitHub Pages 托管，使用 Umami 统计访问量，不使用统计 Cookie。</p>
           <div>

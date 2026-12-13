@@ -18,7 +18,20 @@ AdmitSync 是面向国际申请者的申请信息索引。它把各项目的申�
 
 ## 院校地图
 
-[院校地图](pages/university-map.html)收录 159 所院校，覆盖美国、香港和英国本科目录的全部 138 所院校及 21 所补充院校。可按中英文校名、当地名称或常用缩写搜索。附近结果从 127 个国际机场和 313 个主要城市点位中按 150 公里直线距离筛选，并同时展示机场的 IATA 与 ICAO 代码。缩放地图可分开密集区域的标注。院校弹窗的申请时间线在新标签页打开，并复用相应本科申请表的日程。
+[主页](index.html)以同一架纸飞机串联九屏。支持 WebGL 2 时，[三维场景](scripts/models.js)和[飞行路线](scripts/flight.js)在本地渲染。浏览器关闭 WebGL 时自动显示备用插图。系统开启减弱动态效果后停用自动浮动、滚动吸附和入场动画。
+
+[院校地图](pages/university-map.html)收录 231 所院校，可按中英文校名、当地名称或常用缩写搜索。点击院校标记后选择「周边信息」，或直接搜索学校，均可进入同一面板。交通页在 220 个国际机场和 584 个主要城市中按 150 公里直线距离筛选，同时显示 IATA 与 ICAO 代码。面板底部仍可在新标签页打开该校申请时间线。
+
+### 校园周边数据
+
+[生活设施与机构样本](data/campus-places.json)以校区坐标为中心，筛选直线距离不超过 2.5 公里的具名地点。使用 [OpenStreetMap](https://www.openstreetmap.org/copyright) 的 Overpass 查询结果及 [OpenFreeMap](https://openfreemap.org/) 提供的 [OpenMapTiles](https://openmaptiles.org/) 矢量数据。© OpenStreetMap contributors，衍生地点数据按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。地图内附地点对象或坐标链接。
+
+- 每校每类列出至多 5 条记录，公司与机构至多 9 条。按类别优先保留医院、商场、轨道交通等，按名称去重，按直线距离展示。面状地点采用数据源的代表点，实际步行距离会有差异。
+- 仅当便利店明确标注 `opening_hours=24/7` 时才纳入全天筛选。数据为 2026 年 12 月整理的静态样本，未收录不代表当地没有该设施。
+- [地区指标](data/campus-regions.json)中的安全得分与地区就业率采用 [OECD Regional Well-Being](https://www.oecdregionalwellbeing.org/) 工作簿的 Score_Last、Indicator_Last 和 Reference_year。新西兰等地区仅有较早年份的数据。地区就业率和学校毕业生去向分开列出。
+- 治安统计另参考 [美国州级暴力犯罪率汇总](https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_violent_crime_rate)、[英国 ONS 2025 年 12 月表 P3](https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables) 和[香港警务处年报](https://www.police.gov.hk/info/review/2025/html/en/hkpf_04.html)。部分学校只提供[世界银行全国指标](https://data.worldbank.org/indicator/VC.IHR.PSRC.P5)，各地定义不同，不进行跨国排名。
+- 发展指标采用 [Global Data Lab 2023 年地区人类发展指数](https://globaldatalab.org/shdi/table/shdi/) 或其国家值，香港采用 [UNDP](https://hdr.undp.org/data-center/country-insights#/ranks) 数据。学校对应地图中所标的校区，跨校区学校不合并多个地区。
+- 就业方向由[周边模块](scripts/neighborhood.js)将机构类型与[现有学科和就业资料](data/university-outcomes.json)匹配。仅供寻找实习线索，不推断雇佣关系、岗位空缺或个人录取概率。
 
 点位和补充申请日程保存在 [university-map.json](data/university-map.json)。院校坐标逐项保留出处，机场坐标来自 [OurAirports](https://ourairports.com/data/)，取与所列校区相关的客运机场。主要城市来自 [Natural Earth 1:10m Populated Places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)，按五万以上人口或行政首府筛选。地图使用 [OpenStreetMap](https://www.openstreetmap.org/copyright) 底图和 [Leaflet](https://leafletjs.com/)，弹窗附校园照片署名与许可。
 

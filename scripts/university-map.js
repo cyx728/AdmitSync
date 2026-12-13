@@ -11,7 +11,7 @@
       searchPrompt: "输入一所院校的名称或缩写。", closeNearby: "关闭附近信息",
       radius: (km) => `直线距离 ${km} 公里以内`, distance: (km) => `${km} 公里`,
       noAirports: "此范围内暂无收录的国际机场。", noCities: "此范围内暂无收录的主要城市。",
-      timeline: "申请时间线 ↗", photoMissing: "暂时无法显示校园照片。", photo: "校园照片",
+      nearby: "周边信息", photoMissing: "暂时无法显示校园照片。", photo: "校园照片",
       closePopup: "关闭地点详情", tileError: "底图暂时无法加载，仍可搜索并查看院校点位。",
       loading: "正在读取院校与机场点位…", loadError: "点位暂时无法加载，请刷新页面重试。",
       mapError: "地图组件暂时无法打开，请刷新页面重试。",
@@ -27,7 +27,7 @@
       searchPrompt: "Enter a school name or abbreviation.", closeNearby: "Close nearby information",
       radius: (km) => `Within ${km} km, straight-line`, distance: (km) => `${km} km`,
       noAirports: "No international airports are listed within this radius.", noCities: "No major cities are listed within this radius.",
-      timeline: "Admissions timeline ↗", photoMissing: "The campus photo is unavailable.", photo: "Campus photo",
+      nearby: "Nearby information", photoMissing: "The campus photo is unavailable.", photo: "Campus photo",
       closePopup: "Close location details", tileError: "The basemap could not load. You can still search and view locations.",
       loading: "Loading schools and airports…", loadError: "Locations could not load. Reload the page to try again.",
       mapError: "The map could not open. Reload the page to try again.",
@@ -65,6 +65,8 @@
   let map;
   let zoomControl;
   let radiusLayer;
+  let placePin;
+  let placeGroup;
   let bounds;
   let searchIndex = [];
   let matches = [];
@@ -213,9 +215,12 @@
     }
     const media = node("div", "map-popup-media");
     const description = node("p", "map-popup-description", local(point.description));
-    const params = new URLSearchParams({ school: point.id, lang: document.documentElement.lang });
-    const link = externalLink(`university-timeline.html?${params}`, toText("timeline"));
-    link.className = "map-primary map-timeline-link";
+    const link = node("button", "map-primary map-neighborhood", toText("nearby"));
+    link.type = "button";
+    link.addEventListener("click", () => {
+      selectSchool(point, "places");
+      nearbyContent.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
     popup.append(link, media, description);
     if (point.photo) media.append(photoContent(point, point.photo));
     else if (point.catalogId) {
@@ -355,13 +360,54 @@
     return section;
   }
 
-  function renderNearby() {
+  function showGroup(points, label, radius) {
+    placePin?.remove();
+    placeGroup?.remove();
+    const localView = points !== null;
+    radiusLayer.setRadius(localView ? (radius ?? 2500) : data.radiusKm * 1000);
+    if (!selected) return;
+    map.setView(selected.coordinates, localView ? 13 : 11, { animate: false });
+    if (handset.matches) {
+      map.panBy([0, Math.max(0, nearby.offsetHeight / 2 - 34)], { animate: false });
+    }
+    if (!points?.length) return;
+    placeGroup = L.layerGroup().addTo(map);
+    for (const place of points) {
+      const name = label(place);
+      L.circleMarker([place.lat, place.lon], {
+        radius: 7, weight: 2, fillOpacity: 1, color: "#fff", fillColor: "#c4492f",
+      }).bindTooltip(node("strong", null, name), { direction: "top", offset: [0, -8] })
+        .on("click", () => locatePlace(place, name)).addTo(placeGroup);
+    }
+  }
+
+  function locatePlace(place, name) {
+    closeDetails();
+    placePin?.remove();
+    const center = [place.lat, place.lon];
+    placePin = L.circleMarker(center, {
+      radius: 9, weight: 3, fillOpacity: 1, color: "#fff", fillColor: "#c4492f",
+    }).addTo(map);
+    placePin.bindTooltip(node("strong", null, name), {
+      permanent: true, direction: "top", offset: [0, -12], className: "poi-label",
+    });
+    map.setView(center, 16, { animate: false });
+    const shift = handset.matches ? [0, nearby.offsetHeight / 2 - 26] : [nearby.offsetWidth / 2, 0];
+    map.panBy(shift, { animate: false });
+  }
+
+  function renderNearby(initial) {
     nearbyTitle.textContent = displayName(selected);
-    nearbyLocation.textContent = `${local(selected.location)} · ${toText("radius", data.radiusKm)}`;
+    nearbyLocation.textContent = local(selected.location);
     const airports = withinRadius(data.airports, selected.coordinates);
     const cities = withinRadius(data.cities, selected.coordinates);
-    nearbyContent.replaceChildren(nearbySection("airports", airports, "noAirports"), nearbySection("cities", cities, "noCities"));
+    const travel = [
+      node("p", "poi-muted", toText("radius", data.radiusKm)),
+      nearbySection("airports", airports, "noAirports"),
+      nearbySection("cities", cities, "noCities"),
+    ];
     nearby.hidden = false;
+    neighborhood.render(nearbyContent, selected, travel, locatePlace, showGroup, initial);
   }
 
   function clearSelection() {
@@ -371,6 +417,8 @@
       marker.getTooltip().getElement().classList.remove("is-selected");
       marker.setZIndexOffset(0);
     }
+    placePin?.remove();
+    placeGroup?.remove();
     radiusLayer?.remove();
     radiusLayer = undefined;
     selected = undefined;
@@ -380,20 +428,19 @@
     scheduleLabels();
   }
 
-  function selectSchool(point) {
+  function selectSchool(point, initial = "travel") {
     clearSelection();
     selected = point;
     query.value = displayName(point);
     closeSuggestions();
     query.blur();
     closeDetails();
-    map.setView(point.coordinates, 11, { animate: false });
     const marker = markersBySchool.get(point.id);
     marker.setZIndexOffset(1000);
     marker.getElement().classList.add("is-selected");
     marker.getTooltip().getElement().classList.add("is-selected");
     radiusLayer = L.circle(point.coordinates, { radius: data.radiusKm * 1000, color: "#234463", weight: 1.5, opacity: 0.6, fillOpacity: 0.035, dashArray: "5 7", interactive: false }).addTo(map);
-    renderNearby();
+    renderNearby(initial);
     announceSelection(point);
     scheduleLabels();
   }

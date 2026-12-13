@@ -1,10 +1,5 @@
 /* Loaded only by index.html. The page keeps native scrolling and hash navigation. */
 :root {
-  --mast: 56px;
-  --ink: #14171f;
-  --blue: #0066d6;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --screen: calc(100svh - var(--mast));
   scroll-padding-top: var(--mast);
   scroll-snap-type: y proximity;
   scroll-behavior: smooth;
@@ -23,33 +18,6 @@ button { border: 0; background: none; cursor: pointer; }
 :focus-visible { outline: 3px solid #398cf5; outline-offset: 4px; }
 a, button { transition: color .25s, background-color .25s, transform .25s, opacity .25s; transition-timing-function: var(--ease); }
 button:active, .actions a:active { transform: scale(.97); }
-
-.mast {
-  position: sticky;
-  top: 0;
-  z-index: 1001;
-  background: rgb(255 255 255 / 88%);
-  backdrop-filter: saturate(160%) blur(22px);
-  -webkit-backdrop-filter: saturate(160%) blur(22px);
-  box-shadow: 0 1px 0 #00102c0a;
-}
-.mast-inner {
-  display: flex;
-  align-items: center;
-  width: min(100% - 72px, 1220px);
-  margin-inline: auto;
-  height: var(--mast);
-  gap: clamp(24px, 4vw, 72px);
-}
-.brand { font-size: 20px; font-weight: 700; letter-spacing: -.035em; display: flex; align-items: center; gap: 7px; }
-.brand svg { color: var(--blue); }
-#main-nav { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 10px; }
-#main-nav a { font-size: 13px; font-weight: 500; white-space: nowrap; padding: 12px 0; }
-#main-nav a:hover, .credits a:hover { color: var(--blue); }
-.locale { display: flex; padding: 3px; background: #eceef2; border-radius: 22px; margin-left: auto; }
-.locale button { padding: 0; width: 34px; height: 25px; border-radius: 18px; font-size: 12px; color: #454854; }
-.locale button[aria-pressed="true"] { background: white; color: #111; box-shadow: 0 1px 4px #20284824; }
-.menu { display: none; }
 
 .chapters {
   position: fixed;
@@ -222,24 +190,7 @@ button:active, .actions a:active { transform: scale(.97); }
   #intro .art img { object-position: 50% 55%; }
   #us .art { object-fit: contain; object-position: right bottom; }
 }
-@media (max-width: 1230px) {
-  .mast-inner { width: calc(100% - 48px); gap: 22px; }
-  #main-nav:lang(en) a { font-size: 12px; }
-}
 @media (max-width: 1120px) {
-  .menu { display: grid; width: 38px; height: 40px; padding: 14px 8px; align-content: space-between; }
-  .menu::before, .menu::after { content: ""; height: 1.5px; width: 100%; background: currentColor; transition: transform .25s var(--ease); }
-  .menu[aria-expanded="true"]::before { transform: translateY(5.25px) rotate(45deg); }
-  .menu[aria-expanded="true"]::after { transform: translateY(-5.25px) rotate(-45deg); }
-  #main-nav {
-    display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff;
-    padding: 12px 6vw 24px; box-shadow: 0 24px 32px #1c253022;
-    max-height: var(--screen); overflow: auto;
-  }
-  .mast:has(.menu[aria-expanded="true"]) #main-nav { display: grid; gap: 0; }
-  #main-nav a, #main-nav:lang(en) a { font-size: 18px; padding: 11px 0; }
-  .mast-inner { gap: 12px; }
-  .mast:has(.menu[aria-expanded="true"]) { background: white; }
   .split .actions { gap: 12px 18px; }
   .split .art { max-height: 72vw; }
   #us .art, #uk .art { mask-image: linear-gradient(transparent, #000 13%), linear-gradient(to right, transparent, black 15%); mask-composite: intersect; }
@@ -247,9 +198,6 @@ button:active, .actions a:active { transform: scale(.97); }
 
 }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
-  :root { --mast: 52px; }
-  .mast-inner { width: calc(100% - 32px); gap: 8px; }
-  .brand { font-size: 19px; }
   .chapters { display: none; }
   .scene { --gutter: 6vw; }
   .copy h1 { font-size: clamp(52px, 15vw, 96px); }
@@ -284,7 +232,7 @@ button:active, .actions a:active { transform: scale(.97); }
   .schedule-title { font-size: 13px; gap: 8px; }
   .campuses button { font-size: 12px; }
   #preview-map { height: clamp(260px, 36svh, 450px); border-radius: 18px; }
-  .crests { width: 110vw; margin-block: 44px; }
+  .crests { width: 96vw; margin-block: 44px; }
   .credits div { gap: 10px 15px; }
 }
 @media (max-aspect-ratio: 4/5) {
@@ -325,3 +273,36 @@ button:active, .actions a:active { transform: scale(.97); }
   *, *::after, *::before { transition: none !important; animation: none !important; }
   .primary:hover, .outline:hover, button:active, .actions a:active { transform: none; }
 }
+
+/* One camera rig spans all chapters. Native scrolling remains available to touch and keyboard. */
+.journey { display: none; pointer-events: none; position: fixed; inset: 0; }
+.has-flight .journey { display: block; }
+#world, #flight-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+#world { z-index: 1; }
+#flight-path path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 9; }
+#flight-path path:first-child { stroke: #48699452; stroke-width: 4; }
+.has-flight .scene, .has-flight #flags { background: transparent; }
+.has-flight .scene .art, .has-flight #intro::before { display: none; }
+.has-flight .scene { perspective: 1200px; }
+.has-flight .copy {
+  transform: translateY(calc(var(--phase, 0) * -3vh)) rotateX(calc(var(--phase,0) * 7deg));
+  opacity: clamp(0, calc(1.62 - max(var(--phase,0), -1 * var(--phase,0)) * 2.7), 1);
+}
+.has-flight .schedule, .has-flight #preview-map {
+  transform: rotateX(calc(var(--phase,0) * -12deg)) translateY(calc(var(--phase,0) * -4vh));
+}
+.crests { border-radius: 5%; mask-image: radial-gradient(ellipse 63% 65%, black 68%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-snap-type: y mandatory; }
+  .scene { scroll-snap-stop: always; }
+  @keyframes crest-rise {
+    0% { opacity: 0; transform: translateY(68px) rotateX(16deg) scale(.93); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+  @keyframes drift { to { translate: 0 -10px; } }
+  #about.in-view .crests { animation: crest-rise 1.1s var(--ease) both, drift 3.6s 1.1s ease-in-out infinite alternate; }
+  .schedule a { transition: background-color .3s, padding-left .35s var(--ease); }
+  .schedule a:hover { padding-left: 5%; }
+}
+.has-flight .crests.mounted { visibility: hidden; }
+#hk .art img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center bottom; }

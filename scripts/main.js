@@ -8,9 +8,35 @@ const admitSync = (() => {
     && navigator.doNotTrack !== "1"
     && navigator.globalPrivacyControl !== true;
 
+  const menu = document.querySelector(".menu");
+  const mast = document.querySelector(".mast");
+  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    if (menu.getAttribute("aria-expanded") === "true") mast.querySelector("nav a").focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!mast.contains(event.target) || event.target.closest("a")) closeMenu();
+  });
+  mast.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !mast.contains(event.relatedTarget)) closeMenu();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
   const translations = {
     "zh-CN": {
       navigation: "主导航",
+      navUs: "美国本科",
+      navHk: "香港本科",
+      navUk: "英国本科",
+      navOther: "其他海外本科",
+      navSummer: "美国夏校",
+      navFlags: "标记对比",
       language: "语言",
       home: "主页",
       campusMap: "院校地图",
@@ -164,6 +190,12 @@ const admitSync = (() => {
     },
     "en-US": {
       navigation: "Primary navigation",
+      navUs: "U.S. Colleges",
+      navHk: "Hong Kong",
+      navUk: "UK",
+      navOther: "Other regions",
+      navSummer: "U.S. Summer",
+      navFlags: "Flagged",
       language: "Language",
       home: "Home",
       campusMap: "School Map",
