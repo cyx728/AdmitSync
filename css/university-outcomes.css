@@ -13,7 +13,7 @@
 }
 
 .outcomes-controls select,
-.rank-filter-field :is(input, select) {
+.rank-filter-field select {
   max-width: 100%;
   min-height: 32px;
   padding: 4px 7px;
@@ -29,6 +29,35 @@
   display: grid;
   gap: 4px;
   font-weight: 650;
+}
+
+.rank-filter .filter-labels {
+  border: 0;
+  padding: 0;
+}
+
+.rank-filter .filter-labels .filter-actions {
+  margin-top: 12px;
+}
+
+.rank-filter .filter-options {
+  max-height: min(320px, 100dvh - 260px);
+  min-height: 64px;
+  overscroll-behavior: contain;
+}
+
+.rank-filter .filter-option {
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.rank-filter .filter-option:is(:hover, :focus-within, :has(:checked)) {
+  background: var(--hover);
+}
+
+.rank-filter .filter-apply:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
 .outcomes-ranking > summary,

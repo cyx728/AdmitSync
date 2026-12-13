@@ -4,7 +4,6 @@ const universityOutcomes = (() => {
   const zh = () => document.documentElement.lang === "zh-CN";
   const message = (chinese, english) => zh() ? chinese : english;
   const local = (value) => typeof value === "string" ? value : value[document.documentElement.lang];
-  const normalize = (text) => text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const sortRank = (rank) => Number(rank?.match(/\d+/)?.[0] ?? Infinity);
   let request;
 
@@ -179,8 +178,6 @@ const universityOutcomes = (() => {
     book.append(summary, regionLabel, groupLabel, salaryScope, coverage, table, missing);
     root.append(book);
 
-    const choices = Object.entries(data.subjects).map(([key, subject]) => [key,
-      [...Object.values(subject.name), ...(subject.aliases ?? [])].map(normalize)]);
     const records = institutionIds
       ? institutionIds.map((id) => data.institutions[id]).filter(Boolean)
       : Object.values(data.institutions);
@@ -189,7 +186,6 @@ const universityOutcomes = (() => {
     let selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
     let selected;
     let matches;
-    let subject = "";
 
     function renderMeasures() {
       const available = groups.filter(([, group]) => group.geographicRegion === selectedRegion);
@@ -240,18 +236,6 @@ const universityOutcomes = (() => {
       table.replaceChildren(head, body);
     }
 
-    function setSubject(value) {
-      subject = value.trim();
-      if (!subject) {
-        matches = undefined;
-        return;
-      }
-      const query = normalize(subject);
-      const exact = choices.filter(([, names]) => names.includes(query));
-      const matching = exact.length || !query ? exact : choices.filter(([, names]) => names.some((name) => name.includes(query)));
-      matches = new Set(matching.map(([key]) => key));
-    }
-
     function renderLanguage() {
       summary.textContent = message("地区薪资排名", "Regional earnings rankings");
       regionText.textContent = message("收入地区", "Earnings region");
@@ -269,11 +253,15 @@ const universityOutcomes = (() => {
 
     return {
       root,
-      get subject() { return subject; },
+      get subject() {
+        return matches ? Array.from(matches, key => local(data.subjects[key].name)).join(message("、", ", ")) : "";
+      },
       get matches() { return matches; },
-      setSubject,
+      setSubjects(keys) {
+        matches = keys.length ? new Set(keys) : undefined;
+      },
       reset() {
-        setSubject("");
+        matches = undefined;
         selectedRegion = regionIds.includes(defaultRegion) ? defaultRegion : regionIds[0];
         renderLanguage();
       },

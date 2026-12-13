@@ -91,6 +91,7 @@
   const filterOrder = filterForm.elements.namedItem("order");
   const filterLegend = filterForm.querySelector(".filter-labels legend");
   const filterSelectionActions = filterForm.querySelector(".filter-labels .filter-actions");
+  const filterApply = filterForm.querySelector(".filter-apply");
   const popover = document.getElementById("source-popover");
   const popoverTitle = document.getElementById("source-title");
   const popoverTags = popover.querySelector(".source-tags");
@@ -413,6 +414,12 @@
     return index < 0 ? difficultyOrder.length : direction * index;
   }
 
+  function syncRankOptions() {
+    const show = filterForm.elements.namedItem("rank-mode").value === "subject";
+    filterSelectionActions.hidden = filterOptions.hidden = !show;
+    filterApply.disabled = show && !filterOptions.querySelector("input:checked");
+  }
+
   function renderRankOptions() {
     const modeLabel = element("label", "rank-filter-field");
     const mode = element("select");
@@ -424,31 +431,16 @@
     if (outcomesFilters) mode.append(new Option(message("专业排名", "Subject rankings"), "subject"));
     mode.value = rankMode;
     modeLabel.append(element("span", "", message("排名方式", "Ranking mode")), mode);
-    filterOptions.replaceChildren(modeLabel);
-    if (!outcomesFilters) return;
-
-    const subjectLabel = element("label", "rank-filter-field");
-    const subject = element("input");
-    subject.type = "search";
-    subject.name = "rank-subject";
-    subject.autocomplete = "off";
-    subject.placeholder = message("例如：计算机、经济学", "e.g. Computer Science, Economics");
-    subject.value = outcomesFilters.subject;
-    const suggestions = element("datalist");
-    suggestions.id = "ranked-subjects";
-    for (const { name } of Object.values(outcomes.subjects)) suggestions.append(new Option(local(name)));
-    subject.setAttribute("list", suggestions.id);
-    subjectLabel.append(element("span", "", message("搜索专业", "Search subjects")), subject);
-    filterOptions.append(subjectLabel, suggestions);
-
-    function updateSubjectInput() {
-      const show = mode.value === "subject";
-      subjectLabel.hidden = !show;
-      subject.disabled = !show;
-      subject.required = show;
-    }
-    mode.addEventListener("change", updateSubjectInput);
-    updateSubjectInput();
+    filterSelectionActions.before(modeLabel);
+    const selected = outcomesFilters?.matches ?? new Set();
+    const collator = new Intl.Collator(language());
+    const subjects = Object.entries(outcomes?.subjects ?? {})
+      .map(([key, subject]) => [key, local(subject.name)])
+      .sort(([keyA, nameA], [keyB, nameB]) =>
+        Number(selected.has(keyB)) - Number(selected.has(keyA)) || collator.compare(nameA, nameB));
+    filterOptions.replaceChildren(...subjects.map(([key, name]) => filterOption(name, key, selected)));
+    mode.addEventListener("change", syncRankOptions);
+    syncRankOptions();
   }
 
   function openColumnFilter(field) {
@@ -457,6 +449,10 @@
     hidePopover();
     const byApplicant = field === "applicants";
     const byRank = field === "rank";
+    filterDialog.classList.toggle("rank-filter", byRank);
+    filterForm.querySelector(".rank-filter-field")?.remove();
+    filterOptions.hidden = filterApply.disabled = false;
+    filterLegend.hidden = byRank;
     const legend = byApplicant ? "applicantIdentity" : byRank ? "collegeRank" : "filterLabels";
     filterLegend.dataset.i18n = legend;
     filterLegend.textContent = admitSync.translate(legend);
@@ -504,16 +500,11 @@
     if (filterField === "applicants") {
       saveApplicantStatus(form.get("applicant") ?? "all");
     } else if (filterField === "rank") {
-      const subject = form.get("rank-subject")?.trim() ?? "";
       const mode = form.get("rank-mode");
-      if (mode === "subject" && !subject) {
-        const input = filterForm.elements.namedItem("rank-subject");
-        input.value = "";
-        input.reportValidity();
-        return;
-      }
+      const subjects = mode === "subject" ? form.getAll("label") : [];
+      if (mode === "subject" && !subjects.length) return;
       rankMode = mode;
-      outcomesFilters?.setSubject(rankMode === "subject" ? subject : "");
+      outcomesFilters?.setSubjects(subjects);
       sorting = undefined;
       saveFilterSettings();
     } else {
@@ -1763,7 +1754,7 @@
         if (group !== "both" && !appliesToApplicant(group)) applicantStatus = "all";
       } else if (subject) {
         rankMode = "subject";
-        outcomesFilters.setSubject(local(subject.name));
+        outcomesFilters.setSubjects([subjectKey]);
       } else {
         restoreFilterSettings();
         if (geographicRegion) outcomesFilters?.setRegion(geographicRegion);
@@ -1821,6 +1812,7 @@
   });
   filterForm.querySelector("[data-filter-cancel]").addEventListener("click", () => filterDialog.close());
   filterOptions.addEventListener("change", (event) => {
+    if (filterField === "rank") return syncRankOptions();
     const input = event.target;
     if (input.hasAttribute("data-filter-group")) {
       const leaves = input.closest(".filter-branch").querySelectorAll('input[name="label"]');
@@ -1833,7 +1825,8 @@
       for (const checkbox of filterOptions.querySelectorAll('input[name="label"]')) {
         checkbox.checked = button.dataset.selectLabels === "all";
       }
-      syncFilterGroups();
+      if (filterField === "rank") syncRankOptions();
+      else syncFilterGroups();
     });
   }
 
