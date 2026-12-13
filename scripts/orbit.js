@@ -139,14 +139,14 @@ function vapour(curve) {
 
 export function orbitMotion() {
   let seconds=0,lap=0;
-  return (dt,active,quiet,departure=null)=>{
+  return (dt,active,quiet,departing=false)=>{
     if(!quiet) seconds+=dt;
     if(!active) lap=0;
     else if(quiet) lap=1;
-    else if(departure===null) lap=Math.min(1,lap+dt/lapSeconds);
+    else if(!departing) lap=Math.min(1,lap+dt/lapSeconds);
     // Take off as the page moves and ease to rest at the end of the lap.
     const progress=lap*(.5+lap*(2-1.5*lap));
-    return {seconds,progress:progress+(active && !quiet ? departure??0 : 0)};
+    return {seconds,progress};
   };
 }
 
@@ -161,22 +161,23 @@ async function compose() {
   const planes=pilots.map(pilot=>pilot.plane);
   scene.add(softShadow(),earth,wake.ribbon,...planes);
   const motion=orbitMotion();
-  const tangent=new T.Vector3(),sample=new T.Vector3();
-  let pitch=0,yaw=0,rest=0,phase=0;
-  const point=delta=>curve.getPointAt(phase+delta,sample);
-  function animate(dt,active,shared,mobile,quiet,tx,ty,departure) {
-    const {seconds,progress}=motion(dt,active,quiet,departure);
-    phase=progress;
+  const tangent=new T.Vector3();
+  let pitch=0,yaw=0,rest=0;
+  function animate(dt,active,shared,mobile,quiet,tx,ty,departing) {
+    const {seconds,progress}=motion(dt,active,quiet,departing);
     earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
     planes[0].visible=shared && !mobile;
     planes[1].visible=shared && mobile;
     wake.ribbon.visible=shared;
+    // Preserve the exact launch pose for the cross-page glider, even
+    // when scrolling interrupts the entry lap. Earth keeps rotating.
+    if(departing) return;
     const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
     curve.getTangentAt(progress,tangent);
     // Keep the nose on the tangent through touchdown. Only then blend
     // in the small pointer-controlled turns and vertical drift.
-    rest=progress===1 && departure===null ? Math.min(.45,rest+dt) : 0;
+    rest=progress===1 ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
@@ -189,13 +190,13 @@ async function compose() {
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
     if(shared) wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,planes,point,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,planes,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
+  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departing=false,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -205,25 +206,21 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departure);
+    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departing);
     renderer.render(view.scene,view.camera);
-    if(!shared && departure===null) notifyFlight?.();
+    if(!shared && !departing) notifyFlight?.();
   }
   function resume() {
     cancelAnimationFrame(frame);
     last=0;
     draw(performance.now());
   }
-  function shareDepth(value,lap) {
-    if(shared===value && departure===lap) return;
-    const switched=shared!==value || (departure===null)!==(lap===null);
-    departure=lap;
+  function shareDepth(value,leaving) {
+    if(shared===value && departing===leaving) return;
+    departing=leaving;
     shared=value;
-    if(!visible && lap===null) view.resetLap();
-    // The cross-page renderer needs only the pilot pose. Keep the Earth
-    // canvas in its original slot and stop rendering it once off screen.
-    if(!shared && lap!==null) view.animate(0,true,false,mobile.matches,false,tx,ty,lap);
-    if(switched) resume();
+    if(!visible && !departing) view.resetLap();
+    resume();
   }
   async function load() {
     view=await compose();
@@ -246,7 +243,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     document.addEventListener("visibilitychange",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes,view.point);
+    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{
@@ -265,7 +262,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       visible=entry.isIntersecting;
-      if(!visible && departure===null) view?.resetLap();
+      if(!visible && !departing) view?.resetLap();
     }
     resume();
   },viewport).observe(section);
