@@ -14,7 +14,9 @@ function clock(hour, minute, saved, blocked = false) {
   };
   let timer;
   const inputs = ["day","sunset","night"].map(value=>({
-    value, setAttribute(){}, parentElement:{}, nextElementSibling:{}
+    value, setAttribute(name,text){ this[name]=text; },
+    focus(options){ assert.equal(options.preventScroll,true); },
+    click(){ events.change({target:this}); }
   }));
   const on = (name, fn) => { events[name]=fn; };
   const element = { addEventListener:on, querySelectorAll:()=>inputs, setAttribute(){}, append(){}, before(){} };
@@ -27,8 +29,14 @@ function clock(hour, minute, saved, blocked = false) {
   });
   events.DOMContentLoaded();
   return {
+    inputs, html:element.innerHTML,
     get value(){ return dataset.time; }, get stored(){return saved;},
     select(value) { events.change({target:{value}}); },
+    arrow(key) {
+      let prevented=false;
+      events.keydown({key,target:inputs.find(i=>i.checked),preventDefault(){prevented=true;}});
+      assert.equal(prevented,true);
+    },
     advance(hour,minute=0,days=0) {
       now=new Date(2026,11,13+days,hour,minute);
       timer();
@@ -37,6 +45,23 @@ function clock(hour, minute, saved, blocked = false) {
     restore:events.pageshow
   };
 }
+
+test("the three daylight icons retain accessible radio names without visible labels",()=>{
+  const {inputs,html}=clock(15,0);
+  assert.deepEqual(inputs.map(input=>input["aria-label"]),["Day","Sunset","Night"]);
+  assert.equal(html.match(/<svg /g).length,3);
+  assert.equal(html.match(/type="radio"/g).length,3);
+  assert.equal(html.replace(/<[^>]*>/g,"").trim(),"");
+});
+
+test("arrow keys wrap through the icon group without scrolling the current chapter",()=>{
+  const tab=clock(11,0);
+  for(const [key,value] of [["ArrowLeft","night"],["ArrowRight","day"],["ArrowDown","sunset"],["ArrowUp","day"]]) {
+    tab.arrow(key);
+    assert.equal(tab.value,value);
+    assert.deepEqual(tab.inputs.filter(i=>i.checked).map(i=>i.value),[value]);
+  }
+});
 
 test("local day boundaries include the minute of the switch",()=>{
   const tab=clock(5,59);
@@ -86,10 +111,19 @@ test("three CC0 photos have full-size and narrow-screen versions with matching p
         suffix?[1920,Math.round(1920*height/width)]:[width,height]);
     }
     const view=harbourViews[name];
-    for(const line of [view.ridge,view.city]) {
+    for(const line of [view.ridge,view.city,view.quay]) {
       assert.equal(line[0],0);
       assert.equal(line.at(-2),960);
       for(let i=2;i<line.length;i+=2) assert.ok(line[i]>=line[i-2]);
+    }
+    const waterfront=view.quay.filter((_,i)=>i%2);
+    assert.ok(Math.max(...waterfront)<view.shore);
+    let end=0;
+    for(const [left,right,foot,travel] of view.towers) {
+      assert.ok(left>=end && right>left && right<=960);
+      const roof=view.city.filter((y,i)=>i%2 && view.city[i-1]>=left && view.city[i-1]<right);
+      assert.ok(foot-Math.min(...roof)>travel*10);
+      end=right;
     }
     for(const [w,h,copy] of [[320,516,270],[390,792,333],[768,972,260],[1440,844,395],[1920,900,320],[2560,980,320]]) {
       const portrait=w/(h+52)<=1.15;
@@ -101,6 +135,28 @@ test("three CC0 photos have full-size and narrow-screen versions with matching p
       assert.ok(frame.left<w*.25 && frame.left+frame.width>w);
       assert.ok(frame.top+frame.height>h);
     }
+  }
+});
+
+test("retargeting a harbour fade keeps the composite opaque and preserves the current mix",async()=>{
+  const {harbourBlend}=await import("../scripts/central-parallax.js");
+  const weights=blend=>blend.map(layer=>layer.weight);
+  for(const target of [0,1,2]) {
+    const start=[0,1,2].map(i=>Number(i===(target+1)%3));
+    const halfway=harbourBlend(start,target,.5);
+    assert.equal(halfway[target].weight,.5);
+    const next=(target+2)%3;
+    assert.deepEqual(harbourBlend(weights(halfway),next,0),halfway);
+    for(const progress of [.01,.35,.7,.99,1]) {
+      const blend=harbourBlend(weights(halfway),next,progress);
+      let remaining=1;
+      for(const {weight,opacity} of blend.reverse()) {
+        assert.ok(Math.abs(weight-opacity*remaining)<1e-9);
+        remaining*=1-opacity;
+      }
+      assert.equal(remaining,0);
+    }
+    assert.equal(harbourBlend(weights(halfway),next,1)[next].weight,1);
   }
 });
 

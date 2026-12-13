@@ -199,7 +199,7 @@ export function startFlight() {
   if(renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compile(scene,camera);
   let stops=[],path=[],bounds=[],width,height,top,crossing,launch;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
-  let previousPose="",idleTimer,flightTime=0;
+  let previousPose="",idleTimer,flightTime=0,harbourGlide,landingX;
   function layout() {
     dirty=false;
     width=document.documentElement.clientWidth;
@@ -208,6 +208,7 @@ export function startFlight() {
     const rects=scenes.map(s=>s.getBoundingClientRect());
     stops=rects.map(b=>b.top+scrollY-top);
     path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
+    landingX=path[2][0];
     bounds=scenes.map(s=>{
       const b=s.querySelector(".copy").getBoundingClientRect();
       return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
@@ -275,6 +276,17 @@ export function startFlight() {
     const next=Math.min(i+1,path.length-1);
     const f=exit ? exit.fly : i===next?0:clamp((y-stops[i])/(stops[next]-stops[i]));
     const p=i+f, quiet=reduced.matches, arc=quiet?0:Math.sin(Math.PI*f);
+    // The last curve shares this endpoint, so its trail follows the glider
+    // across the open sky as the daylight photograph changes.
+    if(harbourGlide) {
+      harbourGlide.mix=quiet ? 1 : ease(clamp((now-harbourGlide.start)/950));
+      path[2][0]=mix(harbourGlide.x,landingX,harbourGlide.mix);
+      if(harbourGlide.mix<1 && Math.abs(p-2)<1) wake();
+      else {
+        path[2][0]=landingX;
+        harbourGlide=null;
+      }
+    }
     const blend=exit ? ease(f) : approach(quiet?Math.round(p):p);
     const orbit=!exit && blend===0;
     handOff?.(orbit,!!exit);
@@ -324,6 +336,7 @@ export function startFlight() {
       span=mix(pilot.scale.x*launch[2],span,blend);
     }
     const light=lightAircraft(plane,document.documentElement.dataset.time,1-ease(clamp(Math.abs(p-5)*1.75)));
+    if(harbourGlide) light.lerp(harbourGlide.color,1-harbourGlide.mix);
 
     const side=span*1.28;
     // Quantize the buffer size. Large, CSS-downscaled WebGL buffers otherwise
@@ -358,7 +371,12 @@ export function startFlight() {
   }
   addEventListener("scroll",wake,{passive:true});
   addEventListener("resize",resize);
-  addEventListener("admitsync:time",resize);
+  addEventListener("admitsync:time",()=>{
+    if(path[2] && !reduced.matches && Math.abs(scrollY-stops[2])<height) {
+      harbourGlide={start:performance.now(),x:path[2][0],color:currentPlane().children[0].material.color.clone()};
+    }
+    resize();
+  });
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
   const observer=new ResizeObserver(resize);

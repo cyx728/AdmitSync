@@ -47,8 +47,6 @@
       group.querySelectorAll("input").forEach((input, i) => {
         input.checked = input.value === current;
         input.setAttribute("aria-label", names[i]);
-        input.parentElement.title = names[i] + (input.checked ? " (" + status + ")" : "");
-        input.nextElementSibling.textContent = names[i];
       });
     }
     clearTimeout(timer);
@@ -79,9 +77,21 @@
       '<path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/><path d="M17.5 3v5M15 5.5h5"/>'
     ];
     group.innerHTML = periods.map((period, i) =>
-      '<label><input type="radio" name="daylight" value="' + period + '"><span></span>' +
+      '<label><input type="radio" name="daylight" value="' + period + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[i] + '</svg></label>'
     ).join("");
+    // Native radio navigation can scroll a sticky header into the previous
+    // chapter's snap point. Move focus without moving the document.
+    group.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const radios = group.querySelectorAll("input");
+      const next = radios[(periods.indexOf(event.target.value) + step + radios.length) % radios.length];
+      next.focus({ preventScroll: true });
+      next.click();
+    });
     group.addEventListener("change", event => {
       save({ period: event.target.value, until: schedule(new Date()).until });
       sync();

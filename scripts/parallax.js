@@ -1,5 +1,5 @@
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
-import { mountCentral } from "./central-parallax.js?v=93d19ac03337";
+import { mountCentral } from "./central-parallax.js?v=6f07044f8de4";
 
 function planes(stage,image,sheet,displayWidth) {
   const w=image.naturalWidth ?? image.width,h=image.naturalHeight ?? image.height;
@@ -140,6 +140,6 @@ export function startParallax(reduced,viewport) {
   mountCentral(harbour,scene=>{
     scenes.set(harbour,scene);
     wake();
-  });
+  },reduced);
   return (a,b)=>{tx=a;ty=b;};
 }

@@ -453,15 +453,18 @@ button:active, .actions a:active { transform: scale(.97); }
   mask-composite: intersect;
 }
 /* The portrait sky continues up behind the translated heading. */
-#hk {
+#hk, .harbour-view[data-period="day"] {
   --paper: #3c6897;
   --sky-edge: #96b2d0;
+}
+#hk, .harbour-view { background: linear-gradient(150deg,var(--paper),var(--sky-edge)); }
+.harbour-view { position: absolute; inset: 0; }
+#hk {
   padding: clamp(26px, 9svh, 130px) var(--gutter) 0;
   align-items: flex-start;
-  background: linear-gradient(150deg,var(--paper),var(--sky-edge));
 }
-[data-time="sunset"] #hk { --paper: #723f52; --sky-edge: #d68278; }
-[data-time="night"] #hk { --paper: #040608; --sky-edge: #111b25; }
+[data-time="sunset"] #hk, .harbour-view[data-period="sunset"] { --paper: #723f52; --sky-edge: #d68278; }
+[data-time="night"] #hk, .harbour-view[data-period="night"] { --paper: #040608; --sky-edge: #111b25; }
 #hk .copy {
   width: min(43vw, 640px);
   text-shadow: 0 1px 10px #07193255;
@@ -480,15 +483,18 @@ button:active, .actions a:active { transform: scale(.97); }
 #hk .art { inset: 0; width: 100%; height: 100%; }
 #hk .harbour-frame { position: absolute; overflow: hidden; }
 #hk .harbour-frame.ultrawide { mask-image: linear-gradient(to right,transparent 1%,black 28%); }
-#hk .harbour-water { transform-origin: 50% 0; }
-.harbour-lamps { position: absolute; inset: 0; }
+.harbour-tower { transform-origin: 50% 100%; }
+.harbour-district, .harbour-lamps, .harbour-surface { position: absolute; inset: 0; }
+.harbour-surface { transform-origin: 50% 0; }
+.harbour-surface canvas { inset: 0; width: 100%; height: 100%; }
 .harbour-lamps i {
   position: absolute; width: 2px; height: 2px; background: #fff7bb; opacity: 0;
   border-radius: 50%; box-shadow: 0 0 3px #ffcf64, 0 0 9px #ff9547;
 }
 @media (prefers-reduced-motion: no-preference) {
   .playing .harbour-lamps i { animation: glimmer 6.5s ease-in-out infinite; }
-  .playing .harbour-frame > * { will-change: transform; }
+  .playing .harbour-frame > *, .playing .harbour-tower { will-change: transform; }
+  .harbour-credit { transition: color .45s; }
 }
 @keyframes glimmer { 0%,50%,100% { opacity: 0; } 24% { opacity: .88; } 66% { opacity: .3; } }
 .harbour-credit {
