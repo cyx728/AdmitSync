@@ -17,7 +17,7 @@ const smallAnchors={
 const artwork={
   intro:[321.5,241.5,257,640,360.19], portrait:[107,224,166,202,358.93],
   uk:[287,90,24,390,390],
-  other:[307.5,54,57,360,360], summer:[202.5,204,85,660,371.45],
+  other:[291,69,57,360,360], summer:[202.5,204,85,660,371.45],
 };
 
 function landing(section,compact,portrait,top,height,width) {
@@ -133,7 +133,7 @@ export function startFlight() {
   const trail=overlay.querySelector("svg");
   const scenes=[...document.querySelectorAll(".scene")];
   const earthIndex=scenes.findIndex(section=>section.id==="other");
-  let handOff;
+  let handOff,dockPoses,orbit=false;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
   const portrait=matchMedia("(max-aspect-ratio:4/5)");
@@ -233,6 +233,8 @@ export function startFlight() {
       .22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76),
       z,"ZXY"
     );
+    const approach=T.MathUtils.smoothstep(Math.abs(p-earthIndex),0,.2);
+    if(dockPoses && approach<1) plane.quaternion.slerp(dockPoses[Number(portrait.matches)],1-approach);
     plane.children[0].material.color.copy(white).lerp(blue,1-ease(clamp(Math.abs(p-5)*1.75)));
 
     const side=span*1.28;
@@ -244,13 +246,13 @@ export function startFlight() {
     overlay.classList.toggle("cruising",p>.72);
     // Inside the Earth scene the glider shares its depth buffer with the
     // planet. During a scroll the full-page renderer takes it back.
-    const orbit=Math.abs(y-stops[earthIndex])<2;
+    // Ignore small scroll bounces after the page snaps into place.
+    orbit=Math.abs(y-stops[earthIndex])<(orbit ? 16 : 2);
     handOff?.(orbit);
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    const approach=T.MathUtils.smoothstep(Math.abs(p-earthIndex),0,.2);
     drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc)*approach);
-    const pose=[plane.id,plane.rotation.x,plane.rotation.y,z,planeCanvas.width,plane.children[0].material.color.b].join("/");
+    const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,plane.children[0].material.color.b].join("/");
     if(previousPose!==pose) {
       renderer.render(scene,camera);
       previousPose=pose;
@@ -286,5 +288,10 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
   function observe(image) { observer.observe(image);resize(); }
-  return {steer,observe,observeOrbit(image,dock){handOff=dock;observe(image);}};
+  function observeOrbit(image,dock,poses) {
+    handOff=dock;
+    dockPoses=poses;
+    observe(image);
+  }
+  return {steer,observe,observeOrbit};
 }

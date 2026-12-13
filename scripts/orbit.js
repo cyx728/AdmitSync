@@ -6,18 +6,40 @@ const tau=2*Math.PI;
 export const lapSeconds=5.4;
 export const rotationSeconds=48;
 
-// Coordinates relative to the centre of the globe, positive Z towards the
-// viewer. Close the spline at the cross-page glider's resting position.
+// Orthogonal, equal-length radii define a circle centred on the Earth.
+// Tilt it away from the viewer just enough to pass behind the globe.
 export function orbitPath() {
-  const points=[
-    [131.5,120,6],[146,95,-32],[119,38,-110],[64,5,-151],
-    [0,-14,-172],[-88,-25,-141],[-134,-26,-81],[-149,-44,0],
-    [-132,-59,82],[-68,-55,151],[0,-29,172],[66,5,154],
-    [110,47,114],[109,97,66],
-  ];
-  const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)),true);
-  curve.arcLengthDivisions=800;
-  return curve;
+  const start=new T.Vector3(115,105,6);
+  const quarter=new T.Vector3(start.y,-start.x,0)
+    .setLength(start.length())
+    .applyAxisAngle(start.clone().normalize(),T.MathUtils.degToRad(38));
+  return {
+    length:tau*start.length(),
+    getPointAt(u,target=new T.Vector3()) {
+      const angle=(u%1)*tau;
+      return target.copy(start).multiplyScalar(Math.cos(angle)).addScaledVector(quarter,Math.sin(angle));
+    },
+    getTangentAt(u,target=new T.Vector3()) {
+      const angle=(u%1)*tau;
+      return target.copy(quarter).multiplyScalar(Math.cos(angle)).addScaledVector(start,-Math.sin(angle)).normalize();
+    },
+  };
+}
+
+// The desktop and portrait models have different fold angles. Rotate their
+// actual keel-to-nose vectors onto local +X before yaw, pitch and roll.
+export function orbitPilot(mobile) {
+  const plane=flightModel(mobile);
+  const keel=plane.getObjectByName("Keel").geometry.attributes.position;
+  const forward=new T.Vector3().fromBufferAttribute(keel,1)
+    .sub(new T.Vector3().fromBufferAttribute(keel,0)).normalize();
+  const trim=new T.Quaternion().setFromUnitVectors(forward,new T.Vector3(1,0,0));
+  function aim(tangent,roll=0) {
+    plane.rotation.set(roll,-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y)),
+      Math.atan2(tangent.y,tangent.x),"ZYX");
+    plane.quaternion.multiply(trim);
+  }
+  return {plane,aim};
 }
 
 function softShadow() {
@@ -91,7 +113,7 @@ function vapour(curve) {
     time.value=seconds;
     tail.set(-.405,-.048,0).applyQuaternion(plane.quaternion)
       .multiplyScalar(plane.scale.x).add(plane.position);
-    const start=(1+progress-.023)%1;
+    const start=(1+progress-.405*plane.scale.x/curve.length)%1;
     for(let i=0;i<=segments;i++) {
       const age=i/segments,u=(1+start-age*.59)%1;
       curve.getPointAt(u,centres[i]).lerp(tail,1-T.MathUtils.smoothstep(age,0,.12));
@@ -111,11 +133,11 @@ function vapour(curve) {
 }
 
 export function orbitMotion() {
-  let seconds=0,lap=0,entered=false;
+  let seconds=0,lap=0;
   return (dt,docked,quiet)=>{
     if(!quiet) seconds+=dt;
-    if(docked) entered=true;
-    if(entered) lap=quiet || !docked ? 1 : Math.min(1,lap+dt/lapSeconds);
+    if(!docked) lap=0;
+    else lap=quiet ? 1 : Math.min(1,lap+dt/lapSeconds);
     return {seconds,progress:lap*lap*(3-2*lap)};
   };
 }
@@ -127,35 +149,39 @@ async function compose() {
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
   const curve=orbitPath(),wake=vapour(curve);
-  const planes=[flightModel(false),flightModel(true)];
-  scene.add(softShadow(),earth,wake.ribbon,...planes);
+  const pilots=[orbitPilot(false),orbitPilot(true)];
+  const dockPoses=pilots.map(({plane,aim})=>{
+    aim(curve.getTangentAt(0));
+    return plane.quaternion.clone();
+  });
+  scene.add(softShadow(),earth,wake.ribbon,...pilots.map(pilot=>pilot.plane));
   const motion=orbitMotion();
   const tangent=new T.Vector3();
-  let pitch=0,yaw=0;
+  let pitch=0,yaw=0,rest=0;
   function animate(dt,docked,mobile,quiet,tx,ty) {
     const {seconds,progress}=motion(dt,docked,quiet);
     earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
-    planes[0].visible=docked && !mobile;
-    planes[1].visible=docked && mobile;
-    const plane=planes[Number(mobile)];
+    pilots[0].plane.visible=docked && !mobile;
+    pilots[1].plane.visible=docked && mobile;
+    const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
     curve.getTangentAt(progress,tangent);
-    const bank=T.MathUtils.smoothstep(progress,0,.056)*(1-T.MathUtils.smoothstep(progress,.93,1));
+    // Keep the nose on the tangent through touchdown. Only then blend
+    // in the small pointer-controlled turns and vertical drift.
+    rest=progress===1 ? Math.min(.45,rest+dt) : 0;
+    const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
     yaw+=follow*((quiet?0:tx)-yaw);
     const t=quiet?0:seconds;
-    const heading=Math.atan2(tangent.y,tangent.x)-.37;
-    plane.rotation.set(
-      -.36*bank*tangent.z+.10*pitch+.014*Math.sin(t*1.21),
-      .25*bank*Math.sin(progress*tau)+.17*yaw+.013*Math.sin(t*.73),
-      heading*bank+.054*yaw-.127*pitch+.009*Math.sin(t*1.19),"ZXY"
-    );
-    plane.position.y+=quiet ? 0 : 1.5*Math.sin(t*1.32);
-    plane.scale.setScalar(57*(1+bank*plane.position.z*.00062));
+    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21));
+    plane.rotateY(idle*(.17*yaw+.013*Math.sin(t*.73)));
+    plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
+    plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
+    plane.scale.setScalar(57*(1+(plane.position.z-6)*.00062));
     wake.update(progress,t,plane);
   }
-  return {scene,camera,animate};
+  return {scene,camera,animate,dockPoses,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
@@ -182,6 +208,8 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   function dock(value) {
     if(docked===value) return;
     docked=value;
+    // A direct jump to another chapter can stop drawing before the next tick.
+    if(!value) view.resetLap();
     resume();
   }
   async function load() {
@@ -202,8 +230,9 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     document.addEventListener("visibilitychange",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    if(flight) flight.observeOrbit(canvas,dock);
-    else docked=true;
+    if(flight) flight.observeOrbit(canvas,dock,view.dockPoses);
+    else new IntersectionObserver(([entry])=>dock(entry.intersectionRatio>=.9),
+      {...viewport,threshold:.9}).observe(section);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{
