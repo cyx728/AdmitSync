@@ -72,7 +72,7 @@ python scripts/serve.py
 - 修改首页双语文案或项目名称后，运行 `python scripts/subset-home-fonts.py`（需要 fonttools 和 Brotli）。脚本从原版普惠体生成 WOFF2 和 WOFF 子集，固定倒计时的扩展字符按需加载。完整字体保留用于缺字回退和其他页面。
 - 修改夏校背景、标记或校徽模型后，运行 `node scripts/bake-home.cjs`（需要 Playwright、Chrome 和 sharp）。脚本按原画布尺寸导出无损 WebP 并校验像素。纸飞机和四层校徽的运动仍由浏览器控制。
 - 更换美国或英国校园原图，或修改 `scripts/architecture.js` 中的遮挡区域后，可单独运行 `node scripts/bake-home.cjs --campuses`。两张无损图只保存柱廊遮罩和各层需要补画的像素。浏览器仍会按设备像素密度绘制建筑轮廓，并实时计算各层透视。若补画图未及时就绪，页面会用原图现场生成图层。
-- 修改维港的山景、楼群、码头或建筑材质后，运行 `node scripts/bake-harbour.cjs` 重新生成五个独立的 SVG 图层，再运行 `node --test tests/harbour.test.cjs` 核对源图和导出结果。每层保留原来的深度和坐标。灯光、帆船和六层波浪仍在页面中独立运动。直接跳到香港章节时，浏览器会即时绘制尚未加载的图层。
+- 修改维港的山景、楼群、码头或建筑材质后，运行 `node scripts/bake-harbour.cjs` 重新生成 `vh-plates.js` 里的五个独立 SVG 图层，再运行 `node --test tests/harbour.test.cjs` 核对源图和导出结果。每层保留原来的深度和坐标。灯光、帆船和六层波浪仍在页面中独立运动。直接跳到香港章节时，浏览器会即时绘制尚未加载的图层。
 
 ## GitHub Pages
 

@@ -1,4 +1,4 @@
-import { harbour } from "./harbour.js?v=0de2f0fac4c6";
+import { harbour } from "./harbour.js?v=9836b799a29e";
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
 
 // Architecture uses the photographs' shared optical centre. The harbour
@@ -7,6 +7,7 @@ function planes(stage,image,sheet,displayWidth) {
   const w=image?.naturalWidth ?? image?.width ?? 1672,h=image?.naturalHeight ?? image?.height ?? 941;
   const scale=Math.min(1.5,Math.max(1,Math.round(displayWidth)*devicePixelRatio/w));
   const layers=[],pending=new Set();
+  let plates;
   function add(element,name,depth,x,y,width,height,slope=0) {
     element.setAttribute("class",name);
     Object.assign(element.style,{left:x/w*100+"%",top:y/h*100+"%",width:width/w*100+"%",height:height/h*100+"%"});
@@ -29,15 +30,14 @@ function planes(stage,image,sheet,displayWidth) {
     svg.setAttribute("viewBox",[x,y,width,height].join(" "));
     svg.setAttribute("preserveAspectRatio","none");
     if(typeof art==="function") {
-      const use=document.createElementNS(svg.namespaceURI,"use");
-      const fallback=()=>{
-        if(pending.delete(fallback)) svg.innerHTML=art();
+      // Share one download. Parsing five external <use> documents was
+      // costly on mobile, even when the host SVGs were cheap to create.
+      const paint=content=>{
+        if(pending.delete(paint)) svg.innerHTML=content || art();
       };
-      pending.add(fallback);
-      use.addEventListener("load",()=>pending.delete(fallback),{once:true});
-      use.addEventListener("error",fallback,{once:true});
-      use.setAttribute("href",new URL("../assets/images/home/baked/vh-"+name+".svg#plate",import.meta.url));
-      svg.append(use);
+      pending.add(paint);
+      plates ??= import("../assets/images/home/baked/vh-plates.js");
+      plates.then(module=>paint(module.default[name]),()=>paint());
     } else svg.innerHTML=art;
     add(svg,name,depth,x,y,width,height);
   }

@@ -363,9 +363,3 @@ export function harbour(layer,{defer=false}={}) {
   swells.forEach(([y],i)=>layer("swell swell-"+i,14+i*5,left,y-16,right-left,120,water(i)));
   layer("junk",51,1178,682,398,256,junk());
 }
-
-// Standalone SVG images need their own paint servers.
-export function harbourArtwork(name,x,y,width,height,art) {
-  const defs=["district","midrise","quay"].includes(name) ? materials() : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${width} ${height}" preserveAspectRatio="none"><g id="plate">${defs}${art}</g></svg>\n`;
-}
