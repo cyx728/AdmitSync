@@ -29,7 +29,7 @@ body.summer-page { --application: #2265c0; }
 .comparison-header { padding: 18px 22px; }
 .about-section, .campus-timeline-events { padding: clamp(16px, 3vw, 36px); }
 .campus-timeline-events { padding-left: clamp(30px, 4vw, 48px); }
-.program-search input, .applicant-filter select, .filter-sort select, .subject-filter input[type="search"] {
+.program-search input, .filter-sort select, .subject-filter input[type="search"] {
   background: var(--subtle);
   border: 1px solid var(--line);
   border-radius: var(--radius);

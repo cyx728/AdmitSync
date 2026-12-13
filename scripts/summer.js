@@ -77,8 +77,8 @@
   const resetFilters = comparison.querySelector("[data-reset-filters]");
   const searchInput = comparison.querySelector("[data-program-search]");
   const searchStatus = comparison.querySelector("[data-search-status]");
-  const applicantSelect = comparison.querySelector("[data-applicant-filter]");
   const applicantKey = "admitsync:applicant-status";
+  const applicantOptions = { all: "applicantAll", us: "applicantUS", international: "applicantInternational" };
   const applicantLabels = {
     both: { "zh-CN": "均可申请", "en-US": "Both" },
     us: { "zh-CN": "限美国身份", "en-US": "U.S. only" },
@@ -89,6 +89,8 @@
   const filterForm = filterDialog.querySelector("form");
   const filterOptions = filterForm.querySelector("[data-filter-options]");
   const filterOrder = filterForm.elements.namedItem("order");
+  const filterLegend = filterForm.querySelector(".filter-labels legend");
+  const filterSelectionActions = filterForm.querySelector(".filter-labels .filter-actions");
   const popover = document.getElementById("source-popover");
   const popoverTitle = document.getElementById("source-title");
   const popoverTags = popover.querySelector(".source-tags");
@@ -114,6 +116,7 @@
   let openSource;
   let hideTimer;
   let filterField;
+  let applicantStatus = "all";
   let sorting;
   let subjectColors;
   let usRoundPlans;
@@ -147,13 +150,18 @@
   });
   const fieldNames = filterControls.map(({ field }) => field).filter((field) => field !== "program" && field !== "flag");
   const fieldLabels = new Map(filterControls.map(({ field, label }) => [field, label]));
-  const rowFieldNames = applicantSelect ? [...fieldNames, "applicants"] : fieldNames;
-  fieldLabels.set("applicants", "applicantIdentity");
+  const hasApplicantFilter = fieldNames.includes("applicants");
+  const canSortField = (field) => field !== "flag" && field !== "applicants";
 
   function restoreApplicantStatus() {
-    if (!applicantSelect) return;
+    if (!hasApplicantFilter) return;
     const saved = admitSync.readPreference(applicantKey);
-    applicantSelect.value = saved === "us" || saved === "international" ? saved : "all";
+    applicantStatus = Object.hasOwn(applicantOptions, saved) ? saved : "all";
+  }
+
+  function saveApplicantStatus(value) {
+    applicantStatus = value;
+    admitSync.writePreference(applicantKey, value);
   }
 
   function applicantGroup(program) {
@@ -192,11 +200,11 @@
   }
 
   function appliesToApplicant(audience) {
-    return !applicantSelect || applicantSelect.value === "all" || !audience || audience === applicantSelect.value;
+    return applicantStatus === "all" || !audience || audience === applicantStatus;
   }
 
   function applicantTimeline(program) {
-    if (!applicantSelect || applicantSelect.value === "all") return program.timeline;
+    if (applicantStatus === "all") return program.timeline;
     return program.timeline.filter((event) => appliesToApplicant(event.audience)).map((event) => {
       if (!event.end) return event;
       const candidates = (event.milestones ?? []).filter((point) => appliesToApplicant(point.audience));
@@ -293,6 +301,7 @@
     if (catalog.geographicRegions?.[saved.geographicRegion]) geographicRegion = saved.geographicRegion;
 
     for (const { field } of filterControls) {
+      if (field === "applicants") continue;
       const stored = saved.selections?.[field];
       if (!Array.isArray(stored)) continue;
       const entries = filterEntries(field);
@@ -302,7 +311,7 @@
     }
 
     const order = saved.sorting;
-    if (order && order.field !== "flag" && filterControls.some(({ field }) => field === order.field) &&
+    if (order && canSortField(order.field) && filterControls.some(({ field }) => field === order.field) &&
         ["ascending", "descending"].includes(order.order)) {
       sorting = order;
     }
@@ -383,8 +392,8 @@
   }
 
   function showSortOptions(field) {
-    filterOrder.closest("label").hidden = field === "flag";
-    if (field === "flag") return;
+    filterOrder.closest("label").hidden = !canSortField(field);
+    if (!canSortField(field)) return;
 
     const choices = [["default", "sortDefault"]];
     if (sorting && sorting.field !== field) choices.unshift(["keep", "sortKeep"]);
@@ -407,6 +416,33 @@
     filterField = field;
     filterDialog.classList.toggle("subject-filter", field === "subject");
     hidePopover();
+    const byApplicant = field === "applicants";
+    const legend = byApplicant ? "applicantIdentity" : "filterLabels";
+    filterLegend.dataset.i18n = legend;
+    filterLegend.textContent = admitSync.translate(legend);
+    filterSelectionActions.hidden = byApplicant;
+    if (byApplicant) {
+      const options = Object.entries(applicantOptions).map(([value, key]) => {
+        const label = element("label", "filter-option");
+        const input = element("input");
+        input.type = "radio";
+        input.name = "applicant";
+        input.value = value;
+        input.checked = applicantStatus === value;
+        label.append(input, element("span", "", admitSync.translate(key)));
+        return label;
+      });
+      filterOptions.replaceChildren(...options);
+    } else {
+      renderLabelOptions(field);
+    }
+    filterOptions.scrollTop = 0;
+    filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(fieldLabels.get(field));
+    showSortOptions(field);
+    filterDialog.showModal();
+  }
+
+  function renderLabelOptions(field) {
     const selected = filters.get(field);
     const entries = [...filterEntries(field)];
     const collator = new Intl.Collator(language(), { numeric: true, sensitivity: "base" });
@@ -418,29 +454,29 @@
 
     filterOptions.replaceChildren(...filterTreeOptions(filterTree(entries, field), selected));
     syncFilterGroups();
-    filterOptions.scrollTop = 0;
-    filterDialog.querySelector("h2").textContent = field === "flag" ? "Flag" : admitSync.translate(fieldLabels.get(field));
-    showSortOptions(field);
-    filterDialog.showModal();
   }
 
   function applyColumnFilter(event) {
     event.preventDefault();
-    const selected = new Set(new FormData(filterForm).getAll("label"));
-    if (selected.size === filterOptions.querySelectorAll('input[name="label"]').length) filters.delete(filterField);
-    else filters.set(filterField, selected);
-
-    if (filterField !== "flag") {
-      const order = filterOrder.value;
-      if (order === "default") sorting = undefined;
-      if (order === "ascending" || order === "descending") sorting = { field: filterField, order };
+    const form = new FormData(filterForm);
+    if (filterField === "applicants") {
+      saveApplicantStatus(form.get("applicant") ?? "all");
+    } else {
+      const selected = new Set(form.getAll("label"));
+      if (selected.size === filterOptions.querySelectorAll('input[name="label"]').length) filters.delete(filterField);
+      else filters.set(filterField, selected);
+      if (canSortField(filterField)) {
+        const order = filterOrder.value;
+        if (order === "default") sorting = undefined;
+        if (order === "ascending" || order === "descending") sorting = { field: filterField, order };
+      }
+      saveFilterSettings();
     }
-    saveFilterSettings();
     filterDialog.close();
     renderProgramRows();
     if (summer) admitSync.track("summer-filter-apply", {
       field: filterField,
-      filtered: filters.has(filterField),
+      filtered: filterIsActive(filterField),
       order: sorting?.field === filterField ? sorting.order : "default",
     });
   }
@@ -478,7 +514,7 @@
     const programs = catalog.programs.filter((program) => {
       if (geographicRegion && program.geographicRegion !== geographicRegion) return false;
       if (outcomesFilters?.matches && !outcomesFilters.ranks(outcomesId(program)).length) return false;
-      const group = applicantSelect ? applicantGroup(program) : "both";
+      const group = hasApplicantFilter ? applicantGroup(program) : "both";
       if (group !== "both" && !appliesToApplicant(group)) return false;
       if (!keywords.every((word) => searchablePrograms.get(program.id).some((label) => label.includes(word)))) return false;
       return activeFilters.every(([field, selected]) =>
@@ -526,20 +562,23 @@
     }));
   }
 
+  function filterIsActive(field) {
+    return field === "applicants" ? applicantStatus !== "all" : filters.has(field);
+  }
+
   function renderFilterControls() {
     compactFilters.hidden = !compactLayout.matches;
     if (searchInput) searchInput.placeholder = admitSync.translate("summerSearchHint");
-    resetFilters.disabled = !geographicRegion && !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && (!applicantSelect || applicantSelect.value === "all");
+    resetFilters.disabled = !geographicRegion && !outcomesFilters?.matches && !searchInput?.value && !filters.size && !sorting && applicantStatus === "all";
     for (const { field, header, button, label: labelKey } of filterControls) {
       const container = compactLayout.matches ? compactFilters : header;
       if (button.parentElement !== container) container.append(button);
       const order = sorting?.field === field ? sorting.order : undefined;
-      const label = field === "flag" ? message("Flag 状态筛选", "Filter by flag status") : message(
-        `${admitSync.translate(labelKey)}筛选和排序`,
-        `Filter and sort by ${admitSync.translate(labelKey)}`,
-      );
+      const name = field === "flag" ? message("Flag 状态", "flag status") : admitSync.translate(labelKey);
+      const label = canSortField(field) ? message(`${name}筛选和排序`, `Filter and sort by ${name}`)
+        : message(`${name}筛选`, `Filter by ${name}`);
       button.setAttribute("aria-label", label);
-      button.toggleAttribute("data-active", filters.has(field) || Boolean(order));
+      button.toggleAttribute("data-active", filterIsActive(field) || Boolean(order));
       if (order) header.setAttribute("aria-sort", order);
       else header.removeAttribute("aria-sort");
     }
@@ -1308,7 +1347,7 @@
   }
 
   function tableColumnCount() {
-    return months.length + (compactLayout.matches ? 0 : rowFieldNames.length + 3);
+    return months.length + (compactLayout.matches ? 0 : fieldNames.length + 3);
   }
 
   function detailsRow(program, expanded, items) {
@@ -1461,7 +1500,7 @@
       const heading = element("div", "compact-program-heading");
       heading.append(rankCell(program, index, true), identity, flag);
       const fields = element("div", "compact-fields");
-      fields.append(...rowFieldNames.map((field) => fieldCell(program, field, true)));
+      fields.append(...fieldNames.map((field) => fieldCell(program, field, true)));
       summary.append(heading);
       appendSubjectMatch(summary, program);
       summary.append(fields);
@@ -1479,7 +1518,7 @@
     row.append(
       rankCell(program, index, false),
       nameCell,
-      ...rowFieldNames.map((field) => fieldCell(program, field)),
+      ...fieldNames.map((field) => fieldCell(program, field)),
       timeline,
       flagCell,
     );
@@ -1652,7 +1691,7 @@
     compactLayout.addEventListener("change", render);
     window.addEventListener("admitsync:language", render);
     window.addEventListener("storage", ({ key }) => {
-      if (applicantSelect && (key === applicantKey || key === null)) {
+      if (hasApplicantFilter && (key === applicantKey || key === null)) {
         restoreApplicantStatus();
         if (key === applicantKey) renderProgramRows();
       }
@@ -1673,10 +1712,6 @@
     if (!event.isComposing) renderProgramRows();
   });
   searchInput?.addEventListener("compositionend", renderProgramRows);
-  applicantSelect?.addEventListener("change", () => {
-    admitSync.writePreference(applicantKey, applicantSelect.value);
-    renderProgramRows();
-  });
   resetFilters.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
     geographicRegion = "";
@@ -1684,10 +1719,7 @@
     renderGeographicRegions();
     filters.clear();
     sorting = undefined;
-    if (applicantSelect) {
-      applicantSelect.value = "all";
-      admitSync.writePreference(applicantKey, "all");
-    }
+    if (hasApplicantFilter) saveApplicantStatus("all");
     saveFilterSettings();
     renderProgramRows();
     if (summer) admitSync.track("summer-filter-reset");

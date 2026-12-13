@@ -116,7 +116,7 @@
   display: none;
 }
 
-.comparison:has([data-applicant-filter]) .program-table,
+.comparison:has([data-filter-column="applicants"]) .program-table,
 [data-catalog="flags"] .program-table {
   --index-width: 48px;
 }
@@ -133,7 +133,7 @@
   font-size: 8px;
 }
 
-.ranking-line + .comparison:has([data-applicant-filter]) .program-table,
+.ranking-line + .comparison:has([data-filter-column="applicants"]) .program-table,
 [data-catalog="flags"] .program-table {
   --index-width: 48px;
 }
