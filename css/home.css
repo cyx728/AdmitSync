@@ -267,19 +267,21 @@ button:active, .actions a:active { transform: scale(.97); }
 
 
 /* The stage has a stable aspect ratio while the depth layers are loading. */
-.depth-scene canvas { position: absolute; max-width: none; }
+.depth-scene :is(canvas, svg) { position: absolute; max-width: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .depth-scene.playing > :is(canvas, svg) { will-change: transform; }
+}
 .depth-scene img { width: 100%; height: 100%; object-fit: cover; }
 .depth-scene .junk { transform-origin: 50% 88%; }
 #us .depth-scene {
   right: -1.8%; bottom: -1.2vw; width: min(54.5vw, 98svh); height: auto;
-  aspect-ratio: 1; mask-image: linear-gradient(to right, transparent, black 14%);
+  aspect-ratio: 1; mask-image: linear-gradient(to right, transparent 2%, black 15%);
 }
 #hk.scene { padding-bottom: min(32vw, 53svh); }
 #hk .art.depth-scene {
   width: 104vw; height: min(58.53vw, 99svh); left: 50%; translate: -50% 0;
   mask-image: none; bottom: -1px;
 }
-#hk .depth-scene img { mask-image: linear-gradient(transparent, black 50%); }
 @media (max-width:800px), (max-aspect-ratio:1/1) {
   #us .depth-scene {
     width: 104vw; max-height: none; bottom: -2vw; right: auto; flex: none;
