@@ -1,20 +1,18 @@
-import { startFlight } from "./flight.js?v=b28f1350bfbf";
+import { startFlight } from "./flight.js?v=58688accdb3c";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=0ca9f98e8970";
-import { pin, medallions } from "./models.js";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=f98db83d27b1";
 import { startParallax } from "./parallax.js?v=68e06838eeff";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=4eb01a115c4b";
+import { mountOrbit } from "./orbit.js?v=c64a34da1045";
 
-const scenes={intro:"plane",summer:"summer"};
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
-const sceneKey=id=>id==="intro" && portrait.matches ? "plane-mobile" : scenes[id];
+const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
 // Ignore the fixed mast and the shared edge of two snapped sections.
 const viewport={rootMargin:"-"+(document.querySelector(".mast").offsetHeight+2)+"px 0px -2px"};
 
 function fallback(section) {
   const template=section.querySelector("template.fallback");
-  if(template && !section.querySelector(".art")) template.after(template.content.cloneNode(true));
+  if(template && !section.querySelector(".art,.crests")) template.after(template.content.cloneNode(true));
 }
 
 function liveSky(section,flight) {
@@ -70,7 +68,7 @@ function liveSky(section,flight) {
   }
   async function load() {
     const ticket=++revision;
-    const model=await buildDiorama(sceneKey("intro"),{includePlane:!flight});
+    const model=await buildDiorama(skyKey(),{includePlane:!flight});
     if(ticket!==revision) return disposeScene(model.scene);
     if(current) disposeScene(current.scene);
     current=model;
@@ -106,106 +104,56 @@ function liveSky(section,flight) {
 }
 
 
-// The static sections share a separate context and release geometry after rendering.
-function mount(renderer,flight) {
-  const cache = new WeakMap();
-  const nearby = new Set();
-  const compact = matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
+// These fixed views are exported by scripts/bake-home.cjs. Keep the
+// flight overlay live and let each ring drift on its original CSS timeline.
+async function bakedCanvas(name) {
+  const image=new Image();
+  image.src="assets/images/home/baked/"+name+".webp";
+  await image.decode();
+  // Canvas and img use different downsampling filters at small sizes.
+  const canvas=document.createElement("canvas");
+  canvas.width=image.naturalWidth;
+  canvas.height=image.naturalHeight;
+  canvas.getContext("2d").drawImage(image,0,0);
+  return canvas;
+}
 
-  async function render(section) {
+function mountStills(flight) {
+  const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
+  async function show(section) {
     const id=section.id;
-    const image=section.querySelector("img.crests");
-    const model=sceneKey(id);
-    if (!model && !image && compact.matches) return;
-    if (image) await image.decode();
-    const source=model ?? id;
-    const previous = cache.get(section);
-    if (previous?.source === source || !nearby.has(section)) return;
-    let scene, camera;
-    let width=image?1920:512, height=image?1080:512;
-    const still = document.createElement(image?"div":"canvas");
-    still.setAttribute("aria-hidden","true");
-    still.className = model ? "art" : image?.className ?? "marker";
-    if (id === "about") {
-      scene = new T.Scene();
-      camera = new T.OrthographicCamera(-1920,1920,1080,-1080,1,1000);
-      camera.position.z = 500;
-      await medallions(scene,image,()=>{});
-      scene.add(new T.AmbientLight(0xffffff,2));
-    } else if (!model) {
-      scene = new T.Scene();
-      camera = new T.OrthographicCamera(-2.6,2.6,2.6,-2.6,1,30);
-      camera.position.z = 10;
-      const marker = new T.Group();
-      pin(marker,id==="flags");
-      marker.rotation.set(.19,-.3,-.1);
-      const key = new T.DirectionalLight(0xfff8ed,2.23);
-      key.position.set(-4,7,4);
-      scene.add(marker,key,new T.HemisphereLight(0xf9fcff,0x95afea,1.57));
-    } else {
-      ({scene,camera,pixelsX:width,pixelsY:height}=await buildDiorama(model,{includePlane:!flight}));
+    if(id==="summer" && !flight) return fallback(section);
+    if(id==="about") {
+      const rings=document.createElement("div");
+      rings.className="crests";
+      rings.append(...await Promise.all([1,2,3,4].map(i=>bakedCanvas("crests-"+i))));
+      section.querySelector(".crest-frame").append(rings);
+      return;
     }
-    try {
-      if (model && model!==sceneKey(id)) return;
-      if (cache.get(section)?.source===source) return;
-      if (renderer.getContext().isContextLost() || !nearby.has(section)) return;
-      renderer.setSize(width,height,false);
-      function capture(canvas) {
-        renderer.render(scene,camera);
-        canvas.width=width;
-        canvas.height=height;
-        canvas.getContext("2d").drawImage(renderer.domElement,0,0);
-        canvas.dataset.triangles=renderer.info.render.triangles;
-      }
-      if(image) {
-        // Render the four original concentric rings once. Their independent
-        // compositor transforms let the logos float without a WebGL draw loop.
-        const rings=scene.children.filter(o=>o.isGroup);
-        for(const ring of rings) {
-          for(const other of rings) other.visible=other===ring;
-          const layer=document.createElement("canvas");
-          capture(layer);
-          still.append(layer);
-        }
-      } else capture(still);
-      if (renderer.getContext().isContextLost()) return;
-      const poster=image ?? section.querySelector("picture.art,img.art");
-      const existing=cache.get(section);
-      if (existing) existing.still.replaceWith(still);
-      else if (poster) poster.after(still);
-      else if (model) section.querySelector("template.fallback").after(still);
-      else section.prepend(still);
-      if (poster) poster.dataset.poster = "";
-      if(model) flight?.observe(still);
-      cache.set(section,{source,still});
-    } finally {
-      disposeScene(scene);
-      renderer.renderLists.dispose();
-      renderer.setSize(1,1,false);
-    }
+    const canvas=await bakedCanvas(id);
+    canvas.className=id==="summer" ? "art" : "marker";
+    canvas.setAttribute("aria-hidden","true");
+    section.prepend(canvas);
+    if(id==="summer") flight.observe(canvas);
   }
-
-  function show(section) {
-    render(section).catch(error=>{
-      console.warn("Scene unavailable",section.id,error);
-      fallback(section);
-    });
-  }
-  const observer = new IntersectionObserver(entries=>{
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        nearby.add(entry.target);
-        show(entry.target);
-      } else {
-        nearby.delete(entry.target);
-      }
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target:section,isIntersecting} of entries) {
+      if(!isIntersecting) continue;
+      observer.unobserve(section);
+      show(section).catch(error=>{
+        console.warn("Baked scene unavailable",section.id,error);
+        fallback(section);
+      });
     }
-  },{rootMargin:"350px 0px"});
-  for (const section of document.querySelectorAll(".scene:not(#intro,#us,#hk,#uk,#other)")) observer.observe(section);
-  const intro = document.getElementById("intro");
-  try { liveSky(intro,flight); } catch { fallback(intro); }
-  compact.addEventListener("change",()=>nearby.forEach(show));
-  renderer.domElement.addEventListener("webglcontextrestored",()=>nearby.forEach(show));
+  },{rootMargin:"550px 0px"});
+  for(const id of ["summer","about"]) observer.observe(document.getElementById(id));
+  function watchMarkers() {
+    if(compact.matches) return;
+    compact.removeEventListener("change",watchMarkers);
+    for(const id of ["flags","map"]) observer.observe(document.getElementById(id));
+  }
+  compact.addEventListener("change",watchMarkers);
+  watchMarkers();
 }
 
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -226,13 +174,12 @@ document.documentElement.addEventListener("pointerleave",reset);
 addEventListener("blur",reset);
 reduced.addEventListener("change",reset);
 
+try { flight=startFlight(); }
+catch(error) { console.warn("Using fixed paper planes",error); }
+const intro=document.getElementById("intro");
 try {
-  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
-  try { flight=startFlight(); }
-  catch(error) { console.warn("Using fixed paper planes",error); }
-  mount(renderer,flight);
+  liveSky(intro,flight);
+  mountStills(flight);
   steerOrbit=mountOrbit(document.getElementById("other"),flight,reduced,viewport,fallback);
 } catch(error) {
   console.warn("WebGL unavailable",error);

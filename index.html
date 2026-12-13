@@ -9,12 +9,12 @@
     <link rel="stylesheet" href="css/style.css?v=3f67a0a2638b" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=b55e300070db" />
+    <link rel="stylesheet" href="css/home.css?v=4a032de03487" />
     <script src="scripts/main.js?v=97a2c71bb948" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
     <script src="scripts/home.js?v=44b0a646b901" defer></script>
-    <script type="module" src="scripts/stills.js?v=62f111e520ac"></script>
+    <script type="module" src="scripts/stills.js?v=ae1d33697a97"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -200,7 +200,10 @@
           <p data-home="sources">申请日期和项目说明来自各校公开资料。点开时间节点，即可查阅原始出处。</p>
         </div>
         <div class="crest-frame" aria-hidden="true">
-          <img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" />
+          <template class="fallback">
+            <img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" />
+          </template>
+          <noscript><img class="crests" width="3840" height="2160" src="assets/images/home/crests-231.webp" alt="" loading="lazy" /></noscript>
         </div>
         <div class="credits">
           <p data-home="privacy">网站由 GitHub Pages 托管，使用 Umami 统计访问量，不使用统计 Cookie。</p>

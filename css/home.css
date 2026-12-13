@@ -1,4 +1,34 @@
 /* Loaded only by index.html. The page keeps native scrolling and hash navigation. */
+/* Keep the full Alibaba family below for dynamic titles and future copy. */
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-400.woff2") format("woff2"),
+       url("../assets/fonts/home-400.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-500.woff2") format("woff2"),
+       url("../assets/fonts/home-500.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-700.woff2") format("woff2"),
+       url("../assets/fonts/home-700.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Pins";
+  src: url("../assets/fonts/home-pins.woff2") format("woff2"),
+       url("../assets/fonts/home-pins.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   scroll-padding-top: var(--mast);
   scroll-snap-type: y proximity;
@@ -8,7 +38,7 @@
 
 .home-page {
   --screen: calc(100dvh - var(--mast));
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Alibaba PuHuiTi", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "Alibaba PuHuiTi", sans-serif;
   color: var(--ink);
   background: #fff;
   line-height: 1.5;
@@ -116,6 +146,9 @@ button:active, .actions a:active { transform: scale(.97); }
   width: min(100%, 510px); margin: 18px 0 0; padding: 14px 20px; text-align: left;
   flex: 1 0 96px; max-height: max-content; overflow: auto;
   border-radius: 22px; border-color: #fffc; background: #fffffff0; backdrop-filter: blur(24px);
+}
+#intro .pinned-countdown-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "PuHuiTi Pins", "Alibaba PuHuiTi", sans-serif;
 }
 #intro:has(.pinned-countdowns:not([hidden])) {
   padding-block: 4svh 100px;
@@ -462,8 +495,6 @@ button:active, .actions a:active { transform: scale(.97); }
   #hk .depth-scene.playing::before, #us .depth-scene.playing::before { animation-play-state: running; }
 }
 
-/* Native-resolution WebGL stills share the original posters' layout. */
-.scene [data-poster] { display: none; }
 #intro canvas.art { object-position: 50% 47%; }
 @media (min-aspect-ratio: 18/10) {
   #intro canvas.art { object-position: 50% 55%; }
