@@ -5,37 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="对照 80 所美国大学和文理学院的 2027 年秋季本科申请轮次、截止日期与放榜时间。" />
     <title data-i18n="undergraduateTitle">美国本科 | AdmitSync</title>
-    <link rel="stylesheet" href="../css/style.css?v=d3e7cfee3296" />
+    <link rel="stylesheet" href="../css/style.css?v=b1b5c691ca9f" />
     <link rel="stylesheet" href="../css/summer.css?v=8ccc1c71c105" />
     <link rel="stylesheet" href="../css/us-simulation.css?v=995a8b1a1bec" />
     <link rel="stylesheet" href="../css/countdowns.css?v=2422bdd81e64" />
-    <script src="../scripts/main.js?v=6c3863deaaad" defer></script>
+    <script src="../scripts/main.js?v=faaedbee078a" defer></script>
     <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="../scripts/us-simulation.js?v=0fd70324defa" defer></script>
     <link rel="stylesheet" href="../css/university-outcomes.css?v=412065d2abc9" />
     <script src="../scripts/university-outcomes.js?v=0fa27a315b9a" defer></script>
     <script src="../scripts/summer.js?v=2c19bdbc60d5" defer></script>
+    <link rel="stylesheet" href="../css/interface.css?v=68bd46137148" />
   </head>
   <body class="summer-page" data-catalog="undergraduate">
-    <header class="site-header">
-      <div class="topbar">
-        <nav class="nav-links" aria-label="主导航" data-i18n-label="navigation">
-          <a href="../index.html" data-site-link data-i18n="home">主页</a>
-          <a href="us-undergraduate.html" aria-current="page" data-site-link data-i18n="undergraduate">美国本科</a>
-          <a href="hk-undergraduate.html" data-site-link data-i18n="hkUndergraduate">香港本科</a>
-          <a href="uk-undergraduate.html" data-site-link data-i18n="ukUndergraduate">英国本科</a>
-          <a href="overseas-undergraduate.html" data-site-link data-i18n="overseasUndergraduate">其他海外本科</a>
-          <a href="us-summer.html" data-site-link data-i18n="summer">美国夏校</a>
-          <a href="flags.html" data-site-link data-i18n="flagComparison">Flag 对比</a>
+    <header class="mast site-header">
+      <div class="mast-inner">
+        <a class="brand" href="../index.html" data-site-link aria-label="AdmitSync">
+          <svg width="25" height="25" aria-hidden="true" viewBox="0 0 28 28" fill="currentColor">
+            <path d="M1 12.3 27 2 10.3 15.5zM12 17 27 2l-5.4 23.2zM11.6 19l3.7 3.1-3.7 3.2z"/>
+          </svg>
+          AdmitSync
+        </a>
+        <nav id="main-nav" data-i18n-label="navigation" aria-label="主导航">
+          <a href="us-undergraduate.html" aria-current="page" data-site-link data-i18n="navUs">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="navHk">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="navUk">英国本科</a>
+          <a href="overseas-undergraduate.html" data-site-link data-i18n="navOther">其他海外本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="navSummer">美国夏校</a>
+          <a href="flags.html" data-site-link data-i18n="navFlags">标记对比</a>
           <a href="university-map.html" data-site-link data-i18n="campusMap">院校地图</a>
+          <a href="about.html" data-site-link data-i18n="about">关于</a>
         </nav>
-        <div class="site-tools">
-          <div class="language-switch" role="group" aria-label="语言" data-i18n-label="language">
-            <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
-            <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
-          </div>
-          <a class="about-link" href="about.html" data-site-link data-i18n="about">关于</a>
+        <div class="locale" role="group" aria-label="语言" data-i18n-label="language">
+          <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+          <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
         </div>
+        <button class="menu" type="button" data-i18n-label="navigation" aria-label="主导航" aria-expanded="false" aria-controls="main-nav"></button>
       </div>
     </header>
 

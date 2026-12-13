@@ -2,11 +2,6 @@
 
 (() => {
   const copy = {
-    navUs: ["美国本科", "U.S. Colleges"],
-    navHk: ["香港本科", "Hong Kong"],
-    navUk: ["英国本科", "UK"],
-    navOther: ["其他海外本科", "Other regions"],
-    navSummer: ["美国夏校", "U.S. Summer"],
     introLead: ["全球本科与夏校申请，一条时间线看清。", "One timeline for university and summer applications."],
     explore: ["开始探索", "Explore"],
     usNote: ["2027 秋季入学 · 80 所院校", "Fall 2027 · 80 institutions"],
@@ -32,7 +27,7 @@
     priority: ["首轮申请", "First round"],
     regular: ["常规申请", "Regular Action"],
     mapTitle: ["校园周边，有什么？", "Beyond the campus."],
-    mapLead: ["在 231 所院校中找到你的目的地，查看校区周边的城市和国际机场。", "Explore 231 schools and find nearby cities and international airports."],
+    mapLead: ["探索 231 所院校周边的交通、生活设施与就业方向，了解所在地区。", "Explore transport, local services and career paths around 231 campuses."],
     openMap: ["打开院校地图", "Open map"],
     schoolTimeline: ["查看该校时间线", "School timeline"],
     unavailable: ["地图预览暂时无法加载，仍可查看该校时间线。", "The map preview is unavailable. You can still open the school timeline."],
@@ -51,26 +46,6 @@
     nus: ["新加坡国立大学 (NUS)", "National University of Singapore (NUS)"],
   };
   const local = (pair) => pair[document.documentElement.lang === "en-US" ? 1 : 0];
-  const menu = document.querySelector(".menu");
-  const mast = document.querySelector(".mast");
-  const closeMenu = () => menu.setAttribute("aria-expanded", "false");
-  menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
-    if (menu.getAttribute("aria-expanded") === "true") mast.querySelector("nav a").focus();
-  });
-  document.addEventListener("click", (event) => {
-    if (!mast.contains(event.target) || event.target.closest("a")) closeMenu();
-  });
-  mast.addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !mast.contains(event.relatedTarget)) closeMenu();
-  });
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menu.focus();
-    }
-  });
-
   const chapters = document.querySelector(".chapters");
   const scenes = [...document.querySelectorAll(".scene")];
   const steps = scenes.map((scene) => {
