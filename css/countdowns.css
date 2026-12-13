@@ -89,11 +89,11 @@
 }
 
 .pinned-countdown-value[data-urgency="yellow"] {
-  color: #795100;
+  color: var(--warning);
 }
 
 .pinned-countdown-value[data-urgency="red"] {
-  color: #a92216;
+  color: var(--danger);
 }
 
 .pinned-countdown-note,
@@ -129,7 +129,7 @@
 .pinned-countdown-remove:hover,
 .countdown-pin:hover,
 .countdown-pin[data-selected="true"] {
-  background: #f2f2f2;
+  background: var(--subtle);
 }
 
 .countdown-pin:disabled {

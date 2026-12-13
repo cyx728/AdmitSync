@@ -1,4 +1,5 @@
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
+import { mountCentral } from "./central-parallax.js?v=93d19ac03337";
 
 function planes(stage,image,sheet,displayWidth) {
   const w=image.naturalWidth ?? image.width,h=image.naturalHeight ?? image.height;
@@ -74,6 +75,10 @@ export function startParallax(reduced,viewport) {
     const t=quiet ? 0 : time;
     for(const stage of visible) {
       const scene=scenes.get(stage);
+      if(scene?.move) {
+        scene.move(x+.095*Math.sin(t*.35),y+.085*Math.sin(t*.51),t);
+        continue;
+      }
       if(!scene?.scale) continue;
       const {layers,scale}=scene;
       const wind=x+.072*Math.sin(t*.37);
@@ -130,18 +135,11 @@ export function startParallax(reduced,viewport) {
   }
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
-  // Do not download the harbour geometry or allocate a WebGL context on
-  // first paint. Keep the photograph in place until the first live frame.
   const harbour=document.querySelector("#hk .depth-scene");
-  const prepareHarbour=new IntersectionObserver(entries=>{
-    if(!entries.at(-1).isIntersecting) return;
-    prepareHarbour.disconnect();
-    const image=harbour.querySelector("img");
-    image.loading="eager";
-    Promise.all([import("./victoria.js?v=dcd337bbe8cf"),image.decode()])
-      .then(([module])=>module.mountHarbour(harbour,image,reduced,viewport,()=>[tx,ty]))
-      .catch(error=>console.warn("Using the static Central view",error));
-  },{rootMargin:"550px 0px"});
-  prepareHarbour.observe(harbour);
+  exposure.observe(harbour);
+  mountCentral(harbour,scene=>{
+    scenes.set(harbour,scene);
+    wake();
+  });
   return (a,b)=>{tx=a;ty=b;};
 }

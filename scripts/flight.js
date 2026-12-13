@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=a5cceb827579";
+import { flightModel, lightAircraft } from "./dioramas.js?v=35ffd2ddcf8d";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -34,7 +34,8 @@ function landing(section,compact,portrait,top,height,width) {
     const span=Math.min(109,width*(wide ? .068 : .155),Math.max(0,art.bottom-copy.bottom)*.26);
     // In landscape the sky is open between the copy and Two IFC. In
     // portrait use the gap below the buttons, left of the tower crown.
-    return wide ? [width*.604,top+height*.23,span] :
+    const gap=document.documentElement.dataset.time==="day" ? .512 : .604;
+    return wide ? [width*gap,top+height*.23,span] :
       [width*.36,copy.bottom+scrollY+span*.65+17,span];
   }
   const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
@@ -199,7 +200,6 @@ export function startFlight() {
   let stops=[],path=[],bounds=[],width,height,top,crossing,launch;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
   let previousPose="",idleTimer,flightTime=0;
-  const white=new T.Color(0xffffff),blue=new T.Color(0x275db7);
   function layout() {
     dirty=false;
     width=document.documentElement.clientWidth;
@@ -323,7 +323,7 @@ export function startFlight() {
       plane.quaternion.slerp(pilot.quaternion,1-(exit ? ease(clamp(f/.25)) : blend));
       span=mix(pilot.scale.x*launch[2],span,blend);
     }
-    plane.children[0].material.color.copy(white).lerp(blue,1-ease(clamp(Math.abs(p-5)*1.75)));
+    const light=lightAircraft(plane,document.documentElement.dataset.time,1-ease(clamp(Math.abs(p-5)*1.75)));
 
     const side=span*1.28;
     // Quantize the buffer size. Large, CSS-downscaled WebGL buffers otherwise
@@ -335,7 +335,7 @@ export function startFlight() {
     overlay.classList.toggle("cruising",p>.72);
     planeCanvas.style.visibility=ready?"visible":"hidden";
     drawTrail(p,y,quiet || orbit ? 0 : Math.min(1,p*3)*(.63-.22*arc)*(exit ? 1 : blend),sample);
-    const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,plane.children[0].material.color.b].join("/");
+    const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,light.r,light.g,light.b].join("/");
     if(ready && previousPose!==pose) {
       renderer.render(scene,camera);
       previousPose=pose;
@@ -358,6 +358,7 @@ export function startFlight() {
   }
   addEventListener("scroll",wake,{passive:true});
   addEventListener("resize",resize);
+  addEventListener("admitsync:time",resize);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
   const observer=new ResizeObserver(resize);

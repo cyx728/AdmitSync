@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=a5cceb827579";
+import { flightModel, lightAircraft } from "./dioramas.js?v=35ffd2ddcf8d";
 import { rotatingEarth } from "./globe.js?v=fb3acec1d77e";
 
 const tau=2*Math.PI;
@@ -207,6 +207,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
     view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departing);
+    lightAircraft(view.planes[Number(mobile.matches)],document.documentElement.dataset.time);
     renderer.render(view.scene,view.camera);
     if(!shared && !departing) notifyFlight?.();
   }
@@ -241,6 +242,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     canvas.addEventListener("webglcontextlost",resume);
     canvas.addEventListener("webglcontextrestored",resume);
     document.addEventListener("visibilitychange",resume);
+    window.addEventListener("admitsync:time",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
     notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);

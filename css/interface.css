@@ -1,9 +1,22 @@
 /* Shared components for the catalogs, map, timeline and supporting pages. */
 body { --application: #2265c0; accent-color: var(--blue); }
 body.summer-page { --application: #2265c0; }
+[data-time="night"] body {
+  --application: #8fc2ff;
+  --decision: #ffc77c;
+  --session: #d1b5ff;
+  --today: #ff6674;
+  --positive: #93deae;
+}
+[data-time="sunset"] body { --application: #934124; }
+[data-time="night"] .map-stage .leaflet-tile-pane { filter: brightness(.72) saturate(.75); }
+[data-time="night"] .map-stage .leaflet-popup-content-wrapper,
+[data-time="night"] .map-stage .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+[data-time="night"] .map-stage .campus-map { background: var(--background); }
+[data-time="night"] .map-stage .map-search input { color: var(--ink); }
 .summer-main, .simple-page { padding-block: clamp(32px, 5vw, 76px); }
 .summer-intro { margin-bottom: 26px; }
-.summer-context, .simple-page p { line-height: 1.68; color: #444d61; }
+.summer-context, .simple-page p { line-height: 1.68; color: var(--muted); }
 .summer-heading, .simple-page h1 { letter-spacing: -.035em; line-height: 1.14; margin-bottom: 18px; }
 .summer-controls { margin-top: 12px; }
 .comparison, .filter-dialog, .about-section, .campus-timeline-events, .contributor-profile,
@@ -17,7 +30,7 @@ body.summer-page { --application: #2265c0; }
 .about-section, .campus-timeline-events { padding: clamp(16px, 3vw, 36px); }
 .campus-timeline-events { padding-left: clamp(30px, 4vw, 48px); }
 .program-search input, .applicant-filter select, .filter-sort select, .subject-filter input[type="search"] {
-  background: #f7f9fc;
+  background: var(--subtle);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   min-height: 34px;
@@ -31,9 +44,9 @@ body.summer-page { --application: #2265c0; }
   border-radius: 999px; padding: 7px 15px; font-weight: 500;
 }
 .filter-actions .filter-apply, .map-stage .map-primary {
-  color: white; background: var(--blue); border-color: var(--blue);
+  color: white; background: var(--action); border-color: var(--action);
 }
-.map-stage { --map-blue: #125aaf; --map-edge: var(--line); --map-paper: #fff; --map-shadow: var(--lift); }
+.map-stage { --map-blue: #125aaf; --map-edge: var(--line); --map-paper: var(--surface); --map-ink: var(--ink); --map-shadow: var(--lift); }
 .map-stage .map-search { border-radius: 30px; }
 .map-photo img, .undergraduate-profile-photo img { border-radius: var(--radius); }
 @media (prefers-reduced-motion: no-preference) {

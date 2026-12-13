@@ -10,7 +10,7 @@
 
 .simulation-panel {
   padding: 0 20px 12px;
-  color: #36453d;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -50,9 +50,9 @@
 .simulation-outcome select {
   max-width: 100%;
   padding: 3px;
-  border: 1px solid #c7cec9;
+  border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -76,7 +76,7 @@
 
 .admission-round-group + .admission-round-group,
 .round-supplements[data-supplement-for="shared"] {
-  border-top: 1px solid #e3e8e4;
+  border-top: 1px solid var(--line);
 }
 
 .simulation-track[data-state="available"] {
@@ -93,7 +93,7 @@
   --application: #858789;
   --decision: #858789;
   --session: #858789;
-  background-color: #f2f3f3;
+  background-color: var(--subtle);
   background-image: repeating-linear-gradient(45deg, transparent 0 6px, #8a8c8e35 6px 7px),
     repeating-linear-gradient(-45deg, transparent 0 6px, #8a8c8e35 6px 7px);
 }
@@ -145,7 +145,7 @@
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: #505e57;
+  color: var(--muted);
   cursor: pointer;
   text-align: start;
 }
@@ -161,7 +161,7 @@
   inset-inline-start: 3px;
   padding-inline: 3px;
   background: var(--row-bg);
-  color: #505e57;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   line-height: 13px;
@@ -169,11 +169,11 @@
 }
 
 [data-state="selected"] .admission-round-label {
-  color: #175337;
+  color: var(--positive, #175337);
 }
 
 [data-state="blocked"] .admission-round-label {
-  color: #515355;
+  color: var(--muted);
 }
 
 .undated-round {
@@ -192,8 +192,8 @@
   margin-block: 2px 5px;
   padding: 7px 9px;
   border-inline-start: 2px solid #9caaa1;
-  background: #f4f6f4;
-  color: #343e38;
+  background: var(--subtle);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
   text-align: start;
@@ -201,7 +201,7 @@
 }
 
 .simulation-sources a {
-  color: #285a43;
+  color: var(--positive, #285a43);
   text-decoration: underline;
 }
 
@@ -213,11 +213,11 @@
 
 .simulation-track[data-state="available"] .bar-caption,
 .simulation-auxiliary .bar-caption {
-  color: color-mix(in srgb, var(--event-color) 60%, #24332a);
+  color: color-mix(in srgb, var(--event-color) 60%, var(--ink));
 }
 
 .simulation-track[data-state="blocked"] .bar-caption {
-  color: #56595b;
+  color: var(--muted);
 }
 
 @media (pointer: coarse) {

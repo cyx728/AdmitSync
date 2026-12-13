@@ -1,9 +1,9 @@
-import { startFlight } from "./flight.js?v=8f050d64ce96";
+import { startFlight } from "./flight.js?v=7e3d4859e55b";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=a5cceb827579";
-import { startParallax } from "./parallax.js?v=a73070ec1bcf";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=35ffd2ddcf8d";
+import { startParallax } from "./parallax.js?v=d4563fa0f955";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=b12c96aaa1de";
+import { mountOrbit } from "./orbit.js?v=2d82885f89e2";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -19,6 +19,12 @@ function liveSky(section,flight) {
   const mobileSky=matchMedia("(max-width:800px), (max-aspect-ratio:1/1), (pointer:coarse) and (max-height:550px)");
   const driftSpeed=.2125; // Half the previous effective wind rate of .425.
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const targetLight=new T.Vector2();
+  function relight() {
+    const mode=document.documentElement.dataset.time;
+    targetLight.set(Number(mode==="sunset"),Number(mode==="night"));
+    if(reduced.matches) resume();
+  }
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   const canvas=renderer.domElement;
   canvas.className="art";
@@ -35,6 +41,7 @@ function liveSky(section,flight) {
   function draw(now) {
     if (!current) return;
     const {scene,camera}=current;
+    scene.userData.duskLight.value.lerp(targetLight,last && !reduced.matches ? 1-Math.exp(-(now-last)/140) : 1);
     // Keep wind and wake independent of cloud growth, even on rotation.
     if(last) {
       const dt=Math.min(now-last,500)/1000;
@@ -104,6 +111,8 @@ function liveSky(section,flight) {
   });
   renderer.domElement.addEventListener("webglcontextrestored",resume);
   reduced.addEventListener("change",resume);
+  window.addEventListener("admitsync:time",relight);
+  relight();
   portrait.addEventListener("change",refresh);
   refresh();
 }

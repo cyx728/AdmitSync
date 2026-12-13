@@ -148,10 +148,12 @@
   // Tint its glass from the active chapter, including direct anchor visits.
   const mast = document.querySelector(".mast");
   let active;
-  function showChapter(target) {
-    if (active === target) return;
+  function showChapter(target, refresh = false) {
+    if (active === target && !refresh) return;
     active = target;
-    const night = target.classList.contains("night");
+    const period = document.documentElement.dataset.time;
+    const night = target.classList.contains("night") || period === "night" ||
+      (target.id === "intro" && period === "sunset");
     mast.style.setProperty("--nav-paper", getComputedStyle(target).getPropertyValue("--paper"));
     mast.toggleAttribute("data-night", night);
     chapters.classList.toggle("light", night);
@@ -161,6 +163,7 @@
     });
   }
   showChapter(scenes.find(scene => scene.id === location.hash.slice(1)) || scenes[0]);
+  window.addEventListener("admitsync:time", () => showChapter(active, true));
 
   // A resize can move several chapters through the viewport in one frame.
   // Read the new boundaries together, then use only scrollY during flight.

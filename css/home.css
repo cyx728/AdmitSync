@@ -37,6 +37,14 @@
 }
 
 .home-page {
+  --ink: #14171f;
+  --blue: #0066d6;
+  --control: #20294014;
+  --secondary-text: #5e5e5e;
+  --surface: #fff;
+  --line: #dfe4eb;
+  --danger: #a92216;
+  --warning: #795100;
   --screen: calc(100dvh - var(--mast));
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "Alibaba PuHuiTi", sans-serif;
   color: var(--ink);
@@ -132,6 +140,26 @@ button:active, .actions a:active { transform: scale(.97); }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(#f3faffbd, #e5f4ff63 31%, transparent 60%);
 }
+[data-time="sunset"] #intro { --paper: #49496b; }
+[data-time="night"] #intro { --paper: #06070a; }
+[data-time="night"] .home-page .mast[data-night] { background: color-mix(in srgb, var(--nav-paper) 29%, #050506ca); }
+[data-time="night"] .home-page .mast[data-night] :is(.locale,.daylight) { background: #ffffff17; }
+[data-time="night"] #intro .pinned-countdowns {
+  --text: #f4f4f5; --secondary-text: #b1b1b6; --warning: #ffd367; --danger: #ff8888;
+  --surface: #19191a; --line: #2b2b2e;
+  color: var(--text); background: #101011ec; border-color: #2b2b2e;
+}
+[data-time]:not([data-time="day"]) #intro {
+  --tone: white; --button: white; --label: #14233f;
+}
+[data-time]:not([data-time="day"]) #intro::before {
+  background: linear-gradient(var(--paper), transparent 53%);
+}
+[data-time]:not([data-time="day"]) #intro .copy { text-shadow: 0 1px 10px #13234433; }
+[data-time]:not([data-time="day"]) #intro .actions { text-shadow: none; }
+[data-time]:not([data-time="day"]) #intro .outline { border-color: #fffc; color: white; background: #1523444d; }
+[data-time="sunset"] #intro picture.art { filter: sepia(.65) hue-rotate(310deg) saturate(1.9) brightness(.83); }
+[data-time="night"] #intro picture.art { filter: brightness(.4) saturate(.8); }
 #intro .copy p { margin-top: 14px; font-size: clamp(22px, min(2.15vw, 3.8svh), 36px); font-weight: 500; letter-spacing: -.025em; }
 #intro .actions { gap: 15px; margin-top: clamp(22px, 3.6svh, 44px); }
 #intro .actions a { min-width: 134px; min-height: 48px; font-size: 17px; }
@@ -228,6 +256,36 @@ button:active, .actions a:active { transform: scale(.97); }
 .credits { font-size: 14px; color: #525158; }
 .credits div { display: flex; gap: 12px 26px; flex-wrap: wrap; justify-content: center; }
 .credits a { color: #272731; text-decoration: underline; text-underline-offset: 4px; }
+
+[data-time="sunset"] #other { --paper: #f7e3db; --tone: #40253c; --button: #823d42; }
+[data-time="sunset"] #map { --paper: #fff1e9; --blue: #96391a; }
+[data-time="sunset"] #about { --paper: #fff0e2; }
+[data-time="night"] .home-page { background: #050506; }
+[data-time="night"] :is(#uk,#other,#summer,#flags,#map,#about) {
+  --paper: #050506; --tone: #f4f4f5; --button: #f4f4f5; --label: #101011;
+}
+[data-time="night"] #uk .art { filter: brightness(.62) saturate(.85); }
+@media (min-width:801px) and (min-aspect-ratio:1/1) {
+  [data-time="night"] #uk .depth-scene {
+    mask-image: radial-gradient(ellipse 100% 99% at 23% 86%, black 35%, #000c 55%, transparent 85%);
+    mask-composite: add;
+  }
+}
+[data-time="night"] #summer .art {
+  mask-image: linear-gradient(transparent, #0001 28%, #000b 62%, black);
+}
+[data-time="night"] #flags { background: radial-gradient(ellipse at 50% 100%, #15151c, var(--paper) 64%); }
+[data-time="night"] .schedule { background: #101011; border-color: #2b2b2e; }
+[data-time="night"] #map .eyebrow { color: #97c8ff; }
+[data-time="night"] .campuses button { background: #1b1b1d; }
+[data-time="night"] .campuses button:hover { background: #29292c; }
+[data-time="night"] .campuses button[aria-pressed="true"] { background: #ebebef; color: #101011; }
+[data-time="night"] #preview-map { background: #19191a; }
+[data-time="night"] #preview-map .leaflet-tile-pane { filter: saturate(.5) brightness(.7); }
+[data-time="night"] #map-status { background: #101011ed; color: #f4f4f5; }
+[data-time="night"] #about .about-heading img { filter: brightness(0) invert(1); }
+[data-time="night"] .credits { color: #b1b1b6; }
+[data-time="night"] .credits a { color: #efeff1; }
 
 /* Landscape panels change to a single column when there is less room for type. */
 @media (min-aspect-ratio: 18/10) {
@@ -394,14 +452,16 @@ button:active, .actions a:active { transform: scale(.97); }
   mask-image: linear-gradient(transparent, black 15%), linear-gradient(to left, transparent 2%, black 18%);
   mask-composite: intersect;
 }
-/* Keep the IFC crown to the right of the copy and the three ferries
-   below it. Only the sky behind the text needs extra contrast. */
+/* The portrait sky continues up behind the translated heading. */
 #hk {
-  --paper: #244772;
+  --paper: #3c6897;
+  --sky-edge: #96b2d0;
   padding: clamp(26px, 9svh, 130px) var(--gutter) 0;
   align-items: flex-start;
-  background: linear-gradient(150deg,#45638c, #142e50 55%);
+  background: linear-gradient(150deg,var(--paper),var(--sky-edge));
 }
+[data-time="sunset"] #hk { --paper: #723f52; --sky-edge: #d68278; }
+[data-time="night"] #hk { --paper: #040608; --sky-edge: #111b25; }
 #hk .copy {
   width: min(43vw, 640px);
   text-shadow: 0 1px 10px #07193255;
@@ -418,19 +478,40 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 #hk .primary { text-shadow: none; }
 #hk .art { inset: 0; width: 100%; height: 100%; }
-#hk .art img { object-position: 73% 42%; }
-#hk .art canvas { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hk .harbour-frame { position: absolute; overflow: hidden; }
+#hk .harbour-frame.ultrawide { mask-image: linear-gradient(to right,transparent 1%,black 28%); }
+#hk .harbour-water { transform-origin: 50% 0; }
+.harbour-lamps { position: absolute; inset: 0; }
+.harbour-lamps i {
+  position: absolute; width: 2px; height: 2px; background: #fff7bb; opacity: 0;
+  border-radius: 50%; box-shadow: 0 0 3px #ffcf64, 0 0 9px #ff9547;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .playing .harbour-lamps i { animation: glimmer 6.5s ease-in-out infinite; }
+  .playing .harbour-frame > * { will-change: transform; }
+}
+@keyframes glimmer { 0%,50%,100% { opacity: 0; } 24% { opacity: .88; } 66% { opacity: .3; } }
+.harbour-credit {
+  position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom));
+  display: flex; gap: 6px; font: 10px/1.5 Arial, sans-serif;
+  color: #d4e1ed99; text-shadow: 0 1px 2px #07132644;
+}
+#hk [data-view="sunset"] + .harbour-credit { color: #e9c3b88c; }
+#hk [data-view="night"] + .harbour-credit { color: #adbece80; }
+.harbour-credit a { padding-block: 5px; }
+.harbour-credit a:is(:hover,:focus) { color: white; text-decoration: underline; }
 #hk .art::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 62% 69% at 12% 18%, #0b1c3ac9, #0e214277 55%, transparent 96%);
+  background: radial-gradient(ellipse 58% 77% at 11% 26%, #08152dce, #0e21428c 51%, transparent 96%),
+              linear-gradient(transparent 89%,#00102366);
 }
 @media (max-aspect-ratio: 23/20) {
   #hk { justify-content: center; text-align: center; padding-top: 6svh; }
   #hk .copy { width: min(88vw, 650px); }
   #hk .copy h2 + p { margin-inline: auto; }
   #hk .actions { justify-content: center; }
-  #hk .art img { position: absolute; inset: auto 0 0; height: 65%; object-position: 73% 54%; }
-  #hk .art::after { background: linear-gradient(#0d204279, #12274570 27%, transparent 58%); }
+  #hk .harbour-frame { mask-image: linear-gradient(transparent 2%, black 18%); }
+  #hk .art::after { background: linear-gradient(#0d204253, #1227457a 32%, transparent 60%, transparent 90%, #00102377); }
 }
 @media (min-aspect-ratio: 23/20) and (max-width: 1050px) {
   #hk .actions { gap: 12px; justify-content: flex-start; }
@@ -536,6 +617,8 @@ button:active, .actions a:active { transform: scale(.97); }
 #flight-path { position: absolute; inset: 0; }
 #flight-path path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 9; }
 #flight-path path:first-child { stroke: #48699452; stroke-width: 3.5; }
+[data-time="sunset"] #flight-path path:last-child { stroke: #ffdec0; }
+[data-time="night"] #flight-path path:last-child { stroke: #bdd7ff; }
 
 #about div.crests { position: relative; aspect-ratio: 16 / 9; }
 #about .crests canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

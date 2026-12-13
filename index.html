@@ -6,10 +6,11 @@
     <meta name="description" content="Flyn 飞临 汇集美国、香港、英国及其他海外本科和美国夏校的申请时间线。" />
     <link rel="icon" type="image/svg+xml" href="assets/images/flyn-en.svg" />
     <title>Flyn 飞临</title>
-    <link rel="stylesheet" href="css/style.css?v=3f67a0a2638b" />
-    <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
+    <script src="scripts/daylight.js?v=f9a493b38961"></script>
+    <link rel="stylesheet" href="css/style.css?v=4d0463214fe3" />
+    <link rel="stylesheet" href="css/countdowns.css?v=e76123521b02" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=6d65b78c006d" />
+    <link rel="stylesheet" href="css/home.css?v=e9b337c1249a" />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane-mobile.webp" media="(max-aspect-ratio: 4/5)" crossorigin />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane.webp" media="not all and (max-aspect-ratio: 4/5)" crossorigin />
     <script type="module" async src="scripts/sky-texture.js?v=848ff9756a18"></script>
@@ -19,8 +20,8 @@
     <script src="scripts/main.js?v=97a2c71bb948" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-    <script src="scripts/home.js?v=48e8e7c70992" defer></script>
-    <script type="module" src="scripts/stills.js?v=55302249d420"></script>
+    <script src="scripts/home.js?v=2b48fdb29e7c" defer></script>
+    <script type="module" src="scripts/stills.js?v=7d561626a485"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -107,9 +108,11 @@
             <a class="more" href="#map" data-campus="hku" data-home="preview">预览院校</a>
           </div>
         </div>
-        <div class="art depth-scene" aria-hidden="true">
-          <img src="assets/images/home/central.png" alt="" width="1536" height="1024" loading="lazy" decoding="async" fetchpriority="low" />
-        </div>
+        <div class="art depth-scene" aria-hidden="true"></div>
+        <small class="harbour-credit" hidden>
+          <a class="photo-source" target="_blank" rel="noopener"></a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>
+        </small>
       </section>
       <section id="uk" class="scene split reverse" aria-labelledby="uk-title">
         <div class="scene-visual" aria-hidden="true">

@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=fb3acec1d77e";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudBank } from "./clouds.js?v=ca7604f851ea";
+import { cloudBank, skyLighting } from "./clouds.js?v=cec0fe909a0c";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.
@@ -97,6 +97,7 @@ function studio(key) {
     const p=g.attributes.position,colors=new Float32Array(3*p.count);
     const [top,mid,low]=skies[key].map(hex=>new T.Color(hex));
     const isPlane=key.startsWith("plane");
+    if(isPlane) scene.userData.duskLight={value:new T.Vector2()};
     const knee=isPlane ? .66:.52;
     const blue=new T.Color(0x279bff), row=new T.Color(), c=new T.Color();
     let previousY;
@@ -121,6 +122,7 @@ function studio(key) {
     g.setAttribute("color",new T.BufferAttribute(colors,3));
     const backdrop=new T.MeshBasicMaterial({vertexColors:true});
     backdrop.onBeforeCompile=shader=>{
+      if(isPlane) skyLighting(scene,shader,pixelsX,pixelsY);
       shader.fragmentShader=shader.fragmentShader.replace("#include <colorspace_fragment>",`
         #include <colorspace_fragment>
         vec2 uvSky=gl_FragCoord.xy;
@@ -215,6 +217,21 @@ export function flightModel(mobile) {
   const span=mobile?166:257;
   for(const part of paper.children) part.geometry.translate(-center.x,-center.y,-center.z).scale(1/span,1/span,1/span);
   return paper;
+}
+
+// Both renderers use the same paper, including the instant of handoff at
+// the globe. Summer's blue airframe has its own colour under each light.
+const paperLight={
+  day:[0xffffff,0x275db7],
+  sunset:[0xffdec0,0x59469e],
+  night:[0xbdd7ff,0x183e8f],
+};
+export function lightAircraft(plane,period,summer=0) {
+  const [paper,indigo]=paperLight[period] || paperLight.day;
+  const color=plane.children[0].material.color;
+  color.setHex(paper);
+  if(summer) color.lerp(new T.Color(indigo),summer);
+  return color;
 }
 
 async function clouds(s) {

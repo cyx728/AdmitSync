@@ -1,6 +1,40 @@
 import { takeSkyBitmap } from "./sky-texture.js?v=848ff9756a18";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
+// Share the same light weights between the distant sky and the moving bank.
+// The original vertex colours and the cloud plate remain the daytime view.
+export function skyLighting(scene,shader,width,height) {
+  shader.uniforms.duskLight=scene.userData.duskLight;
+  shader.uniforms.skySize={value:new T.Vector2(width,height)};
+  shader.fragmentShader=`
+    uniform vec2 duskLight,skySize;
+    float starSeed(vec2 p) { return fract(sin(dot(p,vec2(123.34,456.21)))*43758.54); }
+  `+shader.fragmentShader.replace("#include <colorspace_fragment>",`
+    #include <colorspace_fragment>
+    if(duskLight.x+duskLight.y>0.) {
+      vec2 uv=gl_FragCoord.xy/skySize;
+      vec2 metric=vec2(skySize.x/skySize.y,1.);
+      float h=clamp(uv.y,0.,1.);
+      vec2 sun=(uv-vec2(skySize.x<skySize.y ? .864 : .79,.372))*metric;
+      float r=length(sun);
+      vec3 sunset=mix(vec3(1.,.56,.37),vec3(.94,.56,.59),smoothstep(.25,.55,h));
+      sunset=mix(sunset,vec3(.20,.22,.42),smoothstep(.40,.97,h));
+      sunset+=vec3(.25,.34,.26)*exp(-r*5.)+vec3(.2,.3,.41)*(1.-smoothstep(.030,.033,r));
+
+      vec3 night=mix(vec3(.22,.36,.59),vec3(.018,.044,.143),smoothstep(.13,.89,h));
+      vec2 moon=(uv-vec2(.795,.62))*metric;
+      float m=length(moon);
+      night+=vec3(.32,.42,.56)*(exp(-m*13.)*.52+exp(-m*48.)*.48);
+      night+=vec3(.82,.83,.78)*(1.-smoothstep(.018,.0196,m));
+      vec2 grid=gl_FragCoord.xy/23.;
+      float seed=starSeed(floor(grid));
+      float star=length(fract(grid)-vec2(.15+.7*fract(63.*seed),.15+.7*fract(seed*93.)));
+      night+=smoothstep(.86,1.,seed)*smoothstep(.32,.66,h)*(1.-smoothstep(.002,.068,star))*.84;
+      gl_FragColor.rgb=gl_FragColor.rgb*(1.-duskLight.x-duskLight.y)+sunset*duskLight.x+night*duskLight.y;
+    }
+  `);
+}
+
 function vapourTrail(s) {
   const mobile=s.key==="plane-mobile";
   const trail=mobile ? [[54,262,67],[19,267,0],[8,260,-25],[14,248,-42],[53,235,-80]] :
@@ -66,7 +100,7 @@ export async function cloudBank(s) {
   const material=new T.ShaderMaterial({
     defines:{PORTRAIT:s.key==="plane-mobile"?1:0},
     transparent:true,depthWrite:false,
-    uniforms:{plate,time,driftTime,detail},
+    uniforms:{plate,time,driftTime,detail,duskLight:s.scene.userData.duskLight},
     vertexShader:`
       varying vec2 st;
       void main(){
@@ -75,6 +109,7 @@ export async function cloudBank(s) {
       }`,
     fragmentShader:`
       uniform sampler2D plate;
+      uniform vec2 duskLight;
       uniform float time,driftTime,detail;
       varying vec2 st;
       float noise2(vec2 p) {
@@ -161,6 +196,15 @@ export async function cloudBank(s) {
         cloud*=1.+light*vec3(1.25,1.,.63);
         gl_FragColor=vec4(cloud,fade);
         #include <colorspace_fragment>
+        vec3 day=gl_FragColor.rgb;
+        float lit=smoothstep(.15,1.,day.r*.72+day.g*.28+light*.54);
+        gl_FragColor.a*=1.-duskLight.x*smoothstep(.175,.285,uv.y)*(1.-lit);
+        float warmth=exp(-abs(uv.x-.79)*4.);
+        vec3 dusk=mix(vec3(.36,.27,.47),vec3(1.,.70,.56),lit)
+                    +warmth*lit*vec3(.17,.19,.12);
+        vec3 night=mix(vec3(.045,.09,.20),vec3(.34,.48,.72),lit)
+                    +warmth*lit*lit*vec3(.12,.14,.15);
+        gl_FragColor.rgb=day*(1.-duskLight.x-duskLight.y)+dusk*duskLight.x+night*duskLight.y;
       }`
   });
   const layer=s.add("Cloud bank",new T.PlaneGeometry(s.width,s.height*.41),
