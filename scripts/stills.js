@@ -1,10 +1,10 @@
-import { startFlight } from "./flight.js?v=41db8fe118b0";
+import { startFlight } from "./flight.js?v=b28f1350bfbf";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=0ca9f98e8970";
 import { pin, medallions } from "./models.js";
 import { startParallax } from "./parallax.js?v=68e06838eeff";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=1b1339adc65f";
+import { mountOrbit } from "./orbit.js?v=4eb01a115c4b";
 
 const scenes={intro:"plane",summer:"summer"};
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");

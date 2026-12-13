@@ -93,54 +93,57 @@ test("both gliders point along the flight path even when banking", async () => {
   }
 });
 
-test("scrolling down adds a single lap and releases the transfer to summer once", async () => {
-  const {globeDeparture}=await import("../scripts/flight.js");
+test("the exit lap advances with the page and ends before the summer landing", async () => {
+  const {globeDeparture,departureLap}=await import("../scripts/flight.js");
   const {orbitMotion,lapSeconds}=await orbit;
-  const {step}=globeDeparture(), advance=orbitMotion();
-  assert.equal(step(280,700,0,true).lap,null);
-  assert.equal(step(0,700,10,true).lap,null);
-  advance(lapSeconds,true,false);
-  let last=1,transfers=0;
-  for(let t=0;t<3000;t+=20) {
-    const action=step(t===0?60:t<1940?0:500,700,20+t,true);
-    const p=advance(.02,true,false,action.lap).progress;
-    assert.ok(p>=last && p<=2);
-    if(action.advance) {
-      assert.equal(p,2);
-      transfers++;
+  for(const end of [.26,.36,.56]) {
+    const departure=globeDeparture(), advance=orbitMotion();
+    assert.equal(departure(280,700,true),null);
+    assert.equal(departure(0,700,true),null);
+    advance(lapSeconds,true,false);
+    let last=1;
+    for(let offset=2;offset<699;offset++) {
+      const fraction=departure(offset,700,true);
+      assert.equal(fraction,offset/700);
+      const lap=departureLap(fraction,end);
+      const p=advance(.01,true,false,lap).progress;
+      if(fraction<end) assert.ok(p>last && p<2);
+      else assert.equal(p,2);
+      last=p;
     }
-    if(p<2) assert.ok(action.hold);
-    last=p;
+    assert.equal(departure(700,700,true),null);
   }
-  assert.equal(transfers,1);
-  assert.equal(step(700,700,3050,true).lap,null);
 });
 
 test("upward scroll, reduced motion and direct jumps bypass the extra lap", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
-  const {step}=globeDeparture();
-  for(const [offset,enabled] of [[-50,true],[240,false],[1400,true]]) {
-    step(0,700,0,true);
-    assert.equal(step(offset,700,5,enabled).lap,null);
+  const step=globeDeparture();
+  for(const [offset,enabled] of [[-50,true],[240,false],[700,true],[1400,true]]) {
+    step(0,700,true);
+    assert.equal(step(offset,700,enabled),null);
+    assert.equal(step(300,700,true),null);
   }
-  step(0,700,20,true);
-  assert.ok(step(100,700,60,true).hold);
-  assert.equal(step(-30,700,80,true).lap,null);
 });
 
-test("continued touch moves do not restart a departure or trigger a second one", async () => {
-  const {globeDeparture}=await import("../scripts/flight.js");
-  const turn=globeDeparture();
-  assert.equal(turn.request(0),false);
-  turn.step(0,700,5,true);
-  assert.ok(turn.request(10));
-  assert.ok(turn.request(900));
-  assert.equal(turn.step(0,700,960,true).lap,.5);
-  assert.ok(turn.step(0,700,1910,true).advance);
-  assert.equal(turn.request(1950),false);
-  assert.ok(turn.leaving);
-  turn.step(700,700,2400,true);
-  assert.equal(turn.leaving,false);
+test("stopping or reversing a drag tracks its position without a timer", async () => {
+  const {globeDeparture,departureLap}=await import("../scripts/flight.js");
+  const read=globeDeparture();
+  read(0,800,true);
+  const at=offset=>departureLap(read(offset,800,true),.5);
+  const first=at(60);
+  assert.ok(first>0 && first<1);
+  assert.equal(at(60),first);
+  assert.equal(at(540),1);
+  assert.equal(at(60),first);
+  assert.equal(read(0,800,true),null);
+  assert.equal(at(60),first);
+  assert.equal(read(-60,800,true),null);
+});
+
+test("the flight renderer cannot intercept input or move the document", () => {
+  const source=require("node:fs").readFileSync(require.resolve("../scripts/flight.js"),"utf8");
+  assert.doesNotMatch(source,/\b(?:preventDefault|scrollTo|scrollBy|scrollIntoView)\s*\(/);
+  assert.doesNotMatch(source,/addEventListener\(["'](?:wheel|touchmove|keydown)["']/);
 });
 
 test("a departure during entry starts at the current position and travels exactly one more turn", async () => {

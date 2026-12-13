@@ -195,12 +195,12 @@ async function compose() {
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
   let view,renderer,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
-  function draw(now) {
+  function draw(now,force=false) {
     frame=0;
     if(!renderer || !visible || document.hidden || renderer.getContext().isContextLost()) return;
     const quiet=reduced.matches;
     if(!quiet) frame=requestAnimationFrame(draw);
-    if(last && now-last<1000/30-1) return;
+    if(!force && last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
     view.animate(dt,visible,shared,mobile.matches,quiet,tx,ty,departure);
@@ -212,14 +212,14 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     last=0;
     draw(performance.now());
   }
-  // This switch only moves the glider between renderers. Its lap is
-  // already running while the incoming chapter is partially visible.
+  // A scroll-driven lap must update in the same frame as the page, even
+  // between the Earth's normal 30fps idle frames. Preserve its spin clock.
   function shareDepth(value,lap) {
-    const completed=lap===1 && departure!==1;
+    if(shared===value && departure===lap) return;
     departure=lap;
-    if(shared===value && !completed) return;
     shared=value;
-    resume();
+    cancelAnimationFrame(frame);
+    draw(performance.now(),true);
   }
   async function load() {
     view=await compose();

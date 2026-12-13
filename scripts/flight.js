@@ -120,36 +120,22 @@ export function harbourRoute(a,b,us,hk,width,seam) {
   };
 }
 
-// Arm only at the globe's snap point. A downward turn takes one lap,
-// then releases the normal scroll exactly once. Upward turns stay native.
+// Read native scroll only. Arm at the Earth snap point so approaching
+// from summer never starts a second, backwards entry orbit.
 export function globeDeparture() {
-  let phase="away",start=0;
-  const duration=1900;
-  function cancel() { phase="away"; }
-  function request(now) {
-    if(phase==="ready") {
-      phase="turn";
-      start=now;
-    }
-    return phase==="turn";
-  }
-  function step(offset,gap,now,enabled) {
-    if(!enabled || offset < -5 || offset>gap+2) cancel();
-    else if(phase==="away" && Math.abs(offset)<2) phase="ready";
-    else if(offset>8) request(now);
-    if(phase==="turn") {
-      const lap=clamp((now-start)/duration);
-      if(lap<1) return {hold:true,lap:ease(lap)};
-      phase="leaving";
-      return {advance:true,lap:1};
-    }
-    if(phase==="leaving") {
-      if(offset>=gap-2 || now-start>duration+1400) cancel();
-      else return {lap:1};
-    }
-    return {lap:null};
-  }
-  return {step,cancel,request,get leaving(){return phase==="leaving";}};
+  let armed=false;
+  return (offset,gap,enabled)=>{
+    if(!enabled || offset < -2 || offset>=gap-1) armed=false;
+    else if(Math.abs(offset)<=1) armed=true;
+    return armed && offset>1 ? offset/gap : null;
+  };
+}
+
+// Complete the lap while the upper arc is still below the mast. In portrait
+// the Earth sits lower, leaving more scroll distance for the same revolution.
+export function departureLap(fraction,turnEnd) {
+  const t=clamp(fraction/turnEnd);
+  return t+.35*t*(1-t);
 }
 
 export function startFlight() {
@@ -175,7 +161,7 @@ export function startFlight() {
   const scene=new T.Scene();
   const models=[flightModel(false),flightModel(true)];
   scene.add(...models);
-  let stops=[],path=[],bounds=[],width,height,top,crossing;
+  let stops=[],path=[],bounds=[],width,height,top,crossing,turnEnd,leaving=false;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
   let previousPose="",idleTimer,flightTime=0;
   const white=new T.Color(0xffffff),blue=new T.Color(0x275db7);
@@ -187,6 +173,9 @@ export function startFlight() {
     const rects=scenes.map(s=>s.getBoundingClientRect());
     stops=rects.map(b=>b.top+scrollY-top);
     path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
+    const [,dockY,span]=path[earthIndex];
+    const diameter=span*artwork.other[3]/artwork.other[2];
+    turnEnd=clamp((dockY-top-stops[earthIndex]-.21*diameter)/rects[earthIndex].height,.26,.56);
     bounds=scenes.map(s=>{
       const b=s.querySelector(".copy").getBoundingClientRect();
       return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
@@ -200,7 +189,7 @@ export function startFlight() {
   // glider in its local coordinates instead of aiming at a fixed dock.
   // From below, the glider comes into view sooner than from above.
   const approach=p=>T.MathUtils.smoothstep(Math.abs(p-earthIndex),
-    p<earthIndex ? .11 : departure.leaving ? 0 : .42,1);
+    p<earthIndex ? .11 : leaving ? turnEnd : .42,1);
   function route(p) {
     if(p>=1 && p<=2) return crossing.at(p-1);
     const i=clamp(Math.floor(p),0,path.length-2),u=clamp(p-i);
@@ -244,22 +233,20 @@ export function startFlight() {
     clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
     if(dirty) layout();
-    let y=Math.max(0,scrollY);
+    const y=Math.max(0,scrollY);
     const anchor=stops[earthIndex],gap=stops[earthIndex+1]-anchor;
-    const exit=departure.step(y-anchor,gap,now,
-      !!handOff && !reduced.matches && gap<=height-top+2);
-    if(exit.hold) {
-      if(Math.abs(y-anchor)>1) window.scrollTo({top:anchor,behavior:"instant"});
-      y=anchor;
-      wake();
-    } else if(exit.advance) {
-      scenes[earthIndex+1].scrollIntoView({behavior:"smooth"});
-    }
+    const exit=departure(y-anchor,gap,!!handOff && !reduced.matches);
+    leaving=exit!==null;
     let i=0;
     while(i<stops.length-1 && stops[i+1]<=y) i++;
     const next=Math.min(i+1,path.length-1);
     const f=i===next?0:clamp((y-stops[i])/(stops[next]-stops[i]));
     const p=i+f, quiet=reduced.matches, arc=quiet?0:Math.sin(Math.PI*f);
+    const blend=approach(quiet?Math.round(p):p);
+    const orbit=blend===0;
+    // Sample the current orbit pose before positioning the overlay. A fast
+    // scroll can cross the end of the lap in a single animation frame.
+    handOff?.(orbit,leaving ? departureLap(exit,turnEnd) : null);
     const [x,worldY]=route(quiet?Math.round(p):p);
     const size=ease(clamp(quiet?Math.round(f):i===0?f*1.8:f));
     let span=mix(path[i][2],path[next][2],size)*(1-.12*arc);
@@ -289,7 +276,6 @@ export function startFlight() {
       .22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76),
       z,"ZXY"
     );
-    const blend=approach(quiet?Math.round(p):p);
     if(orbitPlanes && blend<1) {
       const pilot=orbitPlanes[Number(portrait.matches)];
       plane.quaternion.slerp(pilot.quaternion,1-blend);
@@ -304,9 +290,6 @@ export function startFlight() {
     if(planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(worldY-y-side/2)+"px,0) scale("+side/pixels+")";
     overlay.classList.toggle("cruising",p>.72);
-    // Hand off only after position, attitude and scale have converged.
-    const orbit=blend===0;
-    handOff?.(orbit,exit.lap);
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
     drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc)*blend);
@@ -332,34 +315,6 @@ export function startFlight() {
     wake();
   }
   addEventListener("scroll",wake,{passive:true});
-  // Start before the browser pans the chapter under a finger. Restrict
-  // this gesture to a settled globe, leaving pinch zoom and upward swipes alone.
-  const globe=scenes[earthIndex];
-  function turn(event) {
-    if(event.cancelable && !reduced.matches && departure.request(performance.now())) {
-      event.preventDefault();
-      wake();
-    }
-  }
-  globe.addEventListener("wheel",event=>{
-    if(!event.ctrlKey && event.deltaY>Math.abs(event.deltaX)) turn(event);
-  },{passive:false});
-  let touch;
-  globe.addEventListener("touchstart",event=>{
-    touch=event.touches.length===1 ? event.touches[0] : null;
-  },{passive:true});
-  globe.addEventListener("touchmove",event=>{
-    if(!touch || event.touches.length!==1) return;
-    const finger=event.touches[0];
-    if(touch.clientY-finger.clientY>Math.max(6,Math.abs(touch.clientX-finger.clientX))) turn(event);
-  },{passive:false});
-  addEventListener("keydown",event=>{
-    if(event.key==="Escape" || event.key==="End") departure.cancel();
-  });
-  document.addEventListener("click",event=>{
-    const link=event.target.closest('a[href^="#"]');
-    if(link && link.hash!=="#summer") departure.cancel();
-  });
   addEventListener("resize",resize);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
