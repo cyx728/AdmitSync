@@ -63,7 +63,14 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let selected = "mit";
   let map;
-  let points;
+  // Only these four campuses are selectable on the homepage. The test
+  // checks this small projection against the full map catalogue.
+  const coordinates = {
+    mit: [42.3597, -71.0919],
+    hku: [22.28417, 114.13778],
+    cambridge: [52.20528, 0.11722],
+    nus: [1.2967, 103.7764],
+  };
   let marker;
 
   function select(id) {
@@ -74,12 +81,12 @@
     const params = new URLSearchParams({ school: id, lang: document.documentElement.lang });
     document.getElementById("campus-link").href = "pages/university-timeline.html?" + params;
     document.getElementById("full-map").href = "pages/university-map.html?" + params;
-    if (!map || !points) return;
-    const school = points.find((point) => point.id === id);
-    if (!school) { status.hidden = false; return; }
-    map.setView(school.coordinates, 13, { animate: false });
+    if (!map) return;
+    const centre = coordinates[id];
+    if (!centre) { status.hidden = false; return; }
+    map.setView(centre, 13, { animate: false });
     marker?.remove();
-    marker = L.circleMarker(school.coordinates, {
+    marker = L.circleMarker(centre, {
       radius: 9, color: "white", weight: 3, fillColor: "#0066d6", fillOpacity: 1,
     }).addTo(map);
     marker.bindTooltip(local(names[id]), { permanent: true, direction: "top", offset: [0, -12] });
@@ -94,9 +101,7 @@
   }
   async function loadMap() {
     try {
-      const response = await fetch("data/university-map.json");
-      if (!response.ok || !window.L) throw new Error("Map unavailable");
-      points = (await response.json()).universities;
+      await import("../assets/vendor/leaflet/leaflet.js");
       map = L.map(preview, {
         dragging: !L.Browser.mobile, scrollWheelZoom: false, zoomAnimation: !reduced.matches,
         inertia: !reduced.matches, fadeAnimation: false,
@@ -185,6 +190,13 @@
   window.addEventListener("scroll", syncChapter, { passive: true });
 
   if ("IntersectionObserver" in window) {
+    // Warm Leaflet before the map enters view without blocking first paint.
+    const warmMap = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmMap.disconnect();
+      import("../assets/vendor/leaflet/leaflet.js").catch(() => {});
+    }, { rootMargin: "100% 0px" });
+    warmMap.observe(preview);
     const reveal = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (target.id==="about") target.classList.toggle("floating",isIntersecting);

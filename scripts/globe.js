@@ -1,6 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 
-import { width, height, rx, ry, cx, cy, tilt, bearing, direction, makeAtlas, rotatingAtlas } from "./earth-atlas.js?v=9f5d46ec9176";
+import { width, height, rx, ry, cx, cy, tilt, bearing, direction, makeAtlas, rotatingSurface } from "./earth-atlas.js?v=c3bc5623ef5b";
 
 const pi=Math.PI;
 
@@ -48,7 +48,8 @@ function loadInputs() {
 }
 
 export async function rotatingEarth() {
-  const atlas=raster(await rotatingAtlas(loadInputs),T.RGBAFormat);
+  const {pixels,position,normal,uv,index}=await rotatingSurface(loadInputs);
+  const atlas=raster(pixels,T.RGBAFormat);
   atlas.generateMipmaps=true;
   atlas.minFilter=T.LinearMipmapLinearFilter;
   const paper=new T.ShaderMaterial({
@@ -106,7 +107,12 @@ export async function rotatingEarth() {
     `
   });
   paper.addEventListener("dispose",()=>atlas.dispose());
-  const sphere=new T.Mesh(new T.SphereGeometry(128.5,512,256),paper);
+  const grid=new T.BufferGeometry();
+  grid.setIndex(new T.BufferAttribute(index,1));
+  grid.setAttribute("position",new T.BufferAttribute(position,3));
+  grid.setAttribute("normal",new T.BufferAttribute(normal,3));
+  grid.setAttribute("uv",new T.BufferAttribute(uv,2));
+  const sphere=new T.Mesh(grid,paper);
   sphere.name="Spinning paper Earth";
   // The north pole leans to the right, with the camera 12 degrees above the
   // equator. Only the final, local Y rotation changes with time.

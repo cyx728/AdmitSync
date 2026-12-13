@@ -37,8 +37,25 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     return {mode,view,panel,weight:0};
   });
   const selected=()=>scenes.find(s=>s.mode===document.documentElement.dataset.time) || scenes[0];
-  let near=false,active,animation=0;
+  let near=false,warmed=false,active,animation=0;
   let pose=[0,0,0];
+  // Download and decode all periods, but do not cut hidden photographs
+  // into layers while another chapter is on screen. The first available
+  // view (including a fallback) and explicit time changes never wait.
+  const waiting=new Map();
+  function resume(scene) {
+    const ready=waiting.get(scene);
+    if(!ready) return;
+    waiting.delete(scene);
+    ready();
+  }
+  async function paintWhenNeeded(scene,current) {
+    await beforePaint(stage,current);
+    while(active && !current() && !stage.classList.contains("playing")) {
+      await new Promise(resolve=>waiting.set(scene,resolve));
+      if(!current()) await beforePaint(stage,current);
+    }
+  }
 
   function rectangle(scene) {
     const box=stage.getBoundingClientRect();
@@ -59,6 +76,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   portrait.addEventListener("change",layout);
   install({move(x,y,t) {
     pose=[x,y,t];
+    if(waiting.size) for(const scene of waiting.keys()) resume(scene);
     for(const scene of scenes) {
       if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
     }
@@ -95,7 +113,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     const panel=scene.panel;
     const width=rectangle(scene).width*devicePixelRatio;
     const current=()=>scene===selected();
-    Object.assign(scene,await build(scene,width,portrait.matches,current,()=>beforePaint(stage,current)));
+    Object.assign(scene,await build(scene,width,portrait.matches,current,()=>paintWhenNeeded(scene,current)));
     panel.append(scene.frame);
     layout();
     if(selected()===scene || (!active && selected().failed)) show(scene);
@@ -108,10 +126,20 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
       scene.failed=true;
       const fallback=scenes.find(s=>s.frame);
       if(!active && fallback) show(fallback);
-    }).finally(()=>{scene.loading=false;});
+    }).finally(()=>{
+      scene.loading=false;
+      // Let the requested photograph take the bandwidth and first paint.
+      // A change of time still calls load immediately, even during decode.
+      // Warm both alternatives after success or failure for fast revisits.
+      if(!warmed) {
+        warmed=true;
+        for(const other of scenes) if(other!==scene) load(other);
+      }
+    });
   }
   function update() {
     const target=selected();
+    resume(target);
     if(target.frame) {
       if(target!==active) show(target);
     } else if(near) load(target);
@@ -121,6 +149,5 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     near=entries.at(-1).isIntersecting;
     if(!near) return;
     update();
-    for(const scene of scenes) load(scene);
   },{rootMargin:"550px 0px"}).observe(stage);
 }

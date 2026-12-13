@@ -1,9 +1,9 @@
-import { startFlight } from "./flight.js?v=d85a2156c4ee";
+import { startFlight } from "./flight.js?v=c6f3ac15565b";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=35ffd2ddcf8d";
-import { startParallax } from "./parallax.js?v=a7cfcdcd7188";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
+import { startParallax } from "./parallax.js?v=82e4c17da4e8";
 import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=2d82885f89e2";
+import { mountOrbit } from "./orbit.js?v=91a3828f94e8";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";

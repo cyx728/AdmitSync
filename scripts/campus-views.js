@@ -1,4 +1,4 @@
-import { mountViews } from "./time-views.js?v=1f17cdbd4875";
+import { mountViews } from "./time-views.js?v=c2de4d363182";
 import { surface, profile, refineContour, loadFills, fillTexture, reveal } from "./photo-edges.js?v=22f4380aa197";
 
 // The six photographs have different lenses and standpoints. Each trace

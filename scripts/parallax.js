@@ -1,5 +1,5 @@
-import { mountCourt } from "./campus-views.js?v=7c62823c9a84";
-import { mountCentral } from "./central-parallax.js?v=0a7a59a50f23";
+import { mountCourt } from "./campus-views.js?v=7d668e1f74e1";
+import { mountCentral } from "./central-parallax.js?v=c36c472cc03b";
 
 export function startParallax(reduced,viewport) {
   const visible=new Set();

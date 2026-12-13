@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel, lightAircraft } from "./dioramas.js?v=35ffd2ddcf8d";
+import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);

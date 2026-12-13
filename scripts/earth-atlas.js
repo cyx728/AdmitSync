@@ -49,7 +49,15 @@ function foldedRidge(x,y) {
 
 export async function makeAtlas(land,source,random,wrap=false) {
   const relief=new Uint8Array(width*height);
-  const axis={};
+  // Each longitude is shared by every row. Keep the intermediates in
+  // double precision so the printed texture lands on the same source pixel.
+  const east=new Float64Array(width),front=new Float64Array(width);
+  for(let i=0;i<width;i++) {
+    const lon=((i+.5)/width-.5)*2*pi-bearing;
+    east[i]=Math.sin(lon);
+    front[i]=Math.cos(lon);
+  }
+  let sinLat,cosLat;
   // Match the raised lip of the cut paper to the visible coastline. Recover
   // local fibres from luminance differences, not the broad lighting gradient.
   const {pixels,n}=source ?? {};
@@ -61,20 +69,25 @@ export async function makeAtlas(land,source,random,wrap=false) {
       if(globalThis.scheduler?.yield) await globalThis.scheduler.yield();
       else await new Promise(resolve=>setTimeout(resolve,0));
     }
-    const u=(i+.5)/width,v=(j+.5)/height,k=j*width+i;
-    direction(axis,u,v);
-    const x=cx+rx*axis.x,y=cy-ry*axis.y;
+    if(!i) {
+      const lat=(.5-(j+.5)/height)*pi;
+      sinLat=Math.sin(lat);
+      cosLat=Math.cos(lat);
+    }
+    const k=j*width+i,b=cosLat*front[i];
+    const x=cx+rx*(east[i]*cosLat),y=cy-ry*(sinLat*cosTilt-b*sinTilt);
+    const z=sinLat*sinTilt+b*cosTilt;
     const grain=random()-.5;
     let shore=land[k*4+3]/255, fibre=grain*.13;
     let weight=0,print=0;
-    if(source && axis.z>.02) {
+    if(source && z>.02) {
       const a=4*(Math.floor(y*n/360)*n+Math.floor(x*n/360));
       const red=pixels[a],blue=pixels[a+2];
       // The original trail sweeps up on the eastern side of the sphere.
       const dx=x-52;
       const trail=232-.059*dx-.00112*dx*dx-.000001*dx**3;
       const onRibbon=Math.abs(y-trail)<7 && red>114;
-      weight=smoothstep(axis.z,.03,.19);
+      weight=smoothstep(z,.03,.19);
       if(!onRibbon) {
         const paper=smoothstep(red-blue*.35,58,95);
         // The live globe uses the same coastline source on both sides.
@@ -92,12 +105,12 @@ export async function makeAtlas(land,source,random,wrap=false) {
         }
       }
     }
-    let himalaya=Math.exp(-(((x-184)/32)**2+((y-128)/9)**2))*Math.max(0,axis.z);
+    let himalaya=Math.exp(-(((x-184)/32)**2+((y-128)/9)**2))*Math.max(0,z);
     if(wrap) {
       // Mix two differently oriented patches to avoid a mirrored tile grid.
       const pulp=.65*texture[(j&127)*128+(i&127)]+
         .35*texture[((i+j)&127)*128+((j-i)&127)];
-      const crease=axis.z>0 ? foldedRidge(x,y) : 0;
+      const crease=z>0 ? foldedRidge(x,y) : 0;
       himalaya=.38*himalaya+.86*crease;
       fibre=shore*(.65*fibre+.18*pulp+.16*print);
       land[4*k]=land[4*k+3];
@@ -109,12 +122,47 @@ export async function makeAtlas(land,source,random,wrap=false) {
   return relief;
 }
 
+// Match the live sphere's vertex order, UV seam and polar caps. Write the
+// final GPU buffers directly so the worker can transfer them without copying.
+export function earthGrid() {
+  const columns=512,rows=256,stride=columns+1,radius=128.5;
+  const count=stride*(rows+1);
+  const position=new Float32Array(3*count),normal=new Float32Array(3*count);
+  const uv=new Float32Array(2*count),index=new Uint32Array(6*columns*(rows-1));
+  const xs=new Float64Array(stride),zs=new Float64Array(stride);
+  for(let i=0;i<=columns;i++) {
+    const angle=i/columns*(2*pi);
+    xs[i]=-radius*Math.cos(angle);
+    zs[i]=radius*Math.sin(angle);
+  }
+  let p=0;
+  for(let j=0;j<=rows;j++) {
+    const v=j/rows,span=Math.sin(v*pi),y=radius*Math.cos(v*pi);
+    const shift=j===0 ? .5/columns : j===rows ? -.5/columns : 0;
+    for(let i=0;i<=columns;i++) {
+      const k=j*stride+i,x=xs[i]*span,z=zs[i]*span;
+      const inverse=1/Math.sqrt(x*x+y*y+z*z);
+      position[3*k]=x; position[3*k+1]=y; position[3*k+2]=z;
+      normal[3*k]=x*inverse; normal[3*k+1]=y*inverse; normal[3*k+2]=z*inverse;
+      uv[2*k]=i/columns+shift; uv[2*k+1]=1-v;
+      if(j===rows || i===columns) continue;
+      if(j>0) {
+        index[p++]=k+1; index[p++]=k; index[p++]=k+stride+1;
+      }
+      if(j<rows-1) {
+        index[p++]=k; index[p++]=k+stride; index[p++]=k+stride+1;
+      }
+    }
+  }
+  return {position,normal,uv,index};
+}
+
 async function generateAtlas(land,source) {
   let seed=34273;
   const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
   const heights=await makeAtlas(land,source,random,true);
   for(let i=0;i<heights.length;i++) land[4*i+1]=heights[i];
-  return new Uint8Array(land.buffer);
+  return {pixels:new Uint8Array(land.buffer),...earthGrid()};
 }
 
 // Use the same versioned module and deterministic generator on both threads.
@@ -122,15 +170,15 @@ async function generateAtlas(land,source) {
 if(typeof DedicatedWorkerGlobalScope!=="undefined" && self instanceof DedicatedWorkerGlobalScope) {
   self.onmessage=async ({data})=>{
     try {
-      const pixels=await generateAtlas(data.land,data.source);
-      self.postMessage(pixels,[pixels.buffer]);
+      const surface=await generateAtlas(data.land,data.source);
+      self.postMessage(surface,Object.values(surface).map(view=>view.buffer));
     } catch {
       self.postMessage(null);
     }
   };
 }
 
-export async function rotatingAtlas(loadInputs) {
+export async function rotatingSurface(loadInputs) {
   const [land,reference]=await loadInputs();
   const source=reference && {n:reference.n,pixels:reference.pixels};
   if(typeof Worker==="undefined") return generateAtlas(land,source);

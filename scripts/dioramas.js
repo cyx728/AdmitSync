@@ -1,5 +1,4 @@
-import { globe } from "./globe.js?v=fb3acec1d77e";
-import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
+import { globe } from "./globe.js?v=dc2dc1db78a5";
 import { cloudBank, skyLighting } from "./clouds.js?v=cec0fe909a0c";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
@@ -258,7 +257,8 @@ function windowFrame(s,x,y,z,w,h,arched=false,angle=0) {
   }
 }
 
-function college(s) {
+async function college(s) {
+  const { oxford }=await import("./oxford.js?v=c9d2afbd4ddf");
   oxford(s);
   plane(s,[[275,90],[283,88],[280,92],[280,97],[284,94],[289,95],[299,84]],40,.08);
 }

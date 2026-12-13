@@ -1,6 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel, lightAircraft } from "./dioramas.js?v=35ffd2ddcf8d";
-import { rotatingEarth } from "./globe.js?v=fb3acec1d77e";
+import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
+import { rotatingEarth } from "./globe.js?v=dc2dc1db78a5";
 
 const tau=2*Math.PI;
 export const lapSeconds=3.6;
