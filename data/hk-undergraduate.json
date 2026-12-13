@@ -73,10 +73,10 @@
       }
     },
     "admission-cityuhk": {
-      "url": "https://www.cityu.edu.hk/en",
+      "url": "https://www.cityu.edu.hk/admo/admissions/international-admissions",
       "label": {
-        "zh-CN": "香港城市大学本科申请（链接至官网首页）",
-        "en-US": "City University of Hong Kong undergraduate admissions (links to homepage)"
+        "zh-CN": "香港城市大学本科申请",
+        "en-US": "City University of Hong Kong undergraduate admissions"
       }
     },
     "admission-hkbu": {

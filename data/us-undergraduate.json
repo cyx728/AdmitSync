@@ -13,7 +13,6 @@
     "uc-dates": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/dates-and-deadlines.html","label":{"zh-CN":"加州大学 2027 申请日程","en-US":"University of California fall 2027 dates"}},
     "uc-decisions": {"url":"https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/after-you-apply/admissions-decisions.html","label":{"zh-CN":"加州大学放榜与入学确认","en-US":"University of California decision and reply dates"}},
     "mit-ea": {"url":"https://mitadmissions.org/blogs/entry/mit-ea-decisions-2026/","label":{"zh-CN":"MIT 2026 EA 放榜公告","en-US":"MIT's December 2026 EA decision announcement"}},
-    "columbia-cds": {"url":"https://www.columbia.edu/","label":{"zh-CN":"哥伦比亚大学官方 Common Data Set（链接至官网首页）","en-US":"Columbia's official Common Data Set (links to homepage)"}},
     "columbia-common": {"url":"https://www.commonapp.org/explore/columbia-university/","label":{"zh-CN":"哥伦比亚大学 Common App 页面","en-US":"Columbia's Common App profile"}},
     "nyu-deadlines": {"url":"https://connect.nyu.edu/register/ugadmfaq","label":{"zh-CN":"纽约大学 2027 申请日期表","en-US":"NYU fall 2027 application dates"}},
     "ut-decisions": {"url":"https://admissions.utexas.edu/apply/review-decision-process/","label":{"zh-CN":"UT Austin 审核与通知日期","en-US":"UT Austin review and notification dates"}},
@@ -23,11 +22,11 @@
     "purdue-counselor": {"url":"https://admissions.purdue.edu/support-your-student/counselors/need-to-know/","label":{"zh-CN":"普渡大学关键日期","en-US":"Purdue key first-year dates"}},
     "washu-scholars": {"url":"https://admissions.washu.edu/whats-new-at-washu/","label":{"zh-CN":"WashU 2027 年秋季招生更新","en-US":"WashU fall 2027 admissions updates"}},
     "asu-rolling": {"url":"https://admission.asu.edu/apply/first-year","label":{"zh-CN":"ASU 新生申请及滚动录取","en-US":"ASU first-year and rolling admission"}},
-    "umass-decisions": {"url":"https://www.umass.edu/","label":{"zh-CN":"UMass Amherst 放榜安排（链接至官网首页）","en-US":"UMass Amherst decision schedule (links to homepage)"}},
+    "umass-decisions": {"url":"https://www.umass.edu/admissions/apply/admission-decision","label":{"zh-CN":"马萨诸塞大学阿默斯特分校申请、放榜及回复日期","en-US":"UMass Amherst application, notification and reply dates"}},
     "pitt-international": {"url":"https://admissions.pitt.edu/international/","label":{"zh-CN":"匹兹堡大学国际新生及奖学金","en-US":"Pitt international admission and scholarships"}},
     "swarthmore-facts": {"url":"https://www.swarthmore.edu/sites/default/files/assets/documents/admissions-aid/5.2025_FactSheet-Domestic_Final.pdf#page=2","label":{"zh-CN":"斯沃斯莫尔学院招生简表","en-US":"Swarthmore admission fact sheet"}},
     "hmc-release": {"url":"https://www.hmc.edu/admission/","label":{"zh-CN":"Harvey Mudd 2027 ED I 放榜公告","en-US":"Harvey Mudd fall 2027 ED I release notice"}},
-    "wellesley-faq": {"url":"https://www.wellesley.edu/","label":{"zh-CN":"韦尔斯利学院招生常见问题（链接至官网首页）","en-US":"Wellesley admission FAQs (links to homepage)"}},
+    "wellesley-faq": {"url":"https://www.wellesley.edu/admission-aid/faqs","label":{"zh-CN":"韦尔斯利学院招生常见问题","en-US":"Wellesley admission FAQs"}},
     "vassar-cds": {"url":"https://offices.vassar.edu/institutional-research/wp-content/uploads/sites/23/2026/03/Vassar_College_CDS_2025-2026.pdf","label":{"zh-CN":"瓦萨学院 2025–26 Common Data Set","en-US":"Vassar 2025–26 Common Data Set"}},
     "hamilton-ed": {"url":"https://www.hamilton.edu/admission/apply/early-decision/early-decision","label":{"zh-CN":"汉密尔顿学院 ED 日期","en-US":"Hamilton Early Decision dates"}},
     "hamilton-rd": {"url":"https://www.hamilton.edu/admission/apply/first-year","label":{"zh-CN":"汉密尔顿学院新生和 RD 日期","en-US":"Hamilton first-year and RD dates"}},
@@ -55,14 +54,13 @@
     "columbia-admission": {"url":"https://undergrad.admissions.columbia.edu/apply/firstyear","label":{"zh-CN":"哥伦比亚大学招生时间","en-US":"Columbia first-year admissions dates"}},
     "northwestern-admission": {"url":"https://admissions.northwestern.edu/apply/application-deadlines.html","label":{"zh-CN":"西北大学招生时间","en-US":"Northwestern first-year admissions dates"}},
     "ucla-admission": {"url":"https://admission.ucla.edu/apply/first-year","label":{"zh-CN":"加州大学洛杉矶分校招生时间","en-US":"UCLA first-year admissions dates"}},
-    "michigan-admission": {"url":"https://umich.edu/","label":{"zh-CN":"密歇根大学安娜堡分校招生时间（链接至官网首页）","en-US":"Michigan first-year admissions dates (links to homepage)"}},
+    "michigan-admission": {"url":"https://admissions.umich.edu/apply/first-year-applicants/first-year-application-plans","label":{"zh-CN":"密歇根大学安娜堡分校招生时间","en-US":"Michigan first-year admissions dates"}},
     "cmu-admission": {"url":"https://www.cmu.edu/admission/admission/application-plans-deadlines","label":{"zh-CN":"卡内基梅隆大学招生时间","en-US":"Carnegie Mellon first-year admissions dates"}},
-    "nyu-admission": {"url":"https://www.nyu.edu/","label":{"zh-CN":"纽约大学招生时间（链接至官网首页）","en-US":"NYU first-year admissions dates (links to homepage)"}},
-    "nyu-apply": {"url":"https://www.nyu.edu/","label":{"zh-CN":"纽约大学本科申请（链接至官网首页）","en-US":"NYU first-year application (links to homepage)"}},
+    "nyu-apply": {"url":"https://www.commonapp.org/explore/new-york-university/","label":{"zh-CN":"纽约大学本科申请（Common App）","en-US":"NYU first-year application on Common App"}},
     "brown-admission": {"url":"https://admission.brown.edu/first-year/application-checklist","label":{"zh-CN":"布朗大学招生时间","en-US":"Brown first-year admissions dates"}},
     "duke-admission": {"url":"https://admissions.duke.edu/first-year-applicants/","label":{"zh-CN":"杜克大学招生时间","en-US":"Duke first-year admissions dates"}},
     "ut-austin-admission": {"url":"https://admissions.utexas.edu/apply/freshman/","label":{"zh-CN":"得克萨斯大学奥斯汀分校招生时间","en-US":"UT Austin first-year admissions dates"}},
-    "uiuc-admission": {"url":"https://illinois.edu/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校招生时间（链接至官网首页）","en-US":"UIUC first-year admissions dates (links to homepage)"}},
+    "uiuc-admission": {"url":"https://www.admissions.illinois.edu/first-year-dates/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校招生时间","en-US":"UIUC first-year admissions dates"}},
     "ucsd-admission": {"url":"https://admissions.ucsd.edu/first-year/planning-ahead.html","label":{"zh-CN":"加州大学圣迭戈分校招生时间","en-US":"UC San Diego first-year admissions dates"}},
     "penn-state-admission": {"url":"https://www.psu.edu/resources/international-students/deadlines","label":{"zh-CN":"宾夕法尼亚州立大学招生时间","en-US":"Penn State first-year admissions dates"}},
     "uw-admission": {"url":"https://admit.washington.edu/apply/first-year/how-to-apply/","label":{"zh-CN":"华盛顿大学西雅图分校招生时间","en-US":"UW Seattle first-year admissions dates"}},
@@ -92,16 +90,15 @@
     "uci-apply": {"url":"https://www.admissions.uci.edu/apply/first-year-students/index.php","label":{"zh-CN":"加州大学欧文分校本科申请","en-US":"UC Irvine first-year application"}},
     "maryland-admission": {"url":"https://admissions.umd.edu/apply/application-deadlines","label":{"zh-CN":"马里兰大学帕克分校招生时间","en-US":"Maryland first-year admissions dates"}},
     "maryland-apply": {"url":"https://admissions.umd.edu/apply/freshman-applicants","label":{"zh-CN":"马里兰大学帕克分校本科申请","en-US":"Maryland first-year application"}},
-    "minnesota-admission": {"url":"https://twin-cities.umn.edu/","label":{"zh-CN":"明尼苏达大学双城分校招生时间（链接至官网首页）","en-US":"Minnesota Twin Cities first-year admissions dates (links to homepage)"}},
-    "minnesota-nursing": {"url":"https://twin-cities.umn.edu/","label":{"zh-CN":"明尼苏达大学护理专业 EA I 申请时间（链接至官网首页）","en-US":"Minnesota nursing program EA I deadlines (links to homepage)"}},
-    "umass-admission": {"url":"https://www.umass.edu/","label":{"zh-CN":"马萨诸塞大学阿默斯特分校招生时间（链接至官网首页）","en-US":"UMass Amherst first-year admissions dates (links to homepage)"}},
+    "minnesota-admission": {"url":"https://admissions.tc.umn.edu/apply/application-checklist/application-checklist-freshman","label":{"zh-CN":"明尼苏达大学双城分校招生时间","en-US":"Minnesota Twin Cities first-year admissions dates"}},
+    "minnesota-nursing": {"url":"https://admissions.tc.umn.edu/academics/special-programs/freshman-nursing-program","label":{"zh-CN":"明尼苏达大学护理专业 EA I 申请时间","en-US":"Minnesota nursing program EA I deadlines"}},
     "vanderbilt-admission": {"url":"https://admissions.vanderbilt.edu/apply","label":{"zh-CN":"范德堡大学招生时间","en-US":"Vanderbilt first-year admissions dates"}},
-    "uva-admission": {"url":"https://www.virginia.edu/","label":{"zh-CN":"弗吉尼亚大学招生时间（链接至官网首页）","en-US":"UVA first-year admissions dates (links to homepage)"}},
+    "uva-admission": {"url":"https://admission.virginia.edu/admission/deadlines-instructions","label":{"zh-CN":"弗吉尼亚大学招生时间","en-US":"UVA first-year admissions dates"}},
     "dartmouth-admission": {"url":"https://admissions.dartmouth.edu/apply-dartmouth","label":{"zh-CN":"达特茅斯学院招生时间","en-US":"Dartmouth first-year admissions dates"}},
-    "pitt-admission": {"url":"https://www.pitt.edu/","label":{"zh-CN":"匹兹堡大学招生时间（链接至官网首页）","en-US":"Pitt first-year admissions dates (links to homepage)"}},
-    "pitt-apply": {"url":"https://admissions.pitt.edu/international/","label":{"zh-CN":"匹兹堡大学本科申请","en-US":"Pitt first-year application"}},
+    "pitt-admission": {"url":"https://admissions.pitt.edu/first-year-student/","label":{"zh-CN":"匹兹堡大学本科新生申请与滚动审理","en-US":"Pitt first-year application and rolling admission"}},
+    "pitt-apply": {"url":"https://admissions.pitt.edu/international/international-first-year-students/","label":{"zh-CN":"匹兹堡大学国际本科新生申请","en-US":"Pitt international first-year application"}},
     "georgetown-admission": {"url":"https://uadmissions.georgetown.edu/apply/first-year-applicants/","label":{"zh-CN":"乔治城大学招生时间","en-US":"Georgetown first-year admissions dates"}},
-    "williams-admission": {"url":"https://www.williams.edu/","label":{"zh-CN":"威廉姆斯学院招生时间（链接至官网首页）","en-US":"Williams first-year admissions dates (links to homepage)"}},
+    "williams-admission": {"url":"https://www.williams.edu/admission-aid/how-to-apply/","label":{"zh-CN":"威廉姆斯学院招生时间","en-US":"Williams first-year admissions dates"}},
     "amherst-admission": {"url":"https://www.amherst.edu/admission/apply/firstyear/calendar_deadlines/node/29137","label":{"zh-CN":"阿默斯特学院招生时间","en-US":"Amherst College first-year admissions dates"}},
     "amherst-apply": {"url":"https://www.amherst.edu/admission/apply/firstyear","label":{"zh-CN":"阿默斯特学院本科申请","en-US":"Amherst College first-year application"}},
     "bowdoin-admission": {"url":"https://www.bowdoin.edu/admissions/apply/dates-deadlines/index.html","label":{"zh-CN":"鲍登学院招生时间","en-US":"Bowdoin first-year admissions dates"}},
@@ -111,7 +108,7 @@
     "swarthmore-admission": {"url":"https://digital.swarthmore.edu/viewbook/","label":{"zh-CN":"斯沃斯莫尔学院招生时间","en-US":"Swarthmore first-year admissions dates"}},
     "swarthmore-apply": {"url":"https://www.swarthmore.edu/admissions-aid/apply-to-swarthmore","label":{"zh-CN":"斯沃斯莫尔学院本科申请","en-US":"Swarthmore first-year application"}},
     "harvey-mudd-admission": {"url":"https://www.hmc.edu/admission/apply/","label":{"zh-CN":"哈维穆德学院招生时间","en-US":"Harvey Mudd first-year admissions dates"}},
-    "wellesley-admission": {"url":"https://www.wellesley.edu/","label":{"zh-CN":"韦尔斯利学院招生时间（链接至官网首页）","en-US":"Wellesley first-year admissions dates (links to homepage)"}},
+    "wellesley-admission": {"url":"https://www.wellesley.edu/admission-aid/apply/first-year-applicants","label":{"zh-CN":"韦尔斯利学院招生时间","en-US":"Wellesley first-year admissions dates"}},
     "vassar-admission": {"url":"https://www.vassar.edu/admission/apply/requirements/","label":{"zh-CN":"瓦萨学院招生时间","en-US":"Vassar first-year admissions dates"}},
     "washington-lee-admission": {"url":"https://www.wlu.edu/admissions/apply","label":{"zh-CN":"华盛顿与李大学招生时间","en-US":"Washington and Lee first-year admissions dates"}},
     "hamilton-admission": {"url":"https://www.hamilton.edu/admission/apply","label":{"zh-CN":"汉密尔顿学院招生时间","en-US":"Hamilton first-year admissions dates"}},
@@ -125,14 +122,14 @@
     "barnard-apply": {"url":"https://barnard.edu/admissions/the-application-process","label":{"zh-CN":"巴纳德学院本科申请","en-US":"Barnard first-year application"}},
     "middlebury-admission": {"url":"https://www.middlebury.edu/college/admissions/application-instructions-and-deadlines","label":{"zh-CN":"明德学院招生时间","en-US":"Middlebury first-year admissions dates"}},
     "richmond-admission": {"url":"https://admission.richmond.edu/process/","label":{"zh-CN":"里士满大学招生时间","en-US":"Richmond first-year admissions dates"}},
-    "colby-admission": {"url":"https://www.colby.edu/","label":{"zh-CN":"科尔比学院招生时间（链接至官网首页）","en-US":"Colby first-year admissions dates (links to homepage)"}},
-    "colby-apply": {"url":"https://www.colby.edu/","label":{"zh-CN":"科尔比学院本科申请（链接至官网首页）","en-US":"Colby first-year application (links to homepage)"}},
+    "colby-admission": {"url":"https://afa.colby.edu/apply/dates-and-deadlines/","label":{"zh-CN":"科尔比学院招生时间","en-US":"Colby first-year admissions dates"}},
+    "colby-apply": {"url":"https://www.commonapp.org/explore/colby-college/","label":{"zh-CN":"科尔比学院本科申请（Common App）","en-US":"Colby first-year application on Common App"}},
     "colgate-admission": {"url":"https://www.colgate.edu/admission-aid/apply/early-decision","label":{"zh-CN":"科尔盖特大学招生时间","en-US":"Colgate first-year admissions dates"}},
     "holy-cross-admission": {"url":"https://www.holycross.edu/admissions-aid/how-to-apply","label":{"zh-CN":"圣十字学院招生时间","en-US":"Holy Cross first-year admissions dates"}},
     "smith-admission": {"url":"https://www.smith.edu/admission-aid/apply-smith/first-year-applicants","label":{"zh-CN":"史密斯学院招生时间","en-US":"Smith first-year admissions dates"}},
     "bates-admission": {"url":"https://www.bates.edu/admission/apply/application-options/","label":{"zh-CN":"贝茨学院招生时间","en-US":"Bates first-year admissions dates"}},
-    "haverford-admission": {"url":"https://www.haverford.edu/","label":{"zh-CN":"哈弗福德学院招生时间（链接至官网首页）","en-US":"Haverford first-year admissions dates (links to homepage)"}},
-    "haverford-apply": {"url":"https://www.haverford.edu/","label":{"zh-CN":"哈弗福德学院本科申请（链接至官网首页）","en-US":"Haverford first-year application (links to homepage)"}},
+    "haverford-admission": {"url":"https://www.haverford.edu/admission/applying/application-timeline","label":{"zh-CN":"哈弗福德学院招生时间","en-US":"Haverford first-year admissions dates"}},
+    "haverford-apply": {"url":"https://www.commonapp.org/explore/haverford-college/","label":{"zh-CN":"哈弗福德学院本科申请（Common App）","en-US":"Haverford first-year application on Common App"}},
     "macalester-admission": {"url":"https://www.macalester.edu/admissions/deadlines/","label":{"zh-CN":"玛卡莱斯特学院招生时间","en-US":"Macalester first-year admissions dates"}},
     "bucknell-admission": {"url":"https://www.bucknell.edu/admissions-aid","label":{"zh-CN":"巴克内尔大学招生时间","en-US":"Bucknell first-year admissions dates"}},
     "lafayette-admission": {"url":"https://admissions.lafayette.edu/apply/","label":{"zh-CN":"拉法耶特学院招生时间","en-US":"Lafayette first-year admissions dates"}},
@@ -142,12 +139,31 @@
     "stanford-application-opening": {"url":"https://admission.stanford.edu/apply/first-year/apply.html","label":{"zh-CN":"斯坦福大学申请开放来源","en-US":"Stanford University application opening"}},
     "cornell-application-opening": {"url":"https://admissions.cornell.edu/how-to-apply/first-year-applicants/questbridge-applicants","label":{"zh-CN":"康奈尔大学申请开放来源","en-US":"Cornell University application opening"}},
     "cmu-application-opening": {"url":"https://www.cmu.edu/cfa/music/apply/undergraduate_admission/","label":{"zh-CN":"卡内基梅隆大学申请开放来源","en-US":"Carnegie Mellon University application opening"}},
-    "uiuc-application-opening": {"url":"https://illinois.edu/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校申请开放来源（链接至官网首页）","en-US":"University of Illinois Urbana-Champaign application opening (links to homepage)"}},
+    "uiuc-application-opening": {"url":"https://www.admissions.illinois.edu/first-year-dates/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校申请开放来源","en-US":"University of Illinois Urbana-Champaign application opening"}},
     "usc-application-opening": {"url":"https://admission.usc.edu/prospective-students/how-to-apply/","label":{"zh-CN":"南加州大学申请开放来源","en-US":"University of Southern California application opening"}},
     "rochester-application-opening": {"url":"https://admissions.rochester.edu/applying/international-students/international-faqs/","label":{"zh-CN":"罗切斯特大学申请开放来源","en-US":"University of Rochester application opening"}},
     "amherst-application-opening": {"url":"https://www.amherst.edu/admission/apply/firstyear/app_options?a11y=0","label":{"zh-CN":"阿默斯特学院申请开放来源","en-US":"Amherst College application opening"}},
     "claremont-mckenna-application-opening": {"url":"https://www.claremontmckenna.edu/admission/apply","label":{"zh-CN":"克莱蒙特麦肯纳学院申请开放来源","en-US":"Claremont McKenna College application opening"}},
-    "macalester-application-opening": {"url":"https://www.macalester.edu/admissions/early-action-decision/","label":{"zh-CN":"玛卡莱斯特学院申请开放来源","en-US":"Macalester College application opening"}}
+    "macalester-application-opening": {"url":"https://www.macalester.edu/admissions/early-action-decision/","label":{"zh-CN":"玛卡莱斯特学院申请开放来源","en-US":"Macalester College application opening"}},
+    "michigan-apply": {"url":"https://www.commonapp.org/explore/university-michigan/","label":{"zh-CN":"密歇根大学安娜堡分校本科申请（Common App）","en-US":"Michigan first-year application on Common App"}},
+    "minnesota-apply": {"url":"https://www.commonapp.org/explore/university-minnesota-twin-cities/","label":{"zh-CN":"明尼苏达大学双城分校本科申请（Common App）","en-US":"Minnesota Twin Cities first-year application on Common App"}},
+    "umass-apply": {"url":"https://www.commonapp.org/explore/university-massachusetts-amherst/","label":{"zh-CN":"马萨诸塞大学阿默斯特分校本科申请（Common App）","en-US":"UMass Amherst first-year application on Common App"}},
+    "uva-apply": {"url":"https://www.commonapp.org/explore/university-virginia/","label":{"zh-CN":"弗吉尼亚大学本科申请（Common App）","en-US":"UVA first-year application on Common App"}},
+    "williams-apply": {"url":"https://www.commonapp.org/explore/williams-college/","label":{"zh-CN":"威廉姆斯学院本科申请（Common App）","en-US":"Williams first-year application on Common App"}},
+    "wellesley-apply": {"url":"https://www.commonapp.org/explore/wellesley-college/","label":{"zh-CN":"韦尔斯利学院本科申请（Common App）","en-US":"Wellesley first-year application on Common App"}},
+    "uiuc-apply": {"url":"https://www.admissions.illinois.edu/first-year/","label":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校新生申请指南","en-US":"Illinois first-year application guide"}},
+    "bucknell-apply": {"url":"https://www.bucknell.edu/admissions-aid/apply-bucknell","label":{"zh-CN":"巴克内尔大学申请指南","en-US":"Apply to Bucknell"}},
+    "colgate-apply": {"url":"https://www.colgate.edu/admission-aid/apply","label":{"zh-CN":"科尔盖特大学本科申请指南","en-US":"Apply to Colgate"}},
+    "stanford-release": {"url":"https://admission.stanford.edu/","label":{"zh-CN":"斯坦福大学 2026 年 REA 放榜通知","en-US":"Stanford 2026 REA release announcement"}},
+    "yale-release": {"url":"https://admissions.yale.edu/posts/2026-12-09-2026-27-application-cycle-update-4","label":{"zh-CN":"耶鲁大学 2026–27 招生进展第四期","en-US":"Yale 2026–27 application cycle update 4"}},
+    "emory-release": {"url":"https://blog.emoryadmission.com/2026/12/early-decision-i-notification-update-3/","label":{"zh-CN":"埃默里大学 2026 年 ED I 放榜通知","en-US":"Emory 2026 ED I release announcement"}},
+    "uva-release": {"url":"https://uvaapplication.blogspot.com/2026/12/early-decision-update.html","label":{"zh-CN":"弗吉尼亚大学招生办公室 2026 年 ED 放榜通知","en-US":"UVA admissions blog, 2026 early decision update"}},
+    "emory-ed": {"url":"https://apply.emory.edu/apply/plans-deadlines/early-decision","label":{"zh-CN":"埃默里大学 ED 申请及缴纳定金日期","en-US":"Emory Early Decision application and deposit deadlines"}},
+    "emory-rd": {"url":"https://apply.emory.edu/apply/plans-deadlines/regular-decision","label":{"zh-CN":"埃默里大学 RD 申请及缴纳定金日期","en-US":"Emory Regular Decision application and deposit deadlines"}},
+    "duke-counselors": {"url":"https://admissions.duke.edu/counselors/","label":{"zh-CN":"杜克大学升学指导老师常见问题","en-US":"Duke counselor FAQ and reply deadline"}},
+    "denison-offer": {"url":"https://catalog.denison.edu/catalog/admission-costs-financial-aid/","label":{"zh-CN":"丹尼森大学本科目录录取与定金截止日","en-US":"Denison catalog, admission and deposit deadlines"}},
+    "common-open": {"url":"https://www.commonapp.org/blog/common-app-opens-application-launch-2026-27-season/","label":{"zh-CN":"Common App 2026–27 申请季开放公告","en-US":"Common App 2026–27 application launch"}},
+    "pennstate-apply": {"url":"https://www.psu.edu/admission/undergraduate/how-to-apply/first-year-students","label":{"zh-CN":"宾州州立大学本科新生申请及 EA 补件宽限期","en-US":"Penn State first-year application and Early Action grace period"}}
   },
   "notes": [
     {"source":"qs-us","text":{"zh-CN":"2027 QS 世界大学排名（美国院校）","en-US":"2027 QS World University Rankings for U.S. institutions"}},
@@ -156,7 +172,7 @@
     {"source":"us-news-national","text":{"zh-CN":"美国综合性大学采用 U.S. News 2027 National Universities 位次，单列于 QS 下方。","en-US":"The U.S. News 2027 National Universities rank appears below QS for the applicable institutions."}},
     {"source":"us-news-table","text":{"zh-CN":"文理学院名次对照","en-US":"Liberal arts ranking reference table"}},
     {"source":"nacac","text":{"zh-CN":"NACAC 招生轮次术语","en-US":"NACAC admission terminology"}},
-    {"source":"common-app-grid","text":{"zh-CN":"2026 年 12 月 11 日按 12 月 4 日版要求表核对了 73 所成员院校的常规本科新生轮次及申请截止日。卫斯理大学的 ED II 和 RD 日期与校方页面有出入，时间线保留了双方日期。","en-US":"Standard plans and first-year filing deadlines for 73 member colleges were checked on December 11, 2026 against the December 4 grid. Wesleyan’s timeline shows both published dates where its ED II and RD deadlines differ from the grid."}},
+    {"source":"common-app-grid","text":{"zh-CN":"2026 年 12 月 14 日按 12 月 4 日版要求表核对了 73 所成员院校的常规本科新生轮次及申请截止日。卫斯理大学的 ED II 和 RD 日期与校方页面有出入，时间线保留了双方日期。","en-US":"Standard plans and first-year filing deadlines for 73 member colleges were checked on December 14, 2026 against the December 4 grid. Wesleyan’s timeline shows both published dates where its ED II and RD deadlines differ from the grid."}},
     {"source":"uc-dates","text":{"zh-CN":"UC 系统官方新生日期","en-US":"UC system first-year dates"}}
   ],
   "periods": {
@@ -305,7 +321,7 @@
         },
         "application": {"zh-CN":"提交可选艺术作品集的申请人使用提前的申请截止日，作品集材料另有日期。","en-US":"Applicants submitting an optional arts portfolio have earlier application deadlines and separate portfolio materials dates."},
         "applicationSource": "stanford-admission",
-        "additionalSources": []
+        "additionalSources": ["stanford-release"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请开放","en-US":"REA applications open"},"start":{"date":"2026-08","dateLabel":{"zh-CN":"2026年8月上旬","en-US":"Early August 2026"},"anchorDay":7,"periods":["application-rea-arts","application-rea"]},"provenance":"official","sources":["stanford-application-opening"]},
@@ -315,7 +331,7 @@
         {"kind":"application","lane":0,"title":{"zh-CN":"REA 申请截止","en-US":"REA application deadline"},"start":{"date":"2026-11-01","dateLabel":{"zh-CN":"2026年11月1日 23:59（申请者当地时间）","en-US":"November 1, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant","periods":["review-rea","application-rea"]},"provenance":"official","sources":["stanford-admission","common-app-grid"],"caption":{"zh-CN":"REA","en-US":"REA"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 艺术作品集申请截止","en-US":"RD application with arts portfolio"},"start":{"date":"2026-12-05","dateLabel":{"zh-CN":"2026年12月5日 23:59（申请者当地时间）","en-US":"December 5, 2026 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant","periods":["arts-rd","application-rd-arts"]},"provenance":"official","sources":["stanford-admission"],"caption":{"zh-CN":"RD 作品集","en-US":"RD arts"},"unknownStart":true},
         {"kind":"application","title":{"zh-CN":"RD 可选艺术作品集材料截止","en-US":"RD optional arts portfolio materials due"},"start":{"date":"2026-12-10","withinPeriods":["arts-rd"]},"sources":["stanford-admission"],"provenance":"official","description":{"zh-CN":"通过作品集通道递交申请者须按此日提交作品集材料。","en-US":"Applicants using the optional arts portfolio route must submit their portfolio materials by this date."},"caption":{"zh-CN":"RD 作品集","en-US":"RD arts"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"REA 放榜","en-US":"REA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2026年12月中旬","en-US":"By mid-December 2026"},"periods":["review-rea","reply-rea","arts-rea"]},"provenance":"official","sources":["stanford-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"REA 放榜","en-US":"REA decision"},"start":{"date":"2026-12-11","dateLabel":{"zh-CN":"2026年12月11日 16:00 PST","en-US":"December 11, 2026 at 4 p.m. PST"},"time":"16:00","periods":["review-rea","reply-rea","arts-rea"]},"provenance":"official","sources":["stanford-release"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","dateLabel":{"zh-CN":"2027年1月5日 23:59（申请者当地时间）","en-US":"January 5, 2027 23:59 (applicant local time)"},"time":"23:59","timeZone":"applicant","periods":["review-rd","application-rd"]},"provenance":"official","sources":["stanford-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04","anchorDay":5,"dateLabel":{"zh-CN":"最迟 2027年4月上旬","en-US":"By early April 2027"},"periods":["review-rd","reply-rd","arts-rd"]},"provenance":"official","sources":["stanford-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
         {"kind":"session","lane":0,"title":{"zh-CN":"REA 确认入学","en-US":"REA reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rea"]},"provenance":"official","sources":["stanford-admission"],"unknownStart":true,"caption":{"zh-CN":"REA 答复","en-US":"REA reply"}},
@@ -562,11 +578,11 @@
         },
         "application": {"zh-CN":"SCEA 允许部分不具约束力的提前或滚动申请，适用例外见 Yale 的申请轮次页面。","en-US":"Yale's SCEA allows some nonbinding early or rolling applications. Its timelines page lists the exceptions."},
         "applicationSource": "yale-apply",
-        "additionalSources": ["yale-admission"]
+        "additionalSources": ["yale-admission","yale-release"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"SCEA 申请截止","en-US":"SCEA application deadline"},"start":{"date":"2026-11-01","periods":["review-scea"]},"provenance":"official","sources":["yale-admission","common-app-grid"],"caption":{"zh-CN":"SCEA","en-US":"SCEA"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"SCEA 放榜","en-US":"SCEA decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-scea","reply-scea"]},"provenance":"official","sources":["yale-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"SCEA 放榜","en-US":"SCEA decision"},"start":{"date":"2026-12-14","dateLabel":{"zh-CN":"2026年12月14日 17:00 ET","en-US":"December 14, 2026 at 5 p.m. ET"},"time":"17:00","periods":["review-scea","reply-scea"]},"provenance":"official","sources":["yale-release"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-02","periods":["review-rd"]},"provenance":"official","sources":["yale-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["yale-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"SCEA 确认入学","en-US":"SCEA reply deadline"},"start":{"date":"2027-05-01","periods":["reply-scea"]},"provenance":"official","sources":["yale-admission"],"unknownStart":true,"caption":{"zh-CN":"SCEA 答复","en-US":"SCEA reply"}},
@@ -822,13 +838,16 @@
         },
         "application": {"zh-CN":"本行适用于 Columbia College 与 Columbia Engineering。放榜节点采用校方公布的通知口径，具体时间查看申请门户。","en-US":"This row covers Columbia College and Columbia Engineering. Notification markers follow Columbia's published schedule. Check the applicant portal for the precise release time."},
         "applicationSource": "columbia-admission",
-        "additionalSources": ["columbia-cds","columbia-common"]
+        "additionalSources": ["columbia-common"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","periods":["review-ed"]},"provenance":"official","sources":["columbia-admission","common-app-grid"],"caption":{"zh-CN":"ED","en-US":"ED"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-ed"]},"provenance":"official","sources":["columbia-cds"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01","periods":["review-rd"]},"provenance":"official","sources":["columbia-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["columbia-cds"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请开放","en-US":"ED applications open"},"start":{"date":"2026-08-01","periods":["application-ed"]},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请开放","en-US":"RD applications open"},"start":{"date":"2026-08-01","periods":["application-rd"]},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","periods":["review-ed","application-ed"]},"provenance":"official","sources":["columbia-admission","common-app-grid"],"caption":{"zh-CN":"ED","en-US":"ED"}},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-ed","reply-ed"]},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01","periods":["review-rd","application-rd"]},"provenance":"official","sources":["columbia-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"}},
+        {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01","anchorDay":15,"dateLabel":{"zh-CN":"2027年1月中旬","en-US":"Mid-January 2027"},"periods":["reply-ed"]},"provenance":"official","sources":["columbia-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["columbia-admission"]},
         {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["columbia-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
     },
@@ -938,11 +957,11 @@
       "name": {"zh-CN":"密歇根大学安娜堡分校","en-US":"Michigan"},
       "fullName": {"zh-CN":"密歇根大学安娜堡分校","en-US":"University of Michigan-Ann Arbor"},
       "timeZone": "America/New_York",
-      "applySource": "michigan-admission",
+      "applySource": "michigan-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"密歇根大学安娜堡分校（公立）。QS 51。","en-US":"University of Michigan-Ann Arbor (Public). QS 51."},"provenance":"official","sources":["qs-us","michigan-admission"]},
         "rounds": {"summary":{"zh-CN":"ED / EA / RD","en-US":"ED / EA / RD"},"tags":[],"description":{"zh-CN":"多数学院接受 ED、EA 和 RD。音乐、戏剧与舞蹈学院仅接受 RD，须在12月1日前申请。传统双学位和 Preferred Admission 项目须走 EA 或 RD，商工联合双学位（IBE）也接受 ED。","en-US":"Most schools offer ED, EA and RD. Music, Theatre & Dance accepts RD applications only, due December 1. Traditional dual-degree and preferred admission applicants use EA or RD. The Integrated Business and Engineering dual degree also accepts ED."},"provenance":"official","sources":["michigan-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["michigan-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["michigan-apply"]},
         "region": {"summary":{"zh-CN":"密歇根州","en-US":"MI"},"tags":[],"description":{"zh-CN":"本行对应校区位于密歇根州安娜堡。","en-US":"This row covers the campus in Ann Arbor, Michigan."},"provenance":"official","sources":["michigan-admission"]}
       },
       "intro": {
@@ -968,8 +987,8 @@
           }
         },
         "application": {"zh-CN":"多数学院接受 ED、EA 和 RD。音乐、戏剧与舞蹈学院仅接受 RD，须在12月1日前申请。传统双学位和 Preferred Admission 项目须走 EA 或 RD，商工联合双学位（IBE）也接受 ED。","en-US":"Most schools offer ED, EA and RD. Music, Theatre & Dance accepts RD applications only, due December 1. Traditional dual-degree and preferred admission applicants use EA or RD. The Integrated Business and Engineering dual degree also accepts ED."},
-        "applicationSource": "michigan-admission",
-        "additionalSources": []
+        "applicationSource": "michigan-apply",
+        "additionalSources": ["michigan-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","periods":["review-ed"]},"provenance":"official","sources":["michigan-admission","common-app-grid"],"caption":{"zh-CN":"ED","en-US":"ED"},"unknownStart":true},
@@ -1047,10 +1066,10 @@
       "timeZone": "America/New_York",
       "applySource": "nyu-apply",
       "fields": {
-        "schoolType": {"summary":{"zh-CN":"私立","en-US":"Private"},"tags":[],"description":{"zh-CN":"纽约大学（私立）。QS 58。","en-US":"New York University (NYU) (Private). QS 58."},"provenance":"official","sources":["qs-us","nyu-admission"]},
-        "rounds": {"summary":{"zh-CN":"ED I / ED II / RD","en-US":"ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["nyu-admission"]},
+        "schoolType": {"summary":{"zh-CN":"私立","en-US":"Private"},"tags":[],"description":{"zh-CN":"纽约大学（私立）。QS 58。","en-US":"New York University (NYU) (Private). QS 58."},"provenance":"official","sources":["qs-us","nyu-deadlines"]},
+        "rounds": {"summary":{"zh-CN":"ED I / ED II / RD","en-US":"ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["nyu-deadlines"]},
         "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["nyu-apply"]},
-        "region": {"summary":{"zh-CN":"纽约州","en-US":"NY"},"tags":[],"description":{"zh-CN":"本行对应校区位于纽约州纽约。","en-US":"This row covers the campus in New York, New York."},"provenance":"official","sources":["nyu-admission"]}
+        "region": {"summary":{"zh-CN":"纽约州","en-US":"NY"},"tags":[],"description":{"zh-CN":"本行对应校区位于纽约州纽约。","en-US":"This row covers the campus in New York, New York."},"provenance":"official","sources":["nyu-deadlines"]}
       },
       "intro": {
         "overview": {"zh-CN":"纽约州纽约的私立大学。2027 QS 世界大学名次 58。","en-US":"Private university in New York, New York. 2027 QS World University Rankings rank 58."},
@@ -1076,18 +1095,18 @@
         },
         "application": {"zh-CN":"本行定位于纽约校区。Tisch 的部分专业另有艺术审核安排，申请状态和放榜在 NYU 门户查看。","en-US":"This row covers the New York campus. Some Tisch programs have separate artistic review schedules. Check application status and decisions in NYU's portal."},
         "applicationSource": "nyu-apply",
-        "additionalSources": ["nyu-admission","nyu-deadlines"]
+        "additionalSources": ["nyu-deadlines","common-open"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请开放","en-US":"ED I applications open"},"start":{"date":"2026-08-01","periods":["application-ed-i"]},"provenance":"official","sources":["nyu-deadlines"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请开放","en-US":"ED II applications open"},"start":{"date":"2026-08-01","periods":["application-ed-ii"]},"provenance":"official","sources":["nyu-deadlines"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请开放","en-US":"RD applications open"},"start":{"date":"2026-08-01","periods":["application-rd"]},"provenance":"official","sources":["nyu-deadlines"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请开放","en-US":"ED I applications open"},"start":{"date":"2026-08-01","periods":["application-ed-i"]},"provenance":"official","sources":["common-open","nyu-apply"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请开放","en-US":"ED II applications open"},"start":{"date":"2026-08-01","periods":["application-ed-ii"]},"provenance":"official","sources":["common-open","nyu-apply"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请开放","en-US":"RD applications open"},"start":{"date":"2026-08-01","periods":["application-rd"]},"provenance":"official","sources":["common-open","nyu-apply"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","periods":["review-ed-i","application-ed-i"]},"provenance":"official","sources":["nyu-deadlines","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","periods":["review-ed-i"]},"provenance":"official","sources":["nyu-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","periods":["review-ed-i"]},"provenance":"official","sources":["nyu-deadlines"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01","periods":["review-ed-ii","application-ed-ii"]},"provenance":"official","sources":["nyu-deadlines","common-app-grid"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","periods":["review-rd","application-rd"]},"provenance":"official","sources":["nyu-deadlines","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","periods":["review-ed-ii"]},"provenance":"official","sources":["nyu-admission"]},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","periods":["review-rd"]},"provenance":"official","sources":["nyu-admission"]}
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","periods":["review-ed-ii"]},"provenance":"official","sources":["nyu-deadlines"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","periods":["review-rd"]},"provenance":"official","sources":["nyu-deadlines"]}
       ]
     },
     {
@@ -1187,7 +1206,7 @@
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-ed"]},"provenance":"official","sources":["duke-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-04","periods":["review-rd","application-rd"]},"provenance":"official","sources":["duke-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["duke-admission"]},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["duke-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
+        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["duke-counselors"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
     },
     {
@@ -1250,11 +1269,11 @@
       "name": {"zh-CN":"伊利诺伊大学厄巴纳-香槟分校","en-US":"UIUC"},
       "fullName": {"zh-CN":"伊利诺伊大学厄巴纳-香槟分校","en-US":"University of Illinois Urbana-Champaign"},
       "timeZone": "America/Chicago",
-      "applySource": "uiuc-admission",
+      "applySource": "uiuc-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"伊利诺伊大学厄巴纳-香槟分校（公立）。QS 74。","en-US":"University of Illinois Urbana-Champaign (Public). QS 74."},"provenance":"official","sources":["qs-us","uiuc-admission"]},
         "rounds": {"summary":{"zh-CN":"EA / RD","en-US":"EA / RD"},"tags":[],"description":{"zh-CN":"EA / RD。展开学校行可查看各轮对应日期。","en-US":"EA / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["uiuc-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["uiuc-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["uiuc-apply"]},
         "region": {"summary":{"zh-CN":"伊利诺伊州","en-US":"IL"},"tags":[],"description":{"zh-CN":"本行对应校区位于伊利诺伊州厄巴纳与香槟。","en-US":"This row covers the campus in Urbana and Champaign, Illinois."},"provenance":"official","sources":["uiuc-admission"]}
       },
       "intro": {
@@ -1280,8 +1299,8 @@
           }
         },
         "application": {"zh-CN":"申请表与支持材料分别截止，官网以美国中部时间计。","en-US":"The application and supporting materials have separate deadlines. Illinois lists the cutoffs in Central Time."},
-        "applicationSource": "uiuc-admission",
-        "additionalSources": []
+        "applicationSource": "uiuc-apply",
+        "additionalSources": ["uiuc-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请开放","en-US":"EA applications open"},"start":{"date":"2026-09-01","periods":["application-ea"]},"provenance":"official","sources":["uiuc-application-opening"]},
@@ -1382,13 +1401,14 @@
             "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
           }
         },
-        "application": {"zh-CN":"11 月 1 日之后按滚动方式审核，University Park 的名额随审理进度变化。部分专业另有日期。","en-US":"Applications after November 1 are reviewed on a rolling basis. Space at University Park and some program deadlines vary."},
+        "application": {"zh-CN":"11 月 1 日前（含当日）递交 EA 申请的学生可在 11 月 5 日 23:59（美国东部时间）前补齐材料。11 月 1 日后递交的申请按滚动方式审核，部分专业另有截止日。","en-US":"Applicants who filed by November 1 had until 11:59 p.m. ET on November 5 to complete their EA materials. Later applications are reviewed on a rolling basis. Some programs have separate deadlines."},
         "applicationSource": "penn-state-admission",
-        "additionalSources": ["pennstate-schedule","pennstate-faq"]
+        "additionalSources": ["pennstate-schedule","pennstate-faq","pennstate-apply"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01","periods":["application-ea"]},"provenance":"official","sources":["pennstate-schedule"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"申请开放","en-US":"Application opens"},"start":{"date":"2026-08-01","periods":["application-ea"]},"provenance":"official","sources":["common-open","pennstate-schedule"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","periods":["review-ea","application-ea"]},"provenance":"official","sources":["penn-state-admission","common-app-grid"],"caption":{"zh-CN":"EA","en-US":"EA"},"unknownStart":true},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 补件宽限期截止（限 11 月 1 日前已递交申请者，含当日）","en-US":"EA supporting materials grace deadline for applications filed by November 1"},"start":{"date":"2026-11-05","dateLabel":{"zh-CN":"2026年11月5日 23:59 ET","en-US":"November 5, 2026 at 11:59 p.m. ET"},"time":"23:59","withinPeriods":["review-ea"]},"provenance":"official","sources":["pennstate-apply"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2026-12-24","dateLabel":{"zh-CN":"最迟 2026年12月24日","en-US":"By December 24, 2026"},"periods":["review-ea","reply-ea"]},"provenance":"official","sources":["pennstate-faq"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
         {"kind":"session","lane":0,"title":{"zh-CN":"EA 确认入学","en-US":"EA reply deadline"},"start":{"date":"2027-05-01","periods":["reply-ea"]},"provenance":"official","sources":["pennstate-faq"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
@@ -2181,20 +2201,20 @@
         },
         "application": {"zh-CN":"可申请 Emory College、Oxford College 或两者。Emory Scholar Programs 使用独立的优先申请日期。","en-US":"Applicants can choose Emory College, Oxford College, or both. Emory Scholar Programs have their own consideration deadline."},
         "applicationSource": "emory-admission",
-        "additionalSources": []
+        "additionalSources": ["emory-release"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","periods":["review-ed-i"]},"provenance":"official","sources":["emory-admission","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"校级学者项目申请截止","en-US":"Emory Scholar Programs application deadline"},"start":{"date":"2026-11-15","periods":["review-emory-scholars"]},"provenance":"official","sources":["emory-admission"],"caption":{"zh-CN":"奖学金","en-US":"Scholarship"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"},"periods":["review-ed-i","reply-ed-i"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12-09","dateLabel":{"zh-CN":"2026年12月9日 18:00 ET 后","en-US":"After 6 p.m. ET on December 9, 2026"},"time":"18:00","periods":["review-ed-i","reply-ed-i"]},"provenance":"official","sources":["emory-release"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-01","periods":["review-ed-ii"]},"provenance":"official","sources":["emory-admission","common-app-grid"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01","periods":["review-rd"]},"provenance":"official","sources":["emory-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
-        {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-15","periods":["reply-ed-i"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}},
+        {"kind":"session","lane":0,"title":{"zh-CN":"ED I 确认入学","en-US":"ED I reply deadline"},"start":{"date":"2027-01-15","periods":["reply-ed-i"]},"provenance":"official","sources":["emory-ed","emory-release"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"},"periods":["review-ed-ii","reply-ed-ii"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01","periods":["reply-ed-ii"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}},
+        {"kind":"session","lane":0,"title":{"zh-CN":"ED II 确认入学","en-US":"ED II reply deadline"},"start":{"date":"2027-03-01","periods":["reply-ed-ii"]},"provenance":"official","sources":["emory-ed"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}},
         {"kind":"decision","lane":1,"title":{"zh-CN":"校级学者项目通知","en-US":"Emory Scholar Programs notification"},"start":{"date":"2027-03-01","dateLabel":{"zh-CN":"最迟 2027年3月1日","en-US":"By March 1, 2027"},"periods":["review-emory-scholars"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["emory-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
+        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["emory-rd"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
     },
     {
@@ -2478,11 +2498,11 @@
       "name": {"zh-CN":"明尼苏达大学双城分校","en-US":"Minnesota Twin Cities"},
       "fullName": {"zh-CN":"明尼苏达大学双城分校","en-US":"University of Minnesota Twin Cities"},
       "timeZone": "America/Chicago",
-      "applySource": "minnesota-admission",
+      "applySource": "minnesota-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"双城分校属于公立的明尼苏达大学系统。QS 2027 将该系统列为世界并列第 255 名。","en-US":"Twin Cities is part of the public University of Minnesota System, which QS ranks joint 255th worldwide in 2027."},"provenance":"official","sources":["qs-minnesota","minnesota-admission"]},
         "rounds": {"summary":{"zh-CN":"EA I / EA II / RD","en-US":"EA I / EA II / RD"},"tags":["EA"],"description":{"zh-CN":"EA I / EA II / RD。展开学校行可查看各轮对应日期。","en-US":"EA I / EA II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["minnesota-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["minnesota-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["minnesota-apply"]},
         "region": {"summary":{"zh-CN":"明尼苏达州","en-US":"MN"},"tags":[],"description":{"zh-CN":"本行对应校区位于明尼苏达州明尼阿波利斯与圣保罗。","en-US":"This row covers the campus in Minneapolis and St. Paul, Minnesota."},"provenance":"official","sources":["minnesota-admission"]}
       },
       "intro": {
@@ -2508,8 +2528,8 @@
           }
         },
         "application": {"zh-CN":"双城分校护理专业的申请截止日为 11 月 1 日，录取结果滚动公布。","en-US":"Twin Cities nursing applications are due November 1. The program releases decisions on a rolling basis."},
-        "applicationSource": "minnesota-admission",
-        "additionalSources": []
+        "applicationSource": "minnesota-apply",
+        "additionalSources": ["minnesota-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"EA I 申请开放","en-US":"EA I applications open"},"start":{"date":"2026-08-01","periods":["application-ea-i"]},"provenance":"official","sources":["minnesota-admission"]},
@@ -2533,12 +2553,12 @@
       "name": {"zh-CN":"马萨诸塞大学阿默斯特分校","en-US":"UMass Amherst"},
       "fullName": {"zh-CN":"马萨诸塞大学阿默斯特分校","en-US":"University of Massachusetts Amherst"},
       "timeZone": "America/New_York",
-      "applySource": "umass-admission",
+      "applySource": "umass-apply",
       "fields": {
-        "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"马萨诸塞大学阿默斯特分校（公立）。QS 260。","en-US":"University of Massachusetts Amherst (Public). QS 260."},"provenance":"official","sources":["qs-us","umass-admission"]},
-        "rounds": {"summary":{"zh-CN":"EA / RD","en-US":"EA / RD"},"tags":[],"description":{"zh-CN":"EA / RD。展开学校行可查看各轮对应日期。","en-US":"EA / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["umass-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["umass-admission"]},
-        "region": {"summary":{"zh-CN":"马萨诸塞州","en-US":"MA"},"tags":[],"description":{"zh-CN":"本行对应校区位于马萨诸塞州阿默斯特。","en-US":"This row covers the campus in Amherst, Massachusetts."},"provenance":"official","sources":["umass-admission"]}
+        "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"马萨诸塞大学阿默斯特分校（公立）。QS 260。","en-US":"University of Massachusetts Amherst (Public). QS 260."},"provenance":"official","sources":["qs-us","umass-decisions"]},
+        "rounds": {"summary":{"zh-CN":"EA / RD","en-US":"EA / RD"},"tags":[],"description":{"zh-CN":"EA / RD。展开学校行可查看各轮对应日期。","en-US":"EA / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["umass-decisions"]},
+        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["umass-apply"]},
+        "region": {"summary":{"zh-CN":"马萨诸塞州","en-US":"MA"},"tags":[],"description":{"zh-CN":"本行对应校区位于马萨诸塞州阿默斯特。","en-US":"This row covers the campus in Amherst, Massachusetts."},"provenance":"official","sources":["umass-decisions"]}
       },
       "intro": {
         "overview": {"zh-CN":"马萨诸塞州阿默斯特的公立大学。2027 QS 世界大学名次 260。","en-US":"Public university in Amherst, Massachusetts. 2027 QS World University Rankings rank 260."},
@@ -2563,18 +2583,18 @@
           }
         },
         "application": {"zh-CN":"招生办给出的最迟通知窗口为 EA 1 月底、RD 3 月底。","en-US":"The admissions office gives the end of January and the end of March as the latest windows for EA and RD."},
-        "applicationSource": "umass-admission",
-        "additionalSources": ["umass-decisions"]
+        "applicationSource": "umass-apply",
+        "additionalSources": ["umass-decisions","common-open"]
       },
       "timeline": [
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请开放","en-US":"EA applications open"},"start":{"date":"2026-08-01","periods":["application-ea"]},"provenance":"official","sources":["umass-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请开放","en-US":"RD applications open"},"start":{"date":"2026-08-01","periods":["application-rd"]},"provenance":"official","sources":["umass-admission"]},
-        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-05","periods":["review-ea","application-ea"]},"provenance":"official","sources":["umass-admission","common-app-grid"],"caption":{"zh-CN":"EA","en-US":"EA"},"unknownStart":true},
-        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15","periods":["review-rd","application-rd"]},"provenance":"official","sources":["umass-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请开放","en-US":"EA applications open"},"start":{"date":"2026-08-01","periods":["application-ea"]},"provenance":"official","sources":["common-open","umass-apply"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请开放","en-US":"RD applications open"},"start":{"date":"2026-08-01","periods":["application-rd"]},"provenance":"official","sources":["common-open","umass-apply"]},
+        {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-05","periods":["review-ea","application-ea"]},"provenance":"official","sources":["umass-decisions","common-app-grid"],"caption":{"zh-CN":"EA","en-US":"EA"},"unknownStart":true},
+        {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15","periods":["review-rd","application-rd"]},"provenance":"official","sources":["umass-decisions","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-01","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年1月下旬","en-US":"By late January 2027"},"periods":["review-ea","reply-ea"]},"provenance":"official","sources":["umass-decisions"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"最迟 2027年3月下旬","en-US":"By late March 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["umass-decisions"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"EA 确认入学","en-US":"EA reply deadline"},"start":{"date":"2027-05-01","periods":["reply-ea"]},"provenance":"official","sources":["umass-admission"],"unknownStart":true,"caption":{"zh-CN":"EA 答复","en-US":"EA reply"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["umass-admission"],"unknownStart":true,"caption":{"zh-CN":"RD 答复","en-US":"RD reply"}}
+        {"kind":"session","lane":0,"title":{"zh-CN":"EA 确认入学","en-US":"EA reply deadline"},"start":{"date":"2027-05-01","periods":["reply-ea"]},"provenance":"official","sources":["umass-decisions"],"unknownStart":true,"caption":{"zh-CN":"EA 答复","en-US":"EA reply"}},
+        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["umass-decisions"],"unknownStart":true,"caption":{"zh-CN":"RD 答复","en-US":"RD reply"}}
       ]
     },
     {
@@ -2640,11 +2660,11 @@
       "name": {"zh-CN":"弗吉尼亚大学","en-US":"UVA"},
       "fullName": {"zh-CN":"弗吉尼亚大学","en-US":"University of Virginia"},
       "timeZone": "America/New_York",
-      "applySource": "uva-admission",
+      "applySource": "uva-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"公立","en-US":"Public"},"tags":[],"description":{"zh-CN":"弗吉尼亚大学（公立）。QS 268。","en-US":"University of Virginia (Public). QS 268."},"provenance":"official","sources":["qs-us","uva-admission"]},
         "rounds": {"summary":{"zh-CN":"ED / EA / RD","en-US":"ED / EA / RD"},"tags":[],"description":{"zh-CN":"ED / EA / RD。展开学校行可查看各轮对应日期。","en-US":"ED / EA / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["uva-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["uva-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App","en-US":"Common App"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["uva-apply"]},
         "region": {"summary":{"zh-CN":"弗吉尼亚州","en-US":"VA"},"tags":[],"description":{"zh-CN":"本行对应校区位于弗吉尼亚州夏洛茨维尔。","en-US":"This row covers the campus in Charlottesville, Virginia."},"provenance":"official","sources":["uva-admission"]}
       },
       "intro": {
@@ -2670,13 +2690,13 @@
           }
         },
         "application": {"zh-CN":"申请表可列两个学术兴趣。护理、运动学等项目使用学校规定的专业申请安排。","en-US":"Applicants can list two academic interests. Nursing and Kinesiology have specific procedures for their programs."},
-        "applicationSource": "uva-admission",
-        "additionalSources": []
+        "applicationSource": "uva-apply",
+        "additionalSources": ["uva-admission","uva-release"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-01","periods":["review-ed"]},"provenance":"official","sources":["uva-admission","common-app-grid"],"caption":{"zh-CN":"ED","en-US":"ED"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"EA 申请截止","en-US":"EA application deadline"},"start":{"date":"2026-11-01","periods":["review-ea"]},"provenance":"official","sources":["uva-admission","common-app-grid"],"caption":{"zh-CN":"EA","en-US":"EA"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-15","dateLabel":{"zh-CN":"最迟 2026年12月15日","en-US":"By December 15, 2026"},"periods":["review-ed","reply-ed"]},"provenance":"official","sources":["uva-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED 放榜","en-US":"ED decision"},"start":{"date":"2026-12-11","dateLabel":{"zh-CN":"2026年12月11日","en-US":"December 11, 2026"},"periods":["review-ed","reply-ed"]},"provenance":"official","sources":["uva-release"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-05","periods":["review-rd"]},"provenance":"official","sources":["uva-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"session","lane":0,"title":{"zh-CN":"ED 确认入学","en-US":"ED reply deadline"},"start":{"date":"2027-01-15","periods":["reply-ed"]},"provenance":"official","sources":["uva-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}},
         {"kind":"decision","lane":1,"title":{"zh-CN":"EA 放榜","en-US":"EA decision"},"start":{"date":"2027-02-15","dateLabel":{"zh-CN":"最迟 2027年2月15日","en-US":"By February 15, 2027"},"periods":["review-ea","reply-ea"]},"provenance":"official","sources":["uva-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
@@ -2855,11 +2875,11 @@
       "name": {"zh-CN":"威廉姆斯学院","en-US":"Williams"},
       "fullName": {"zh-CN":"威廉姆斯学院","en-US":"Williams College"},
       "timeZone": "America/New_York",
-      "applySource": "williams-admission",
+      "applySource": "williams-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"文理","en-US":"Liberal Arts"},"tags":[],"description":{"zh-CN":"威廉姆斯学院（文理）。U.S. News 1。","en-US":"Williams College (Liberal Arts). U.S. News 1."},"provenance":"official","sources":["us-news","us-news-table"]},
         "rounds": {"summary":{"zh-CN":"ED / RD","en-US":"ED / RD"},"tags":[],"description":{"zh-CN":"ED / RD。展开学校行可查看各轮对应日期。","en-US":"ED / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["williams-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["williams-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["williams-apply"]},
         "region": {"summary":{"zh-CN":"马萨诸塞州","en-US":"MA"},"tags":[],"description":{"zh-CN":"本行对应校区位于马萨诸塞州威廉斯敦。","en-US":"This row covers the campus in Williamstown, Massachusetts."},"provenance":"official","sources":["williams-admission"]}
       },
       "intro": {
@@ -2885,8 +2905,8 @@
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
-        "applicationSource": "williams-admission",
-        "additionalSources": ["us-news"]
+        "applicationSource": "williams-apply",
+        "additionalSources": ["us-news","williams-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED 申请截止","en-US":"ED application deadline"},"start":{"date":"2026-11-15","periods":["review-ed"]},"provenance":"official","sources":["williams-admission","common-app-grid"],"caption":{"zh-CN":"ED","en-US":"ED"},"unknownStart":true},
@@ -3234,11 +3254,11 @@
       "name": {"zh-CN":"韦尔斯利学院","en-US":"Wellesley"},
       "fullName": {"zh-CN":"韦尔斯利学院","en-US":"Wellesley College"},
       "timeZone": "America/New_York",
-      "applySource": "wellesley-admission",
+      "applySource": "wellesley-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"文理","en-US":"Liberal Arts"},"tags":[],"description":{"zh-CN":"韦尔斯利学院（文理）。U.S. News 10。","en-US":"Wellesley College (Liberal Arts). U.S. News 10."},"provenance":"official","sources":["us-news","us-news-table"]},
         "rounds": {"summary":{"zh-CN":"ED I / ED II / RD","en-US":"ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["wellesley-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["wellesley-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["wellesley-apply"]},
         "region": {"summary":{"zh-CN":"马萨诸塞州","en-US":"MA"},"tags":[],"description":{"zh-CN":"本行对应校区位于马萨诸塞州韦尔斯利。","en-US":"This row covers the campus in Wellesley, Massachusetts."},"provenance":"official","sources":["wellesley-admission"]}
       },
       "intro": {
@@ -3264,8 +3284,8 @@
           }
         },
         "application": {"zh-CN":"表内 ED II 日期取自新生申请表，国际助学金 FAQ 另列 1 月 1 日。涉及国际助学金时请通过相应申请页面确认适用截止。","en-US":"The first-year application table lists January 5 for ED II. The international financial aid FAQ lists January 1. Confirm the applicable deadline on the relevant application page if requesting international aid."},
-        "applicationSource": "wellesley-admission",
-        "additionalSources": ["wellesley-faq","us-news"]
+        "applicationSource": "wellesley-apply",
+        "additionalSources": ["wellesley-faq","us-news","wellesley-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","periods":["review-ed-i"]},"provenance":"official","sources":["wellesley-admission","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
@@ -3329,7 +3349,7 @@
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-01","periods":["review-rd"]},"provenance":"official","sources":["vassar-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02-01","dateLabel":{"zh-CN":"约 2027年2月1日","en-US":"Around February 1, 2027"},"approximate":true,"periods":["review-ed-ii"]},"provenance":"inferred","sources":["vassar-cds"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-04-01","dateLabel":{"zh-CN":"最迟 2027年4月1日","en-US":"By April 1, 2027"},"periods":["review-rd","reply-rd"]},"provenance":"inferred","sources":["vassar-cds"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["vassar-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
+        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["vassar-cds"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
     },
     {
@@ -3486,8 +3506,8 @@
         {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-ed-i"]},"provenance":"official","sources":["wesleyan-admission"]},
         {"round":"ed-ii","kind":"application","lane":0,"title":{"zh-CN":"ED II 截止（Common App 表列）","en-US":"ED II deadline in the Common App grid"},"start":{"date":"2027-01-01"},"description":{"zh-CN":"12 月 4 日版 Common App 要求表第 53 页在 ED II 和 RD 两栏均列 1 月 1 日。卫斯理大学招生页面列 1 月 15 日。","en-US":"Page 53 of the December 4 Common App requirements grid lists January 1 for both ED II and RD. Wesleyan’s admissions pages list January 15."},"provenance":"official","sources":["common-app-grid","wesleyan-admission"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
         {"round":"rd","kind":"application","lane":0,"title":{"zh-CN":"RD 截止（Common App 表列）","en-US":"RD deadline in the Common App grid"},"start":{"date":"2027-01-01"},"description":{"zh-CN":"12 月 4 日版 Common App 要求表第 53 页在 ED II 和 RD 两栏均列 1 月 1 日。卫斯理大学招生页面列 1 月 15 日。","en-US":"Page 53 of the December 4 Common App requirements grid lists January 1 for both ED II and RD. Wesleyan’s admissions pages list January 15."},"provenance":"official","sources":["common-app-grid","wesleyan-admission"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
-        {"round":"ed-ii","kind":"application","lane":0,"title":{"zh-CN":"ED II 截止（大学官网列）","en-US":"ED II deadline on Wesleyan’s website"},"start":{"date":"2027-01-15"},"description":{"zh-CN":"12 月 11 日核对时，校方新生申请与申请流程页面均将 ED II 和 RD 的入学申请、财务资助截止日列为 1 月 15 日。Common App 要求表的入学申请日期为 1 月 1 日。","en-US":"On December 11, Wesleyan’s first-year and application process pages listed January 15 for both admission and financial aid for ED II and RD. The Common App grid lists January 1 for admission."},"provenance":"official","sources":["wesleyan-admission","wesleyan-process","common-app-grid"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
-        {"round":"rd","kind":"application","lane":0,"title":{"zh-CN":"RD 截止（大学官网列）","en-US":"RD deadline on Wesleyan’s website"},"start":{"date":"2027-01-15"},"description":{"zh-CN":"12 月 11 日核对时，校方新生申请与申请流程页面均将 ED II 和 RD 的入学申请、财务资助截止日列为 1 月 15 日。Common App 要求表的入学申请日期为 1 月 1 日。","en-US":"On December 11, Wesleyan’s first-year and application process pages listed January 15 for both admission and financial aid for ED II and RD. The Common App grid lists January 1 for admission."},"provenance":"official","sources":["wesleyan-admission","wesleyan-process","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
+        {"round":"ed-ii","kind":"application","lane":0,"title":{"zh-CN":"ED II 截止（大学官网列）","en-US":"ED II deadline on Wesleyan’s website"},"start":{"date":"2027-01-15"},"description":{"zh-CN":"12 月 14 日核对时，校方新生申请与申请流程页面均将 ED II 和 RD 的入学申请、财务资助截止日列为 1 月 15 日。Common App 要求表的入学申请日期为 1 月 1 日。","en-US":"On December 14, Wesleyan’s first-year and application process pages listed January 15 for both admission and financial aid for ED II and RD. The Common App grid lists January 1 for admission."},"provenance":"official","sources":["wesleyan-admission","wesleyan-process","common-app-grid"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
+        {"round":"rd","kind":"application","lane":0,"title":{"zh-CN":"RD 截止（大学官网列）","en-US":"RD deadline on Wesleyan’s website"},"start":{"date":"2027-01-15"},"description":{"zh-CN":"12 月 14 日核对时，校方新生申请与申请流程页面均将 ED II 和 RD 的入学申请、财务资助截止日列为 1 月 15 日。Common App 要求表的入学申请日期为 1 月 1 日。","en-US":"On December 14, Wesleyan’s first-year and application process pages listed January 15 for both admission and financial aid for ED II and RD. The Common App grid lists January 1 for admission."},"provenance":"official","sources":["wesleyan-admission","wesleyan-process","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
         {"round":"ed-ii","kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"}},"provenance":"official","sources":["wesleyan-admission"]},
         {"round":"rd","kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":25,"dateLabel":{"zh-CN":"2027年3月下旬","en-US":"Late March 2027"}},"provenance":"official","sources":["wesleyan-admission"]}
       ]
@@ -3876,11 +3896,11 @@
       "name": {"zh-CN":"科尔盖特大学","en-US":"Colgate"},
       "fullName": {"zh-CN":"科尔盖特大学","en-US":"Colgate University"},
       "timeZone": "America/New_York",
-      "applySource": "colgate-admission",
+      "applySource": "colgate-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"文理","en-US":"Liberal Arts"},"tags":[],"description":{"zh-CN":"科尔盖特大学（文理）。U.S. News =22。","en-US":"Colgate University (Liberal Arts). U.S. News =22."},"provenance":"official","sources":["us-news","us-news-table"]},
         "rounds": {"summary":{"zh-CN":"ED I / ED II / RD","en-US":"ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["colgate-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["colgate-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["colgate-apply"]},
         "region": {"summary":{"zh-CN":"纽约州","en-US":"NY"},"tags":[],"description":{"zh-CN":"本行对应校区位于纽约州汉密尔顿。","en-US":"This row covers the campus in Hamilton, New York."},"provenance":"official","sources":["colgate-admission"]}
       },
       "intro": {
@@ -3906,8 +3926,8 @@
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
-        "applicationSource": "colgate-admission",
-        "additionalSources": ["us-news"]
+        "applicationSource": "colgate-apply",
+        "additionalSources": ["us-news","colgate-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","periods":["review-ed-i"]},"provenance":"official","sources":["colgate-admission","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
@@ -4204,11 +4224,11 @@
       "name": {"zh-CN":"巴克内尔大学","en-US":"Bucknell"},
       "fullName": {"zh-CN":"巴克内尔大学","en-US":"Bucknell University"},
       "timeZone": "America/New_York",
-      "applySource": "bucknell-admission",
+      "applySource": "bucknell-apply",
       "fields": {
         "schoolType": {"summary":{"zh-CN":"文理","en-US":"Liberal Arts"},"tags":[],"description":{"zh-CN":"巴克内尔大学（文理）。U.S. News 29。","en-US":"Bucknell University (Liberal Arts). U.S. News 29."},"provenance":"official","sources":["us-news","us-news-table"]},
         "rounds": {"summary":{"zh-CN":"ED I / ED II / RD","en-US":"ED I / ED II / RD"},"tags":["ED"],"description":{"zh-CN":"ED I / ED II / RD。展开学校行可查看各轮对应日期。","en-US":"ED I / ED II / RD. Expand the institution row for dates by round."},"provenance":"official","sources":["bucknell-admission"]},
-        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["bucknell-admission"]},
+        "platform": {"summary":{"zh-CN":"Common App / Coalition","en-US":"Common App / Coalition"},"tags":[],"description":{"zh-CN":"可用申请平台为 Common App / Coalition。通过其中一个平台提交，并按官网完成补充问题或材料。","en-US":"Apply through Common App / Coalition. Check the official instructions for supplements and supporting documents."},"provenance":"official","sources":["bucknell-apply"]},
         "region": {"summary":{"zh-CN":"宾夕法尼亚州","en-US":"PA"},"tags":[],"description":{"zh-CN":"本行对应校区位于宾夕法尼亚州刘易斯堡。","en-US":"This row covers the campus in Lewisburg, Pennsylvania."},"provenance":"official","sources":["bucknell-admission"]}
       },
       "intro": {
@@ -4234,8 +4254,8 @@
           }
         },
         "application": {"zh-CN":"各轮截止、放榜及校方列出的回复日期见上。提交后可通过学校的申请门户核对材料状态。","en-US":"Application, decision, and published reply dates appear above. Use the college's applicant portal to check your materials after submitting."},
-        "applicationSource": "bucknell-admission",
-        "additionalSources": ["us-news"]
+        "applicationSource": "bucknell-apply",
+        "additionalSources": ["us-news","bucknell-admission"]
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-01","periods":["review-ed-i"]},"provenance":"official","sources":["bucknell-admission","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
@@ -4401,12 +4421,12 @@
       },
       "timeline": [
         {"kind":"application","lane":0,"title":{"zh-CN":"ED I 申请截止","en-US":"ED I application deadline"},"start":{"date":"2026-11-15","periods":["review-ed-i"]},"provenance":"official","sources":["denison-admission","common-app-grid"],"caption":{"zh-CN":"ED I","en-US":"ED I"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬","en-US":"Mid-December 2026"},"periods":["review-ed-i"]},"provenance":"official","sources":["denison-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED I 放榜","en-US":"ED I decision"},"start":{"date":"2026-12","anchorDay":15,"dateLabel":{"zh-CN":"2026年12月中旬左右（截止后约一个月）","en-US":"Mid-December 2026 (about a month after the deadline)"},"periods":["review-ed-i"]},"provenance":"inferred","sources":["denison-admission"]},
         {"kind":"application","lane":0,"title":{"zh-CN":"ED II 申请截止","en-US":"ED II application deadline"},"start":{"date":"2027-01-15","periods":["review-ed-ii"]},"provenance":"official","sources":["denison-admission","common-app-grid"],"caption":{"zh-CN":"ED II","en-US":"ED II"},"unknownStart":true},
         {"kind":"application","lane":0,"title":{"zh-CN":"RD 申请截止","en-US":"RD application deadline"},"start":{"date":"2027-01-15","periods":["review-rd"]},"provenance":"official","sources":["denison-admission","common-app-grid"],"caption":{"zh-CN":"RD","en-US":"RD"},"unknownStart":true},
-        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬","en-US":"Mid-February 2027"},"periods":["review-ed-ii"]},"provenance":"official","sources":["denison-admission"]},
+        {"kind":"decision","lane":1,"title":{"zh-CN":"ED II 放榜","en-US":"ED II decision"},"start":{"date":"2027-02","anchorDay":15,"dateLabel":{"zh-CN":"2027年2月中旬左右（截止后约一个月）","en-US":"Mid-February 2027 (about a month after the deadline)"},"periods":["review-ed-ii"]},"provenance":"inferred","sources":["denison-admission"]},
         {"kind":"decision","lane":1,"title":{"zh-CN":"RD 放榜","en-US":"RD decision"},"start":{"date":"2027-03","anchorDay":15,"dateLabel":{"zh-CN":"最迟 2027年3月中旬","en-US":"By mid-March 2027"},"periods":["review-rd","reply-rd"]},"provenance":"official","sources":["denison-admission"],"unknownStart":true,"caption":{"zh-CN":"放榜","en-US":"Decisions"}},
-        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["denison-admission"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
+        {"kind":"session","lane":0,"title":{"zh-CN":"RD 确认入学","en-US":"RD reply deadline"},"start":{"date":"2027-05-01","periods":["reply-rd"]},"provenance":"official","sources":["denison-offer"],"unknownStart":true,"caption":{"zh-CN":"答复","en-US":"Reply"}}
       ]
     },
     {

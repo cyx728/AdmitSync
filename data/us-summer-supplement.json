@@ -282,10 +282,10 @@
       }
     },
     "washu-environment-program": {
-      "url": "https://washu.edu/",
+      "url": "https://precollege.washu.edu/environmental-studies-institute",
       "label": {
-        "zh-CN": "华盛顿大学环境研究学院官网（链接至官网首页）",
-        "en-US": "WashU Environmental Studies Institute official program page (links to homepage)"
+        "zh-CN": "华盛顿大学环境研究学院官网",
+        "en-US": "WashU Environmental Studies Institute official program page"
       }
     },
     "washu-summer-launch-program": {
@@ -324,10 +324,10 @@
       }
     },
     "ucla-precollege-institutes-program": {
-      "url": "https://summer.ucla.edu/institutes-guide/",
+      "url": "https://summer.ucla.edu/student-types/high-school-students/",
       "label": {
-        "zh-CN": "UCLA 高中生暑期学院官网",
-        "en-US": "UCLA Precollege Summer Institutes official program page"
+        "zh-CN": "UCLA 高中生暑期项目选课说明",
+        "en-US": "UCLA summer options for high school students"
       }
     },
     "georgetown-summer-college-program": {
@@ -380,10 +380,10 @@
       }
     },
     "davis-precollege-program": {
-      "url": "https://www.ucdavis.edu/",
+      "url": "https://cpe.ucdavis.edu/subject-areas/pre-college-on-campus",
       "label": {
-        "zh-CN": "UC Davis 校内暑期先修官网（链接至官网首页）",
-        "en-US": "UC Davis Pre-College on Campus official program page (links to homepage)"
+        "zh-CN": "UC Davis 校内暑期先修官网",
+        "en-US": "UC Davis Pre-College on Campus official program page"
       }
     },
     "bc-honors-program": {
@@ -394,10 +394,10 @@
       }
     },
     "tufts-college-experience-program": {
-      "url": "https://www.tufts.edu/",
+      "url": "https://universitycollege.tufts.edu/pre-college/registration",
       "label": {
-        "zh-CN": "塔夫茨大学学分先修官网（链接至官网首页）",
-        "en-US": "Tufts College Experience official program page (links to homepage)"
+        "zh-CN": "塔夫茨大学学分先修申请资格",
+        "en-US": "Tufts College Experience eligibility"
       }
     },
     "tufts-college-experience-reference": {
@@ -646,10 +646,10 @@
       }
     },
     "wharton-startup-culture-program": {
-      "url": "https://www.upenn.edu/",
+      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/innovation-startup-culture/",
       "label": {
-        "zh-CN": "沃顿创新与创业文化官网（链接至官网首页）",
-        "en-US": "Wharton Innovation and Startup Culture official program page (links to homepage)"
+        "zh-CN": "沃顿创新与创业文化官网",
+        "en-US": "Wharton Innovation and Startup Culture official program page"
       }
     },
     "wharton-entrepreneurship-program": {
@@ -660,10 +660,10 @@
       }
     },
     "wharton-data-science-program": {
-      "url": "https://www.upenn.edu/",
+      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/data-science-academy/",
       "label": {
-        "zh-CN": "沃顿数据科学学院官网（链接至官网首页）",
-        "en-US": "Wharton Data Science Academy official program page (links to homepage)"
+        "zh-CN": "沃顿数据科学学院官网",
+        "en-US": "Wharton Data Science Academy official program page"
       }
     },
     "wharton-moneyball-program": {
@@ -695,10 +695,10 @@
       }
     },
     "michigan-ross-business-program": {
-      "url": "https://umich.edu/",
+      "url": "https://michiganross.umich.edu/undergraduate/summer-business-academy",
       "label": {
-        "zh-CN": "密歇根罗斯商学院商业夏校官网（链接至官网首页）",
-        "en-US": "Michigan Ross Summer Business Academy official program page (links to homepage)"
+        "zh-CN": "密歇根罗斯商学院商业夏校官网",
+        "en-US": "Michigan Ross Summer Business Academy official program page"
       }
     },
     "georgetown-business-program": {
@@ -772,17 +772,17 @@
       }
     },
     "princeton-psjp-program": {
-      "url": "https://www.princeton.edu/",
+      "url": "https://psjp.princeton.edu/apply/application-process",
       "label": {
-        "zh-CN": "普林斯顿大学暑期新闻官网（链接至官网首页）",
-        "en-US": "Princeton Summer Journalism Program official program page (links to homepage)"
+        "zh-CN": "普林斯顿大学暑期新闻官网",
+        "en-US": "Princeton Summer Journalism Program official program page"
       }
     },
     "princeton-psjp-reference": {
-      "url": "https://www.princeton.edu/",
+      "url": "https://psjp.princeton.edu/apply/eligibility",
       "label": {
-        "zh-CN": "普林斯顿暑期新闻申请资格（链接至官网首页）",
-        "en-US": "Princeton Summer Journalism eligibility (links to homepage)"
+        "zh-CN": "普林斯顿暑期新闻申请资格",
+        "en-US": "Princeton Summer Journalism eligibility"
       }
     },
     "mathcamp-program": {
@@ -1024,17 +1024,17 @@
       }
     },
     "sciencespo-reims-reference": {
-      "url": "https://www.sciencespo.fr/summer-school/en/pre-college-programmes/key-information/how-to-apply/",
+      "url": "https://www.sciencespo.fr/international-short-programmes/en/summer-school/pre-college-programmes/how-to-apply/",
       "label": {
-        "zh-CN": "巴黎政治大学先修申请日期",
-        "en-US": "Sciences Po Pre-College application dates"
+        "zh-CN": "巴黎政治学院高中生暑期课程申请",
+        "en-US": "Sciences Po pre-college application"
       }
     },
     "sciencespo-climate-program": {
-      "url": "https://www.sciencespo.fr/summer-school/en/pre-college-programmes/online-programme/risks-regulations-artificial-intelligence-new-technologies-bootcamp/",
+      "url": "https://www.sciencespo.fr/international-short-programmes/en/summer-school/pre-college-programmes/online-programme/",
       "label": {
-        "zh-CN": "法国 · 巴黎政治大学线上气候谈判官网",
-        "en-US": "Sciences Po World Climate Negotiations Bootcamp (Online, France) official program page"
+        "zh-CN": "巴黎政治大学高中生线上气候谈判项目",
+        "en-US": "Sciences Po online climate negotiations programme"
       }
     },
     "ceu-dental-program": {
@@ -1052,10 +1052,10 @@
       }
     },
     "stanford-institutes-admission": {
-      "url": "https://www.stanford.edu/",
+      "url": "https://summerinstitutes.spcs.stanford.edu/admissions",
       "label": {
-        "zh-CN": "斯坦福高中预修暑期学院申请（链接至官网首页）",
-        "en-US": "Stanford Summer Institutes admissions (links to homepage)"
+        "zh-CN": "斯坦福高中预修暑期学院申请",
+        "en-US": "Stanford Summer Institutes admissions"
       }
     },
     "brown-prebacc-admissions": {
@@ -1154,6 +1154,307 @@
       "label": {
         "zh-CN": "CMU 国际生项目与身份限制",
         "en-US": "CMU international applicants and restrictions"
+      }
+    },
+    "wharton-youth-summer-portal": {
+      "url": "https://wharton-enterprise.my.site.com/mywharton/s/",
+      "label": {
+        "zh-CN": "沃顿全球青年项目申请系统",
+        "en-US": "Wharton Global Youth application portal"
+      }
+    },
+    "psjp-direct": {
+      "url": "https://precollege.princeton.edu/portal/psjp_application",
+      "label": {
+        "zh-CN": "普林斯顿暑期新闻项目申请",
+        "en-US": "Princeton Summer Journalism Program application"
+      }
+    },
+    "tufts-dates": {
+      "url": "https://universitycollege.tufts.edu/pre-college/registration/how-to-apply",
+      "label": {
+        "zh-CN": "塔夫茨大学高中暑期项目申请日程",
+        "en-US": "Tufts Pre-College application dates"
+      }
+    },
+    "penn-esap-admit": {
+      "url": "https://esap.engineering.upenn.edu/apply/application-requirements/",
+      "label": {
+        "zh-CN": "宾大工程暑期学院申请要求",
+        "en-US": "Penn ESAP application requirements"
+      }
+    },
+    "rice-precollege-apply": {
+      "url": "https://precollege.rice.edu/apply-now",
+      "label": {
+        "zh-CN": "莱斯大学高中生课程申请",
+        "en-US": "Rice Precollege application"
+      }
+    },
+    "case-apply": {
+      "url": "https://case.precollegeprograms.org/apply-now",
+      "label": {
+        "zh-CN": "凯斯西储大学高中生项目申请",
+        "en-US": "Case Western Reserve Pre-College application"
+      }
+    },
+    "nhsi-entry": {
+      "url": "https://nhsi.northwestern.edu/admissions/application/",
+      "label": {
+        "zh-CN": "西北大学 NHSI 申请",
+        "en-US": "Northwestern NHSI application"
+      }
+    },
+    "bu-aim-apply": {
+      "url": "https://www.bu.edu/summer/high-school-programs/academic-immersion/how-to-apply/",
+      "label": {
+        "zh-CN": "波士顿大学 AIM 申请",
+        "en-US": "Boston University AIM application"
+      }
+    },
+    "bu-honors-apply": {
+      "url": "https://www.bu.edu/summer/high-school-programs/high-school-honors/how-to-apply/",
+      "label": {
+        "zh-CN": "波士顿大学高中荣誉项目申请",
+        "en-US": "Boston University High School Honors application"
+      }
+    },
+    "wake-apply": {
+      "url": "https://immersion.summer.wfu.edu/apply/",
+      "label": {
+        "zh-CN": "维克森林大学暑期沉浸项目申请",
+        "en-US": "Wake Forest Summer Immersion application"
+      }
+    },
+    "carleton-summer-apply": {
+      "url": "https://www.carleton.edu/summer/apply/",
+      "label": {
+        "zh-CN": "卡尔顿学院暑期申请日程",
+        "en-US": "Carleton SLAI application and deadlines"
+      }
+    },
+    "smith-apply": {
+      "url": "https://www.smith.edu/academics/departments-programs-courses/precollege-programs/applying",
+      "label": {
+        "zh-CN": "史密斯学院暑期项目申请与日程",
+        "en-US": "Smith Precollege application and dates"
+      }
+    },
+    "launchx-apply": {
+      "url": "https://www.launchx.com/admissions/how-to-apply",
+      "label": {
+        "zh-CN": "LaunchX 申请及截止日",
+        "en-US": "LaunchX application and deadlines"
+      }
+    },
+    "harvard-underage-admissions": {
+      "url": "https://summer.harvard.edu/high-school/admissions/",
+      "label": {
+        "zh-CN": "哈佛大学高中生暑期项目申请",
+        "en-US": "Harvard high school program admissions"
+      }
+    },
+    "nyt-apply": {
+      "url": "https://nytedu.com/admissions/summer-academy-admissions/",
+      "label": {
+        "zh-CN": "纽约时报学院暑期项目申请与日程",
+        "en-US": "School of The New York Times Summer Academy admissions"
+      }
+    },
+    "ucla-register": {
+      "url": "https://summer.ucla.edu/registration/",
+      "label": {
+        "zh-CN": "UCLA 暑期注册入口",
+        "en-US": "UCLA Summer Sessions registration"
+      }
+    },
+    "rutgers-academies-apply": {
+      "url": "https://precollegesummer.rutgers.edu/academies/application",
+      "label": {
+        "zh-CN": "罗格斯大学暑期学院申请",
+        "en-US": "Rutgers Summer Academies application"
+      }
+    },
+    "barnard-apply": {
+      "url": "https://connect.barnard.edu/apply/",
+      "label": {
+        "zh-CN": "巴纳德学院高中生项目申请系统",
+        "en-US": "Barnard pre-college application portal"
+      }
+    },
+    "bc-apply-info": {
+      "url": "https://www.bc.edu/content/bc-web/sites/bc-experience/apply.html",
+      "label": {
+        "zh-CN": "波士顿学院暑期项目申请",
+        "en-US": "Boston College Experience application"
+      }
+    },
+    "rochester-apply": {
+      "url": "https://admissions.rochester.edu/pre-college-apply/",
+      "label": {
+        "zh-CN": "罗切斯特大学高中生夏校申请",
+        "en-US": "University of Rochester pre-college application"
+      }
+    },
+    "washu-summer-apply": {
+      "url": "https://pathway.wustl.edu/apply/?sr=21fd3f6c-25fa-4577-a849-6fdf01d3122e",
+      "label": {
+        "zh-CN": "圣路易斯华盛顿大学高中生暑期申请系统",
+        "en-US": "WashU Pre-College application portal"
+      }
+    },
+    "nyu-tisch-music": {
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/recorded-music.html",
+      "label": {
+        "zh-CN": "纽约大学 Tisch 录制音乐课程日程",
+        "en-US": "NYU Tisch recorded music dates"
+      }
+    },
+    "nyu-tisch-apply-info": {
+      "url": "https://tisch.nyu.edu/special-programs/admissions/summer-high-school-application-requirements",
+      "label": {
+        "zh-CN": "纽约大学 Tisch 暑期项目申请要求",
+        "en-US": "NYU Tisch summer high school application requirements"
+      }
+    },
+    "brown-cre-info": {
+      "url": "https://precollege.brown.edu/programs/course-based-research-experiences-cre",
+      "label": {
+        "zh-CN": "布朗大学混合研究项目 2027 年日程",
+        "en-US": "Brown CRE hybrid program dates"
+      }
+    },
+    "ucla-focus-dates": {
+      "url": "https://summer.ucla.edu/events/summer-institutes-registration-open/",
+      "label": {
+        "zh-CN": "UCLA 高中生暑期专题课程注册开放",
+        "en-US": "UCLA Summer Precollege Focus Series registration opening"
+      }
+    },
+    "medill-apply": {
+      "url": "https://cherubs.medill.northwestern.edu/2026/apply-for-2027/",
+      "label": {
+        "zh-CN": "西北大学 Medill 2027 申请及放榜日程",
+        "en-US": "Medill Cherubs application and decisions for 2027"
+      }
+    },
+    "bbay-res-apply": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/high-school-entrepreneurship/apply-now-copy/",
+      "label": {
+        "zh-CN": "伯克利 B-BAY 创业住宿项目申请",
+        "en-US": "Berkeley B-BAY entrepreneurship application"
+      }
+    },
+    "bbay-boot-apply": {
+      "url": "https://haas.berkeley.edu/business-academy/high-school/summer-bootcamp/apply-now/",
+      "label": {
+        "zh-CN": "伯克利 B-BAY 训练营申请",
+        "en-US": "Berkeley B-BAY bootcamp application"
+      }
+    },
+    "rose-select-apply": {
+      "url": "https://www.rose-hulman.edu/admissions-and-aid/early-planning/project-select/How-to-Apply-to-SELECT.html",
+      "label": {
+        "zh-CN": "罗斯霍曼 Project SELECT 申请",
+        "en-US": "Rose-Hulman Project SELECT application"
+      }
+    },
+    "rose-catapult-apply": {
+      "url": "https://rose-hulman.edu/admissions-and-aid/early-planning/operation-catapult/How-to-Apply-to-Catapult.html",
+      "label": {
+        "zh-CN": "罗斯霍曼 Operation Catapult 申请",
+        "en-US": "Rose-Hulman Operation Catapult application"
+      }
+    },
+    "rose-entry": {
+      "url": "https://admissions.rose-hulman.edu/apply/",
+      "label": {
+        "zh-CN": "罗斯霍曼申请系统",
+        "en-US": "Rose-Hulman application portal"
+      }
+    },
+    "wpi-front-apply": {
+      "url": "https://wpi.tfaforms.net/f/pop-application-1?tfa_6691=Frontiers",
+      "label": {
+        "zh-CN": "伍斯特理工学院 Frontiers 申请表",
+        "en-US": "WPI Frontiers application form"
+      }
+    },
+    "wpi-sum-apply": {
+      "url": "https://wpi.tfaforms.net/f/pop-application-1?tfa_6691=Summit",
+      "label": {
+        "zh-CN": "伍斯特理工学院 Summit 申请表",
+        "en-US": "WPI Summit application form"
+      }
+    },
+    "northwestern-course-apply": {
+      "url": "https://precollege.northwestern.edu/apply-now",
+      "label": {
+        "zh-CN": "西北大学在线项目申请",
+        "en-US": "Northwestern online pre-college application"
+      }
+    },
+    "colorado-apply": {
+      "url": "https://ccbasecamp.coloradocollege.edu/register/?id=86aca559-38af-4072-9552-7ab47dfc8bbd",
+      "label": {
+        "zh-CN": "科罗拉多学院 2027 暑期先修申请",
+        "en-US": "Colorado College 2027 pre-college application"
+      }
+    },
+    "villanova-apply": {
+      "url": "https://explore.villanova.edu/apply/?sr=73ad7782-6964-4c70-b9b8-4e9991329463",
+      "label": {
+        "zh-CN": "维拉诺瓦大学暑期先修申请系统",
+        "en-US": "Villanova summer pre-college application portal"
+      }
+    },
+    "yale-actor-apply": {
+      "url": "https://summer.yale.edu/apply",
+      "label": {
+        "zh-CN": "耶鲁大学暑期课程申请",
+        "en-US": "Yale Summer Session application"
+      }
+    },
+    "uf-submit": {
+      "url": "https://ufcpet.smapply.us/",
+      "label": {
+        "zh-CN": "佛罗里达大学 CPET 申请平台",
+        "en-US": "University of Florida CPET application platform"
+      }
+    },
+    "uchicago-language-program": {
+      "url": "https://summer.uchicago.edu/pre-college/pre-college/pre-college-summer-language-institute/",
+      "label": {
+        "zh-CN": "芝大暑期语言学院申请与课程",
+        "en-US": "UChicago Pre-College Summer Language Institute applications and courses"
+      }
+    },
+    "wake-calendar": {
+      "url": "https://immersion.summer.wfu.edu/summer-immersion-dates/",
+      "label": {
+        "zh-CN": "维克森林大学 2027 校内各期日程",
+        "en-US": "Wake Forest 2027 on-campus institute dates"
+      }
+    },
+    "wake-faq": {
+      "url": "https://immersion.summer.wfu.edu/faq/",
+      "label": {
+        "zh-CN": "维克森林大学申请、奖学金及付款期限",
+        "en-US": "Wake Forest application, scholarship and payment deadlines"
+      }
+    },
+    "stevens-calendar": {
+      "url": "https://www.stevens.edu/page-branding-landing/pre-college-at-stevens",
+      "label": {
+        "zh-CN": "史蒂文斯理工 2027 暑期申请公告",
+        "en-US": "Stevens summer 2027 pre-college application announcement"
+      }
+    },
+    "vassar-apply": {
+      "url": "https://precollege.vassar.edu/admissions/",
+      "label": {
+        "zh-CN": "瓦萨学院暑期先修申请说明",
+        "en-US": "Vassar Pre-College admissions"
       }
     }
   },
@@ -1318,7 +1619,7 @@
         "zh-CN": "耶鲁表演研习班",
         "en-US": "Yale Summer Conservatory for Actors"
       },
-      "applySource": "yale-actors-program",
+      "applySource": "yale-actor-apply",
       "intro": {
         "overview": {
           "zh-CN": "五周表演训练涵盖场景练习、声音、肢体与文本分析。",
@@ -1430,19 +1731,27 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "访学申请窗口",
+            "en-US": "Visiting student application window"
           },
           "description": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "访学申请窗口",
+            "en-US": "Visiting student application window"
           },
           "sources": [
-            "yale-actors-program",
-            "yale-actors-reference"
+            "yale-actor-apply",
+            "yale-actors-program"
           ],
           "start": {
+            "date": "2027-01-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
             "date": "2027-05-17"
+          },
+          "caption": {
+            "zh-CN": "访学申请窗口",
+            "en-US": "Visiting student application window"
           }
         },
         {
@@ -1486,7 +1795,7 @@
         "zh-CN": "斯坦福高中预修暑期学院",
         "en-US": "Stanford Pre-Collegiate Summer Institutes"
       },
-      "applySource": "stanford-summer-institutes-program",
+      "applySource": "stanford-institutes-admission",
       "intro": {
         "overview": {
           "zh-CN": "为当前八至十一年级学生提供两周在线小班课，涵盖 STEM、人文及社科。",
@@ -1803,7 +2112,7 @@
         "zh-CN": "斯坦福数学营线上班",
         "en-US": "Stanford University Mathematics Camp (Online)"
       },
-      "applySource": "stanford-sumac-online-program",
+      "applySource": "stanford-sumac-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "三周在线进阶数学，包括讲座、解题及合作探索。",
@@ -2265,7 +2574,7 @@
         "zh-CN": "宾大文理学院两周夏校",
         "en-US": "Penn Arts & Sciences Two-Week Summer Academies"
       },
-      "applySource": "penn-sas-2wk-program",
+      "applySource": "penn-sas-apply",
       "intro": {
         "overview": {
           "zh-CN": "两期住宿制非学分课程。第一期包括法医学和数学，第二期包括建筑和天文研究。",
@@ -2442,7 +2751,7 @@
         "zh-CN": "宾大文理学院三周夏校",
         "en-US": "Penn Arts & Sciences Three-Week Summer Academies"
       },
-      "applySource": "penn-sas-3wk-program",
+      "applySource": "penn-sas-apply",
       "intro": {
         "overview": {
           "zh-CN": "三周住宿制非学分课程，涵盖生物医学、化学、实验物理、神经科学和人工智能时代的写作研究等方向。",
@@ -2593,7 +2902,7 @@
         "zh-CN": "宾大文理学院先修课程",
         "en-US": "Penn Arts & Sciences Pre-College Programs"
       },
-      "applySource": "penn-sas-precollege-program",
+      "applySource": "penn-sas-apply",
       "intro": {
         "overview": {
           "zh-CN": "宾大本科学分课程，可选住宿或线上学习。",
@@ -2793,7 +3102,7 @@
         "zh-CN": "宾大文理学院线上研讨课",
         "en-US": "Penn Arts & Sciences Online Seminars"
       },
-      "applySource": "penn-sas-seminars-program",
+      "applySource": "penn-sas-apply",
       "intro": {
         "overview": {
           "zh-CN": "线上专题研讨，与宾大的学分先修课程分别开设。",
@@ -2967,17 +3276,17 @@
         "zh-CN": "宾大工程暑期学院",
         "en-US": "Engineering Summer Academy at Penn"
       },
-      "applySource": "penn-esap-program",
+      "applySource": "penn-esap-admit",
       "intro": {
         "overview": {
           "zh-CN": "三周工程暑期课程，学生按公布的方向选择学习和项目实践。",
           "en-US": "A three-week engineering academy with coursework and projects in a selected track."
         },
         "application": {
-          "zh-CN": "2027 申请已开放。核对方向、先修课、语言、申请轮次和住宿要求。",
-          "en-US": "The 2027 application is open. Verify track prerequisites, language requirements, deadlines and housing."
+          "zh-CN": "申请于 2026 年 12 月 1 日开放，2027 年 2 月 17 日美东时间 23:59 截止。",
+          "en-US": "Applications run from December 1, 2026 through February 17, 2027 at 11:59 p.m. Eastern."
         },
-        "applicationSource": "penn-esap-program"
+        "applicationSource": "penn-esap-admit"
       },
       "fields": {
         "organizer": {
@@ -3073,6 +3382,32 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "penn-esap-admit"
+          ],
+          "start": {
+            "date": "2026-12-01"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-02-17",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -3113,7 +3448,7 @@
         "zh-CN": "芝加哥大学生物科学研究",
         "en-US": "Research in the Biological Sciences"
       },
-      "applySource": "uchicago-ribs-program",
+      "applySource": "uchicago-ribs-reference",
       "intro": {
         "overview": {
           "zh-CN": "四周生物科学实习课程，学生在基础训练后完成独立项目。",
@@ -3282,7 +3617,7 @@
         "zh-CN": "芝加哥大学两周体验项目",
         "en-US": "UChicago Pre-College 2-Week Experience"
       },
-      "applySource": "uchicago-2wk-program",
+      "applySource": "uchicago-ribs-reference",
       "intro": {
         "overview": {
           "zh-CN": "从课程目录选择两周大学预科专题。",
@@ -3444,7 +3779,7 @@
         "zh-CN": "芝加哥大学四周实践项目",
         "en-US": "UChicago Pre-College 4-Week Practicum"
       },
-      "applySource": "uchicago-2wk-program",
+      "applySource": "uchicago-ribs-reference",
       "intro": {
         "overview": {
           "zh-CN": "为高中生开设的四周专题实践项目，含生物科学研究等方向。",
@@ -3587,7 +3922,7 @@
         "zh-CN": "芝加哥大学暑期网课",
         "en-US": "UChicago Summer Online"
       },
-      "applySource": "uchicago-online-program",
+      "applySource": "uchicago-ribs-reference",
       "intro": {
         "overview": {
           "zh-CN": "高中生可选同步或异步在线学分课程。每门课程提供 100 单位的芝加哥大学学分。",
@@ -3743,17 +4078,17 @@
         "zh-CN": "芝加哥大学暑期语言学院",
         "en-US": "Pre-College Summer Language Institute"
       },
-      "applySource": "uchicago-2wk-program",
+      "applySource": "uchicago-ribs-reference",
       "intro": {
         "overview": {
-          "zh-CN": "面向高中生的暑期集中语言学习，课程长度和授课方式按具体语言而定。",
-          "en-US": "Intensive summer language study for high schoolers, with course length and format varying by language."
+          "zh-CN": "高中生与芝大学生一同在线学习语言，课程为期六至八周。",
+          "en-US": "High school students study languages online with UChicago students for six to eight weeks."
         },
         "application": {
-          "zh-CN": "筛选 Pre-College Summer Language Institute，逐门核对适用日期。",
-          "en-US": "Filter for Pre-College Summer Language Institute and check dates by course."
+          "zh-CN": "通过芝大暑期申请系统提交，优先轮和常规轮分批通知。具体开课日期按语言课程查询。",
+          "en-US": "Apply through UChicago Summer Session. Priority and regular decisions are released separately. Check each language course for class dates."
         },
-        "applicationSource": "uchicago-2wk-program",
+        "applicationSource": "uchicago-language-program",
         "additionalSources": [
           "uchicago-language-reference"
         ]
@@ -3776,7 +4111,7 @@
             "en-US": "University of Chicago"
           },
           "sources": [
-            "uchicago-2wk-program"
+            "uchicago-language-program"
           ]
         },
         "format": {
@@ -3792,11 +4127,11 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "面向高中生的暑期集中语言学习，课程长度和授课方式按具体语言而定。",
-            "en-US": "Intensive summer language study for high schoolers, with course length and format varying by language."
+            "zh-CN": "高中生与芝大学生一同在线学习语言，课程为期六至八周。",
+            "en-US": "High school students study languages online with UChicago students for six to eight weeks."
           },
           "sources": [
-            "uchicago-2wk-program"
+            "uchicago-language-program"
           ]
         },
         "subject": {
@@ -3812,11 +4147,11 @@
           ],
           "provenance": "inferred",
           "description": {
-            "zh-CN": "面向高中生的暑期集中语言学习，课程长度和授课方式按具体语言而定。",
-            "en-US": "Intensive summer language study for high schoolers, with course length and format varying by language."
+            "zh-CN": "高中生与芝大学生一同在线学习语言，课程为期六至八周。",
+            "en-US": "High school students study languages online with UChicago students for six to eight weeks."
           },
           "sources": [
-            "uchicago-2wk-program"
+            "uchicago-language-program"
           ]
         },
         "difficulty": {
@@ -3836,7 +4171,7 @@
             "en-US": "Available official data does not establish an admissions selectivity rating."
           },
           "sources": [
-            "uchicago-2wk-program"
+            "uchicago-language-program"
           ]
         }
       },
@@ -3851,7 +4186,87 @@
           "uchicago-language-reference"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放至常规截止",
+            "en-US": "Applications open to regular deadline"
+          },
+          "description": {
+            "zh-CN": "申请开放至常规截止",
+            "en-US": "Applications open to regular deadline"
+          },
+          "sources": [
+            "uchicago-ribs-reference",
+            "uchicago-language-program"
+          ],
+          "start": {
+            "date": "2026-12"
+          },
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-03-03"
+          },
+          "milestones": [
+            {
+              "date": "2027-01-13",
+              "title": {
+                "zh-CN": "优先截止",
+                "en-US": "Priority deadline"
+              },
+              "sources": [
+                "uchicago-ribs-reference",
+                "uchicago-language-program"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "优先轮放榜",
+            "en-US": "Priority notification"
+          },
+          "description": {
+            "zh-CN": "优先轮放榜",
+            "en-US": "Priority notification"
+          },
+          "sources": [
+            "uchicago-ribs-reference"
+          ],
+          "start": {
+            "date": "2027-03",
+            "dateLabel": {
+              "zh-CN": "2027 年 3 月中旬",
+              "en-US": "Mid-March 2027"
+            }
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规轮放榜",
+            "en-US": "Regular notification"
+          },
+          "description": {
+            "zh-CN": "常规轮放榜",
+            "en-US": "Regular notification"
+          },
+          "sources": [
+            "uchicago-ribs-reference"
+          ],
+          "start": {
+            "date": "2027-04",
+            "dateLabel": {
+              "zh-CN": "2027 年 4 月中旬",
+              "en-US": "Mid-April 2027"
+            }
+          },
+          "timeZone": "America/Chicago"
+        }
+      ],
       "searchTerms": [
         "UChicago Summer Language Institute"
       ]
@@ -3866,7 +4281,7 @@
         "zh-CN": "西北大学 IN FOCUS",
         "en-US": "Northwestern College Preparation IN FOCUS Seminars"
       },
-      "applySource": "northwestern-in-focus-program",
+      "applySource": "northwestern-in-focus-reference",
       "intro": {
         "overview": {
           "zh-CN": "埃文斯顿校区非学分研讨课，涉及公共政策、商科及其他专题。",
@@ -4036,7 +4451,7 @@
         "zh-CN": "西北大学线上先修",
         "en-US": "Northwestern Pre-College Online Program"
       },
-      "applySource": "northwestern-online-program",
+      "applySource": "northwestern-course-apply",
       "intro": {
         "overview": {
           "zh-CN": "分专题的在线大学先修学习，全年有可选课程。",
@@ -4155,7 +4570,7 @@
         "zh-CN": "哥大暑期通勤班",
         "en-US": "Columbia NYC Commuter Summer"
       },
-      "applySource": "columbia-commuter-program",
+      "applySource": "columbia-commuter-reference",
       "intro": {
         "overview": {
           "zh-CN": "纽约校区非住宿先修课，提供一周及三周班。",
@@ -4416,7 +4831,7 @@
         "zh-CN": "哥大线上暑期班",
         "en-US": "Columbia Online Summer"
       },
-      "applySource": "columbia-commuter-program",
+      "applySource": "columbia-commuter-reference",
       "intro": {
         "overview": {
           "zh-CN": "高中生线上所修的夏季先修研讨课。",
@@ -4651,7 +5066,7 @@
         "zh-CN": "哥大暑期 College Edge",
         "en-US": "Columbia College Edge Summer"
       },
-      "applySource": "columbia-commuter-program",
+      "applySource": "columbia-commuter-reference",
       "intro": {
         "overview": {
           "zh-CN": "符合条件的高中生可选修大学学分课程。",
@@ -4967,7 +5382,7 @@
         "zh-CN": "卡内基梅隆大学暑期学分课",
         "en-US": "Carnegie Mellon Pre-College Summer Session"
       },
-      "applySource": "cmu-summer-session-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "线下修读卡内基梅隆大学本科学分课程，2027 年增加电气与计算机工程导论。",
@@ -5178,7 +5593,7 @@
         "zh-CN": "卡内基梅隆游戏学院",
         "en-US": "National High School Game Academy"
       },
-      "applySource": "cmu-game-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "高中生团队学习游戏设计、技术与制作，完成原创游戏原型。",
@@ -5390,7 +5805,7 @@
         "zh-CN": "布朗大学线上先修",
         "en-US": "Summer@Brown Online"
       },
-      "applySource": "brown-online-program",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "布朗大学暑期先修的线上课程，提供不同课期和课程主题。",
@@ -5548,6 +5963,156 @@
             "zh-CN": "放榜",
             "en-US": "Decisions"
           }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "description": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-02"
+          },
+          "caption": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "description": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-07-06"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "description": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-07-12"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "2 周线上课",
+            "en-US": "2-week online session"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          },
+          "description": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-09"
+          },
+          "caption": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          },
+          "description": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-07-06"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          },
+          "caption": {
+            "zh-CN": "3 周线上课",
+            "en-US": "3-week online session"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "4 周线上课",
+            "en-US": "4-week online session"
+          },
+          "description": {
+            "zh-CN": "4 周线上课",
+            "en-US": "4-week online session"
+          },
+          "sources": [
+            "brown-cre-program"
+          ],
+          "start": {
+            "date": "2027-06-21"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "4 周线上课",
+            "en-US": "4-week online session"
+          }
         }
       ],
       "searchTerms": [
@@ -5565,17 +6130,17 @@
         "zh-CN": "布朗大学课程科研",
         "en-US": "Summer@Brown Course-Based Research Experiences"
       },
-      "applySource": "brown-cre-program",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "Summer@Brown 下设的五周混合式课程科研方向。",
           "en-US": "A five-week hybrid research option within Summer@Brown."
         },
         "application": {
-          "zh-CN": "按具体研究课程核对线下和线上课期及参与条件。",
-          "en-US": "Check research course listings for on-campus and online periods and participation requirements."
+          "zh-CN": "共五周，前两周线上，后三周在普罗维登斯校区。",
+          "en-US": "The first two weeks are online, followed by three weeks on campus in Providence."
         },
-        "applicationSource": "brown-cre-program"
+        "applicationSource": "brown-cre-info"
       },
       "fields": {
         "organizer": {
@@ -5669,7 +6234,81 @@
           "brown-cre-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-01-27"
+          },
+          "end": {
+            "date": "2027-05-07"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-02-03"
+          },
+          "end": {
+            "date": "2027-05-21"
+          },
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上及到校研究课程",
+            "en-US": "Online and campus research"
+          },
+          "description": {
+            "zh-CN": "线上及到校研究课程",
+            "en-US": "Online and campus research"
+          },
+          "sources": [
+            "brown-cre-info"
+          ],
+          "start": {
+            "date": "2027-06-14"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "线上及到校研究课程",
+            "en-US": "Online and campus research"
+          }
+        }
+      ],
       "searchTerms": [
         "Brown CRE",
         "Course-based Research Experience"
@@ -5685,7 +6324,7 @@
         "zh-CN": "布朗大学体验式学习",
         "en-US": "Brown Experiential Education"
       },
-      "applySource": "brown-bee-program",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "布朗大学开设的实地课程，2027 年地点为巴塞罗那和牛津。",
@@ -5795,6 +6434,54 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-01-27"
+          },
+          "end": {
+            "date": "2027-05-07"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-02-03"
+          },
+          "end": {
+            "date": "2027-05-21"
+          },
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -5836,7 +6523,7 @@
         "zh-CN": "布朗大学环境领导力实验室",
         "en-US": "Brown Environmental Leadership Lab"
       },
-      "applySource": "brown-cre-program",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "布朗大学的环境科学与领导力实地项目。",
@@ -5941,6 +6628,54 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-01-27"
+          },
+          "end": {
+            "date": "2027-05-07"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-02-03"
+          },
+          "end": {
+            "date": "2027-05-21"
+          },
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
+        },
         {
           "kind": "session",
           "title": {
@@ -6054,7 +6789,7 @@
         "zh-CN": "布朗大学 Pre-Baccalaureate",
         "en-US": "Brown Pre-Baccalaureate"
       },
-      "applySource": "brown-prebacc-admissions",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "布朗大学七周线上大学课程。",
@@ -6163,6 +6898,54 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-01-27"
+          },
+          "end": {
+            "date": "2027-05-07"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-02-03"
+          },
+          "end": {
+            "date": "2027-05-21"
+          },
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -6201,7 +6984,7 @@
         "zh-CN": "布朗大学全球课堂",
         "en-US": "Brown Global Classroom"
       },
-      "applySource": "brown-cre-program",
+      "applySource": "brown-online-reference",
       "intro": {
         "overview": {
           "zh-CN": "布朗大学的混合式非住宿项目，2027 年课堂地点为东京。",
@@ -6307,6 +7090,54 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "description": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-01-27"
+          },
+          "end": {
+            "date": "2027-05-07"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
+          }
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "description": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          },
+          "sources": [
+            "brown-online-reference"
+          ],
+          "start": {
+            "date": "2027-02-03"
+          },
+          "end": {
+            "date": "2027-05-21"
+          },
+          "caption": {
+            "zh-CN": "放榜",
+            "en-US": "Decisions"
+          }
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -6347,7 +7178,7 @@
         "zh-CN": "莱斯大学线上先修",
         "en-US": "Rice University Precollege Program"
       },
-      "applySource": "rice-precollege-program",
+      "applySource": "rice-precollege-apply",
       "intro": {
         "overview": {
           "zh-CN": "莱斯大学的线上专题课程，涵盖工程、经济、法律、医学与心理学。",
@@ -6467,7 +7298,7 @@
         "zh-CN": "华盛顿大学创意沉浸学院",
         "en-US": "WashU Creative Immersion Institute"
       },
-      "applySource": "washu-creative-program",
+      "applySource": "washu-summer-apply",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿制创意工坊。",
@@ -6623,6 +7454,24 @@
           "timeZone": "America/Chicago"
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "sources": [
+            "washu-creative-reference"
+          ],
+          "start": {
+            "date": "2027-04-22"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -6663,7 +7512,7 @@
         "zh-CN": "华盛顿大学研究发展学院",
         "en-US": "WashU Research Development Institute"
       },
-      "applySource": "washu-research-program",
+      "applySource": "washu-summer-apply",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿制项目，训练研究提问、证据分析与研究表达。",
@@ -6819,6 +7668,24 @@
           "timeZone": "America/Chicago"
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "sources": [
+            "washu-creative-reference"
+          ],
+          "start": {
+            "date": "2027-04-22"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -6859,7 +7726,7 @@
         "zh-CN": "华盛顿大学古典研究学院",
         "en-US": "WashU Ancient Studies Institute"
       },
-      "applySource": "washu-ancient-program",
+      "applySource": "washu-summer-apply",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿制古典学项目，2027 年研究古希腊文学中的女性英雄与反派。",
@@ -7015,6 +7882,24 @@
           "timeZone": "America/Chicago"
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "sources": [
+            "washu-creative-reference"
+          ],
+          "start": {
+            "date": "2027-04-22"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -7062,7 +7947,7 @@
           "en-US": "Residential enrichment in environmental studies."
         },
         "application": {
-          "zh-CN": "官网节目页目前列出的是 2026 届班次，2027 开设待主办方确认。",
+          "zh-CN": "项目页列出的是 2026 年班次。2027 年是否开设，尚待校方确认。",
           "en-US": "The program page lists the 2026 session. Confirm whether the institute will run in 2027."
         },
         "applicationSource": "washu-environment-program"
@@ -7174,7 +8059,7 @@
         "zh-CN": "华盛顿大学高中暑期启航",
         "en-US": "WashU High School Summer Launch"
       },
-      "applySource": "washu-summer-launch-program",
+      "applySource": "washu-summer-apply",
       "intro": {
         "overview": {
           "zh-CN": "一周大学适应与升学准备课程，可住宿或通勤。",
@@ -7326,6 +8211,24 @@
           ],
           "start": {
             "date": "2027-04-08"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "sources": [
+            "washu-creative-reference"
+          ],
+          "start": {
+            "date": "2027-04-22"
           },
           "timeZone": "America/Chicago"
         },
@@ -7540,7 +8443,7 @@
         "zh-CN": "伯克利青年创业住宿营",
         "en-US": "B-BAY High School Entrepreneurship Residency"
       },
-      "applySource": "berkeley-bbay-residency-details",
+      "applySource": "bbay-res-apply",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿营，以团队形式练习商业建模和路演。",
@@ -7646,6 +8549,89 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "description": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "sources": [
+            "bbay-res-apply"
+          ],
+          "start": {
+            "date": "2026-11-29",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          },
+          "description": {
+            "zh-CN": "选择 B-BAY Summer 2027。页面列出当地时间，第二轮教师推荐信另有截止日。",
+            "en-US": "Select B-BAY Summer 2027. Round 2 teacher recommendations have a separate due date."
+          },
+          "sources": [
+            "bbay-res-apply"
+          ],
+          "start": {
+            "date": "2026-12-07",
+            "time": "08:00"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-01-10",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "description": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "sources": [
+            "bbay-res-apply"
+          ],
+          "start": {
+            "date": "2027-01-13",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "description": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "sources": [
+            "bbay-res-apply"
+          ],
+          "start": {
+            "date": "2027-02-05"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -7712,7 +8698,7 @@
         "zh-CN": "伯克利青年创始人训练营",
         "en-US": "B-BAY High School Founder Bootcamp"
       },
-      "applySource": "berkeley-bbay-bootcamp-details",
+      "applySource": "bbay-boot-apply",
       "intro": {
         "overview": {
           "zh-CN": "创业强化营，围绕市场验证、产品方向及商业方案展开。",
@@ -7817,6 +8803,89 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "description": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "sources": [
+            "bbay-boot-apply"
+          ],
+          "start": {
+            "date": "2026-11-29",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          },
+          "description": {
+            "zh-CN": "选择 B-BAY Summer 2027。页面列出当地时间，第二轮教师推荐信另有截止日。",
+            "en-US": "Select B-BAY Summer 2027. Round 2 teacher recommendations have a separate due date."
+          },
+          "sources": [
+            "bbay-boot-apply"
+          ],
+          "start": {
+            "date": "2026-12-07",
+            "time": "08:00"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-01-10",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "description": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "sources": [
+            "bbay-boot-apply"
+          ],
+          "start": {
+            "date": "2027-01-13",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "description": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "sources": [
+            "bbay-boot-apply"
+          ],
+          "start": {
+            "date": "2027-02-05"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
         {
           "kind": "session",
           "title": {
@@ -7967,6 +9036,89 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "description": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "sources": [
+            "berkeley-bbay-ai-program"
+          ],
+          "start": {
+            "date": "2026-11-29",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          },
+          "description": {
+            "zh-CN": "选择 B-BAY Summer 2027。页面列出当地时间，第二轮教师推荐信另有截止日。",
+            "en-US": "Select B-BAY Summer 2027. Round 2 teacher recommendations have a separate due date."
+          },
+          "sources": [
+            "berkeley-bbay-ai-program"
+          ],
+          "start": {
+            "date": "2026-12-07",
+            "time": "08:00"
+          },
+          "timeZone": "America/Los_Angeles",
+          "end": {
+            "date": "2027-01-10",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "第二轮申请窗口",
+            "en-US": "Round 2 application window"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "description": {
+            "zh-CN": "第二轮教师推荐信截止",
+            "en-US": "Round 2 teacher recommendations due"
+          },
+          "sources": [
+            "berkeley-bbay-ai-program"
+          ],
+          "start": {
+            "date": "2027-01-13",
+            "time": "23:59"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "description": {
+            "zh-CN": "开始公布结果",
+            "en-US": "Decisions begin"
+          },
+          "sources": [
+            "berkeley-bbay-ai-program"
+          ],
+          "start": {
+            "date": "2027-02-05"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
         {
           "kind": "session",
           "title": {
@@ -8129,7 +9281,7 @@
         "zh-CN": "UCLA 暑期强化课",
         "en-US": "UCLA Summer Intensives"
       },
-      "applySource": "ucla-intensive-program",
+      "applySource": "ucla-register",
       "intro": {
         "overview": {
           "zh-CN": "UCLA 将大学暑期学分课集中安排在较短课期，部分课程对高中生开放。",
@@ -8233,7 +9385,26 @@
           "ucla-intensive-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "校外学生注册开放",
+            "en-US": "Visiting student registration opens"
+          },
+          "description": {
+            "zh-CN": "校外学生注册开放",
+            "en-US": "Visiting student registration opens"
+          },
+          "sources": [
+            "ucla-register"
+          ],
+          "start": {
+            "date": "2027-02-17"
+          },
+          "timeZone": "America/Los_Angeles"
+        }
+      ],
       "searchTerms": [
         "UCLA Summer Intensive",
         "UCLA Summer Online",
@@ -8250,15 +9421,15 @@
         "zh-CN": "UCLA 高中生暑期学院",
         "en-US": "UCLA Precollege Summer Institutes"
       },
-      "applySource": "ucla-precollege-institutes-program",
+      "applySource": "ucla-register",
       "intro": {
         "overview": {
           "zh-CN": "UCLA 面向高中生的专题强化项目，由各学院或部门提供。",
           "en-US": "Subject intensives for high school students run by UCLA departments and schools."
         },
         "application": {
-          "zh-CN": "项目间的学分、住宿、年龄与签证规则不同，按分项页确认。",
-          "en-US": "Credit, housing, age and visa rules vary by institute. Review your program’s page."
+          "zh-CN": "2027 年高中生专题课程使用 Summer Precollege Focus Series 名称。请按课程核对年龄、住宿及签证要求。",
+          "en-US": "UCLA lists the 2027 high school offerings as the Summer Precollege Focus Series. Check age, housing and visa requirements for each course."
         },
         "applicationSource": "ucla-precollege-institutes-program"
       },
@@ -8354,7 +9525,26 @@
           "ucla-precollege-institutes-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "高中生专题课程注册开放",
+            "en-US": "Precollege Focus Series registration opens"
+          },
+          "description": {
+            "zh-CN": "高中生专题课程注册开放",
+            "en-US": "Precollege Focus Series registration opens"
+          },
+          "sources": [
+            "ucla-focus-dates"
+          ],
+          "start": {
+            "date": "2027-02-17"
+          },
+          "timeZone": "America/Los_Angeles"
+        }
+      ],
       "searchTerms": [
         "UCLA Summer Institutes",
         "UCLA Pre-college Focus Series"
@@ -8370,7 +9560,7 @@
         "zh-CN": "乔治城大学暑期学分课",
         "en-US": "Georgetown Summer College"
       },
-      "applySource": "georgetown-summer-college-program",
+      "applySource": "georgetown-summer-college-reference",
       "intro": {
         "overview": {
           "zh-CN": "高中生可选修乔治城大学本科课程获得学分。",
@@ -8480,79 +9670,192 @@
       },
       "timeline": [
         {
-          "kind": "session",
+          "kind": "application",
           "title": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第一期住宿申请截止",
+            "en-US": "Session 1 residential deadline"
           },
           "description": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第一期住宿申请截止",
+            "en-US": "Session 1 residential deadline"
           },
           "sources": [
-            "georgetown-summer-college-program",
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-04-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第一期通勤及线上一期截止",
+            "en-US": "Session 1 commuter and online I deadline"
+          },
+          "description": {
+            "zh-CN": "第一期通勤及线上一期截止",
+            "en-US": "Session 1 commuter and online I deadline"
+          },
+          "sources": [
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-05-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "线上跨期截止",
+            "en-US": "Online cross-session deadline"
+          },
+          "description": {
+            "zh-CN": "线上跨期截止",
+            "en-US": "Online cross-session deadline"
+          },
+          "sources": [
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-05-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二期住宿申请截止",
+            "en-US": "Session 2 residential deadline"
+          },
+          "description": {
+            "zh-CN": "第二期住宿申请截止",
+            "en-US": "Session 2 residential deadline"
+          },
+          "sources": [
             "georgetown-summer-college-reference"
           ],
           "start": {
             "date": "2027-06-01"
           },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二期通勤及线上二期截止",
+            "en-US": "Session 2 commuter and online II deadline"
+          },
+          "description": {
+            "zh-CN": "第二期通勤及线上二期截止",
+            "en-US": "Session 2 commuter and online II deadline"
+          },
+          "sources": [
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-06-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第一期（含报到）",
+            "en-US": "Session 1 including check-in"
+          },
+          "description": {
+            "zh-CN": "第一期（含报到）",
+            "en-US": "Session 1 including check-in"
+          },
+          "sources": [
+            "georgetown-summer-college-program"
+          ],
+          "start": {
+            "date": "2027-05-30"
+          },
+          "timeZone": "America/New_York",
           "end": {
             "date": "2027-07-02"
           },
           "caption": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
-          }
+            "zh-CN": "第一期（含报到）",
+            "en-US": "Session 1 including check-in"
+          },
+          "milestones": [
+            {
+              "date": "2027-06-01",
+              "title": {
+                "zh-CN": "第一天上课",
+                "en-US": "First day of class"
+              },
+              "sources": [
+                "georgetown-summer-college-program"
+              ]
+            }
+          ]
         },
         {
           "kind": "session",
           "title": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第二期（含报到）",
+            "en-US": "Session 2 including check-in"
           },
           "description": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第二期（含报到）",
+            "en-US": "Session 2 including check-in"
           },
           "sources": [
-            "georgetown-summer-college-program",
-            "georgetown-summer-college-reference"
+            "georgetown-summer-college-program"
           ],
           "start": {
-            "date": "2027-06-01"
+            "date": "2027-07-05"
           },
+          "timeZone": "America/New_York",
           "end": {
             "date": "2027-08-06"
           },
-          "lane": 1,
           "caption": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
-          }
+            "zh-CN": "第二期（含报到）",
+            "en-US": "Session 2 including check-in"
+          },
+          "milestones": [
+            {
+              "date": "2027-07-06",
+              "title": {
+                "zh-CN": "第一天上课",
+                "en-US": "First day of class"
+              },
+              "sources": [
+                "georgetown-summer-college-program"
+              ]
+            }
+          ]
         },
         {
           "kind": "session",
           "title": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第三期（线上）",
+            "en-US": "Session 3 online"
           },
           "description": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第三期（线上）",
+            "en-US": "Session 3 online"
           },
           "sources": [
-            "georgetown-summer-college-program",
-            "georgetown-summer-college-reference"
+            "georgetown-summer-college-program"
           ],
           "start": {
-            "date": "2027-07-06"
+            "date": "2027-05-30"
           },
+          "timeZone": "America/New_York",
           "end": {
             "date": "2027-07-23"
           },
           "caption": {
-            "zh-CN": "项目活动",
-            "en-US": "Program session"
+            "zh-CN": "第三期（线上）",
+            "en-US": "Session 3 online"
           }
         }
       ],
@@ -9110,8 +10413,8 @@
           "en-US": "Ten-day on-campus courses introduce college study by subject."
         },
         "application": {
-          "zh-CN": "官网定位为即将升入 10 至 12 年级的学生。具体课程页面列正式日期及报名信息。",
-          "en-US": "The current site lists rising 10th–12th graders. Check current registration details and dates by course."
+          "zh-CN": "申请最晚至 4 月 30 日，各课程可能提前满额。请按具体课程确认 7 月 6 日或 20 日的开课安排。",
+          "en-US": "Applications close April 30 or when courses fill. Check the course listing for the July 6 or July 20 start."
         },
         "applicationSource": "davis-precollege-program"
       },
@@ -9207,7 +10510,62 @@
           "davis-precollege-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "余位申请截止",
+            "en-US": "Application deadline if space remains"
+          },
+          "description": {
+            "zh-CN": "余位申请截止",
+            "en-US": "Application deadline if space remains"
+          },
+          "sources": [
+            "davis-precollege-program"
+          ],
+          "start": {
+            "date": "2027-04-30"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第一批课程开课",
+            "en-US": "First group of courses starts"
+          },
+          "description": {
+            "zh-CN": "第一批课程开课",
+            "en-US": "First group of courses starts"
+          },
+          "sources": [
+            "davis-precollege-program"
+          ],
+          "start": {
+            "date": "2027-07-06"
+          },
+          "timeZone": "America/Los_Angeles"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第二批课程开课",
+            "en-US": "Second group of courses starts"
+          },
+          "description": {
+            "zh-CN": "第二批课程开课",
+            "en-US": "Second group of courses starts"
+          },
+          "sources": [
+            "davis-precollege-program"
+          ],
+          "start": {
+            "date": "2027-07-20"
+          },
+          "timeZone": "America/Los_Angeles"
+        }
+      ],
       "searchTerms": [
         "UC Davis Pre-College",
         "加州大学戴维斯"
@@ -9223,15 +10581,15 @@
         "zh-CN": "波士顿学院六周荣誉课程",
         "en-US": "Boston College Experience Six-Week Honors Program"
       },
-      "applySource": "bc-honors-program",
+      "applySource": "bc-apply-info",
       "intro": {
         "overview": {
           "zh-CN": "波士顿学院面向优秀高中生的六周大学学分项目。",
           "en-US": "Boston College’s six-week undergraduate credit program for qualified high school students."
         },
         "application": {
-          "zh-CN": "需按官网确认成绩、年龄和课程要求。",
-          "en-US": "Check academic record, age and course requirements on the program page."
+          "zh-CN": "面向 2028 届、GPA 至少为 3.5 且 2027 年 7 月 6 日前年满 16 岁的学生。不能同时申请两周非学分项目。",
+          "en-US": "For students graduating in 2028 with a GPA of at least 3.5 who are 16 or older by July 6, 2027. Applicants cannot also apply to the two-week noncredit program."
         },
         "applicationSource": "bc-honors-program"
       },
@@ -9327,7 +10685,88 @@
           "bc-honors-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "开放至最后公布的审理批次",
+            "en-US": "Opening to last published review cutoff"
+          },
+          "description": {
+            "zh-CN": "2 月 9 日、3 月 9 日、4 月 13 日前交齐材料，分别在 2 月 23 日、3 月 23 日、4 月 27 日所在周获知结果。名额有限。",
+            "en-US": "Complete applications submitted by February 9, March 9 or April 13 receive decisions during the weeks of February 23, March 23 or April 27, respectively. Space is limited."
+          },
+          "sources": [
+            "bc-apply-info"
+          ],
+          "start": {
+            "date": "2026-12-16",
+            "title": {
+              "zh-CN": "申请开放",
+              "en-US": "Applications open"
+            }
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-04-13",
+            "title": {
+              "zh-CN": "第三批提交截止",
+              "en-US": "Third review cutoff"
+            }
+          },
+          "caption": {
+            "zh-CN": "开放至最后公布的审理批次",
+            "en-US": "Opening to last published review cutoff"
+          },
+          "milestones": [
+            {
+              "date": "2027-02-09",
+              "title": {
+                "zh-CN": "第一批提交截止",
+                "en-US": "First review cutoff"
+              },
+              "sources": [
+                "bc-apply-info"
+              ]
+            },
+            {
+              "date": "2027-03-09",
+              "title": {
+                "zh-CN": "第二批提交截止",
+                "en-US": "Second review cutoff"
+              },
+              "sources": [
+                "bc-apply-info"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "线上学分课程",
+            "en-US": "Online credit courses"
+          },
+          "description": {
+            "zh-CN": "线上学分课程",
+            "en-US": "Online credit courses"
+          },
+          "sources": [
+            "bc-honors-program"
+          ],
+          "start": {
+            "date": "2027-07-06"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-08-17"
+          },
+          "caption": {
+            "zh-CN": "线上学分课程",
+            "en-US": "Online credit courses"
+          }
+        }
+      ],
       "searchTerms": [
         "BC Experience Honors",
         "BCE Honors"
@@ -9343,7 +10782,7 @@
         "zh-CN": "塔夫茨大学学分先修",
         "en-US": "Tufts College Experience"
       },
-      "applySource": "tufts-college-experience-program",
+      "applySource": "tufts-dates",
       "intro": {
         "overview": {
           "zh-CN": "六周项目，包含两门大学课程和校园生活准备活动。",
@@ -9455,20 +10894,66 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "申请开放至材料截止",
+            "en-US": "Applications open to materials deadline"
           },
           "description": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "采用塔夫茨大学高中生项目统一日历，滚动录取。双注册课程有独立日程。",
+            "en-US": "The Tufts Pre-College calendar lists rolling admission and a separate schedule for Dual Enrollment."
           },
           "sources": [
-            "tufts-college-experience-program",
-            "tufts-college-experience-reference"
+            "tufts-dates"
           ],
           "start": {
             "date": "2026-12-14"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-05-01",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "申请开放至材料截止",
+            "en-US": "Applications open to materials deadline"
           }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "缴费截止",
+            "en-US": "Payment deadline"
+          },
+          "description": {
+            "zh-CN": "缴费截止",
+            "en-US": "Payment deadline"
+          },
+          "sources": [
+            "tufts-dates"
+          ],
+          "start": {
+            "date": "2027-05-15",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "入学表格截止",
+            "en-US": "Enrollment forms due"
+          },
+          "description": {
+            "zh-CN": "入学表格截止",
+            "en-US": "Enrollment forms due"
+          },
+          "sources": [
+            "tufts-dates"
+          ],
+          "start": {
+            "date": "2027-06-01",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
         }
       ],
       "searchTerms": [
@@ -9485,7 +10970,7 @@
         "zh-CN": "波士顿大学高中荣誉课程",
         "en-US": "Boston University High School Honors"
       },
-      "applySource": "bu-honors-program",
+      "applySource": "bu-honors-apply",
       "intro": {
         "overview": {
           "zh-CN": "六周大学暑期课程。符合条件的高中生可获得波士顿大学学分。",
@@ -9595,6 +11080,24 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "sources": [
+            "bu-honors-apply"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -9634,7 +11137,7 @@
         "zh-CN": "波士顿大学学术沉浸",
         "en-US": "Boston University Academic Immersion"
       },
-      "applySource": "bu-aim-program",
+      "applySource": "bu-aim-apply",
       "intro": {
         "overview": {
           "zh-CN": "三周非学分课程，围绕一个专题展开实践学习。",
@@ -9744,6 +11247,24 @@
       },
       "timeline": [
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "sources": [
+            "bu-aim-apply"
+          ],
+          "start": {
+            "date": "2026-12-15"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -9811,7 +11332,7 @@
         "zh-CN": "维克森林大学暑期沉浸",
         "en-US": "Wake Forest Summer Immersion Program"
       },
-      "applySource": "wake-immersion-program",
+      "applySource": "wake-apply",
       "intro": {
         "overview": {
           "zh-CN": "高中生选择一门学科探索大学专业与职业方向。",
@@ -9915,7 +11436,167 @@
           "wake-immersion-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "description": {
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
+          },
+          "sources": [
+            "wake-apply"
+          ],
+          "start": {
+            "date": "2026-11-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "description": {
+            "zh-CN": "奖学金申请截止",
+            "en-US": "Scholarship application deadline"
+          },
+          "sources": [
+            "wake-faq"
+          ],
+          "start": {
+            "date": "2027-02-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "剩余学费缴清截止",
+            "en-US": "Remaining tuition due"
+          },
+          "description": {
+            "zh-CN": "剩余学费缴清截止",
+            "en-US": "Remaining tuition due"
+          },
+          "sources": [
+            "wake-faq"
+          ],
+          "start": {
+            "date": "2027-04-02"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "校内第1期（按方向选期）",
+            "en-US": "On-campus week 1 (varies by institute)"
+          },
+          "description": {
+            "zh-CN": "校内第1期（按方向选期）",
+            "en-US": "On-campus week 1 (varies by institute)"
+          },
+          "sources": [
+            "wake-calendar"
+          ],
+          "start": {
+            "date": "2027-06-13"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-18"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "校内第2期（按方向选期）",
+            "en-US": "On-campus week 2 (varies by institute)"
+          },
+          "description": {
+            "zh-CN": "校内第2期（按方向选期）",
+            "en-US": "On-campus week 2 (varies by institute)"
+          },
+          "sources": [
+            "wake-calendar"
+          ],
+          "start": {
+            "date": "2027-06-20"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-25"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "校内第3期（按方向选期）",
+            "en-US": "On-campus week 3 (varies by institute)"
+          },
+          "description": {
+            "zh-CN": "校内第3期（按方向选期）",
+            "en-US": "On-campus week 3 (varies by institute)"
+          },
+          "sources": [
+            "wake-calendar"
+          ],
+          "start": {
+            "date": "2027-06-27"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-02"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "校内第4期（按方向选期）",
+            "en-US": "On-campus week 4 (varies by institute)"
+          },
+          "description": {
+            "zh-CN": "校内第4期（按方向选期）",
+            "en-US": "On-campus week 4 (varies by institute)"
+          },
+          "sources": [
+            "wake-calendar"
+          ],
+          "start": {
+            "date": "2027-07-11"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "校内第5期（按方向选期）",
+            "en-US": "On-campus week 5 (varies by institute)"
+          },
+          "description": {
+            "zh-CN": "校内第5期（按方向选期）",
+            "en-US": "On-campus week 5 (varies by institute)"
+          },
+          "sources": [
+            "wake-calendar"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-23"
+          }
+        }
+      ],
       "searchTerms": [
         "Wake Forest Summer Immersion"
       ]
@@ -9930,7 +11611,7 @@
         "zh-CN": "维拉诺瓦大学暑期先修",
         "en-US": "Villanova Pre-College Summer Academy"
       },
-      "applySource": "villanova-precollege-program",
+      "applySource": "villanova-apply",
       "intro": {
         "overview": {
           "zh-CN": "线下暑期学院，为高中生提供大学课程与校园学习体验。",
@@ -10091,7 +11772,7 @@
         "zh-CN": "罗格斯暑期先修学院",
         "en-US": "Rutgers Pre-College Summer Academies"
       },
-      "applySource": "rutgers-academies-program",
+      "applySource": "rutgers-academies-apply",
       "intro": {
         "overview": {
           "zh-CN": "新布朗斯维克校区一周住宿专题项目。",
@@ -10270,7 +11951,7 @@
         "zh-CN": "凯斯西储大学线上先修",
         "en-US": "Case Western Reserve University Pre-College"
       },
-      "applySource": "case-precollege-program",
+      "applySource": "case-apply",
       "intro": {
         "overview": {
           "zh-CN": "滚动开课的线上入门课程，涉及医学、工程和商科等主题。",
@@ -10390,7 +12071,7 @@
         "zh-CN": "罗切斯特大学暑期先修",
         "en-US": "University of Rochester Pre-College Programs"
       },
-      "applySource": "rochester-precollege-program",
+      "applySource": "rochester-apply",
       "intro": {
         "overview": {
           "zh-CN": "罗切斯特大学的高中生暑期课程，包括全日、半日及大学课程。",
@@ -10740,7 +12421,7 @@
         "zh-CN": "瓦萨学院暑期先修",
         "en-US": "Vassar Pre-College Summer Program"
       },
-      "applySource": "vassar-precollege-program",
+      "applySource": "vassar-apply",
       "intro": {
         "overview": {
           "zh-CN": "由瓦萨学院和 EngageU 合作开展的住宿项目。",
@@ -10982,7 +12663,7 @@
         "zh-CN": "卡尔顿学院暑期文理学院",
         "en-US": "Carleton Summer Liberal Arts Institute"
       },
-      "applySource": "carleton-slai-program",
+      "applySource": "carleton-summer-apply",
       "intro": {
         "overview": {
           "zh-CN": "2027 年开设一周非学分和三周学分课程，包含人文方向。",
@@ -11094,21 +12775,53 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "申请期（含一周及三周项目）",
+            "en-US": "Application rounds for one- and three-week programs"
           },
           "description": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "三周课程截至 3 月 8 日，一周课程截至 3 月 22 日。",
+            "en-US": "Three-week applications close March 8. One-week applications close March 22."
           },
           "sources": [
-            "carleton-slai-program",
-            "carleton-slai-reference"
+            "carleton-summer-apply"
           ],
           "start": {
             "date": "2026-12-15"
           },
-          "timeZone": "America/Chicago"
+          "timeZone": "America/Chicago",
+          "end": {
+            "date": "2027-03-22",
+            "title": {
+              "zh-CN": "仅一周课程最终截止",
+              "en-US": "Final deadline for one-week courses only"
+            }
+          },
+          "caption": {
+            "zh-CN": "申请期（含一周及三周项目）",
+            "en-US": "Application rounds for one- and three-week programs"
+          },
+          "milestones": [
+            {
+              "date": "2027-02-08",
+              "title": {
+                "zh-CN": "第一轮截止",
+                "en-US": "Round 1 deadline"
+              },
+              "sources": [
+                "carleton-summer-apply"
+              ]
+            },
+            {
+              "date": "2027-03-08",
+              "title": {
+                "zh-CN": "第二轮及三周课程最终截止",
+                "en-US": "Round 2 and final three-week deadline"
+              },
+              "sources": [
+                "carleton-summer-apply"
+              ]
+            }
+          ]
         },
         {
           "kind": "session",
@@ -11122,7 +12835,8 @@
           },
           "sources": [
             "carleton-slai-program",
-            "carleton-slai-reference"
+            "carleton-slai-reference",
+            "carleton-summer-apply"
           ],
           "start": {
             "date": "2027-07-11"
@@ -11148,7 +12862,8 @@
           },
           "sources": [
             "carleton-slai-program",
-            "carleton-slai-reference"
+            "carleton-slai-reference",
+            "carleton-summer-apply"
           ],
           "start": {
             "date": "2027-07-11"
@@ -11175,7 +12890,8 @@
           },
           "sources": [
             "carleton-slai-program",
-            "carleton-slai-reference"
+            "carleton-slai-reference",
+            "carleton-summer-apply"
           ],
           "start": {
             "date": "2027-07-18"
@@ -11206,7 +12922,7 @@
         "zh-CN": "巴纳德学院暑期先修",
         "en-US": "Barnard Pre-College Programs"
       },
-      "applySource": "barnard-precollege-program",
+      "applySource": "barnard-apply",
       "intro": {
         "overview": {
           "zh-CN": "巴纳德学院在纽约开设跨学科高中暑期课程。",
@@ -11398,17 +13114,17 @@
         "zh-CN": "史密斯学院暑期先修",
         "en-US": "Smith College Precollege Programs"
       },
-      "applySource": "smith-precollege-program",
+      "applySource": "smith-apply",
       "intro": {
         "overview": {
           "zh-CN": "住宿制项目，包含科学与工程、写作和其他专题。",
           "en-US": "Residential precollege program covering science and engineering, writing and other tracks."
         },
         "application": {
-          "zh-CN": "国际申请者须在 3 月 1 日前提交。另请查学校的参与资格规定。",
-          "en-US": "International applicants must apply by March 1. Check Smith’s participant eligibility policy."
+          "zh-CN": "国际生申请于 4 月 1 日截止，美国学生申请于 5 月 1 日美东时间 23:59 截止。部分项目会提前满额。",
+          "en-US": "International applications close April 1. Domestic applications close May 1 at 11:59 p.m. Eastern. Programs may fill earlier."
         },
-        "applicationSource": "smith-precollege-program",
+        "applicationSource": "smith-apply",
         "additionalSources": [
           "smith-precollege-reference"
         ]
@@ -11510,21 +13226,173 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "国际申请截止",
-            "en-US": "International deadline"
+            "zh-CN": "国际生申请窗口",
+            "en-US": "International application window"
           },
           "description": {
-            "zh-CN": "国际申请截止",
-            "en-US": "International deadline"
+            "zh-CN": "国际生申请窗口",
+            "en-US": "International application window"
           },
           "sources": [
-            "smith-precollege-program",
+            "smith-apply",
             "smith-precollege-reference"
           ],
           "start": {
-            "date": "2027-03-01"
+            "date": "2026-12-10"
           },
-          "audience": "international"
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-04-01"
+          },
+          "caption": {
+            "zh-CN": "国际生申请窗口",
+            "en-US": "International application window"
+          },
+          "audience": "international",
+          "milestones": [
+            {
+              "date": "2027-02-01",
+              "title": {
+                "zh-CN": "优先申请截止",
+                "en-US": "Priority application deadline"
+              },
+              "sources": [
+                "smith-apply"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "美国学生申请窗口",
+            "en-US": "Domestic application window"
+          },
+          "description": {
+            "zh-CN": "美国学生申请窗口",
+            "en-US": "Domestic application window"
+          },
+          "sources": [
+            "smith-apply"
+          ],
+          "start": {
+            "date": "2026-12-10"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-05-01",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "美国学生申请窗口",
+            "en-US": "Domestic application window"
+          },
+          "audience": "us",
+          "milestones": [
+            {
+              "date": "2027-02-01",
+              "title": {
+                "zh-CN": "优先申请截止",
+                "en-US": "Priority application deadline"
+              },
+              "sources": [
+                "smith-apply"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "优先轮最晚通知",
+            "en-US": "Priority decisions by"
+          },
+          "description": {
+            "zh-CN": "优先轮最晚通知",
+            "en-US": "Priority decisions by"
+          },
+          "sources": [
+            "smith-apply"
+          ],
+          "start": {
+            "date": "2027-02-14"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "创意写作、科学与工程第一期",
+            "en-US": "Writing and science/engineering I"
+          },
+          "description": {
+            "zh-CN": "创意写作、科学与工程第一期",
+            "en-US": "Writing and science/engineering I"
+          },
+          "sources": [
+            "smith-precollege-program"
+          ],
+          "start": {
+            "date": "2027-07-03"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "创意写作、科学与工程第一期",
+            "en-US": "Writing and science/engineering I"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "大学准备工作坊",
+            "en-US": "College Readiness Workshop"
+          },
+          "description": {
+            "zh-CN": "大学准备工作坊",
+            "en-US": "College Readiness Workshop"
+          },
+          "sources": [
+            "smith-precollege-program"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-24"
+          },
+          "caption": {
+            "zh-CN": "大学准备工作坊",
+            "en-US": "College Readiness Workshop"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "科学与工程第二期等两周课程",
+            "en-US": "Science/engineering II and other two-week courses"
+          },
+          "description": {
+            "zh-CN": "科学与工程第二期等两周课程",
+            "en-US": "Science/engineering II and other two-week courses"
+          },
+          "sources": [
+            "smith-precollege-program"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-31"
+          },
+          "caption": {
+            "zh-CN": "科学与工程第二期等两周课程",
+            "en-US": "Science/engineering II and other two-week courses"
+          }
         }
       ],
       "searchTerms": [
@@ -12277,7 +14145,7 @@
         "zh-CN": "科罗拉多学院暑期先修",
         "en-US": "Colorado College Pre-College Block"
       },
-      "applySource": "coloradocollege-block-program",
+      "applySource": "colorado-apply",
       "intro": {
         "overview": {
           "zh-CN": "面向即将升入 11 或 12 年级的学生，集中修读一门 Block Plan 课程。",
@@ -12411,7 +14279,8 @@
             "en-US": "Program session"
           },
           "sources": [
-            "coloradocollege-block-program"
+            "coloradocollege-block-program",
+            "colorado-apply"
           ],
           "start": {
             "date": "2027-07-11"
@@ -12564,7 +14433,7 @@
         "zh-CN": "LaunchX 创业项目",
         "en-US": "LaunchX Summer Entrepreneurship Programs"
       },
-      "applySource": "launchx-entrepreneurship-program",
+      "applySource": "launchx-apply",
       "intro": {
         "overview": {
           "zh-CN": "提供密歇根安娜堡线下创业营、线上创业项目与线上入门训练营。",
@@ -12677,19 +14546,59 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "提前申请截止",
-            "en-US": "Early deadline"
+            "zh-CN": "申请窗口（满额可能提前关闭）",
+            "en-US": "Application window, subject to capacity"
           },
           "description": {
-            "zh-CN": "提前申请截止",
-            "en-US": "Early deadline"
+            "zh-CN": "申请窗口（满额可能提前关闭）",
+            "en-US": "Application window, subject to capacity"
           },
           "sources": [
-            "launchx-onboarding-dates"
+            "launchx-apply"
           ],
           "start": {
-            "date": "2027-01-21"
-          }
+            "date": "2026-10-01"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-03-31"
+          },
+          "caption": {
+            "zh-CN": "申请窗口（满额可能提前关闭）",
+            "en-US": "Application window, subject to capacity"
+          },
+          "milestones": [
+            {
+              "date": "2026-11-11",
+              "title": {
+                "zh-CN": "优先申请截止",
+                "en-US": "Priority deadline"
+              },
+              "sources": [
+                "launchx-apply"
+              ]
+            },
+            {
+              "date": "2027-01-21",
+              "title": {
+                "zh-CN": "提前申请截止",
+                "en-US": "Early deadline"
+              },
+              "sources": [
+                "launchx-apply"
+              ]
+            },
+            {
+              "date": "2027-03-04",
+              "title": {
+                "zh-CN": "助学金截止",
+                "en-US": "Financial award deadline"
+              },
+              "sources": [
+                "launchx-apply"
+              ]
+            }
+          ]
         },
         {
           "kind": "session",
@@ -12879,7 +14788,7 @@
         "zh-CN": "沃顿 AI 领导力",
         "en-US": "Wharton AI Leadership"
       },
-      "applySource": "wharton-ai-leadership-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "研究人工智能对商业和社会的影响，并通过团队项目练习领导力。",
@@ -13099,7 +15008,7 @@
         "zh-CN": "沃顿创新与创业文化",
         "en-US": "Wharton Innovation and Startup Culture"
       },
-      "applySource": "wharton-startup-culture-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "探讨商业和社会创新，学习将创业构想转为可实施方案。",
@@ -13344,7 +15253,7 @@
         "zh-CN": "沃顿创业核心",
         "en-US": "Wharton Essentials of Entrepreneurship"
       },
-      "applySource": "wharton-entrepreneurship-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "两周线下学习创业与企业发展。",
@@ -13639,7 +15548,7 @@
         "zh-CN": "沃顿数据科学学院",
         "en-US": "Wharton Data Science Academy"
       },
-      "applySource": "wharton-data-science-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "三周线下统计、数据分析、编程和机器学习课程。",
@@ -13860,7 +15769,7 @@
         "zh-CN": "沃顿 Moneyball 体育数据",
         "en-US": "Wharton Moneyball Academy"
       },
-      "applySource": "wharton-moneyball-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "三周线下项目，用统计和编程分析体育问题。",
@@ -14080,7 +15989,7 @@
         "zh-CN": "沃顿产品设计学院",
         "en-US": "Wharton Product Design Academy"
       },
-      "applySource": "wharton-product-design-program",
+      "applySource": "wharton-youth-summer-portal",
       "intro": {
         "overview": {
           "zh-CN": "三周住宿项目，涵盖用户研究、原型设计和产品上市策略。",
@@ -14587,7 +16496,7 @@
         "zh-CN": "乔治城商业与领导力学院",
         "en-US": "Georgetown Business & Leadership Academy"
       },
-      "applySource": "georgetown-business-program",
+      "applySource": "georgetown-summer-college-reference",
       "intro": {
         "overview": {
           "zh-CN": "乔治城大学学院项目，通过案例与实践了解商业与领导力。",
@@ -14692,6 +16601,42 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前申请截止",
+            "en-US": "Early decision application deadline"
+          },
+          "description": {
+            "zh-CN": "提前申请截止",
+            "en-US": "Early decision application deadline"
+          },
+          "sources": [
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-03-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "最终申请截止",
+            "en-US": "Final application deadline"
+          },
+          "description": {
+            "zh-CN": "最终申请截止",
+            "en-US": "Final application deadline"
+          },
+          "sources": [
+            "georgetown-summer-college-reference"
+          ],
+          "start": {
+            "date": "2027-05-01"
+          },
+          "timeZone": "America/New_York"
+        },
         {
           "kind": "session",
           "title": {
@@ -14973,7 +16918,7 @@
         "zh-CN": "罗斯霍曼 Rose POWER",
         "en-US": "Rose-Hulman Rose POWER"
       },
-      "applySource": "rose-power-2027",
+      "applySource": "rose-entry",
       "intro": {
         "overview": {
           "zh-CN": "校内一周工程与创客入门，适合对设计制作感兴趣的学生。",
@@ -15168,7 +17113,7 @@
         "zh-CN": "罗斯霍曼 Project SELECT",
         "en-US": "Rose-Hulman Project SELECT"
       },
-      "applySource": "rose-select-2027",
+      "applySource": "rose-select-apply",
       "intro": {
         "overview": {
           "zh-CN": "一周住宿式工程与科学实践。",
@@ -15363,7 +17308,7 @@
         "zh-CN": "罗斯霍曼工程夏校",
         "en-US": "Rose-Hulman Operation Catapult"
       },
-      "applySource": "rose-catapult-program",
+      "applySource": "rose-catapult-apply",
       "intro": {
         "overview": {
           "zh-CN": "约十一天的校内工程实验与团队项目。",
@@ -15471,18 +17416,27 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
           },
           "description": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
           },
           "sources": [
+            "rose-catapult-apply",
             "rose-catapult-program"
           ],
           "start": {
+            "date": "2026-12-01"
+          },
+          "timeZone": "America/Indiana/Indianapolis",
+          "end": {
             "date": "2027-04-19"
+          },
+          "caption": {
+            "zh-CN": "申请窗口",
+            "en-US": "Application window"
           }
         },
         {
@@ -15572,7 +17526,7 @@
         "zh-CN": "罗斯霍曼线上学分课",
         "en-US": "Rose-Hulman Rose Accelerate"
       },
-      "applySource": "rose-accelerate-2027",
+      "applySource": "rose-entry",
       "intro": {
         "overview": {
           "zh-CN": "高中高年级学生在线修读大学课并获得学分。",
@@ -15743,7 +17697,7 @@
         "zh-CN": "罗斯霍曼线上工程设计营",
         "en-US": "Rose-Hulman Creation Crates"
       },
-      "applySource": "rose-crates-admissions",
+      "applySource": "rose-entry",
       "intro": {
         "overview": {
           "zh-CN": "一周线上工程设计项目，学生在家完成制作。",
@@ -15911,7 +17865,7 @@
         "zh-CN": "伍斯特理工 Frontiers",
         "en-US": "WPI Frontiers"
       },
-      "applySource": "wpi-frontiers-program",
+      "applySource": "wpi-front-apply",
       "intro": {
         "overview": {
           "zh-CN": "两周住宿非学分项目，从 STEM 或商科选择专业体验。",
@@ -16097,7 +18051,7 @@
         "zh-CN": "伍斯特理工 Summit",
         "en-US": "WPI Summit"
       },
-      "applySource": "wpi-summit-program",
+      "applySource": "wpi-sum-apply",
       "intro": {
         "overview": {
           "zh-CN": "五周住宿学分项目，可在工程或生命科学方向学习。",
@@ -16266,8 +18220,8 @@
           "en-US": "One- and two-week residential courses in engineering, computing and business."
         },
         "application": {
-          "zh-CN": "当前项目列表标为 2026，等待官网发布 2027 年主题及日程。",
-          "en-US": "The available list is labeled 2026. Wait for Stevens to post 2027 subjects and dates."
+          "zh-CN": "校方公布 2026 年 12 月开放申请，具体住宿班次与日期见各项目页。",
+          "en-US": "Applications open in December 2026. Check each residential programme for its session dates."
         },
         "applicationSource": "stevens-residential-program"
       },
@@ -16363,7 +18317,26 @@
           "stevens-residential-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "暑期项目申请开放",
+            "en-US": "Summer applications open"
+          },
+          "description": {
+            "zh-CN": "暑期项目申请开放",
+            "en-US": "Summer applications open"
+          },
+          "sources": [
+            "stevens-calendar"
+          ],
+          "start": {
+            "date": "2026-12"
+          },
+          "timeZone": "America/New_York"
+        }
+      ],
       "searchTerms": [
         "Stevens Summer Residential",
         "ECOES"
@@ -16379,7 +18352,7 @@
         "zh-CN": "佛罗里达大学科研训练",
         "en-US": "UF Student Science Training Program"
       },
-      "applySource": "uf-sstp-program",
+      "applySource": "uf-submit",
       "intro": {
         "overview": {
           "zh-CN": "佛罗里达大学面向高中生的科学研究与实验室学习项目。",
@@ -16684,7 +18657,7 @@
         "zh-CN": "普林斯顿大学暑期新闻",
         "en-US": "Princeton Summer Journalism Program"
       },
-      "applySource": "princeton-psjp-program",
+      "applySource": "psjp-direct",
       "intro": {
         "overview": {
           "zh-CN": "面向有经济需要的高中生的新闻与升学项目，由线上暑期课程接续校内住宿实训。",
@@ -16954,7 +18927,7 @@
         "zh-CN": "西北大学梅迪尔新闻夏校",
         "en-US": "Northwestern Medill Cherubs"
       },
-      "applySource": "northwestern-medill-program",
+      "applySource": "medill-apply",
       "intro": {
         "overview": {
           "zh-CN": "高中生新闻暑期项目，在西北大学训练报道、写作和多媒体。",
@@ -17075,7 +19048,8 @@
           },
           "sources": [
             "northwestern-medill-program",
-            "northwestern-medill-reference"
+            "northwestern-medill-reference",
+            "medill-apply"
           ],
           "start": {
             "date": "2027-03-01",
@@ -17095,7 +19069,8 @@
           },
           "sources": [
             "northwestern-medill-program",
-            "northwestern-medill-reference"
+            "northwestern-medill-reference",
+            "medill-apply"
           ],
           "start": {
             "date": "2027-03-24"
@@ -17114,7 +19089,8 @@
           },
           "sources": [
             "northwestern-medill-program",
-            "northwestern-medill-reference"
+            "northwestern-medill-reference",
+            "medill-apply"
           ],
           "start": {
             "date": "2027-06-27"
@@ -18112,7 +20088,7 @@
         "zh-CN": "纽约大学 Tisch 暑期艺术",
         "en-US": "NYU Tisch Summer High School Residential Program"
       },
-      "applySource": "nyu-tisch-other-program",
+      "applySource": "nyu-tisch-apply-info",
       "intro": {
         "overview": {
           "zh-CN": "Tisch 暑期住宿项目涵盖动画、舞蹈、影视、写作等方向。",
@@ -18251,7 +20227,8 @@
           },
           "sources": [
             "nyu-tisch-other-program",
-            "nyu-tisch-other-reference"
+            "nyu-tisch-other-reference",
+            "nyu-tisch-music"
           ],
           "start": {
             "date": "2027-07-11"
@@ -18460,7 +20437,7 @@
         "zh-CN": "西北大学 Cherubs 戏剧",
         "en-US": "Northwestern NHSI Theatre Arts"
       },
-      "applySource": "northwestern-nhsi-theatre-program",
+      "applySource": "nhsi-entry",
       "intro": {
         "overview": {
           "zh-CN": "西北大学 National High School Institute 的戏剧强化方向。",
@@ -18662,7 +20639,7 @@
         "zh-CN": "西北大学 Cherubs 影视",
         "en-US": "Northwestern NHSI Film & Video"
       },
-      "applySource": "northwestern-nhsi-theatre-program",
+      "applySource": "nhsi-entry",
       "intro": {
         "overview": {
           "zh-CN": "学生在西北大学暑期研究影视创作并参加制作实践。",
@@ -18863,7 +20840,7 @@
         "zh-CN": "西北大学 Cherubs 辩论",
         "en-US": "Northwestern NHSI Debate Institute"
       },
-      "applySource": "northwestern-nhsi-theatre-program",
+      "applySource": "nhsi-entry",
       "intro": {
         "overview": {
           "zh-CN": "西北大学暑期辩论训练，按年级与水平选择项目。",
@@ -19026,7 +21003,7 @@
         "zh-CN": "西北大学 Cherubs 剧本创作",
         "en-US": "Northwestern NHSI Playwriting Intensive"
       },
-      "applySource": "northwestern-nhsi-playwriting-program",
+      "applySource": "nhsi-entry",
       "intro": {
         "overview": {
           "zh-CN": "通过剧本写作、电视写作及戏剧选修发展创作。",
@@ -19378,17 +21355,17 @@
         "zh-CN": "纽约时报学院暑期课程",
         "en-US": "The School of The New York Times Summer Academy"
       },
-      "applySource": "nyt-summer-program",
+      "applySource": "nyt-apply",
       "intro": {
         "overview": {
           "zh-CN": "纽约时报学院在纽约开设的高中生暑期课程，涵盖新闻、媒体和公共议题等主题。",
           "en-US": "New York City summer courses in journalism, media and public affairs for high school students."
         },
         "application": {
-          "zh-CN": "本届日期和申请资格须以学院公布为准。",
-          "en-US": "Confirm current dates and eligibility with the School of The New York Times."
+          "zh-CN": "开课当天须年满 15 岁。提前和常规轮均要求在截止日前完成申请和报名，4 月 1 日起滚动录取。",
+          "en-US": "Students must be at least 15 on the first day. Early and regular deadlines cover both application and enrollment. Rolling admission begins April 1."
         },
-        "applicationSource": "nyt-summer-program"
+        "applicationSource": "nyt-apply"
       },
       "fields": {
         "organizer": {
@@ -19482,7 +21459,162 @@
           "nyt-summer-program"
         ]
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前轮报名截止",
+            "en-US": "Early enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "提前轮报名截止",
+            "en-US": "Early enrollment deadline"
+          },
+          "sources": [
+            "nyt-apply"
+          ],
+          "start": {
+            "date": "2027-01-31"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规轮报名截止",
+            "en-US": "Regular enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "常规轮报名截止",
+            "en-US": "Regular enrollment deadline"
+          },
+          "sources": [
+            "nyt-apply"
+          ],
+          "start": {
+            "date": "2027-03-31"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "滚动录取开始",
+            "en-US": "Rolling admissions begin"
+          },
+          "description": {
+            "zh-CN": "滚动录取开始",
+            "en-US": "Rolling admissions begin"
+          },
+          "sources": [
+            "nyt-apply"
+          ],
+          "start": {
+            "date": "2027-04-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 1 期",
+            "en-US": "Term 1"
+          },
+          "description": {
+            "zh-CN": "第 1 期",
+            "en-US": "Term 1"
+          },
+          "sources": [
+            "nyt-summer-program"
+          ],
+          "start": {
+            "date": "2027-06-06"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-06-18"
+          },
+          "caption": {
+            "zh-CN": "第 1 期",
+            "en-US": "Term 1"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 2 期",
+            "en-US": "Term 2"
+          },
+          "description": {
+            "zh-CN": "第 2 期",
+            "en-US": "Term 2"
+          },
+          "sources": [
+            "nyt-summer-program"
+          ],
+          "start": {
+            "date": "2027-06-20"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-02"
+          },
+          "caption": {
+            "zh-CN": "第 2 期",
+            "en-US": "Term 2"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 3 期",
+            "en-US": "Term 3"
+          },
+          "description": {
+            "zh-CN": "第 3 期",
+            "en-US": "Term 3"
+          },
+          "sources": [
+            "nyt-summer-program"
+          ],
+          "start": {
+            "date": "2027-07-04"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-16"
+          },
+          "caption": {
+            "zh-CN": "第 3 期",
+            "en-US": "Term 3"
+          }
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第 4 期",
+            "en-US": "Term 4"
+          },
+          "description": {
+            "zh-CN": "第 4 期",
+            "en-US": "Term 4"
+          },
+          "sources": [
+            "nyt-summer-program"
+          ],
+          "start": {
+            "date": "2027-07-18"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-07-30"
+          },
+          "caption": {
+            "zh-CN": "第 4 期",
+            "en-US": "Term 4"
+          }
+        }
+      ],
       "searchTerms": [
         "NYT Summer Academy",
         "NYTEDU",
@@ -19721,7 +21853,7 @@
         "zh-CN": "卡内基梅隆建筑先修",
         "en-US": "Carnegie Mellon Pre-College Architecture"
       },
-      "applySource": "cmu-architecture-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "以建筑设计工作室为核心，结合制图、模型和设计讨论。",
@@ -19932,7 +22064,7 @@
         "zh-CN": "卡内基梅隆艺术先修",
         "en-US": "Carnegie Mellon Pre-College Art"
       },
-      "applySource": "cmu-art-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "艺术工作室夏校，学生探索绘画、雕塑和数字媒体等。",
@@ -20169,7 +22301,7 @@
         "zh-CN": "卡内基梅隆设计先修",
         "en-US": "Carnegie Mellon Pre-College Design"
       },
-      "applySource": "cmu-design-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "通过工作室流程学习产品和传达设计，练习调研与原型制作。",
@@ -20380,7 +22512,7 @@
         "zh-CN": "卡内基梅隆戏剧先修",
         "en-US": "Carnegie Mellon Pre-College Drama"
       },
-      "applySource": "cmu-drama-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "校内戏剧训练，包含表演、音乐剧及制作方向。",
@@ -20591,7 +22723,7 @@
         "zh-CN": "卡内基梅隆音乐先修",
         "en-US": "Carnegie Mellon Pre-College Music"
       },
-      "applySource": "cmu-music-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "学校音乐学院的专业课、合奏及音乐理论学习。",
@@ -20828,7 +22960,7 @@
         "zh-CN": "卡内基梅隆计算机科学学者",
         "en-US": "Carnegie Mellon CS Scholars"
       },
-      "applySource": "cmu-cs-scholars-program",
+      "applySource": "cmu-summer-session-reference",
       "intro": {
         "overview": {
           "zh-CN": "获资助的高中电脑科学先修项目。",
@@ -21181,7 +23313,7 @@
         "zh-CN": "哈佛四周高中学分项目",
         "en-US": "Harvard Secondary School Program (4 Weeks)"
       },
-      "applySource": "harvard-secondary-4-program",
+      "applySource": "harvard-underage-admissions",
       "intro": {
         "overview": {
           "zh-CN": "四周住宿制大学学分课程，学生在当期选修一门大学课程。",
@@ -21293,45 +23425,99 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请窗口",
-            "en-US": "Application window"
+            "zh-CN": "开放至常规截止",
+            "en-US": "Opening to regular deadline"
           },
           "description": {
-            "zh-CN": "申请窗口",
-            "en-US": "Application window"
+            "zh-CN": "需要 I-20 和学生签证的住宿或通勤申请者须在 2 月 10 日前完成申请。",
+            "en-US": "Residential and commuting applicants who need an I-20 and student visa must apply by February 10."
           },
           "sources": [
-            "harvard-secondary-4-program",
-            "harvard-secondary-4-reference"
+            "harvard-secondary-4-reference",
+            "harvard-secondary-4-program"
           ],
           "start": {
             "date": "2026-12-01"
           },
+          "timeZone": "America/New_York",
           "end": {
-            "date": "2027-02-10"
+            "date": "2027-02-10",
+            "time": "23:59"
           },
           "caption": {
-            "zh-CN": "申请窗口",
-            "en-US": "Application window"
-          }
+            "zh-CN": "开放至常规截止",
+            "en-US": "Opening to regular deadline"
+          },
+          "milestones": [
+            {
+              "date": "2027-01-13",
+              "title": {
+                "zh-CN": "提前申请及资助截止",
+                "en-US": "Early application and aid deadline"
+              },
+              "sources": [
+                "harvard-secondary-4-reference"
+              ],
+              "time": "23:59"
+            }
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "提前轮最晚通知",
+            "en-US": "Early decisions by"
+          },
+          "description": {
+            "zh-CN": "提前轮最晚通知",
+            "en-US": "Early decisions by"
+          },
+          "sources": [
+            "harvard-secondary-4-reference"
+          ],
+          "start": {
+            "date": "2027-02-24",
+            "time": "17:00"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "常规轮最晚通知",
+            "en-US": "Regular decisions by"
+          },
+          "description": {
+            "zh-CN": "常规轮最晚通知",
+            "en-US": "Regular decisions by"
+          },
+          "sources": [
+            "harvard-secondary-4-reference"
+          ],
+          "start": {
+            "date": "2027-03-10",
+            "time": "17:00"
+          },
+          "timeZone": "America/New_York"
         },
         {
           "kind": "application",
           "title": {
-            "zh-CN": "优先截止",
-            "en-US": "Priority deadline"
+            "zh-CN": "适用申请者延后轮截止",
+            "en-US": "Late deadline for eligible applicants"
           },
           "description": {
-            "zh-CN": "优先截止",
-            "en-US": "Priority deadline"
+            "zh-CN": "仅限线上申请者和持有允许修读学分课程的签证者等符合条件的人士。候补名单满后可提前关闭。",
+            "en-US": "Eligible applicants include online students and holders of visas permitting for-credit study. Applications may close sooner if all waitlists fill."
           },
           "sources": [
-            "harvard-secondary-4-program",
             "harvard-secondary-4-reference"
           ],
           "start": {
-            "date": "2027-01-13"
-          }
+            "date": "2027-03-31",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -21400,7 +23586,7 @@
         "zh-CN": "法国 · 巴黎政治大学兰斯先修",
         "en-US": "Sciences Po Pre-College On-Campus Programme (France)"
       },
-      "applySource": "sciencespo-reims-program",
+      "applySource": "sciencespo-reims-reference",
       "intro": {
         "overview": {
           "zh-CN": "在法国兰斯校区学习国际关系与政治学等社科课程，并参加研究方法训练。",
@@ -21530,6 +23716,25 @@
           "timeZone": "Europe/Paris"
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "录取后完成注册截止",
+            "en-US": "Enrollment deadline after admission"
+          },
+          "description": {
+            "zh-CN": "录取后完成注册截止",
+            "en-US": "Enrollment deadline after admission"
+          },
+          "sources": [
+            "sciencespo-reims-reference"
+          ],
+          "start": {
+            "date": "2027-04-14",
+            "time": "23:59"
+          },
+          "timeZone": "Europe/Paris"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "项目活动",
@@ -21573,7 +23778,7 @@
         "zh-CN": "法国 · 巴黎政治大学线上气候谈判",
         "en-US": "Sciences Po World Climate Negotiations Bootcamp (Online, France)"
       },
-      "applySource": "sciencespo-climate-program",
+      "applySource": "sciencespo-reims-reference",
       "intro": {
         "overview": {
           "zh-CN": "由巴黎政治大学举办的在线气候谈判训练，通过案例和角色模拟讨论气候政策。",
@@ -21697,7 +23902,8 @@
             "sciencespo-reims-reference"
           ],
           "start": {
-            "date": "2027-04-14"
+            "date": "2027-04-14",
+            "time": "23:59"
           },
           "timeZone": "Europe/Paris"
         }
@@ -21824,6 +24030,24 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "早鸟优惠报名并缴费截止",
+            "en-US": "Early-bird registration and payment deadline"
+          },
+          "description": {
+            "zh-CN": "早鸟优惠报名并缴费截止",
+            "en-US": "Early-bird registration and payment deadline"
+          },
+          "sources": [
+            "ceu-dental-program"
+          ],
+          "start": {
+            "date": "2027-01-30"
+          },
+          "timeZone": "Asia/Taipei"
+        },
         {
           "kind": "session",
           "title": {
@@ -21972,6 +24196,24 @@
         ]
       },
       "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "早鸟优惠报名并缴费截止",
+            "en-US": "Early-bird registration and payment deadline"
+          },
+          "description": {
+            "zh-CN": "早鸟优惠报名并缴费截止",
+            "en-US": "Early-bird registration and payment deadline"
+          },
+          "sources": [
+            "ceu-health-exploration-program"
+          ],
+          "start": {
+            "date": "2027-01-30"
+          },
+          "timeZone": "Asia/Taipei"
+        },
         {
           "kind": "session",
           "title": {

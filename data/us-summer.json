@@ -10,10 +10,10 @@
       }
     },
     "nyu-precollege-official": {
-      "url": "https://www.nyu.edu/",
+      "url": "https://tisch.nyu.edu/special-programs/high-school-programs/high-school-programs_info_for_highschool_counselors",
       "label": {
-        "zh-CN": "NYU Precollege 官方招生页（链接至官网首页）",
-        "en-US": "NYU Precollege Admissions (links to homepage)"
+        "zh-CN": "NYU Precollege 2027 申请开放公告",
+        "en-US": "NYU Precollege 2027 application opening"
       }
     },
     "penn-mtsi-faq": {
@@ -122,10 +122,10 @@
       }
     },
     "michigan-mmss-eligibility": {
-      "url": "https://umich.edu/",
+      "url": "https://sites.lsa.umich.edu/mmss/apply-to-the-mmss-program/guidelines-for-applying/",
       "label": {
-        "zh-CN": "Michigan MMSS 申请资格（链接至官网首页）",
-        "en-US": "Michigan MMSS applicant eligibility (links to homepage)"
+        "zh-CN": "Michigan MMSS 申请资格",
+        "en-US": "Michigan MMSS applicant eligibility"
       }
     },
     "bc-experience-eligibility": {
@@ -283,24 +283,24 @@
       }
     },
     "jhu-eei-overview": {
-      "url": "https://www.jhu.edu/",
+      "url": "https://ei.jhu.edu/programs/eei/",
       "label": {
-        "zh-CN": "JHU EEI 项目介绍及日程（链接至官网首页）",
-        "en-US": "JHU EEI Program details and calendar (links to homepage)"
+        "zh-CN": "JHU EEI 项目介绍及日程",
+        "en-US": "JHU EEI Program details and calendar"
       }
     },
     "jhu-eei-apply": {
-      "url": "https://www.jhu.edu/",
+      "url": "https://ei.jhu.edu/admissions/",
       "label": {
-        "zh-CN": "JHU EEI 申请说明（链接至官网首页）",
-        "en-US": "JHU EEI Application details (links to homepage)"
+        "zh-CN": "JHU EEI 申请说明",
+        "en-US": "JHU EEI Application details"
       }
     },
     "jhu-eei-dates": {
-      "url": "https://www.jhu.edu/",
+      "url": "https://ei.jhu.edu/admissions/application-dates-and-deadlines/",
       "label": {
-        "zh-CN": "JHU EEI 申请日历（链接至官网首页）",
-        "en-US": "JHU EEI Application calendar (links to homepage)"
+        "zh-CN": "JHU EEI 申请日历",
+        "en-US": "JHU EEI Application calendar"
       }
     },
     "fte-efl-overview": {
@@ -360,10 +360,10 @@
       }
     },
     "michigan-mmss-overview": {
-      "url": "https://umich.edu/",
+      "url": "https://sites.lsa.umich.edu/mmss/",
       "label": {
-        "zh-CN": "Michigan MMSS 项目介绍及日程（链接至官网首页）",
-        "en-US": "Michigan MMSS Program details and calendar (links to homepage)"
+        "zh-CN": "Michigan MMSS 项目介绍及日程",
+        "en-US": "Michigan MMSS Program details and calendar"
       }
     },
     "michigan-mmss-apply": {
@@ -753,10 +753,10 @@
     },
     "wharton-lbw-overview": {
       "label": {
-        "zh-CN": "Wharton LBW 项目官网（链接至官网首页）",
-        "en-US": "Wharton LBW Official Program (links to homepage)"
+        "zh-CN": "Wharton LBW 项目官网",
+        "en-US": "Wharton LBW Official Program"
       },
-      "url": "https://www.upenn.edu/"
+      "url": "https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-the-business-world/"
     },
     "wharton-finance-overview": {
       "label": {
@@ -781,17 +781,17 @@
     },
     "jhu-cty-residential-overview": {
       "label": {
-        "zh-CN": "Johns Hopkins CTY 项目官网（链接至官网首页）",
-        "en-US": "Johns Hopkins CTY Official Program (links to homepage)"
+        "zh-CN": "Johns Hopkins CTY 项目官网",
+        "en-US": "Johns Hopkins CTY Official Program"
       },
-      "url": "https://www.jhu.edu/"
+      "url": "https://cty.jhu.edu/cty-experience/residential"
     },
     "jhu-cty-cal": {
       "label": {
-        "zh-CN": "Johns Hopkins CTY 日历（链接至官网首页）",
-        "en-US": "Johns Hopkins CTY Academic Calendar (links to homepage)"
+        "zh-CN": "Johns Hopkins CTY 日历",
+        "en-US": "Johns Hopkins CTY Academic Calendar"
       },
-      "url": "https://www.jhu.edu/"
+      "url": "https://cty.jhu.edu/cty-experience/academic-calendar"
     },
     "uchicago-immersion-overview": {
       "label": {
@@ -1008,6 +1008,83 @@
       "label": {
         "zh-CN": "埃默里大学 2027 项目对照",
         "en-US": "Emory 2027 program comparison"
+      }
+    },
+    "wharton-youth-portal": {
+      "url": "https://wharton-enterprise.my.site.com/mywharton/s/",
+      "label": {
+        "zh-CN": "沃顿全球青年项目申请系统",
+        "en-US": "Wharton Global Youth application portal"
+      }
+    },
+    "jhu-ei-portal": {
+      "url": "https://apply2.jhu.edu/apply/?sr=c14f6fa2-415a-430b-9c54-c692ad04a8aa",
+      "label": {
+        "zh-CN": "约翰斯·霍普金斯大学工程创新申请系统",
+        "en-US": "Johns Hopkins Engineering Innovation application"
+      }
+    },
+    "cty-portal": {
+      "url": "https://mycty.jhu.edu/",
+      "label": {
+        "zh-CN": "CTY 家庭报名系统",
+        "en-US": "MyCTY family enrollment portal"
+      }
+    },
+    "mit-wtp-form": {
+      "url": "https://wtp.mit.edu/application/",
+      "label": {
+        "zh-CN": "MIT WTP 机械工程项目申请",
+        "en-US": "MIT WTP-ME application"
+      }
+    },
+    "interlochen-entry": {
+      "url": "https://www.interlochen.org/summer-camp/admission/how-to-apply",
+      "label": {
+        "zh-CN": "英特洛肯艺术营申请与日程",
+        "en-US": "Interlochen Arts Camp application and dates"
+      }
+    },
+    "nyu-tisch-requirements": {
+      "url": "https://tisch.nyu.edu/special-programs/admissions/summer-high-school-application-requirements",
+      "label": {
+        "zh-CN": "纽约大学 Tisch 高中暑期项目申请材料",
+        "en-US": "NYU Tisch summer high school application requirements"
+      }
+    },
+    "tufts-precollege-apply": {
+      "url": "https://universitycollege.tufts.edu/pre-college/registration/how-to-apply",
+      "label": {
+        "zh-CN": "塔夫茨大学高中暑期项目申请及截止日",
+        "en-US": "Tufts Pre-College application and deadlines"
+      }
+    },
+    "berklee-howto": {
+      "url": "https://summer.berklee.edu/how-to-enroll/",
+      "label": {
+        "zh-CN": "伯克利音乐学院夏校报名",
+        "en-US": "Berklee summer enrollment"
+      }
+    },
+    "awesomemath-admit": {
+      "url": "https://www.awesomemath.org/summer-program/application/how-to-apply/",
+      "label": {
+        "zh-CN": "AwesomeMath 申请指南",
+        "en-US": "AwesomeMath application guide"
+      }
+    },
+    "ctd-apply": {
+      "url": "https://www.ctd.northwestern.edu/enrollment",
+      "label": {
+        "zh-CN": "西北大学 CTD 报名说明",
+        "en-US": "Northwestern CTD enrollment"
+      }
+    },
+    "washu-portal": {
+      "url": "https://pathway.wustl.edu/apply/?sr=21fd3f6c-25fa-4577-a849-6fdf01d3122e",
+      "label": {
+        "zh-CN": "圣路易斯华盛顿大学高中生暑期申请系统",
+        "en-US": "WashU Pre-College application portal"
       }
     }
   },
@@ -4874,7 +4951,7 @@
       "id": "promys",
       "name": "PROMYS",
       "fullName": "Program in Mathematics for Young Scientists",
-      "applySource": "promys-overview",
+      "applySource": "promys-application-opening",
       "intro": {
         "overview": {
           "zh-CN": "PROMYS / Boston University 开展的学科强化型项目，主题包括数论。",
@@ -5076,7 +5153,7 @@
       "id": "mit-wtp",
       "name": "MIT WTP-ME",
       "fullName": "MIT Women's Technology Program in Mechanical Engineering",
-      "applySource": "mit-wtp-apply",
+      "applySource": "mit-wtp-form",
       "intro": {
         "overview": {
           "zh-CN": "MIT 开展的学科强化型项目，主题包括机械工程。",
@@ -5191,24 +5268,19 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请开放（10 月中旬）",
-            "en-US": "Applications open in mid-October"
+            "zh-CN": "申请开放",
+            "en-US": "Applications open"
           },
           "description": {
-            "zh-CN": "官方公布在 10 月中旬开放申请，具体日期未列出。与申请者国籍无关，申请资格按家庭永久住址核对。",
-            "en-US": "The published opening is mid-October. Check the permanent family address requirement when applying."
+            "zh-CN": "机械工程暑期项目的申请说明列明 10 月 16 日开放。",
+            "en-US": "The WTP-ME application lists October 16 as the opening date."
           },
           "sources": [
-            "mit-wtp-apply",
+            "mit-wtp-form",
             "wtp-dates"
           ],
           "start": {
-            "date": "2026-10",
-            "anchorDay": 15,
-            "dateLabel": {
-              "zh-CN": "2026年10月中旬",
-              "en-US": "Mid-October 2026"
-            },
+            "date": "2026-10-16",
             "periods": [
               "mit-wtp-apply-1"
             ]
@@ -5819,7 +5891,7 @@
       "id": "interlochen-writing",
       "name": "Interlochen Writing",
       "fullName": "Interlochen Arts Camp High School Creative Writing",
-      "applySource": "interlochen-writing-overview",
+      "applySource": "interlochen-entry",
       "intro": {
         "overview": {
           "zh-CN": "面向高中生。按官方指南提交创作材料并选择场次。",
@@ -5921,15 +5993,34 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "材料预检截止",
+            "en-US": "Pre-assessment deadline"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "材料预检截止",
+            "en-US": "Pre-assessment deadline"
           },
           "sources": [
-            "interlochen-writing-overview"
+            "interlochen-entry"
+          ],
+          "start": {
+            "date": "2026-12-01"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "优先申请截止",
+            "en-US": "Priority application deadline"
+          },
+          "description": {
+            "zh-CN": "优先轮后继续滚动审核，至名额满为止。",
+            "en-US": "Rolling review continues after the priority deadline until enrollment fills."
+          },
+          "sources": [
+            "interlochen-writing-overview",
+            "interlochen-entry"
           ],
           "start": {
             "date": "2027-01-15"
@@ -5939,6 +6030,24 @@
             "en-US": "Apply"
           },
           "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "优先轮通知",
+            "en-US": "Priority decisions"
+          },
+          "description": {
+            "zh-CN": "优先轮通知",
+            "en-US": "Priority decisions"
+          },
+          "sources": [
+            "interlochen-entry"
+          ],
+          "start": {
+            "date": "2027-03-01"
+          },
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -5998,15 +6107,15 @@
       "id": "sewanee-young-writers",
       "name": "Sewanee Young Writers",
       "fullName": "Sewanee Young Writers’ Conference",
-      "applySource": "sewanee-young-writers-apply",
+      "applySource": "sewanee-application",
       "intro": {
         "overview": {
           "zh-CN": "The University of the South 开展的创作工坊型项目，主题包括创意写作。",
           "en-US": "The University of the South offers this creative workshop program in Creative writing."
         },
         "application": {
-          "zh-CN": "项目页与 FAQ 的截止日分别为 3 月 15 日和 3 月 1 日。请以申请门户当年公告为准。",
-          "en-US": "The program page and FAQ list March 15 and March 1 respectively. Check the application portal for the controlling deadline."
+          "zh-CN": "FAQ 列申请截止为 3 月 1 日、邮件通知为 4 月 5 日。介绍页列 3 月 15 日截止，申请表列 4 月 6 日发放结果。请向项目方确认。",
+          "en-US": "The FAQ lists a March 1 deadline and April 5 decisions. The program page gives March 15 as the deadline, and the application form gives April 6 for decisions. Confirm with Sewanee."
         },
         "source": "sewanee-young-writers-overview",
         "applicationSource": "sewanee-young-writers-apply",
@@ -6192,22 +6301,42 @@
         {
           "kind": "decision",
           "title": {
-            "zh-CN": "邮件通知录取结果",
-            "en-US": "Decisions emailed"
+            "zh-CN": "邮件通知（FAQ）",
+            "en-US": "Decisions emailed (FAQ)"
           },
           "description": {
-            "zh-CN": "FAQ 列 4 月 5 日通过电子邮件发放，适用于两类申请者。",
-            "en-US": "The FAQ lists April 5 for decisions sent by email, for both applicant groups."
+            "zh-CN": "FAQ 列 4 月 5 日，申请表列 4 月 6 日。",
+            "en-US": "The FAQ says April 5, while the application lists April 6."
           },
           "sources": [
             "sewanee-young-writers-overview",
-            "sewanee-faq"
+            "sewanee-faq",
+            "sewanee-application"
           ],
           "start": {
             "date": "2027-04-05",
             "periods": [
               "sywc-notice"
             ]
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "邮件通知（申请表）",
+            "en-US": "Decisions emailed (application form)"
+          },
+          "description": {
+            "zh-CN": "FAQ 列 4 月 5 日，申请表列 4 月 6 日。",
+            "en-US": "The FAQ says April 5, while the application lists April 6."
+          },
+          "sources": [
+            "sewanee-application",
+            "sewanee-faq"
+          ],
+          "start": {
+            "date": "2027-04-06"
           },
           "timeZone": "America/Chicago"
         },
@@ -6246,7 +6375,7 @@
       "id": "wharton-lbw",
       "name": "Wharton LBW",
       "fullName": "Wharton Leadership in the Business World",
-      "applySource": "wharton-lbw-overview",
+      "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
           "zh-CN": "面向 2028 年毕业的高中生。项目官网明确欢迎国际学生。",
@@ -6378,7 +6507,8 @@
             "en-US": "See the cited source for the session dates."
           },
           "sources": [
-            "wharton-lbw-overview"
+            "wharton-lbw-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-06-06"
@@ -6402,7 +6532,8 @@
             "en-US": "See the cited source for the session dates."
           },
           "sources": [
-            "wharton-lbw-overview"
+            "wharton-lbw-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-06-27"
@@ -6426,7 +6557,8 @@
             "en-US": "See the cited source for the session dates."
           },
           "sources": [
-            "wharton-lbw-overview"
+            "wharton-lbw-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-07-18"
@@ -6468,7 +6600,7 @@
       "id": "wharton-finance",
       "name": "Wharton Finance",
       "fullName": "Wharton Essentials of Finance",
-      "applySource": "wharton-finance-overview",
+      "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
           "zh-CN": "University of Pennsylvania / Wharton Global Youth 开展的学科强化型项目，主题包括金融、经济学。",
@@ -6585,13 +6717,15 @@
             "en-US": "See the cited source for the application deadline dates."
           },
           "sources": [
-            "wharton-finance-overview"
+            "wharton-finance-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-01-27",
             "periods": [
               "priority-regular"
-            ]
+            ],
+            "time": "17:00"
           },
           "caption": {
             "zh-CN": "优先轮",
@@ -6602,27 +6736,65 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请截止",
-            "en-US": "Application deadline"
+            "zh-CN": "余位申请截止",
+            "en-US": "Final deadline if space remains"
           },
           "description": {
-            "zh-CN": "申请截止的日期见所列来源。",
-            "en-US": "See the cited source for the application deadline dates."
+            "zh-CN": "仅在还有名额时接受申请。",
+            "en-US": "Applications are accepted while space remains."
           },
           "sources": [
-            "wharton-finance-overview"
+            "wharton-finance-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-03-19",
             "periods": [
               "priority-regular"
-            ]
+            ],
+            "time": "17:00"
           },
           "caption": {
             "zh-CN": "申请",
             "en-US": "Apply"
           },
           "unknownStart": true
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "优先轮通知",
+            "en-US": "Priority decisions"
+          },
+          "description": {
+            "zh-CN": "优先轮通知",
+            "en-US": "Priority decisions"
+          },
+          "sources": [
+            "penn-mtsi-2027-deadlines"
+          ],
+          "start": {
+            "date": "2027-03-17"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "最终轮通知",
+            "en-US": "Final-round decisions"
+          },
+          "description": {
+            "zh-CN": "最终轮通知",
+            "en-US": "Final-round decisions"
+          },
+          "sources": [
+            "penn-mtsi-2027-deadlines"
+          ],
+          "start": {
+            "date": "2027-04-21"
+          },
+          "timeZone": "America/New_York"
         },
         {
           "kind": "session",
@@ -6635,7 +6807,8 @@
             "en-US": "See the cited source for the session dates."
           },
           "sources": [
-            "wharton-finance-overview"
+            "wharton-finance-overview",
+            "penn-mtsi-2027-deadlines"
           ],
           "start": {
             "date": "2027-06-06"
@@ -6940,7 +7113,7 @@
       "id": "jhu-cty-residential",
       "name": "Johns Hopkins CTY",
       "fullName": "Johns Hopkins Center for Talented Youth Summer Residential Programs",
-      "applySource": "jhu-cty-residential-overview",
+      "applySource": "cty-portal",
       "intro": {
         "overview": {
           "zh-CN": "Johns Hopkins University 开展的学科强化型项目，主题包括资优教育。",
@@ -8800,7 +8973,7 @@
       "id": "northwestern-ctd",
       "name": "Northwestern CTD",
       "fullName": "3-Week Academic Summer Camps",
-      "applySource": "northwestern-ctd-overview",
+      "applySource": "ctd-apply",
       "intro": {
         "overview": {
           "zh-CN": "西北大学人才发展中心的三周暑期强化课程，部分课程涵盖高中荣誉级或 AP 内容。",
@@ -8955,7 +9128,7 @@
       "id": "emory-precollege",
       "name": "Emory Pre-College",
       "fullName": "Emory Pre-College Program",
-      "applySource": "emory-precollege-overview",
+      "applySource": "emory-pre-med-apply",
       "intro": {
         "overview": {
           "zh-CN": "通过两周的非学分课程体验大学课堂，可按兴趣选择人文、科学等方向。",
@@ -10406,7 +10579,7 @@
       "id": "berklee-aspire",
       "name": "Berklee Aspire",
       "fullName": "Aspire: Five-Week Music Performance Intensive",
-      "applySource": "berklee-aspire-overview",
+      "applySource": "berklee-howto",
       "intro": {
         "overview": {
           "zh-CN": "通过五周的合奏、私人指导和表演，强化声乐或器乐演奏。",
@@ -10565,7 +10738,7 @@
       "id": "nyu-tisch-drama",
       "name": "Tisch Drama",
       "fullName": "Tisch Summer High School Drama Program",
-      "applySource": "nyu-tisch-drama-apply",
+      "applySource": "nyu-tisch-requirements",
       "intro": {
         "overview": {
           "zh-CN": "在 Tisch 的表演工作室学习戏剧技巧及表演实践，学生从不同工作室中选择方向。",
@@ -10725,7 +10898,7 @@
       "id": "jhu-eei",
       "name": "JHU EEI",
       "fullName": "Explore Engineering Innovation",
-      "applySource": "jhu-eei-apply",
+      "applySource": "jhu-ei-portal",
       "intro": {
         "overview": {
           "zh-CN": "通过实验和团队设计项目接触多种工程领域。",
@@ -11109,7 +11282,7 @@
       "id": "tufts-mini-med",
       "name": "Tufts Mini Med",
       "fullName": "Mini Med School",
-      "applySource": "tufts-mini-med-overview",
+      "applySource": "tufts-precollege-apply",
       "intro": {
         "overview": {
           "zh-CN": "通过解剖、生理学与临床技能活动了解医学学习和职业路径。",
@@ -11211,18 +11384,64 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "申请开放至材料截止",
+            "en-US": "Applications open to materials deadline"
           },
           "description": {
-            "zh-CN": "开放时间见主办方日历。",
-            "en-US": "See the organizer’s calendar for the opening date."
+            "zh-CN": "采用塔夫茨大学高中生项目统一日历，滚动录取。双注册课程有独立日程。",
+            "en-US": "The Tufts Pre-College calendar lists rolling admission and a separate schedule for Dual Enrollment."
           },
           "sources": [
-            "tufts-mini-med-overview"
+            "tufts-precollege-apply"
           ],
           "start": {
             "date": "2026-12-14"
+          },
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-05-01",
+            "time": "23:59"
+          },
+          "caption": {
+            "zh-CN": "申请开放至材料截止",
+            "en-US": "Applications open to materials deadline"
+          }
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "缴费截止",
+            "en-US": "Payment deadline"
+          },
+          "description": {
+            "zh-CN": "缴费截止",
+            "en-US": "Payment deadline"
+          },
+          "sources": [
+            "tufts-precollege-apply"
+          ],
+          "start": {
+            "date": "2027-05-15",
+            "time": "23:59"
+          },
+          "timeZone": "America/New_York"
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "入学表格截止",
+            "en-US": "Enrollment forms due"
+          },
+          "description": {
+            "zh-CN": "入学表格截止",
+            "en-US": "Enrollment forms due"
+          },
+          "sources": [
+            "tufts-precollege-apply"
+          ],
+          "start": {
+            "date": "2027-06-01",
+            "time": "23:59"
           },
           "timeZone": "America/New_York"
         },
@@ -11652,7 +11871,7 @@
       "id": "awesomemath",
       "name": "AwesomeMath",
       "fullName": "AwesomeMath Summer Program",
-      "applySource": "awesomemath-overview",
+      "applySource": "awesomemath-admit",
       "intro": {
         "overview": {
           "zh-CN": "在线上学习竞赛数学和证明技巧，课程涵盖代数、组合、几何与数论。",
@@ -12265,20 +12484,57 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "申请开放",
-            "en-US": "Applications open"
+            "zh-CN": "开放至最后公布的审理批次",
+            "en-US": "Opening to last published review cutoff"
           },
           "description": {
-            "zh-CN": "开放时间见主办方日历。",
-            "en-US": "See the organizer’s calendar for the opening date."
+            "zh-CN": "2 月 9 日、3 月 9 日、4 月 13 日前交齐材料，分别在 2 月 23 日、3 月 23 日、4 月 27 日所在周获知结果。名额有限。",
+            "en-US": "Complete applications submitted by February 9, March 9 or April 13 receive decisions during the weeks of February 23, March 23 or April 27, respectively. Space is limited."
           },
           "sources": [
-            "bc-two-week-overview"
+            "bc-experience-eligibility"
           ],
           "start": {
-            "date": "2026-12-16"
+            "date": "2026-12-16",
+            "title": {
+              "zh-CN": "申请开放",
+              "en-US": "Applications open"
+            }
           },
-          "timeZone": "America/New_York"
+          "timeZone": "America/New_York",
+          "end": {
+            "date": "2027-04-13",
+            "title": {
+              "zh-CN": "第三批提交截止",
+              "en-US": "Third review cutoff"
+            }
+          },
+          "caption": {
+            "zh-CN": "开放至最后公布的审理批次",
+            "en-US": "Opening to last published review cutoff"
+          },
+          "milestones": [
+            {
+              "date": "2027-02-09",
+              "title": {
+                "zh-CN": "第一批提交截止",
+                "en-US": "First review cutoff"
+              },
+              "sources": [
+                "bc-experience-eligibility"
+              ]
+            },
+            {
+              "date": "2027-03-09",
+              "title": {
+                "zh-CN": "第二批提交截止",
+                "en-US": "Second review cutoff"
+              },
+              "sources": [
+                "bc-experience-eligibility"
+              ]
+            }
+          ]
         },
         {
           "kind": "session",
@@ -12365,7 +12621,7 @@
       "id": "washu-hsss",
       "name": "WashU HSSS",
       "fullName": "High School Summer Scholars Program",
-      "applySource": "washu-hsss-overview",
+      "applySource": "washu-portal",
       "intro": {
         "overview": {
           "zh-CN": "高中生参加 WashU 的学分课程，并通过项目活动了解大学阶段的学习和生活。",
@@ -12553,6 +12809,24 @@
           "timeZone": "America/Chicago"
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "description": {
+            "zh-CN": "确认入读截止",
+            "en-US": "Enrollment deadline"
+          },
+          "sources": [
+            "washu-hsss-dates"
+          ],
+          "start": {
+            "date": "2027-04-22"
+          },
+          "timeZone": "America/Chicago"
+        },
+        {
           "kind": "session",
           "title": {
             "zh-CN": "活动窗口",
@@ -12717,7 +12991,7 @@
       "id": "penn-mtsi",
       "name": "Penn M&TSI",
       "fullName": "Management & Technology Summer Institute",
-      "applySource": "penn-mtsi-overview",
+      "applySource": "wharton-youth-portal",
       "intro": {
         "overview": {
           "zh-CN": "将工程和商业结合，通过产品原型、市场分析及团队展示体验技术创业。",

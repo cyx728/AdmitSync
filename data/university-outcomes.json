@@ -850,10 +850,10 @@
       }
     },
     "sges-nus": {
-      "url": "https://www.nus.edu.sg/",
+      "url": "https://news.nus.edu.sg/navigating-the-evolving-job-market-nus-graduates-excel-with-strong-capabilities-and-diverse-skills/",
       "label": {
-        "zh-CN": "校方 2025 毕业就业调查（链接至官网首页）",
-        "en-US": "University 2025 Graduate Employment Survey (links to homepage)"
+        "zh-CN": "校方 2025 毕业就业调查",
+        "en-US": "University 2025 Graduate Employment Survey"
       }
     },
     "sges-ntu-sg": {
@@ -878,17 +878,17 @@
       }
     },
     "sges-sit": {
-      "url": "https://www.singaporetech.edu.sg/",
+      "url": "https://www.singaporetech.edu.sg/news/sit-graduates-sustain-market-appeal-amid-cautious-hiring-climate",
       "label": {
-        "zh-CN": "校方 2025 毕业就业调查（链接至官网首页）",
-        "en-US": "University 2025 Graduate Employment Survey (links to homepage)"
+        "zh-CN": "校方 2025 毕业就业调查",
+        "en-US": "University 2025 Graduate Employment Survey"
       }
     },
     "sges-suss": {
-      "url": "https://www.suss.edu.sg/",
+      "url": "https://www.suss.edu.sg/life-at-suss/student-experiences/career-development/graduate-employment-survey",
       "label": {
-        "zh-CN": "SUSS 2025 毕业就业调查（链接至官网首页）",
-        "en-US": "SUSS 2025 Graduate Employment Survey (links to homepage)"
+        "zh-CN": "SUSS 2025 毕业就业调查",
+        "en-US": "SUSS 2025 Graduate Employment Survey"
       }
     },
     "bc-bgs": {
@@ -913,24 +913,24 @@
       }
     },
     "sit-degrees": {
-      "url": "https://www.singaporetech.edu.sg/",
+      "url": "https://www.singaporetech.edu.sg/admissions/undergraduate",
       "label": {
-        "zh-CN": "SIT 本科课程官网（链接至官网首页）",
-        "en-US": "SIT undergraduate programmes (links to homepage)"
+        "zh-CN": "SIT 本科课程官网",
+        "en-US": "SIT undergraduate programmes"
       }
     },
     "suss-degrees": {
-      "url": "https://www.suss.edu.sg/",
+      "url": "https://www.suss.edu.sg/admissions/application-process/how-to-apply/full-time-undergraduate-application-guide",
       "label": {
-        "zh-CN": "SUSS 本科课程官网（链接至官网首页）",
-        "en-US": "SUSS undergraduate programmes (links to homepage)"
+        "zh-CN": "SUSS 本科课程官网",
+        "en-US": "SUSS undergraduate programmes"
       }
     },
     "mbzuai-degrees": {
-      "url": "https://mbzuai.ac.ae/",
+      "url": "https://mbzuai.ac.ae/research/divisions/undergraduate-studies-division/curriculum",
       "label": {
-        "zh-CN": "MBZUAI 本科课程官网（链接至官网首页）",
-        "en-US": "MBZUAI undergraduate programmes (links to homepage)"
+        "zh-CN": "MBZUAI 本科课程官网",
+        "en-US": "MBZUAI undergraduate programmes"
       }
     },
     "us-news-engineering-rose-hulman": {

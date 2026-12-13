@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-14",
   "timeZone": "UTC",
   "sources": {
     "qs-results": {
@@ -25,17 +25,10 @@
       }
     },
     "melbourne-admissions": {
-      "url": "https://www.unimelb.edu.au/",
+      "url": "https://study.unimelb.edu.au/how-to-apply/undergraduate-study/international-applications/applications",
       "label": {
-        "zh-CN": "墨尔本大学招生官网（链接至官网首页）",
-        "en-US": "The University of Melbourne admissions (links to homepage)"
-      }
-    },
-    "melbourne-dates-2": {
-      "url": "https://www.unimelb.edu.au/",
-      "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "墨尔本大学招生官网",
+        "en-US": "The University of Melbourne admissions"
       }
     },
     "usyd-admissions": {
@@ -67,17 +60,17 @@
       }
     },
     "monash-admissions": {
-      "url": "https://www.monash.edu/",
+      "url": "https://www.monash.edu/admissions/apply/international-ug",
       "label": {
-        "zh-CN": "莫纳什大学招生官网（链接至官网首页）",
-        "en-US": "Monash University admissions (links to homepage)"
+        "zh-CN": "莫纳什大学招生官网",
+        "en-US": "Monash University admissions"
       }
     },
     "monash-dates-1": {
-      "url": "https://www.monash.edu/",
+      "url": "https://www.monash.edu/study/how-to-apply/application-process/international-students/monash-college-monash-university-diploma-students-outside-australia",
       "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "官方日程或专业简章",
+        "en-US": "Official calendar or programme guide"
       }
     },
     "uwa-admissions": {
@@ -116,17 +109,17 @@
       }
     },
     "macquarie-admissions": {
-      "url": "https://www.mq.edu.au/",
+      "url": "https://www.mq.edu.au/study/admissions-and-entry/apply/international",
       "label": {
-        "zh-CN": "麦考瑞大学招生官网（链接至官网首页）",
-        "en-US": "Macquarie University admissions (links to homepage)"
+        "zh-CN": "麦考瑞大学招生官网",
+        "en-US": "Macquarie University admissions"
       }
     },
     "macquarie-dates-1": {
-      "url": "https://www.mq.edu.au/",
+      "url": "https://www.mq.edu.au/study/admissions-and-entry/rpl/how-to-apply",
       "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "官方日程或专业简章",
+        "en-US": "Official calendar or programme guide"
       }
     },
     "auckland-admissions": {
@@ -144,24 +137,24 @@
       }
     },
     "otago-admissions": {
-      "url": "https://www.otago.ac.nz/",
+      "url": "https://www.otago.ac.nz/international/future-students/prepare-for-otago/key-dates-for-new-international-students",
       "label": {
-        "zh-CN": "奥塔哥大学招生官网（链接至官网首页）",
-        "en-US": "University of Otago admissions (links to homepage)"
+        "zh-CN": "奥塔哥大学招生官网",
+        "en-US": "University of Otago admissions"
       }
     },
     "wellington-admissions": {
-      "url": "https://www.wgtn.ac.nz/",
+      "url": "https://www.wgtn.ac.nz/international/applying",
       "label": {
-        "zh-CN": "惠灵顿维多利亚大学招生官网（链接至官网首页）",
-        "en-US": "Victoria University of Wellington admissions (links to homepage)"
+        "zh-CN": "惠灵顿维多利亚大学招生官网",
+        "en-US": "Victoria University of Wellington admissions"
       }
     },
     "wellington-dates-1": {
-      "url": "https://www.wgtn.ac.nz/",
+      "url": "https://www.wgtn.ac.nz/study/sq/qualifications/undergraduate/bachelor-of-science",
       "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "理学学士入学日期",
+        "en-US": "Bachelor of Science start dates"
       }
     },
     "canterbury-admissions": {
@@ -172,24 +165,24 @@
       }
     },
     "lincoln-nz-admissions": {
-      "url": "https://www.lincoln.ac.nz/",
+      "url": "https://www.lincoln.ac.nz/study/apply-and-enrol/apply/",
       "label": {
-        "zh-CN": "林肯大学招生官网（链接至官网首页）",
-        "en-US": "Lincoln University admissions (links to homepage)"
+        "zh-CN": "林肯大学招生官网",
+        "en-US": "Lincoln University admissions"
       }
     },
     "lincoln-nz-dates-1": {
-      "url": "https://www.lincoln.ac.nz/",
+      "url": "https://www.lincoln.ac.nz/study/key-dates/2027-academic-key-dates/",
       "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "官方日程或专业简章",
+        "en-US": "Official calendar or programme guide"
       }
     },
     "nus-admissions": {
-      "url": "https://www.nus.edu.sg/",
+      "url": "https://www.nus.edu.sg/oam/admissions/important-dates",
       "label": {
-        "zh-CN": "新加坡国立大学（NUS）招生官网（链接至官网首页）",
-        "en-US": "National University of Singapore admissions (links to homepage)"
+        "zh-CN": "新加坡国立大学（NUS）招生官网",
+        "en-US": "National University of Singapore admissions"
       }
     },
     "sg-aid": {
@@ -207,10 +200,10 @@
       }
     },
     "smu-admissions": {
-      "url": "https://www.smu.edu.sg/",
+      "url": "https://admissions.smu.edu.sg/admissions-requirements/international-and-other-qualifications",
       "label": {
-        "zh-CN": "新加坡管理大学（SMU）招生官网（链接至官网首页）",
-        "en-US": "Singapore Management University admissions (links to homepage)"
+        "zh-CN": "新加坡管理大学（SMU）招生官网",
+        "en-US": "Singapore Management University admissions"
       }
     },
     "sutd-admissions": {
@@ -221,17 +214,17 @@
       }
     },
     "suss-admissions": {
-      "url": "https://www.suss.edu.sg/",
+      "url": "https://www.suss.edu.sg/admissions/application-process/how-to-apply/full-time-undergraduate-application-guide",
       "label": {
-        "zh-CN": "新加坡社会科学大学（SUSS）招生官网（链接至官网首页）",
-        "en-US": "Singapore University of Social Sciences admissions (links to homepage)"
+        "zh-CN": "新加坡社会科学大学（SUSS）招生官网",
+        "en-US": "Singapore University of Social Sciences admissions"
       }
     },
     "sit-admissions": {
-      "url": "https://www.singaporetech.edu.sg/",
+      "url": "https://www.singaporetech.edu.sg/admissions/undergraduate",
       "label": {
-        "zh-CN": "新加坡理工大学（SIT）招生官网（链接至官网首页）",
-        "en-US": "Singapore Institute of Technology admissions (links to homepage)"
+        "zh-CN": "新加坡理工大学（SIT）招生官网",
+        "en-US": "Singapore Institute of Technology admissions"
       }
     },
     "utokyo-admissions": {
@@ -284,7 +277,7 @@
       }
     },
     "nagoya-admissions": {
-      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/admissions/undergraduate/",
       "label": {
         "zh-CN": "名古屋大学招生官网",
         "en-US": "Nagoya University admissions"
@@ -333,7 +326,7 @@
       }
     },
     "snu-admissions": {
-      "url": "https://en.snu.ac.kr/admission",
+      "url": "https://en.snu.ac.kr/admission/undergraduate/application",
       "label": {
         "zh-CN": "首尔国立大学招生官网",
         "en-US": "Seoul National University admissions"
@@ -375,21 +368,14 @@
       }
     },
     "skku-admissions": {
-      "url": "https://skb.skku.edu/oiss/admission_undergraduate.do",
+      "url": "https://admission-global.skku.edu/eng/undergraduate_view.html?idx=59072",
       "label": {
-        "zh-CN": "成均馆大学招生官网",
-        "en-US": "Sungkyunkwan University admissions"
-      }
-    },
-    "skku-dates-1": {
-      "url": "https://www.skku.edu/eng/index.do",
-      "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "成均馆大学 2027 春季国际本科新生申请与日程",
+        "en-US": "SKKU Spring 2027 international freshman admission guide and schedule"
       }
     },
     "hanyang-admissions": {
-      "url": "https://oia.hanyang.ac.kr/index?page=5",
+      "url": "https://oia.hanyang.ac.kr/admission",
       "label": {
         "zh-CN": "汉阳大学招生官网",
         "en-US": "Hanyang University admissions"
@@ -459,14 +445,14 @@
       }
     },
     "alberta-admissions": {
-      "url": "https://www.ualberta.ca/en/index.html",
+      "url": "https://www.ualberta.ca/en/admissions/how-to-apply/dates-deadlines/index.html",
       "label": {
-        "zh-CN": "阿尔伯塔大学招生官网（链接至官网首页）",
-        "en-US": "University of Alberta admissions (links to homepage)"
+        "zh-CN": "阿尔伯塔大学招生官网",
+        "en-US": "University of Alberta admissions"
       }
     },
     "queens-ca-admissions": {
-      "url": "https://www.ouac.on.ca/guide/undergrad-queens/",
+      "url": "https://www.queensu.ca/admission/applying/dates-deadlines",
       "label": {
         "zh-CN": "女王大学招生官网",
         "en-US": "Queen’s University at Kingston admissions"
@@ -550,10 +536,10 @@
       }
     },
     "amsterdam-dates-1": {
-      "url": "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration/application-and-admission/international-prior-education",
+      "url": "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration/application-and-admission",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "工商管理英语路径选拔及截止日期",
+        "en-US": "Business Administration English track admission and selection"
       }
     },
     "kth-admissions": {
@@ -613,10 +599,10 @@
       }
     },
     "rwth-admissions": {
-      "url": "https://www.rwth-aachen.de/go/id/buym/lidx/1",
+      "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Bewerbung-um-einen-Studienplatz/~dedw/Bewerbung-Bachelor/lidx/1/",
       "label": {
-        "zh-CN": "亚琛工业大学招生官网",
-        "en-US": "RWTH Aachen University admissions"
+        "zh-CN": "亚琛工业大学本科申请说明",
+        "en-US": "RWTH Aachen bachelor’s applications"
       }
     },
     "rwth-dates-1": {
@@ -634,10 +620,10 @@
       }
     },
     "sorbonne-admissions": {
-      "url": "https://www.sorbonne-universite.fr/en/education",
+      "url": "https://www.sorbonne-universite.fr/en/education/study-sorbonne-university/enrolment-procedures-and-tuition-fees",
       "label": {
-        "zh-CN": "索邦大学招生官网",
-        "en-US": "Sorbonne University admissions"
+        "zh-CN": "索邦大学入学申请及注册流程",
+        "en-US": "Sorbonne University enrolment procedures"
       }
     },
     "fr-aid": {
@@ -648,10 +634,10 @@
       }
     },
     "sorbonne-dates-1": {
-      "url": "https://www.enseignementsup-recherche.gouv.fr/fr/dossier-blanc-demande-d-admission-prealable-dap-pour-une-premiere-inscription-en-premiere-annee-de-48569",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/fr/dossier-blanc-demande-d-admission-prealable-dap-pour-une-premiere-inscription-dans-une-universite-46452",
       "label": {
-        "zh-CN": "官方日程或专业简章",
-        "en-US": "Official calendar or programme guide"
+        "zh-CN": "法国高教部 2027–28 学年 DAP 白色申请表日程",
+        "en-US": "French Ministry of Higher Education 2027–28 DAP white dossier calendar"
       }
     },
     "psl-admissions": {
@@ -697,17 +683,17 @@
       }
     },
     "mbzuai-admissions": {
-      "url": "https://mbzuai.ac.ae/",
+      "url": "https://mbzuai.ac.ae/admissions/undergraduate-admissions",
       "label": {
-        "zh-CN": "穆罕默德·本·扎耶德人工智能大学（MBZUAI）招生官网（链接至官网首页）",
-        "en-US": "Mohamed bin Zayed University of Artificial Intelligence admissions (links to homepage)"
+        "zh-CN": "穆罕默德·本·扎耶德人工智能大学（MBZUAI）招生官网",
+        "en-US": "Mohamed bin Zayed University of Artificial Intelligence admissions"
       }
     },
     "mbzuai-dates-1": {
-      "url": "https://mbzuai.ac.ae/",
+      "url": "https://mbzuai.ac.ae/research/divisions/undergraduate-studies-division",
       "label": {
-        "zh-CN": "官方日程或专业简章（链接至官网首页）",
-        "en-US": "Official calendar or programme guide (links to homepage)"
+        "zh-CN": "人工智能本科两轮申请及录取日程",
+        "en-US": "Undergraduate AI application and decision dates"
       }
     },
     "khalifa-admissions": {
@@ -725,7 +711,7 @@
       }
     },
     "technion-admissions": {
-      "url": "https://www.technion.ac.il/en/admission/",
+      "url": "https://int.technion.ac.il/programs/bsc-in-engineering-1st-year-in-english/registration-process/",
       "label": {
         "zh-CN": "以色列理工学院（Technion）招生官网",
         "en-US": "Technion – Israel Institute of Technology admissions"
@@ -739,10 +725,10 @@
       }
     },
     "hebrew-university-admissions": {
-      "url": "https://international.huji.ac.il/ba",
+      "url": "https://overseas.huji.ac.il/academics/ba/",
       "label": {
-        "zh-CN": "希伯来大学招生官网",
-        "en-US": "The Hebrew University of Jerusalem admissions"
+        "zh-CN": "希伯来大学国际英语本科申请",
+        "en-US": "Hebrew University international BA applications"
       }
     },
     "hbku-admissions": {
@@ -750,6 +736,20 @@
       "label": {
         "zh-CN": "哈马德·本·哈利法大学（HBKU）招生官网",
         "en-US": "Hamad Bin Khalifa University admissions"
+      }
+    },
+    "hanyang-spring-2027": {
+      "url": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/4bad55cf33436519f06a243547ec2a6e.pdf#page=9",
+      "label": {
+        "zh-CN": "汉阳大学 2027 春季国际本科招生简章第 9 页",
+        "en-US": "Hanyang spring 2027 international undergraduate guide, p. 9"
+      }
+    },
+    "hebrew-ba-hebrew": {
+      "url": "https://international.huji.ac.il/ba",
+      "label": {
+        "zh-CN": "希伯来语本科项目",
+        "en-US": "Bachelor’s programmes taught in Hebrew"
       }
     }
   },
@@ -1052,6 +1052,36 @@
             "date": "2027-02-10"
           },
           "sources": [
+            "utokyo-dates-3"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "Route A 第二阶段现场考核（两日择一）",
+            "en-US": "Route A in-person screening on one of these dates"
+          },
+          "start": {
+            "date": "2027-02-15"
+          },
+          "end": {
+            "date": "2027-02-16"
+          },
+          "sources": [
+            "utokyo-dates-3"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "设计学院录取结果",
+            "en-US": "College of Design admission decisions"
+          },
+          "start": {
+            "date": "2027-02-20"
+          },
+          "sources": [
+            "utokyo-dates-1",
             "utokyo-dates-3"
           ]
         }
@@ -1533,11 +1563,37 @@
         {
           "kind": "session",
           "title": {
+            "zh-CN": "Gateway College 四月入学第一阶段选拔",
+            "en-US": "Gateway College first screening for April entry"
+          },
+          "start": {
+            "date": "2026-11-07"
+          },
+          "sources": [
+            "tohoku-admissions"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
             "zh-CN": "Gateway College 四月入学第二阶段选拔",
             "en-US": "Gateway College Term I second screening"
           },
           "start": {
             "date": "2026-11-28"
+          },
+          "sources": [
+            "tohoku-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "Gateway College 四月入学最终放榜",
+            "en-US": "Gateway College final result for April entry"
+          },
+          "start": {
+            "date": "2026-12-04"
           },
           "sources": [
             "tohoku-admissions"
@@ -1747,15 +1803,64 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "G30 英语本科第一轮截止",
-            "en-US": "G30 undergraduate first-round deadline"
+            "zh-CN": "G30 英语本科第一轮申请",
+            "en-US": "G30 first-round applications"
           },
           "start": {
+            "date": "2026-11-02",
+            "time": "09:00"
+          },
+          "end": {
             "date": "2026-11-19",
             "time": "12:00"
           },
           "sources": [
+            "nagoya-admissions",
             "nagoya-dates-1"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "G30 第二轮申请（限开放专业）",
+            "en-US": "G30 second-round applications for participating programmes"
+          },
+          "start": {
+            "date": "2027-01-05",
+            "time": "09:00"
+          },
+          "end": {
+            "date": "2027-01-21",
+            "time": "12:00"
+          },
+          "sources": [
+            "nagoya-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "G30 第一轮放榜",
+            "en-US": "G30 first-round decisions"
+          },
+          "start": {
+            "date": "2027-03-15"
+          },
+          "sources": [
+            "nagoya-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "G30 第二轮放榜",
+            "en-US": "G30 second-round decisions"
+          },
+          "start": {
+            "date": "2027-04-26"
+          },
+          "sources": [
+            "nagoya-admissions"
           ]
         }
       ],
@@ -2188,13 +2293,13 @@
         },
         "rounds": {
           "summary": {
-            "zh-CN": "SILS 海外 AO",
-            "en-US": "SILS overseas AO"
+            "zh-CN": "SILS 四月海外 AO／九月 AO",
+            "en-US": "SILS April overseas AO / September AO"
           },
           "tags": [],
           "description": {
-            "zh-CN": "表列国际教养学部 SILS 海外 AO 路径。政治经济及其他各学部的英文项目采用本学部日程。",
-            "en-US": "The timeline follows the School of International Liberal Studies’ overseas AO route. Political Science and Economics and other schools set their own English-language admissions calendars."
+            "zh-CN": "表列国际教养学部 SILS 四月海外 AO 与九月 AO。四月批自 8 月 19 日可填写网申，9 月 1 日起可缴费递交。其他学部另有日程。",
+            "en-US": "SILS offers April overseas AO and September AO entry. For April entry, the system opens on 19 August and the payment and submission period starts on 1 September. Other schools have their own dates."
           },
           "sources": [
             "waseda-admissions"
@@ -2211,8 +2316,8 @@
           },
           "tags": [],
           "description": {
-            "zh-CN": "表列国际教养学部 SILS 海外 AO 路径。政治经济及其他各学部的英文项目采用本学部日程。",
-            "en-US": "The timeline follows the School of International Liberal Studies’ overseas AO route. Political Science and Economics and other schools set their own English-language admissions calendars."
+            "zh-CN": "表列国际教养学部 SILS 四月海外 AO 与九月 AO。四月批自 8 月 19 日可填写网申，9 月 1 日起可缴费递交。其他学部另有日程。",
+            "en-US": "SILS offers April overseas AO and September AO entry. For April entry, the system opens on 19 August and the payment and submission period starts on 1 September. Other schools have their own dates."
           },
           "sources": [
             "waseda-admissions"
@@ -2247,8 +2352,8 @@
           "en-US": "Waseda University is based in Tokyo, Japan."
         },
         "application": {
-          "zh-CN": "表列国际教养学部 SILS 海外 AO 路径。政治经济及其他各学部的英文项目采用本学部日程。",
-          "en-US": "The timeline follows the School of International Liberal Studies’ overseas AO route. Political Science and Economics and other schools set their own English-language admissions calendars."
+          "zh-CN": "表列国际教养学部 SILS 四月海外 AO 与九月 AO。四月批自 8 月 19 日可填写网申，9 月 1 日起可缴费递交。其他学部另有日程。",
+          "en-US": "SILS offers April overseas AO and September AO entry. For April entry, the system opens on 19 August and the payment and submission period starts on 1 September. Other schools have their own dates."
         },
         "applicationSource": "waseda-admissions",
         "additionalSources": [
@@ -2268,8 +2373,8 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "国际教养学部 SILS 四月海外 AO 申请",
-            "en-US": "SILS April overseas AO application"
+            "zh-CN": "SILS 四月海外 AO 网申系统开放",
+            "en-US": "SILS April overseas AO online system availability"
           },
           "start": {
             "date": "2026-08-19",
@@ -2278,6 +2383,101 @@
           "end": {
             "date": "2026-09-08",
             "time": "17:00"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "SILS 四月海外 AO 正式申请及缴费",
+            "en-US": "SILS April overseas AO submission and fee payment"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "time": "00:00"
+          },
+          "end": {
+            "date": "2026-09-08",
+            "time": "17:00"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "SILS 四月海外 AO 放榜",
+            "en-US": "SILS April overseas AO decisions"
+          },
+          "start": {
+            "date": "2026-11-24",
+            "time": "10:00"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "SILS 九月 AO 提前申请",
+            "en-US": "SILS September AO early applications"
+          },
+          "start": {
+            "date": "2027-01-07",
+            "time": "10:00"
+          },
+          "end": {
+            "date": "2027-01-12",
+            "time": "23:59"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "SILS 九月 AO 常规申请",
+            "en-US": "SILS September AO regular applications"
+          },
+          "start": {
+            "date": "2027-01-13"
+          },
+          "end": {
+            "date": "2027-01-28",
+            "time": "17:00"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "SILS 九月 AO 提前批放榜",
+            "en-US": "SILS September AO early results"
+          },
+          "start": {
+            "date": "2027-03-09",
+            "time": "10:00"
+          },
+          "sources": [
+            "waseda-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "SILS 九月 AO 常规批放榜",
+            "en-US": "SILS September AO regular results"
+          },
+          "start": {
+            "date": "2027-04-13",
+            "time": "10:00"
           },
           "sources": [
             "waseda-admissions"
@@ -2936,6 +3136,37 @@
           ]
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "春季国际本科推荐信提交",
+            "en-US": "Spring international undergraduate recommendations"
+          },
+          "start": {
+            "date": "2026-07-06",
+            "time": "10:00"
+          },
+          "end": {
+            "date": "2026-07-10",
+            "time": "17:00"
+          },
+          "sources": [
+            "snu-dates-1"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "春季国际本科预录取公布（17 时后）",
+            "en-US": "Spring international preliminary results after 17:00 KST"
+          },
+          "start": {
+            "date": "2026-10-16"
+          },
+          "sources": [
+            "snu-dates-1"
+          ]
+        },
+        {
           "kind": "decision",
           "title": {
             "zh-CN": "2027 春季国际本科最终放榜",
@@ -3496,7 +3727,21 @@
             "time": "17:00"
           },
           "sources": [
-            "skku-dates-1"
+            "skku-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "国际春季第一轮材料送达截止",
+            "en-US": "Spring first-round documents must arrive by this time"
+          },
+          "start": {
+            "date": "2026-09-04",
+            "time": "17:00"
+          },
+          "sources": [
+            "skku-admissions"
           ]
         },
         {
@@ -3509,7 +3754,7 @@
             "date": "2026-10-23"
           },
           "sources": [
-            "skku-dates-1"
+            "skku-admissions"
           ]
         },
         {
@@ -3527,7 +3772,7 @@
             "time": "17:00"
           },
           "sources": [
-            "skku-dates-1"
+            "skku-admissions"
           ]
         },
         {
@@ -3541,7 +3786,7 @@
             "time": "17:00"
           },
           "sources": [
-            "skku-dates-1"
+            "skku-admissions"
           ]
         },
         {
@@ -3554,7 +3799,20 @@
             "date": "2027-01-08"
           },
           "sources": [
-            "skku-dates-1"
+            "skku-admissions"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "春季学期开学",
+            "en-US": "Spring semester begins"
+          },
+          "start": {
+            "date": "2027-03-01"
+          },
+          "sources": [
+            "skku-admissions"
           ]
         }
       ],
@@ -3703,15 +3961,76 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "首尔校区春季国际本科申请截止",
-            "en-US": "Seoul campus spring international undergraduate deadline"
+            "zh-CN": "首尔校区春季国际本科网申",
+            "en-US": "Seoul campus spring international undergraduate application"
           },
           "start": {
+            "date": "2026-09-01",
+            "time": "10:00"
+          },
+          "end": {
             "date": "2026-09-18",
             "time": "17:00"
           },
           "sources": [
-            "hanyang-admissions"
+            "hanyang-spring-2027"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "春季国际本科材料送达期",
+            "en-US": "Spring international undergraduate document receipt"
+          },
+          "start": {
+            "date": "2026-09-01",
+            "time": "10:00"
+          },
+          "end": {
+            "date": "2026-09-30",
+            "time": "17:00"
+          },
+          "sources": [
+            "hanyang-spring-2027"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "春季国际本科录取结果",
+            "en-US": "Spring international undergraduate decisions"
+          },
+          "start": {
+            "date": "2026-12-18"
+          },
+          "sources": [
+            "hanyang-spring-2027"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "春季学费缴纳（暂定）",
+            "en-US": "Tentative tuition payment period"
+          },
+          "start": {
+            "date": "2027-01"
+          },
+          "sources": [
+            "hanyang-spring-2027"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "春季学期开学",
+            "en-US": "Spring semester begins"
+          },
+          "start": {
+            "date": "2027-03-02"
+          },
+          "sources": [
+            "hanyang-spring-2027"
           ]
         }
       ],
@@ -3877,6 +4196,20 @@
         {
           "kind": "application",
           "title": {
+            "zh-CN": "提前批推荐信截止",
+            "en-US": "Early round recommendation deadline"
+          },
+          "start": {
+            "date": "2026-10-29",
+            "time": "18:00"
+          },
+          "sources": [
+            "kaist-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
             "zh-CN": "国际生常规批（仅秋季）",
             "en-US": "International Regular round (fall only)"
           },
@@ -3892,6 +4225,19 @@
           ]
         },
         {
+          "kind": "session",
+          "title": {
+            "zh-CN": "提前批线上面试（如获邀，暂定）",
+            "en-US": "Early online interview if invited (tentative)"
+          },
+          "start": {
+            "date": "2026-12-22"
+          },
+          "sources": [
+            "kaist-admissions"
+          ]
+        },
+        {
           "kind": "decision",
           "title": {
             "zh-CN": "提前批放榜（可能调整）",
@@ -3900,6 +4246,33 @@
           "start": {
             "date": "2027-01-07",
             "time": "10:00"
+          },
+          "sources": [
+            "kaist-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "常规批推荐信截止",
+            "en-US": "Regular round recommendation deadline"
+          },
+          "start": {
+            "date": "2027-01-21",
+            "time": "18:00"
+          },
+          "sources": [
+            "kaist-admissions"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "常规批线上面试（如获邀，暂定）",
+            "en-US": "Regular online interview if invited (tentative)"
+          },
+          "start": {
+            "date": "2027-03-03"
           },
           "sources": [
             "kaist-admissions"
@@ -4075,6 +4448,19 @@
           ]
         },
         {
+          "kind": "application",
+          "title": {
+            "zh-CN": "提前审核可取得材料建议提交日",
+            "en-US": "Recommended date for available early consideration documents"
+          },
+          "start": {
+            "date": "2026-12-01"
+          },
+          "sources": [
+            "utoronto-admissions"
+          ]
+        },
+        {
           "kind": "decision",
           "title": {
             "zh-CN": "1 月至 5 月下旬陆续放榜",
@@ -4085,6 +4471,45 @@
           },
           "end": {
             "date": "2027-05"
+          },
+          "sources": [
+            "utoronto-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "多数全日制本科申请截止（含工程）",
+            "en-US": "Most full-time undergraduate applications due, including Engineering"
+          },
+          "start": {
+            "date": "2027-01-15"
+          },
+          "sources": [
+            "utoronto-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "工程学院材料与补充申请截止",
+            "en-US": "Engineering documents and supplemental application due"
+          },
+          "start": {
+            "date": "2027-01-15"
+          },
+          "sources": [
+            "utoronto-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "文理学院等多数项目材料截止",
+            "en-US": "Arts & Science and most other programme documents due"
+          },
+          "start": {
+            "date": "2027-02-01"
           },
           "sources": [
             "utoronto-admissions"
@@ -4233,13 +4658,44 @@
       },
       "timeline": [
         {
-          "kind": "application",
+          "kind": "decision",
           "title": {
-            "zh-CN": "指定奖学金路径申请 UBC 的截止日期",
-            "en-US": "UBC application deadline for designated scholarship pathways"
+            "zh-CN": "高中申请者滚动放榜",
+            "en-US": "Rolling decisions for high school applicants"
           },
           "start": {
-            "date": "2026-12-01"
+            "date": "2026-11"
+          },
+          "end": {
+            "date": "2027-06"
+          },
+          "sources": [
+            "ubc-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "国际学者奖学金及入学申请延长截止",
+            "en-US": "Extended deadline for International Scholars awards and admission"
+          },
+          "start": {
+            "date": "2026-12-02",
+            "time": "12:00"
+          },
+          "sources": [
+            "ubc-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "加拿大公民及永久居民指定入学奖项申请延长截止",
+            "en-US": "Extended admission deadline for designated awards for Canadian citizens and permanent residents"
+          },
+          "start": {
+            "date": "2026-12-11",
+            "time": "23:59"
           },
           "sources": [
             "ubc-admissions"
@@ -4248,8 +4704,8 @@
         {
           "kind": "decision",
           "title": {
-            "zh-CN": "录取通知随申请者类别陆续发布",
-            "en-US": "Rolling decisions vary by applicant group"
+            "zh-CN": "加拿大高等院校申请者放榜",
+            "en-US": "Decisions for Canadian post-secondary applicants"
           },
           "start": {
             "date": "2027-01"
@@ -4264,11 +4720,38 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "冬季学年（9 月开始）申请截止",
-            "en-US": "Winter Session (September start) application deadline"
+            "zh-CN": "冬季学年本科申请截止",
+            "en-US": "Winter Session application deadline"
           },
           "start": {
-            "date": "2027-01-15"
+            "date": "2027-01-15",
+            "time": "23:59"
+          },
+          "sources": [
+            "ubc-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "国际学者奖申请者英语及录取材料截止",
+            "en-US": "International Scholars English and admission documents due"
+          },
+          "start": {
+            "date": "2027-01-31"
+          },
+          "sources": [
+            "ubc-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "一般英语能力证明截止",
+            "en-US": "General English language evidence deadline"
+          },
+          "start": {
+            "date": "2027-02-15"
           },
           "sources": [
             "ubc-admissions"
@@ -4752,6 +5235,32 @@
           "sources": [
             "waterloo-admissions"
           ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "工程项目申请材料截止",
+            "en-US": "Engineering supporting documents due"
+          },
+          "start": {
+            "date": "2027-02-01"
+          },
+          "sources": [
+            "waterloo-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "多数非工程项目申请材料截止",
+            "en-US": "Most non-engineering supporting documents due"
+          },
+          "start": {
+            "date": "2027-02-15"
+          },
+          "sources": [
+            "waterloo-admissions"
+          ]
         }
       ],
       "geographicRegion": "canada"
@@ -5069,11 +5578,43 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "商科、健康科学及护理等新生申请截止",
-            "en-US": "First-year Commerce, Health Sciences and Nursing deadline"
+            "zh-CN": "商科、健康科学及护理全日制本科新生申请",
+            "en-US": "First-year full-time Commerce, Health Sciences and Nursing applications"
           },
           "start": {
+            "date": "2026-10-01"
+          },
+          "end": {
             "date": "2027-02-01"
+          },
+          "sources": [
+            "queens-ca-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "其他全日制本科新生申请",
+            "en-US": "Other first-year full-time applications"
+          },
+          "start": {
+            "date": "2026-10-01"
+          },
+          "end": {
+            "date": "2027-03-01"
+          },
+          "sources": [
+            "queens-ca-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "商科、健康科学及护理必交补充申请截止",
+            "en-US": "Required Commerce, Health Sciences and Nursing supplementary application due"
+          },
+          "start": {
+            "date": "2027-02-15"
           },
           "sources": [
             "queens-ca-admissions"
@@ -5417,6 +5958,22 @@
           "sources": [
             "sfu-dates-2"
           ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "高中申请者秋季入学滚动放榜",
+            "en-US": "Fall entry offers for high school applicants"
+          },
+          "start": {
+            "date": "2027-01"
+          },
+          "end": {
+            "date": "2027-06"
+          },
+          "sources": [
+            "sfu-dates-2"
+          ]
         }
       ],
       "geographicRegion": "canada"
@@ -5561,28 +6118,68 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "EA 提前申请截止",
-            "en-US": "Early Action application deadline"
+            "zh-CN": "EA 提前申请",
+            "en-US": "Early Action application"
           },
           "start": {
+            "date": "2026-09-07",
+            "time": "08:00"
+          },
+          "end": {
             "date": "2026-11-01",
             "time": "17:00"
           },
           "sources": [
+            "mbzuai-admissions",
             "mbzuai-dates-1"
           ]
         },
         {
           "kind": "application",
           "title": {
-            "zh-CN": "RD 常规申请截止",
-            "en-US": "Regular Decision application deadline"
+            "zh-CN": "RD 常规申请",
+            "en-US": "Regular Decision application"
           },
           "start": {
+            "date": "2026-09-07",
+            "time": "08:00"
+          },
+          "end": {
             "date": "2027-02-01",
             "time": "17:00"
           },
           "sources": [
+            "mbzuai-admissions",
+            "mbzuai-dates-1"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "EA 预计放榜",
+            "en-US": "Expected Early Action decisions"
+          },
+          "start": {
+            "date": "2027-01-15",
+            "time": "17:00"
+          },
+          "sources": [
+            "mbzuai-admissions",
+            "mbzuai-dates-1"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "RD 预计放榜",
+            "en-US": "Expected Regular Decision decisions"
+          },
+          "start": {
+            "date": "2027-04-01",
+            "time": "17:00"
+          },
+          "sources": [
+            "mbzuai-admissions",
             "mbzuai-dates-1"
           ]
         }
@@ -6024,7 +6621,40 @@
           "references": []
         }
       },
-      "timeline": [],
+      "timeline": [
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "理工科首年英语授课项目常规申请",
+            "en-US": "Engineering or science with first year in English, regular registration"
+          },
+          "start": {
+            "date": "2026-09"
+          },
+          "end": {
+            "date": "2026-12"
+          },
+          "sources": [
+            "technion-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "理工科首年英语授课项目延后申请（视余位）",
+            "en-US": "Engineering or science with first year in English, late registration if places remain"
+          },
+          "start": {
+            "date": "2027-01"
+          },
+          "end": {
+            "date": "2027-05"
+          },
+          "sources": [
+            "technion-admissions"
+          ]
+        }
+      ],
       "timelineStatus": {
         "zh-CN": "按入学季或专业查官网日程",
         "en-US": "Check dates by intake or programme"
@@ -6268,7 +6898,8 @@
             "en-US": "The English-language international BA and Hebrew degrees use different qualifications and reviews. Check the Rothberg International School and degree pages."
           },
           "sources": [
-            "hebrew-university-admissions"
+            "hebrew-university-admissions",
+            "hebrew-ba-hebrew"
           ],
           "provenance": {
             "zh-CN": "数据按对应轮次或申请者类别整理。",
@@ -6286,7 +6917,8 @@
             "en-US": "The English-language international BA and Hebrew degrees use different qualifications and reviews. Check the Rothberg International School and degree pages."
           },
           "sources": [
-            "hebrew-university-admissions"
+            "hebrew-university-admissions",
+            "hebrew-ba-hebrew"
           ],
           "provenance": {
             "zh-CN": "数据按对应轮次或申请者类别整理。",
@@ -6322,7 +6954,9 @@
           "en-US": "The English-language international BA and Hebrew degrees use different qualifications and reviews. Check the Rothberg International School and degree pages."
         },
         "applicationSource": "hebrew-university-admissions",
-        "additionalSources": [],
+        "additionalSources": [
+          "hebrew-ba-hebrew"
+        ],
         "profile": {
           "paragraphs": [
             {
@@ -6671,11 +7305,29 @@
         {
           "kind": "decision",
           "title": {
-            "zh-CN": "多数非 IB 国际学历申请结果最迟于 7 月发布",
+            "zh-CN": "多数非 IB 国际学历申请者预计在 7 月或之前收到结果",
             "en-US": "Most non-IB international qualification decisions by July"
           },
           "start": {
             "date": "2027-07"
+          },
+          "sources": [
+            "nus-admissions"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "5 月参加 IB 考试的申请者预计最晚收到结果",
+            "en-US": "Expected decision deadline for May IB examination candidates"
+          },
+          "start": {
+            "date": "2027-07",
+            "dateLabel": {
+              "zh-CN": "最迟于 2027 年 7 月第三周",
+              "en-US": "By the third week of July 2027"
+            },
+            "anchorDay": 18
           },
           "sources": [
             "nus-admissions"
@@ -7009,7 +7661,8 @@
             "date": "2026-11-16"
           },
           "end": {
-            "date": "2027-03-19"
+            "date": "2027-03-19",
+            "time": "23:59"
           },
           "sources": [
             "smu-admissions"
@@ -7373,6 +8026,22 @@
         {
           "kind": "session",
           "title": {
+            "zh-CN": "第一答复窗口（按录取书适用日期）",
+            "en-US": "First offer acceptance window, subject to offer terms"
+          },
+          "start": {
+            "date": "2027-01-04"
+          },
+          "end": {
+            "date": "2027-05-24"
+          },
+          "sources": [
+            "suss-admissions"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
             "zh-CN": "选拔面试（邀请制）",
             "en-US": "Admissions selection interviews"
           },
@@ -7403,13 +8072,16 @@
           ]
         },
         {
-          "kind": "session",
+          "kind": "application",
           "title": {
-            "zh-CN": "首个录取答复窗口截止",
-            "en-US": "First offer acceptance window closes"
+            "zh-CN": "录取申诉期",
+            "en-US": "Admissions appeals"
           },
           "start": {
-            "date": "2027-05-24"
+            "date": "2027-04-01"
+          },
+          "end": {
+            "date": "2027-05-28"
           },
           "sources": [
             "suss-admissions"
@@ -7418,10 +8090,13 @@
         {
           "kind": "session",
           "title": {
-            "zh-CN": "第二个录取答复窗口截止",
-            "en-US": "Second offer acceptance window closes"
+            "zh-CN": "第二答复窗口（按录取书适用日期）",
+            "en-US": "Second offer acceptance window, subject to offer terms"
           },
           "start": {
+            "date": "2027-06-01"
+          },
+          "end": {
             "date": "2027-06-16"
           },
           "sources": [
@@ -9170,34 +9845,58 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "冬季限额本科申请",
-            "en-US": "Winter admission-restricted bachelor's application"
+            "zh-CN": "冬季限额本科申请（参考往年）",
+            "en-US": "Winter admission-restricted bachelor's application (indicative)"
           },
           "start": {
-            "date": "2027-05-02"
+            "date": "2027-05",
+            "approximate": true,
+            "dateLabel": {
+              "zh-CN": "2027年5月初（待本季确认）",
+              "en-US": "Early May 2027 (pending confirmation)"
+            },
+            "anchorDay": 4
           },
           "end": {
-            "date": "2027-07-15"
+            "date": "2027-07-15",
+            "approximate": true
           },
           "sources": [
+            "rwth-admissions",
             "rwth-dates-1"
-          ]
+          ],
+          "description": {
+            "zh-CN": "校方现行通用冬季申请表列 5 月 4 日起，2027/28 学年确切起止日待确认。",
+            "en-US": "The current general winter schedule begins on 4 May. Exact 2027/28 dates await confirmation."
+          }
         },
         {
           "kind": "application",
           "title": {
-            "zh-CN": "冬季开放本科申请",
-            "en-US": "Winter open-admission bachelor's application"
+            "zh-CN": "冬季开放本科申请（参考往年）",
+            "en-US": "Winter open-admission bachelor's application (indicative)"
           },
           "start": {
-            "date": "2027-05-02"
+            "date": "2027-05",
+            "approximate": true,
+            "dateLabel": {
+              "zh-CN": "2027年5月初（待本季确认）",
+              "en-US": "Early May 2027 (pending confirmation)"
+            },
+            "anchorDay": 4
           },
           "end": {
-            "date": "2027-10-20"
+            "date": "2027-10-20",
+            "approximate": true
           },
           "sources": [
+            "rwth-admissions",
             "rwth-dates-1"
-          ]
+          ],
+          "description": {
+            "zh-CN": "校方现行通用冬季申请表列 5 月 4 日起，2027/28 学年确切起止日待确认。",
+            "en-US": "The current general winter schedule begins on 4 May. Exact 2027/28 dates await confirmation."
+          }
         }
       ],
       "geographicRegion": "eu"
@@ -9528,6 +10227,32 @@
           },
           "end": {
             "date": "2026-12-15"
+          },
+          "sources": [
+            "sorbonne-dates-1"
+          ]
+        },
+        {
+          "kind": "decision",
+          "title": {
+            "zh-CN": "DAP 白表院校评审截止",
+            "en-US": "DAP white dossier institutional review deadline"
+          },
+          "start": {
+            "date": "2027-04-30"
+          },
+          "sources": [
+            "sorbonne-dates-1"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "DAP 白表申请者答复截止",
+            "en-US": "DAP white dossier applicant reply deadline"
+          },
+          "start": {
+            "date": "2027-05-31"
           },
           "sources": [
             "sorbonne-dates-1"
@@ -10111,6 +10836,19 @@
           ]
         },
         {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第一学期接受录取截止（答复时身处澳洲）",
+            "en-US": "Semester 1 offer acceptance deadline if in Australia"
+          },
+          "start": {
+            "date": "2027-01-31"
+          },
+          "sources": [
+            "anu-admissions"
+          ]
+        },
+        {
           "kind": "application",
           "title": {
             "zh-CN": "第二学期国际直申截止",
@@ -10131,6 +10869,19 @@
           },
           "start": {
             "date": "2027-06-30"
+          },
+          "sources": [
+            "anu-admissions"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第二学期接受录取截止（答复时身处澳洲）",
+            "en-US": "Semester 2 offer acceptance deadline if in Australia"
+          },
+          "start": {
+            "date": "2027-07-10"
           },
           "sources": [
             "anu-admissions"
@@ -10301,7 +11052,7 @@
             "date": "2027-05-31"
           },
           "sources": [
-            "melbourne-dates-2"
+            "melbourne-admissions"
           ]
         }
       ],
@@ -11940,11 +12691,14 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "多数 2027 年课程开放申请",
-            "en-US": "Most 2027 programmes open for application"
+            "zh-CN": "第一学期境外国际生学位申请（多数课程）",
+            "en-US": "Semester 1 offshore international degree applications (most programmes)"
           },
           "start": {
             "date": "2026-05-01"
+          },
+          "end": {
+            "date": "2026-11-15"
           },
           "sources": [
             "otago-admissions"
@@ -11953,11 +12707,30 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "第一学期国际生标准截止",
-            "en-US": "Semester 1 standard international deadline"
+            "zh-CN": "第一学期新西兰境内国际生申请（多数课程）",
+            "en-US": "Semester 1 onshore international applications (most programmes)"
           },
           "start": {
-            "date": "2026-10-31"
+            "date": "2026-05-01"
+          },
+          "end": {
+            "date": "2026-12-10"
+          },
+          "sources": [
+            "otago-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二学期国际生申请（开放课程）",
+            "en-US": "Semester 2 international applications for available programmes"
+          },
+          "start": {
+            "date": "2026-05-01"
+          },
+          "end": {
+            "date": "2027-04-30"
           },
           "sources": [
             "otago-admissions"
@@ -12109,14 +12882,14 @@
         {
           "kind": "application",
           "title": {
-            "zh-CN": "第一学期理学学士国际生申请截止",
-            "en-US": "Trimester 1 international deadline for the Bachelor of Science"
+            "zh-CN": "第一学期国际生一般申请截止",
+            "en-US": "Trimester 1 general international deadline"
           },
           "start": {
-            "date": "2026-12-07"
+            "date": "2026-12-08"
           },
           "sources": [
-            "wellington-dates-1"
+            "wellington-admissions"
           ]
         },
         {
@@ -12143,6 +12916,32 @@
           },
           "sources": [
             "wellington-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二学期理学学士国际生申请截止（专业页）",
+            "en-US": "Trimester 2 international BSc deadline on the programme page"
+          },
+          "start": {
+            "date": "2027-05-04"
+          },
+          "sources": [
+            "wellington-dates-1"
+          ]
+        },
+        {
+          "kind": "session",
+          "title": {
+            "zh-CN": "第二学期理学学士开学",
+            "en-US": "Trimester 2 BSc start"
+          },
+          "start": {
+            "date": "2027-07-05"
+          },
+          "sources": [
+            "wellington-dates-1"
           ]
         }
       ],
@@ -12460,6 +13259,19 @@
         {
           "kind": "application",
           "title": {
+            "zh-CN": "第一学期境外国际新生截止",
+            "en-US": "Semester 1 new offshore international applications due"
+          },
+          "start": {
+            "date": "2026-12-01"
+          },
+          "sources": [
+            "lincoln-nz-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
             "zh-CN": "第一学期新西兰境内国际生／本地新生申请截止",
             "en-US": "Semester 1 deadline for onshore international and domestic applicants"
           },
@@ -12467,7 +13279,34 @@
             "date": "2027-02-01"
           },
           "sources": [
-            "lincoln-nz-dates-1"
+            "lincoln-nz-dates-1",
+            "lincoln-nz-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二学期境外国际新生截止",
+            "en-US": "Semester 2 new offshore international applications due"
+          },
+          "start": {
+            "date": "2027-06-01"
+          },
+          "sources": [
+            "lincoln-nz-admissions"
+          ]
+        },
+        {
+          "kind": "application",
+          "title": {
+            "zh-CN": "第二学期新西兰境内国际生及本地新生截止",
+            "en-US": "Semester 2 new onshore international and domestic applications due"
+          },
+          "start": {
+            "date": "2027-07-05"
+          },
+          "sources": [
+            "lincoln-nz-admissions"
           ]
         }
       ],
