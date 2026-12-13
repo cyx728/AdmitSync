@@ -10,17 +10,18 @@ async function spinningEarth() {
   return earth;
 }
 
-test("the circle stays in the equatorial plane throughout a full rotation", async () => {
+test("the circle stays perpendicular to the Earth's spin axis for a full turn", async () => {
   const {orbitPath} = await orbit;
   const T = await three;
   const earth = await spinningEarth();
   const path = orbitPath(earth);
   const start = path.getPointAt(0);
-  assert.ok(start.z>0 && start.x<0);
+  const centre=start.clone().lerp(path.getPointAt(.5),.5);
+  assert.ok(start.z>150 && Math.hypot(start.x,start.y)<1e-6);
   assert.ok(start.distanceTo(path.getPointAt(1)) < 1e-6);
   assert.ok(path.getTangentAt(0).dot(path.getTangentAt(1)) > .999);
   let front = false, back = false, turns = 0;
-  let previous = start;
+  let previous = start.clone().sub(centre);
   for(let i=1;i<=500;i++) {
     const u = i/500, p = path.getPointAt(u);
     assert.ok(Math.abs(p.length()-start.length())<1e-6);
@@ -30,15 +31,17 @@ test("the circle stays in the equatorial plane throughout a full rotation", asyn
     const projected = Math.hypot(p.x,p.y);
     earth.rotation.y+=2*Math.PI/500;
     const axis = new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
-    assert.ok(Math.abs(axis.dot(p))<1e-6);
+    const radial=p.clone().sub(centre);
+    assert.ok(Math.abs(axis.dot(radial))<1e-6);
+    assert.ok(Math.abs(radial.length()*2*Math.PI-path.length)<1e-6);
     assert.ok(Math.abs(axis.dot(tangent))<1e-6);
     assert.ok(orbitPath(earth).getPointAt(u).distanceTo(p)<1e-6);
     if (projected<128) {
       front ||= p.z>0;
       back ||= p.z<0;
     }
-    turns += Math.atan2(previous.x*p.y-previous.y*p.x,previous.x*p.x+previous.y*p.y);
-    previous = p;
+    turns += previous.angleTo(radial);
+    previous = radial;
   }
   assert.ok(front && back);
   assert.ok(Math.abs(Math.abs(turns)-2*Math.PI)<1e-6);
@@ -54,27 +57,19 @@ test("the path follows the model axis even when the globe tilt changes", async (
     const axis = new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
     for(const u of [0,.25,.5,.75]) {
       const point = path.getPointAt(u);
-      assert.ok(Math.abs(point.dot(axis))<1e-6);
+      assert.ok(Math.abs(point.dot(axis)-path.getPointAt(0).dot(axis))<1e-6);
       assert.ok(point.length()>150);
       assert.ok(axis.clone().cross(point).normalize().dot(path.getTangentAt(u))>.999999);
     }
   }
 });
 
-test("one equatorial lap glides smoothly to the projected centre in front of the globe", async () => {
-  const {orbitPath,flightPath} = await orbit;
-  const earth=await spinningEarth();
-  const circle=orbitPath(earth), path=flightPath(earth);
-  const {lapEnd}=path;
-  assert.ok(lapEnd>0 && lapEnd<1);
-  for(let i=-60;i<=100;i++) {
-    const u=i/100;
-    assert.ok(path.getPointAt(u*lapEnd).distanceTo(circle.getPointAt(u))<1e-6);
-  }
-  assert.ok(path.getTangentAt(lapEnd).dot(path.getTangentAt(lapEnd+.00001))>.99999);
-  for(let i=0;i<=100;i++) {
-    const p=path.getPointAt(lapEnd+(1-lapEnd)*i/100);
-    assert.ok(p.length()>150);
+test("the centre dock keeps the downward heading on arrival and departure", async () => {
+  const {orbitPath} = await orbit;
+  const path=orbitPath(await spinningEarth());
+  for(let i=-12;i<=12;i++) {
+    const direction=path.getTangentAt(1+i/100);
+    assert.ok(direction.x>0 && direction.y<0);
   }
   const dock=path.getPointAt(1);
   assert.equal(dock.x,0);
@@ -83,8 +78,8 @@ test("one equatorial lap glides smoothly to the projected centre in front of the
 });
 
 test("both gliders point along the flight path even when banking", async () => {
-  const {flightPath,orbitPilot} = await orbit;
-  const path = flightPath(await spinningEarth());
+  const {orbitPath,orbitPilot} = await orbit;
+  const path = orbitPath(await spinningEarth());
   for(const mobile of [false,true]) {
     const {plane,aim} = orbitPilot(mobile);
     const keel = plane.getObjectByName("Keel").geometry.attributes.position;
@@ -96,6 +91,66 @@ test("both gliders point along the flight path even when banking", async () => {
       assert.ok(forward.clone().applyQuaternion(plane.quaternion).dot(tangent)>.999999);
     }
   }
+});
+
+test("scrolling down adds a single lap and releases the transfer to summer once", async () => {
+  const {globeDeparture}=await import("../scripts/flight.js");
+  const {orbitMotion,lapSeconds}=await orbit;
+  const {step}=globeDeparture(), advance=orbitMotion();
+  assert.equal(step(280,700,0,true).lap,null);
+  assert.equal(step(0,700,10,true).lap,null);
+  advance(lapSeconds,true,false);
+  let last=1,transfers=0;
+  for(let t=0;t<3000;t+=20) {
+    const action=step(t===0?60:t<1940?0:500,700,20+t,true);
+    const p=advance(.02,true,false,action.lap).progress;
+    assert.ok(p>=last && p<=2);
+    if(action.advance) {
+      assert.equal(p,2);
+      transfers++;
+    }
+    if(p<2) assert.ok(action.hold);
+    last=p;
+  }
+  assert.equal(transfers,1);
+  assert.equal(step(700,700,3050,true).lap,null);
+});
+
+test("upward scroll, reduced motion and direct jumps bypass the extra lap", async () => {
+  const {globeDeparture}=await import("../scripts/flight.js");
+  const {step}=globeDeparture();
+  for(const [offset,enabled] of [[-50,true],[240,false],[1400,true]]) {
+    step(0,700,0,true);
+    assert.equal(step(offset,700,5,enabled).lap,null);
+  }
+  step(0,700,20,true);
+  assert.ok(step(100,700,60,true).hold);
+  assert.equal(step(-30,700,80,true).lap,null);
+});
+
+test("continued touch moves do not restart a departure or trigger a second one", async () => {
+  const {globeDeparture}=await import("../scripts/flight.js");
+  const turn=globeDeparture();
+  assert.equal(turn.request(0),false);
+  turn.step(0,700,5,true);
+  assert.ok(turn.request(10));
+  assert.ok(turn.request(900));
+  assert.equal(turn.step(0,700,960,true).lap,.5);
+  assert.ok(turn.step(0,700,1910,true).advance);
+  assert.equal(turn.request(1950),false);
+  assert.ok(turn.leaving);
+  turn.step(700,700,2400,true);
+  assert.equal(turn.leaving,false);
+});
+
+test("a departure during entry starts at the current position and travels exactly one more turn", async () => {
+  const {orbitMotion}=await orbit;
+  const motion=orbitMotion();
+  const before=motion(1.2,true,false).progress;
+  assert.equal(motion(.1,true,false,0).progress,before);
+  assert.equal(motion(.9,true,false,.5).progress,before+.5);
+  assert.equal(motion(.9,true,false,1).progress,before+1);
+  assert.equal(motion(0,false,false).progress,0);
 });
 
 test("each visit starts exactly one lap without resetting the Earth or wake clock", async () => {

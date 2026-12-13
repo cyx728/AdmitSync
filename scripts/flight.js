@@ -120,6 +120,38 @@ export function harbourRoute(a,b,us,hk,width,seam) {
   };
 }
 
+// Arm only at the globe's snap point. A downward turn takes one lap,
+// then releases the normal scroll exactly once. Upward turns stay native.
+export function globeDeparture() {
+  let phase="away",start=0;
+  const duration=1900;
+  function cancel() { phase="away"; }
+  function request(now) {
+    if(phase==="ready") {
+      phase="turn";
+      start=now;
+    }
+    return phase==="turn";
+  }
+  function step(offset,gap,now,enabled) {
+    if(!enabled || offset < -5 || offset>gap+2) cancel();
+    else if(phase==="away" && Math.abs(offset)<2) phase="ready";
+    else if(offset>8) request(now);
+    if(phase==="turn") {
+      const lap=clamp((now-start)/duration);
+      if(lap<1) return {hold:true,lap:ease(lap)};
+      phase="leaving";
+      return {advance:true,lap:1};
+    }
+    if(phase==="leaving") {
+      if(offset>=gap-2 || now-start>duration+1400) cancel();
+      else return {lap:1};
+    }
+    return {lap:null};
+  }
+  return {step,cancel,request,get leaving(){return phase==="leaving";}};
+}
+
 export function startFlight() {
   // Keep the aircraft buffer intact between low-frequency idle updates.
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
@@ -133,6 +165,7 @@ export function startFlight() {
   const trail=overlay.querySelector("svg");
   const scenes=[...document.querySelectorAll(".scene")];
   const earthIndex=scenes.findIndex(section=>section.id==="other");
+  const departure=globeDeparture();
   let handOff,orbitPlanes;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
@@ -166,7 +199,8 @@ export function startFlight() {
   // The Earth anchor is the centre of the illustration. Follow the live
   // glider in its local coordinates instead of aiming at a fixed dock.
   // From below, the glider comes into view sooner than from above.
-  const approach=p=>T.MathUtils.smoothstep(Math.abs(p-earthIndex),p<earthIndex ? .11 : .42,1);
+  const approach=p=>T.MathUtils.smoothstep(Math.abs(p-earthIndex),
+    p<earthIndex ? .11 : departure.leaving ? 0 : .42,1);
   function route(p) {
     if(p>=1 && p<=2) return crossing.at(p-1);
     const i=clamp(Math.floor(p),0,path.length-2),u=clamp(p-i);
@@ -210,7 +244,17 @@ export function startFlight() {
     clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
     if(dirty) layout();
-    const y=Math.max(0,scrollY);
+    let y=Math.max(0,scrollY);
+    const anchor=stops[earthIndex],gap=stops[earthIndex+1]-anchor;
+    const exit=departure.step(y-anchor,gap,now,
+      !!handOff && !reduced.matches && gap<=height-top+2);
+    if(exit.hold) {
+      if(Math.abs(y-anchor)>1) window.scrollTo({top:anchor,behavior:"instant"});
+      y=anchor;
+      wake();
+    } else if(exit.advance) {
+      scenes[earthIndex+1].scrollIntoView({behavior:"smooth"});
+    }
     let i=0;
     while(i<stops.length-1 && stops[i+1]<=y) i++;
     const next=Math.min(i+1,path.length-1);
@@ -262,7 +306,7 @@ export function startFlight() {
     overlay.classList.toggle("cruising",p>.72);
     // Hand off only after position, attitude and scale have converged.
     const orbit=blend===0;
-    handOff?.(orbit);
+    handOff?.(orbit,exit.lap);
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     planeCanvas.style.visibility=ready?"visible":"hidden";
     drawTrail(p,y,quiet?0:Math.min(1,p*3)*(.63-.22*arc)*blend);
@@ -288,6 +332,34 @@ export function startFlight() {
     wake();
   }
   addEventListener("scroll",wake,{passive:true});
+  // Start before the browser pans the chapter under a finger. Restrict
+  // this gesture to a settled globe, leaving pinch zoom and upward swipes alone.
+  const globe=scenes[earthIndex];
+  function turn(event) {
+    if(event.cancelable && !reduced.matches && departure.request(performance.now())) {
+      event.preventDefault();
+      wake();
+    }
+  }
+  globe.addEventListener("wheel",event=>{
+    if(!event.ctrlKey && event.deltaY>Math.abs(event.deltaX)) turn(event);
+  },{passive:false});
+  let touch;
+  globe.addEventListener("touchstart",event=>{
+    touch=event.touches.length===1 ? event.touches[0] : null;
+  },{passive:true});
+  globe.addEventListener("touchmove",event=>{
+    if(!touch || event.touches.length!==1) return;
+    const finger=event.touches[0];
+    if(touch.clientY-finger.clientY>Math.max(6,Math.abs(touch.clientX-finger.clientX))) turn(event);
+  },{passive:false});
+  addEventListener("keydown",event=>{
+    if(event.key==="Escape" || event.key==="End") departure.cancel();
+  });
+  document.addEventListener("click",event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(link && link.hash!=="#summer") departure.cancel();
+  });
   addEventListener("resize",resize);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);

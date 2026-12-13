@@ -6,47 +6,27 @@ const tau=2*Math.PI;
 export const lapSeconds=5.4;
 export const rotationSeconds=48;
 
-// Local +Y is the model's spin axis. Enter the circle on the near left,
-// leaving room to glide towards the centre once the full lap is complete.
+// Project the front-centre dock onto the spin axis. The resulting circle
+// is perpendicular to that axis and tangent to the downhill heading at rest.
 export function orbitPath(earth) {
   const axis=new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
-  const start=new T.Vector3(axis.y,-axis.x,0);
-  if(start.lengthSq()<1e-10) start.set(1,0,0);
-  start.setLength(161).applyAxisAngle(axis,T.MathUtils.degToRad(-116));
+  const dock=new T.Vector3(0,0,161);
+  const centre=axis.clone().multiplyScalar(dock.dot(axis));
+  const start=dock.clone().sub(centre);
+  if(start.lengthSq()<1e-10) {
+    centre.set(0,0,0);
+    start.set(161,0,0);
+  }
   const quarter=new T.Vector3().crossVectors(axis,start);
   return {
     length:tau*start.length(),
     getPointAt(u,target=new T.Vector3()) {
       const angle=(u%1)*tau;
-      return target.copy(start).multiplyScalar(Math.cos(angle)).addScaledVector(quarter,Math.sin(angle));
+      return target.copy(centre).addScaledVector(start,Math.cos(angle)).addScaledVector(quarter,Math.sin(angle));
     },
     getTangentAt(u,target=new T.Vector3()) {
       const angle=(u%1)*tau;
       return target.copy(quarter).multiplyScalar(Math.cos(angle)).addScaledVector(start,-Math.sin(angle)).normalize();
-    },
-  };
-}
-
-// The camera looks down onto the equator. A tangent exit after one full
-// revolution brings the glider to the projected centre, above the surface.
-export function flightPath(earth) {
-  const circle=orbitPath(earth);
-  const join=circle.getPointAt(1);
-  const centre=new T.Vector3(0,0,join.length());
-  const glide=new T.CubicBezierCurve3(join,
-    join.clone().addScaledVector(circle.getTangentAt(1),26),
-    centre.clone().add(new T.Vector3(-26,-7,0)),centre);
-  const length=circle.length+glide.getLength();
-  const lapEnd=circle.length/length;
-  return {
-    length,lapEnd,
-    getPointAt(u,target) {
-      return u<=lapEnd ? circle.getPointAt(u/lapEnd,target)
-        : glide.getPointAt((u-lapEnd)/(1-lapEnd),target);
-    },
-    getTangentAt(u,target) {
-      return u<=lapEnd ? circle.getTangentAt(u/lapEnd,target)
-        : glide.getTangentAt((u-lapEnd)/(1-lapEnd),target);
     },
   };
 }
@@ -138,11 +118,9 @@ function vapour(curve) {
     time.value=seconds;
     tail.set(-.405,-.048,0).applyQuaternion(plane.quaternion)
       .multiplyScalar(plane.scale.x).add(plane.position);
-    // Negative samples continue around the equator behind the starting
-    // point. Wrapping the entire path would include the final glide twice.
     const start=progress-.405*plane.scale.x/curve.length;
     for(let i=0;i<=segments;i++) {
-      const age=i/segments,u=start-age*.59*curve.lapEnd;
+      const age=i/segments,u=start-age*.59;
       curve.getPointAt(u,centres[i]).lerp(tail,1-T.MathUtils.smoothstep(age,0,.12));
     }
     // Derive the width after attaching the wake to the moving tail so its
@@ -161,12 +139,14 @@ function vapour(curve) {
 
 export function orbitMotion() {
   let seconds=0,lap=0;
-  return (dt,active,quiet)=>{
+  return (dt,active,quiet,departure=null)=>{
     if(!quiet) seconds+=dt;
     if(!active) lap=0;
-    else lap=quiet ? 1 : Math.min(1,lap+dt/lapSeconds);
+    else if(quiet) lap=1;
+    else if(departure===null) lap=Math.min(1,lap+dt/lapSeconds);
     // Take off as the page moves and ease to rest at the end of the lap.
-    return {seconds,progress:lap*(.5+lap*(2-1.5*lap))};
+    const progress=lap*(.5+lap*(2-1.5*lap));
+    return {seconds,progress:progress+(active && !quiet ? departure??0 : 0)};
   };
 }
 
@@ -176,15 +156,15 @@ async function compose() {
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
-  const curve=flightPath(earth),wake=vapour(curve);
+  const curve=orbitPath(earth),wake=vapour(curve);
   const pilots=[orbitPilot(false),orbitPilot(true)];
   const planes=pilots.map(pilot=>pilot.plane);
   scene.add(softShadow(),earth,wake.ribbon,...planes);
   const motion=orbitMotion();
   const tangent=new T.Vector3();
   let pitch=0,yaw=0,rest=0;
-  function animate(dt,active,shared,mobile,quiet,tx,ty) {
-    const {seconds,progress}=motion(dt,active,quiet);
+  function animate(dt,active,shared,mobile,quiet,tx,ty,departure) {
+    const {seconds,progress}=motion(dt,active,quiet,departure);
     earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
     planes[0].visible=shared && !mobile;
     planes[1].visible=shared && mobile;
@@ -194,7 +174,7 @@ async function compose() {
     curve.getTangentAt(progress,tangent);
     // Keep the nose on the tangent through touchdown. Only then blend
     // in the small pointer-controlled turns and vertical drift.
-    rest=progress===1 ? Math.min(.45,rest+dt) : 0;
+    rest=progress===1 && departure===null ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
@@ -213,7 +193,7 @@ async function compose() {
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,notifyFlight,frame=0,last=0,visible=false,shared=!flight,tx=0,ty=0;
+  let view,renderer,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -223,7 +203,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,visible,shared,mobile.matches,quiet,tx,ty);
+    view.animate(dt,visible,shared,mobile.matches,quiet,tx,ty,departure);
     renderer.render(view.scene,view.camera);
     if(!shared) notifyFlight?.();
   }
@@ -234,8 +214,10 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   }
   // This switch only moves the glider between renderers. Its lap is
   // already running while the incoming chapter is partially visible.
-  function shareDepth(value) {
-    if(shared===value) return;
+  function shareDepth(value,lap) {
+    const completed=lap===1 && departure!==1;
+    departure=lap;
+    if(shared===value && !completed) return;
     shared=value;
     resume();
   }
