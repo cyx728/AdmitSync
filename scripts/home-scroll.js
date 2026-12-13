@@ -7,7 +7,7 @@
   const mast = document.querySelector(".mast");
   const scenes = [...document.querySelectorAll(".scene")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 800;
+  const duration = 1000;
   const threshold = 48;
   let frame = 0;
   let direction = 0;
