@@ -34,16 +34,32 @@ export const harbourViews = {
 };
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+// Use Two IFC as a common vertical ruler. The day photo has less water
+// below its quay. Give just the water surface enough room to cover the
+// sunset crop, keeping every building at the original aspect ratio.
+function projection(view) {
+  const ref=harbourViews.sunset;
+  const zoom=(ref.shore-ref.crown)/(view.shore-view.crown);
+  const extent=Math.max(view.height,view.shore+(ref.height-ref.shore)/zoom);
+  return {zoom,extent};
+}
+
 export function harbourFrame(view,w,h,copyBottom,portrait) {
-  const {tower,crown,height,shore}=view;
-  // Leave room above the masthead for camera travel and below the waterline
-  // for the reflections. A portrait screen extends the sky above the shot.
-  const scale=portrait ? Math.max(w/912,(h-copyBottom-40)/(height-crown-18)) :
+  const {crown,height,shore}=harbourViews.sunset;
+  // Frame sunset once in screen coordinates. Register all other waterlines
+  // to that same ordinate, including during a tilt or interrupted fade.
+  const camera=portrait ? Math.max(w/912,(h-copyBottom-40)/(height-crown-18)) :
     Math.min(.82*h/(shore-crown),Math.max(w/912,h/(height-34)));
-  const left=Math.max(w-936*scale,Math.min(-24*scale,w*(portrait ? .74 : .735)-tower*scale));
-  const lower=h/scale-height+16;
-  const top=portrait ? lower : Math.max(lower,h*.05/scale-crown,Math.min(-15,h*.13/scale-crown,h*.82/scale-shore));
-  return {left,top:top*scale,width:960*scale,height:height*scale,scale};
+  const lower=h-(height-shore-16)*camera;
+  const towerHeight=(shore-crown)*camera;
+  const horizon=portrait ? lower : Math.max(lower,h*.05+towerHeight,
+    Math.min((shore-15)*camera,h*.13+towerHeight,h*.82));
+  const {zoom,extent}=projection(view);
+  const scale=camera*zoom;
+  const left=Math.max(w-936*scale,Math.min(-24*scale,w*(portrait ? .74 : .735)-view.tower*scale));
+  const top=horizon-view.shore*scale;
+  return {left,top,width:960*scale,height:extent*scale,scale,camera};
 }
 
 // Return the upper boundary of a filled silhouette, including vertical walls.
@@ -135,6 +151,7 @@ function coverHull(ctx,points,patch,fill) {
 // This keeps the seam at street level still, even at full camera travel.
 function separate(image,view,density,water) {
   const {height,city,ridge,quay,shore,boats=[]}=view;
+  const {extent}=projection(view);
   const coast=profile(city), hills=profile(ridge);
   const skyline=coast.map((y,x)=>Math.min(y,hills[x]));
   const low=surface(960,height);
@@ -156,7 +173,7 @@ function separate(image,view,density,water) {
     canvas.width=Math.ceil((right-left)*density);
     canvas.height=Math.ceil((bottom-top)*density);
     canvas.className=name;
-    Object.assign(canvas.style,{left:left/9.6+"%",top:top/height*100+"%",width:(right-left)/9.6+"%",height:(bottom-top)/height*100+"%"});
+    Object.assign(canvas.style,{left:left/9.6+"%",top:top/extent*100+"%",width:(right-left)/9.6+"%",height:(bottom-top)/extent*100+"%"});
     frame.append(canvas);
     const ctx=canvas.getContext("2d");
     ctx.scale(canvas.width/(right-left),canvas.height/(bottom-top));
@@ -189,7 +206,7 @@ function separate(image,view,density,water) {
 
   const district=document.createElement("div");
   district.className="harbour-district";
-  district.style.transformOrigin="50% "+shore/height*100+"%";
+  district.style.transformOrigin="50% "+shore/extent*100+"%";
   frame.append(district);
   const buildings=layer("harbour-city",Math.min(...coast)-1,shore+1,city);
   district.append(buildings.canvas);
@@ -245,7 +262,7 @@ function separate(image,view,density,water) {
         const n=(960*y+x)*4;
         if(pixels.data[n]<204 || pixels.data[n+1]<144) continue;
         const light=document.createElement("i");
-        light.style.cssText="left:"+x/9.6+"%;top:"+y/height*100+"%;animation-delay:-"+x%37*.19+"s";
+        light.style.cssText="left:"+x/9.6+"%;top:"+y/extent*100+"%;animation-delay:-"+x%37*.19+"s";
         lamps.append(light);
         break;
       }
@@ -317,8 +334,8 @@ export function mountCentral(stage,install,reduced) {
   function layout() {
     for(const scene of scenes) {
       if(!scene.frame) continue;
-      const {left,top,width,height,scale}=rectangle(scene);
-      scene.scale=scale;
+      const {left,top,width,height,scale,camera}=rectangle(scene);
+      scene.camera=camera;
       scene.frame.classList.toggle("ultrawide",left>-18*scale);
       Object.assign(scene.frame.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
     }
@@ -330,7 +347,7 @@ export function mountCentral(stage,install,reduced) {
   install({move(x,y,t) {
     pose=[x,y,t];
     for(const scene of scenes) {
-      if(!scene.panel.hidden) scene.move(x,y,t,scene.scale);
+      if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
     }
   }});
 
@@ -346,7 +363,7 @@ export function mountCentral(stage,install,reduced) {
       for(const [i,scene] of scenes.entries()) {
         const {weight,opacity}=blend[i];
         scene.weight=weight;
-        if(weight && scene.panel.hidden) scene.move(...pose,scene.scale);
+        if(weight && scene.panel.hidden) scene.move(...pose,scene.camera);
         scene.panel.hidden=!weight;
         scene.panel.style.opacity=opacity;
       }

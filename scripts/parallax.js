@@ -1,5 +1,5 @@
 import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
-import { mountCentral } from "./central-parallax.js?v=6f07044f8de4";
+import { mountCentral } from "./central-parallax.js?v=077b8ceff337";
 
 function planes(stage,image,sheet,displayWidth) {
   const w=image.naturalWidth ?? image.width,h=image.naturalHeight ?? image.height;

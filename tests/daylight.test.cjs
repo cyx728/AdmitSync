@@ -138,6 +138,26 @@ test("three CC0 photos have full-size and narrow-screen versions with matching p
   }
 });
 
+test("all waterlines follow the original sunset crop, including at full tilt",async()=>{
+  const {harbourViews,harbourFrame}=await import("../scripts/central-parallax.js");
+  for(const [w,h,copy] of [[320,516,270],[390,792,333],[768,972,260],[844,335,180],[1200,694,333],[1440,844,395],[1920,900,320],[2560,980,320]]) {
+    const portrait=w/(h+52)<=1.15;
+    const {shore,crown,height}=harbourViews.sunset;
+    const scale=portrait ? Math.max(w/912,(h-copy-40)/(height-crown-18)) :
+      Math.min(.82*h/(shore-crown),Math.max(w/912,h/(height-34)));
+    const lower=h/scale-height+16;
+    const top=portrait ? lower : Math.max(lower,h*.05/scale-crown,Math.min(-15,h*.13/scale-crown,h*.82/scale-shore));
+    for(const view of Object.values(harbourViews)) {
+      const frame=harbourFrame(view,w,h,copy,portrait);
+      for(const tilt of [-1.1,0,1.1]) {
+        const anchor=frame.top+view.shore*frame.scale-tilt*.42*8*frame.camera;
+        assert.ok(Math.abs(anchor-(top+shore-tilt*.42*8)*scale)<1e-6);
+        assert.ok(anchor+(frame.height-view.shore*frame.scale)*(1-tilt*.034)>h);
+      }
+    }
+  }
+});
+
 test("retargeting a harbour fade keeps the composite opaque and preserves the current mix",async()=>{
   const {harbourBlend}=await import("../scripts/central-parallax.js");
   const weights=blend=>blend.map(layer=>layer.weight);
