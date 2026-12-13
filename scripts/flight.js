@@ -25,10 +25,11 @@ function landing(section,compact,portrait,top,height,width) {
     const art=section.querySelector(".depth-scene").getBoundingClientRect();
     const copy=section.querySelector(".copy").getBoundingClientRect();
     if(id==="us" || id==="uk") {
-      const span=Math.min(106,width*(compact ? .152 : .057),art.width*.15);
-      const x=art.left+art.width*(id==="us" ? .864 : .765);
-      const y=art.top+scrollY+art.height*(id==="us" ? .105 : .21);
-      return [Math.min(width-span*.82,x),Math.max(y,top+span*.75),span];
+      const stacked=copy.width>width*.6;
+      const span=Math.min(102,width*(stacked ? .132 : .058),Math.max(0,art.height-copy.height)*.29);
+      const x=width*(stacked ? .25 : id==="us" ? .466 : .54);
+      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*.175;
+      return [x,Math.max(y,top+span*.75),span];
     }
     const wide=copy.right<width*.56;
     const span=Math.min(109,width*(wide ? .068 : .155),Math.max(0,art.bottom-copy.bottom)*.26);

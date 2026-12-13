@@ -5,6 +5,7 @@
     introLead: ["全球本科与夏校申请，一条时间线看清。", "One timeline for university and summer applications."],
     explore: ["开始探索", "Explore"],
     usNote: ["2027 秋季入学 · 80 所院校", "Fall 2027 · 80 institutions"],
+    photoLayers: ["裁切分层", "Cropped & layered"],
     usLead: ["提前申请还是常规申请？对照各校的截止日、放榜日和录取答复期限，排好申请顺序。", "Early or regular? Compare application deadlines, decision dates and reply deadlines across schools."],
     hkNote: ["2027 秋季入学 · 8 所院校", "Fall 2027 · 8 institutions"],
     hkLead: ["用国际学历直申香港，先看首轮截止日，\n再查推荐信和补件期限。", "Applying with international qualifications? Check first-round deadlines, references and supporting documents."],
@@ -41,6 +42,7 @@
   };
   const names = {
     mit: ["麻省理工学院 (MIT)", "Massachusetts Institute of Technology (MIT)"],
+    cambridge: ["剑桥大学", "University of Cambridge"],
     oxford: ["牛津大学", "University of Oxford"],
     hku: ["香港大学 (HKU)", "The University of Hong Kong (HKU)"],
     nus: ["新加坡国立大学 (NUS)", "National University of Singapore (NUS)"],

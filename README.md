@@ -22,15 +22,26 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 [主页](index.html)保留九屏布局。[三维纸飞机](scripts/flight.js)有横竖两种构图，首屏随鼠标或手机轻微转向，滚动时沿九屏之间的路径飞行。飞机从美国本科页飞向香港本科页时，先沿穹顶右侧下降，从按钮下方转弯，绕过下一屏的标题后飞向维港。转弯位置会随页面宽度和中英文文案高度调整。向上滚动时沿原路返回。
 
-首屏的[二维云层和尾流](scripts/clouds.js)共用 Three.js 渲染循环，云层横移、形态变化和尾流各自计时。美国与英国本科页使用[分层视差插图](scripts/parallax.js)，香港本科页用 Canvas 2D 分层呈现维港实景，海面支持独立的 WebGL 2 动画。移动鼠标或倾斜手机可以观察前后景的位移差。
+首屏的[二维云层和尾流](scripts/clouds.js)共用 Three.js 渲染循环，云层横移、形态变化和尾流各自计时。美国、香港和英国本科页使用[照片视差](scripts/parallax.js)，用 Canvas 2D 和 CSS 分层呈现实景。移动鼠标或倾斜手机可以观察前后景的位移差。接近相应页面时先准备当前时段，再缓存另外两张照片。切换时段时复用图层，连续切换时从正在显示的混合画面接续过渡。
 
-美国和英国本科页共用[建筑透视计算](scripts/architecture.js)。美国页将穹顶、柱廊和后方窗墙分层，台阶从柱脚向前延伸。英国页将牛津的远处尖塔、学院楼、中央圆顶和前景石墙分层。两幅原图都按原始宽高比显示，各层围绕同一画面中心投影，玻璃反光跟随窗框。视角移动时露出的遮挡区域用附近的天空、墙面和窗格纹理近似补齐。
+[美国与英国本科页](scripts/campus-views.js)各用三张独立拍摄的照片。美国从 MIT 的 Killian Court 望向 10 号楼大穹顶，英国从 King's Parade 望向剑桥大学国王学院门楼。拍摄距离、角度和季节各有不同。网页按穹顶或塔尖、建筑中轴和基座对齐各时段，分别标出天空、地面、建筑轮廓和门楼或穹顶。MIT 另外分出柱廊后的窗格。窄屏会把建筑主体移到文案下方，画幅外的边缘采用同张照片的近邻颜色延展。
 
-[维港视差](scripts/central-parallax.js)按实拍照片分别标注山脊、楼群、独立塔楼、码头和水线。塔楼的上部随视角轻微偏移，底部与相邻屋顶保持衔接。白天有两艘独立起伏的船，夕阳和夜景里，摩天轮随码头移动，窗灯跟随各自的楼面。移动时露出的遮挡区域用附近同一层的颜色估算。三个时段以夕阳照片的水线为基准，按国金二期的可见高度等比缩放楼群。白天照片下方的海面较短，额外空间由水面图层填满。手机竖屏会在标题下方保留国金二期的塔冠和海面。
+美国的夕阳档是 2021 年 2 月 8 日 16:09 拍摄的冬日下午斜阳，拍摄时太阳尚未落下。英国夜景摄于圣诞颂歌节目录制期间，前景保留了转播车。六张原片均来自 Wikimedia Commons。网页提供署名与许可链接。各照片缩放转码为 WebP，显示时裁切、分层并近似补全遮挡边缘。每张照片的改编版本沿用该行所列的许可。
+
+| 地点和时段 | 照片及来源 | 摄影者 | 许可 | 站点用图 |
+| --- | --- | --- | --- | --- |
+| MIT 白天 | [Massachusetts Institute of Technology (MIT)](https://commons.wikimedia.org/wiki/File:Massachusetts_Institute_of_Technology_(MIT)_(54960815718).jpg) | Ajay Suresh (ajay_suresh) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 3840 × 2160 |
+| MIT 夕阳 | [Great dome of MIT, Feb 2021 (2) (cropped)](https://commons.wikimedia.org/wiki/File:Great_dome_of_MIT,_Feb_2021_(2)_(cropped).jpg) | Peacearth | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 3840 × 2199 |
+| MIT 黑夜 | [MIT, MA, USA](https://commons.wikimedia.org/wiki/File:MIT,_MA,_USA_-_panoramio.jpg) | René Schwietzke | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 2048 × 1151 |
+| 剑桥白天 | [Cambridge 14000 12](https://commons.wikimedia.org/wiki/File:Cambridge_14000_12.jpg) | FrDr | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 3840 × 2560 |
+| 剑桥夕阳 | [King's College, Cambridge](https://commons.wikimedia.org/wiki/File:King%27s_College,_Cambridge_-_geograph.org.uk_-_4369767.jpg) | Hugh Chevallier (Geograph) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 1200 × 650 |
+| 剑桥黑夜 | [Filming Carols from King's](https://commons.wikimedia.org/wiki/File:Filming_Carols_from_King%27s_(8384392489).jpg) | James Petts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 3477 × 2501 |
+
+[维港视差](scripts/central-parallax.js)按实拍照片分别标注山脊、楼群、独立塔楼、码头和水线。塔楼的上部随视角轻微偏移，底部与相邻屋顶保持衔接。白天有两艘独立起伏的船，夕阳和夜景里，摩天轮随码头移动，窗灯跟随各自的楼面。[图层边缘](scripts/photo-edges.js)按照片中的明暗变化微调。遮挡区域由同一层附近的颜色和纹理估算，天空沿可见边缘平滑延续渐变。三个时段以夕阳照片的水线为基准，按国金二期的可见高度等比缩放楼群。白天照片下方的海面较短，额外空间由水面图层填满。手机竖屏会在标题下方保留国金二期的塔冠和海面。
 
 [海面动画](scripts/harbour-water.js)通过多组方向和速度不同的波纹扰动原照片中的倒影，靠岸的位置逐渐减弱。浏览器支持离屏 WebGL 2 时，三个时段共享一个绘制上下文。其余浏览器使用 Canvas 2D 分带绘制。开启系统的减少动态效果选项后，画面会静止，仍可直接切换时段。
 
-三张照片均来自 Wikimedia Commons，使用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 发布。香港页右下角可打开当前照片的来源与许可。
+维港的三张照片均来自 Wikimedia Commons，使用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 发布。香港页右下角可打开当前照片的来源与许可。
 
 | 时段 | 摄影者和来源 | 原始尺寸 | 站点用图 |
 | --- | --- | --- | --- |
@@ -44,7 +55,7 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 从「其他海外本科」向下翻页时，纸飞机从当前位置直接向下飞，约 1.2 秒后抵达「美国夏校」插图中的停靠点。即使进场绕行还没结束，也可以立即下翻。地球保持原有大小和位置，随本页滚出视野。飞行期间可以点击夏校入口、继续翻页或返回上一页。开启系统的减少动态效果后会跳过绕行和下飞动画。
 
-云层、地球、维港和视差插图离开视口或页面进入后台时暂停更新。末屏的 231 枚校徽分成四组，仅在该屏可见时浮动。开启系统的减少动态效果后，场景静止，纸飞机保留各屏的固定位置。WebGL 2 不可用时，美国、香港和英国本科页仍可独立显示视差，其他三维场景回退到旧版插图。
+云层、地球、维港和校园照片离开视口或页面进入后台时暂停更新。末屏的 231 枚校徽分成四组，仅在该屏可见时浮动。开启系统的减少动态效果后，场景静止，纸飞机保留各屏的固定位置。WebGL 2 不可用时，美国、香港和英国本科页仍可独立显示视差，其他三维场景回退到旧版插图。
 
 模型比对页保留[英国街区三维模型](scripts/oxford.js)，可从侧面或高处观察学院楼、塔楼、中央圆顶、坡屋顶和围墙。该页也保留地球原版固定视角的材质和轨道，用于对照旧图。
 
@@ -83,7 +94,7 @@ python scripts/serve.py
 
 - 修改首页双语文案或项目名称后，运行 `python scripts/subset-home-fonts.py`（需要 fonttools 和 Brotli）。脚本从原版普惠体生成 WOFF2 和 WOFF 子集，固定倒计时的扩展字符按需加载。完整字体保留用于缺字回退和其他页面。
 - 修改夏校背景、标记或校徽模型后，运行 `node scripts/bake-home.cjs`（需要 Playwright、Chrome 和 sharp）。脚本按原画布尺寸导出无损 WebP 并校验像素。纸飞机和四层校徽的运动仍由浏览器控制。
-- 更换美国或英国校园原图，或修改 `scripts/architecture.js` 中的遮挡区域后，可单独运行 `node scripts/bake-home.cjs --campuses`。两张无损图只保存柱廊遮罩和各层需要补画的像素。浏览器仍会按设备像素密度绘制建筑轮廓，并实时计算各层透视。若补画图未及时就绪，页面会用原图现场生成图层。
+- 重新导出美英校园照片时，按校园照片表中的顺序下载六张原始 JPEG，安装 FFmpeg 后运行 `node scripts/bake-courts.cjs mit-day.jpg mit-sunset.jpg mit-night.jpg kings-day.jpg kings-sunset.jpg kings-night.jpg`。脚本检查文件重复并等比缩放至多 3840 像素宽。替换原片时需同步更新 `scripts/campus-views.js` 中的轮廓、定位点与署名，并运行 `node --test tests/home-assets.test.cjs` 校验。
 - 如需重新导出维港照片，下载上表的原始 JPEG 后，用安装了 FFmpeg 的电脑运行 `node scripts/bake-central.cjs day.jpg sunset.jpg night.jpg`。脚本生成全尺寸和 1920 像素宽的 WebP，接近香港本科页时，网页按屏幕尺寸选择分辨率，优先准备当前时段，再缓存其余场景。在本页切换时段会复用已有图层，连续选择时从当前混合画面接续过渡。用 `node --test tests/daylight.test.cjs` 检查时段、缓存有效期、分层轮廓、画面过渡和纸飞机配色。
 - 旧版中环三维模型仅在模型比对页中保留。修改该模型后，运行 `node --test tests/central.test.cjs` 核对相机、射线命中、裁切和纸飞机路线，再打开 `tests/home-models.html#central` 检查原机位、平移和白模。旧版维港 SVG 与导出脚本保留供对照，首页无需加载或重新生成这些图层。
 

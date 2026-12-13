@@ -1,3 +1,6 @@
+import { profile, surface, repair, refineContour, reveal, trace, outlineMask } from "./photo-edges.js?v=1d49e7b939c1";
+import { mountViews, sceneBlend as harbourBlend } from "./time-views.js?v=1f17cdbd4875";
+export { harbourBlend };
 import { harbourWater } from "./harbour-water.js?v=94b77feea911";
 
 // Sight lines traced on a 960-unit-wide view of each photograph. The skyline
@@ -62,75 +65,6 @@ export function harbourFrame(view,w,h,copyBottom,portrait) {
   return {left,top,width:960*scale,height:extent*scale,scale,camera};
 }
 
-// Return the upper boundary of a filled silhouette, including vertical walls.
-function profile(points) {
-  const edge=new Int16Array(960);
-  for(let i=2;i<points.length;i+=2) {
-    const x=points[i-2], y=points[i-1], end=points[i];
-    for(let j=x;j<end;j++) edge[j]=Math.floor(y+(points[i+1]-y)*(j-x)/(end-x));
-  }
-  return edge;
-}
-
-function surface(w,h) {
-  const c=document.createElement("canvas");
-  c.width=w; c.height=h;
-  return c.getContext("2d");
-}
-
-// Fill occluded edges from the same depth band. Downsampling a masked
-// image averages only the visible pixels (premultiplied alpha). Upsampling
-// from coarse to fine extends that colour behind the skyline without copying
-// sharp window edges into the sky. Keep the unoccluded photo at full detail.
-function repair(source) {
-  const {width,height}=source;
-  const pyramid=[];
-  let last=source;
-  while(last.width>8) {
-    const level=surface(Math.ceil(last.width/2),Math.ceil(last.height/2));
-    level.drawImage(last,0,0,level.canvas.width,level.canvas.height);
-    last=level.canvas;
-    pyramid.push(last);
-  }
-  const coat=surface(width,height);
-  for(const level of pyramid.reverse()) coat.drawImage(level,0,0,width,height);
-  // Alpha here is the amount of known colour, not actual transparency.
-  // Opaque repairs prevent the original tower from bleeding through.
-  const opaque=coat.getImageData(0,0,width,height);
-  for(let i=3;i<opaque.data.length;i+=4) opaque.data[i]=255;
-  coat.putImageData(opaque,0,0);
-  return coat;
-}
-
-function reveal(ctx,edge,source,ridge) {
-  const {width,height}=source;
-  const pad=ridge ? 4 : 10;
-  const safe=edge.map((y,x)=>Math.min(...edge.subarray(Math.max(0,x-pad),x+pad+1))-pad);
-  const mask=surface(width,height);
-  const pixels=mask.createImageData(width,height);
-  pixels.data.set(source.data);
-  for(let x=0;x<width;x++) {
-    for(let y=0;y<height;y++) {
-      if(y>=safe[x] || (ridge && y<ridge[x]+3)) pixels.data[(y*width+x)*4+3]=0;
-    }
-  }
-  mask.putImageData(pixels,0,0);
-  const coat=repair(mask.canvas);
-  // Feather the thin transition to the original, preserving beams and clouds.
-  coat.globalCompositeOperation="destination-in";
-  coat.fillStyle="white";
-  coat.filter="blur(2px)";
-  coat.beginPath();
-  for(let x=0;x<width;x++) coat.lineTo(x,safe[x]+pad*.48);
-  coat.lineTo(width,height);coat.lineTo(0,height);coat.fill();
-  ctx.drawImage(coat.canvas,0,0);
-}
-
-function trace(ctx,points) {
-  ctx.beginPath();
-  for(let i=0;i<points.length;i+=2) ctx.lineTo(points[i],points[i+1]);
-}
-
 // Replace a narrow margin too. Otherwise the old hull's antialiased edge
 // reappears as a second bow when the ferry moves across the pier.
 function coverHull(ctx,points,patch,fill) {
@@ -150,13 +84,22 @@ function coverHull(ctx,points,patch,fill) {
 // Pivot the exposed portion about its first contact with adjacent roofs.
 // This keeps the seam at street level still, even at full camera travel.
 function separate(image,view,density,water) {
-  const {height,city,ridge,quay,shore,boats=[]}=view;
+  const {height,shore,boats=[]}=view;
   const {extent}=projection(view);
-  const coast=profile(city), hills=profile(ridge);
-  const skyline=coast.map((y,x)=>Math.min(y,hills[x]));
   const low=surface(960,height);
   low.drawImage(image,0,0,960,height);
   const pixels=low.getImageData(0,0,960,height);
+  const city=refineContour(view.city,pixels);
+  const coast=profile(city);
+  const ridge=refineContour(view.ridge,pixels,coast);
+  const hills=profile(ridge);
+  const quay=refineContour(view.quay,pixels);
+  // Exclude the tower's light bloom, the aerials and small hillside houses
+  // from the sky samples. Otherwise their ghosts move away from the ridge.
+  const skyline=coast.map((y,x)=>{
+    const halo=Math.abs(x-view.tower)<40 && y<view.crown+45 ? 13 : 5;
+    return Math.min(y-halo,hills[x]-11);
+  });
   // A single repair for both the foreground pier and the streets behind
   // the masts. Leave out the hulls and their antialiased outlines.
   low.globalCompositeOperation="destination-out";
@@ -193,15 +136,22 @@ function separate(image,view,density,water) {
     ctx.restore();
     return ctx;
   }
-  const sky=layer("harbour-sky",0,Math.max(...skyline)+24);
-  reveal(sky,skyline,pixels);
-  const mountain=layer("harbour-ridge",Math.min(...hills)-4,shore);
+  const sky=layer("harbour-sky",0,Math.max(...skyline)+36);
+  reveal(sky,skyline,pixels,null,{sky:true});
+  const mountain=layer("harbour-ridge",Math.min(...hills)-19,shore);
   mountain.save();
   reveal(mountain,coast,pixels,hills);
   mountain.globalCompositeOperation="destination-in";
-  mountain.filter="blur("+1.4*density+"px)";
-  trace(mountain,ridge);
-  mountain.lineTo(960,height);mountain.lineTo(0,height);mountain.fill();
+  // A skyline hidden behind a facade has no strip of real sky to carry.
+  // Cut there at the inferred slope itself, avoiding rectangular steps.
+  const margin=x=>{
+    let radius=8;
+    for(let i=Math.max(0,x-12);i<=Math.min(959,x+12);i++) {
+      if(coast[i]<=hills[i]+3) radius=Math.min(radius,Math.max(0,Math.abs(i-x)-4));
+    }
+    return radius;
+  };
+  mountain.drawImage(outlineMask(hills,height,margin),0,0);
   mountain.restore();
 
   const district=document.createElement("div");
@@ -269,16 +219,17 @@ function separate(image,view,density,water) {
     }
     district.append(lamps);
   }
-  return motion(frame,sky.canvas,mountain.canvas,district,towers,pier.canvas,waterline,ripple,ferries);
+  return motion(frame,sky.canvas,mountain.canvas,district,towers,pier.canvas,waterline,ripple,ferries,view===harbourViews.night);
 }
 
 // Keep the animation independent of the large original and repair buffers.
-function motion(frame,sky,mountain,district,towers,pier,waterline,ripple,ferries) {
+function motion(frame,sky,mountain,district,towers,pier,waterline,ripple,ferries,night) {
   return {
     frame,
     move(x,y,t,scale) {
       const shift=(z,bob=0)=>"translate3d("+(-x*z*scale)+"px,"+((-y*.42*z+bob)*scale)+"px,0)";
-      sky.style.transform=shift(-15);
+      // The night exposure has a searchlight crossing the ridgeline.
+      sky.style.transform=shift(night ? -5 : -15);
       mountain.style.transform=shift(-5);
       // Windows travel with their facades. The pier and the first row of
       // water share an anchor, then the current fans out towards the viewer.
@@ -297,96 +248,16 @@ function motion(frame,sky,mountain,district,towers,pier,waterline,ripple,ferries
   };
 }
 
-// Composite in a fixed back-to-front order. An opaque bottom scene keeps
-// the sky extension covered. Retargeting starts at the actual mixed frame.
-export function harbourBlend(from,target,progress) {
-  const eased=progress*progress*(3-2*progress);
-  let sum=0;
-  return from.map((value,i)=>{
-    const weight=value*(1-eased)+(i===target ? eased : 0);
-    sum+=weight;
-    return {weight,opacity:weight ? weight/sum : 0};
-  });
-}
-
 export function mountCentral(stage,install,reduced) {
-  const copy=stage.parentElement.querySelector(".copy");
   const credit=stage.parentElement.querySelector(".harbour-credit");
   const link=credit.querySelector(".photo-source");
-  const portrait=matchMedia("(max-aspect-ratio: 23/20)");
   const water=harbourWater();
-  const scenes=Object.entries(harbourViews).map(([mode,view])=>{
-    const panel=document.createElement("div");
-    panel.className="harbour-view";
-    panel.dataset.period=mode;
-    panel.hidden=true;
-    stage.append(panel);
-    return {mode,view,panel,weight:0};
-  });
-  const selected=()=>scenes.find(s=>s.mode===document.documentElement.dataset.time) || scenes[0];
-  let near=false,active,animation=0;
-  let pose=[0,0,0];
-
-  function rectangle(scene) {
-    const box=stage.getBoundingClientRect();
-    return harbourFrame(scene.view,box.width,box.height,copy.getBoundingClientRect().bottom-box.top,portrait.matches);
-  }
-  function layout() {
-    for(const scene of scenes) {
-      if(!scene.frame) continue;
-      const {left,top,width,height,scale,camera}=rectangle(scene);
-      scene.camera=camera;
-      scene.frame.classList.toggle("ultrawide",left>-18*scale);
-      Object.assign(scene.frame.style,{left:left+"px",top:top+"px",width:width+"px",height:height+"px"});
-    }
-  }
-  const observer=new ResizeObserver(layout);
-  observer.observe(stage);
-  observer.observe(copy);
-  portrait.addEventListener("change",layout);
-  install({move(x,y,t) {
-    pose=[x,y,t];
-    for(const scene of scenes) {
-      if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
-    }
-  }});
-
-  function show(target) {
-    cancelAnimationFrame(animation);
-    const from=scenes.map(s=>s.weight);
-    const start=performance.now();
-    function fade(now) {
-      const animate=active && !document.hidden && !reduced.matches && stage.classList.contains("playing");
-      const progress=animate ? clamp((now-start)/950,0,1) : 1;
-      const blend=harbourBlend(from,scenes.indexOf(target),progress);
-      let dominant=target;
-      for(const [i,scene] of scenes.entries()) {
-        const {weight,opacity}=blend[i];
-        scene.weight=weight;
-        if(weight && scene.panel.hidden) scene.move(...pose,scene.camera);
-        scene.panel.hidden=!weight;
-        scene.panel.style.opacity=opacity;
-      }
-      for(const scene of scenes) if(scene.weight>dominant.weight) dominant=scene;
-      if(stage.dataset.view!==dominant.mode) {
-        stage.dataset.view=dominant.mode;
-        link.href="https://commons.wikimedia.org/wiki/File:"+dominant.view.file;
-        link.textContent=dominant.view.author+" / Wikimedia Commons";
-        credit.hidden=false;
-      }
-      animation=progress<1 ? requestAnimationFrame(fade) : 0;
-    }
-    fade(start);
-    active=target;
-  }
-
-  async function prepare(scene) {
-    const {view,mode,panel}=scene;
-    const width=rectangle(scene).width*devicePixelRatio;
+  async function build(scene,width,portrait,isCurrent,beforePaint) {
+    const {view,mode}=scene;
     const large=width>1920;
     const url=new URL("../assets/images/home/central-"+mode,import.meta.url).href;
     const image=new Image();
-    image.fetchPriority=scene===selected() ? "high" : "low";
+    image.fetchPriority=isCurrent() ? "high" : "low";
     image.src=url+(large ? "" : "-1920")+".webp";
     try {
       await image.decode();
@@ -394,51 +265,23 @@ export function mountCentral(stage,install,reduced) {
       image.src=url+(large ? "-1920" : "")+".webp";
       await image.decode();
     }
-    // Decode ahead, but keep offscreen canvas work out of a chapter transition.
-    if (document.documentElement.hasAttribute("data-chapter-turn") && !stage.classList.contains("playing")) {
-      await new Promise(resolve => window.addEventListener("admitsync:chapter-settled", () => {
-        requestAnimationFrame(() => setTimeout(resolve, 0));
-      }, { once: true }));
-    }
-    // Yield for input and first paint before preparing the other two shots.
-    if(scene!==selected()) await new Promise(resolve=>{
-      if(window.requestIdleCallback) window.requestIdleCallback(resolve,{timeout:600});
-      else setTimeout(resolve,50);
-    });
+    await beforePaint();
     try {
-      const density=clamp(width*1.12/960,1,Math.min(image.naturalWidth/960,portrait.matches ? 2.5 : 3.5));
-      Object.assign(scene,separate(image,view,density,water));
+      const density=clamp(width*1.12/960,1,Math.min(image.naturalWidth/960,portrait ? 2.5 : 3.5));
+      return separate(image,view,density,water);
     } catch(error) {
       // A file:// preview can deny canvas readback. Keep the selected view.
       console.warn("Static harbour",error);
       image.className="harbour-frame";
-      Object.assign(scene,{frame:image,move(){}});
+      return {frame:image,move(){}};
     }
-    panel.append(scene.frame);
-    layout();
-    if(selected()===scene || (!active && selected().failed)) show(scene);
   }
-  function load(scene) {
-    if(scene.frame || scene.loading) return;
-    scene.loading=true;
-    prepare(scene).catch(error=>{
-      console.warn("Could not load Central",error);
-      scene.failed=true;
-      const fallback=scenes.find(s=>s.frame);
-      if(!active && fallback) show(fallback);
-    }).finally(()=>{scene.loading=false;});
-  }
-  function update() {
-    const target=selected();
-    if(target.frame) {
-      if(target!==active) show(target);
-    } else if(near) load(target);
-  }
-  window.addEventListener("admitsync:time",update);
-  new IntersectionObserver(entries=>{
-    near=entries.at(-1).isIntersecting;
-    if(!near) return;
-    update();
-    for(const scene of scenes) load(scene);
-  },{rootMargin:"550px 0px"}).observe(stage);
+  mountViews(stage,install,reduced,{
+    views:harbourViews,fit:harbourFrame,build,panelClass:"harbour-view",
+    onChange(view) {
+      link.href="https://commons.wikimedia.org/wiki/File:"+view.file;
+      link.textContent=view.author+" / Wikimedia Commons";
+      credit.hidden=false;
+    }
+  });
 }
