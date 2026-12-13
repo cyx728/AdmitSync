@@ -437,11 +437,14 @@ button:active, .actions a:active { transform: scale(.97); }
 .court .depth-scene { inset: 0; overflow: hidden; }
 .court-view { background: var(--paper); }
 .court-frame, .court-opening { position: absolute; }
-.court-opening { overflow: hidden; }
+.court-opening {
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 4% 96%, transparent);
+}
 .court-focus, .court-stone { position: absolute; inset: 0; }
 .court-focus {
   mask-image: linear-gradient(to right, transparent, black 5% 95%, transparent),
-              linear-gradient(to bottom, transparent, black 2% 97%, transparent);
+              linear-gradient(to bottom, transparent, black .8% 97%, transparent);
   mask-composite: intersect;
 }
 .court-bleed { filter: blur(9px); }

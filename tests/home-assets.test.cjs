@@ -108,3 +108,74 @@ test("edge fitting preserves occluded ridges, vertical facades and spire corners
   const foreground = new Int16Array(width).fill(15);
   assert.deepEqual(profile(refineContour(points, photo, foreground)), profile(points));
 });
+
+test("edge textures stay inside their own photo and omit the synthetic horizon", async () => {
+  const { textureRegion, fillTexture } = await import("../scripts/photo-edges.js");
+  const image = read("assets/images/home/edge-fills.webp");
+  const pos = image.indexOf("VP8 ") + 14;
+  assert.equal(image.toString("ascii", 8, 12), "WEBP");
+  assert.ok(pos >= 14);
+  const atlas = { naturalWidth: image.readUInt16LE(pos), naturalHeight: image.readUInt16LE(pos + 2) };
+  const w = atlas.naturalWidth / 3, h = atlas.naturalHeight / 3;
+  assert.ok(w >= 500 && h >= 300);
+  for (const [row, place] of ["mit", "kings", "central"].entries()) {
+    for (const [col, mode] of ["day", "sunset", "night"].entries()) {
+      const [x, y, width, height] = textureRegion(atlas, place, mode);
+      assert.ok(x > col*w && x + width < (col+1)*w && width > .95*w);
+      assert.ok(y > row*h && y + height < (row+1)*h && height > .35*h);
+      if (place !== "central") continue;
+      const [left, top, span, depth] = textureRegion(atlas, place, mode, true);
+      assert.equal(left, x);
+      assert.equal(span, width);
+      assert.ok(y + height < 2.45*h && top > 2.65*h && top + depth < 3*h);
+    }
+  }
+  assert.equal(fillTexture(null, "mit", "day", 540), null);
+});
+
+test("the six campus crops protect surveyed masonry, windows and street furniture", async () => {
+  const { courts } = await import("../scripts/campus-views.js");
+  const { profile } = await import("../scripts/photo-edges.js");
+  const day = profile(courts.uk.day.edge), night = profile(courts.uk.night.edge);
+  // Chimneys and the finial previously landed in the sky layer.
+  assert.ok(day[505] <= 401 && day[505] < day[495] - 14);
+  assert.ok(night[193] <= 257 && night[571] <= 307 && night[255] <= 8);
+  assert.ok(courts.uk.night.paving > 675);
+  for (const group of Object.values(courts)) {
+    for (const view of Object.values(group)) {
+      const [left, right, hinge, travel] = view.pivot;
+      assert.ok(view.foot < view.paving && view.paving + 2 < view.height);
+      assert.ok(left + travel < view.axis && right - travel > view.axis);
+      assert.ok(view.crown < hinge && hinge < view.foot);
+      if (!view.bays) continue;
+      assert.equal(view.bays.length, 10);
+      assert.ok(view.row[0] > hinge && view.row[1] < view.foot);
+      for (let i = 1; i < view.bays.length; i++) assert.ok(view.bays[i] > view.bays[i-1] + 2);
+    }
+  }
+});
+
+test("boat openings and rigging stay on their hull, with the wheel above the quay", async () => {
+  const { harbourViews } = await import("../scripts/central-parallax.js");
+  const { profile } = await import("../scripts/photo-edges.js");
+  const { day, sunset, night } = harbourViews;
+  assert.equal(day.boats.length, 2);
+  for (const { hull, holes, details = [] } of day.boats) {
+    const xs = hull.filter((_, i) => i % 2 === 0);
+    const ys = hull.filter((_, i) => i % 2);
+    assert.ok(Math.min(...ys) < day.shore && Math.max(...ys) > day.shore);
+    for (const outline of [...holes, ...details]) {
+      assert.ok(outline.length >= 6 && outline.length % 2 === 0);
+      for (let i = 0; i < outline.length; i += 2) {
+        assert.ok(outline[i] >= Math.min(...xs) && outline[i] <= Math.max(...xs));
+        assert.ok(outline[i+1] > 0 && outline[i+1] < Math.max(...ys));
+      }
+    }
+  }
+  for (const view of [sunset, night]) {
+    const [x, y, rx, ry] = view.wheel;
+    const deck = profile(view.quay)[Math.round(x)];
+    assert.ok(y < deck && deck < y+ry && y+ry < view.shore);
+    assert.ok(x-rx > 0 && x+rx < 960);
+  }
+});

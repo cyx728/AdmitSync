@@ -37,7 +37,9 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 | 剑桥夕阳 | [King's College, Cambridge](https://commons.wikimedia.org/wiki/File:King%27s_College,_Cambridge_-_geograph.org.uk_-_4369767.jpg) | Hugh Chevallier (Geograph) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 1200 × 650 |
 | 剑桥黑夜 | [Filming Carols from King's](https://commons.wikimedia.org/wiki/File:Filming_Carols_from_King%27s_(8384392489).jpg) | James Petts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | 3477 × 2501 |
 
-[维港视差](scripts/central-parallax.js)按实拍照片分别标注山脊、楼群、独立塔楼、码头和水线。塔楼的上部随视角轻微偏移，底部与相邻屋顶保持衔接。白天有两艘独立起伏的船，夕阳和夜景里，摩天轮随码头移动，窗灯跟随各自的楼面。[图层边缘](scripts/photo-edges.js)按照片中的明暗变化微调。遮挡区域由同一层附近的颜色和纹理估算，天空沿可见边缘平滑延续渐变。三个时段以夕阳照片的水线为基准，按国金二期的可见高度等比缩放楼群。白天照片下方的海面较短，额外空间由水面图层填满。手机竖屏会在标题下方保留国金二期的塔冠和海面。
+[维港视差](scripts/central-parallax.js)按实拍照片分别标注山脊、楼群、独立塔楼、码头和水线。塔楼的上部随视角轻微偏移，底部与相邻屋顶保持衔接。白天两艘船独立起伏，桅杆、旗帜和船体一起移动。夕阳和夜景里的摩天轮随码头移动，窗灯跟随各自的楼面。三个时段以夕阳照片的水线为基准，按国金二期的可见高度等比缩放楼群。白天照片下方的海面较短，额外空间由水面图层填满。手机竖屏会在标题下方保留国金二期的塔冠和海面。
+
+三个地点共用一张 [AI 补绘纹理图](assets/images/home/edge-fills.webp)。从上到下依次是 MIT、剑桥和维港，从左到右依次是白天、夕阳和黑夜。每格参照对应的实拍照片生成，署名和许可见各照片的来源表。[图层合成](scripts/photo-edges.js)按原片边缘校正颜色，只在树枝、屋顶和楼群遮挡的天空与山坡处使用补绘纹理。遮挡处的细节为推测，山脊轮廓按原片手工标注。纹理图加载失败时，网页改用同一层的邻近像素补全边缘。
 
 [海面动画](scripts/harbour-water.js)通过多组方向和速度不同的波纹扰动原照片中的倒影，靠岸的位置逐渐减弱。浏览器支持离屏 WebGL 2 时，三个时段共享一个绘制上下文。其余浏览器使用 Canvas 2D 分带绘制。开启系统的减少动态效果选项后，画面会静止，仍可直接切换时段。
 

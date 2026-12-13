@@ -1,5 +1,5 @@
 import { mountViews } from "./time-views.js?v=1f17cdbd4875";
-import { surface, profile, refineContour, reveal, outlineMask } from "./photo-edges.js?v=1d49e7b939c1";
+import { surface, profile, refineContour, loadFills, fillTexture, reveal } from "./photo-edges.js?v=22f4380aa197";
 
 // The six photographs have different lenses and standpoints. Each trace
 // uses the actual plate, normalized to 960 units wide, with no sky swaps.
@@ -7,41 +7,41 @@ export const courts={
   us:{
     day:{
       asset:"mit-day",file:"Massachusetts Institute of Technology (MIT) (54960815718).jpg",author:"Ajay Suresh",license:"by/4.0",
-      height:540,axis:460,crown:133,foot:438,
-      edge:[0,0,229,0,241,41,225,85,226,146,211,187,214,227,310,227,310,223,335,223,333,212,340,204,348,201,348,188,354,179,373,168,395,158,435,137,453,133,471,134,490,139,525,156,548,165,567,177,574,190,574,201,586,210,587,223,611,223,611,227,654,227,664,145,690,87,728,48,704,0,960,0],
-      pivot:[321,601,223,3.4],bays:[370,390,410,431,451,473,490,512,532,550],row:[312,400]
+      height:540,axis:460,crown:133,foot:438,paving:450,
+      edge:[0,0,229,0,241,41,225,85,226,146,211,187,205,212,215,235,226,249,231,246,231,227,310,227,310,223,335,223,333,212,340,204,348,201,348,188,354,179,373,168,395,158,414,151,427,143,443,136,455,133,471,134,488,138,501,144,513,152,525,156,548,165,567,177,574,190,574,201,586,210,587,223,611,223,611,227,654,227,664,145,690,87,728,48,704,0,960,0],
+      pivot:[321,601,223,3.4],bays:[369.5,390.5,408,431.5,447,473.5,488.5,512.5,529.5,552],row:[312,399]
     },
     sunset:{
       asset:"mit-sunset",file:"Great dome of MIT, Feb 2021 (2) (cropped).jpg",author:"Peacearth",license:"by-sa/4.0",
-      height:550,axis:479,crown:167,foot:366,
-      edge:[0,0,257,0,281,42,320,105,355,147,364,186,351,238,387,238,388,236,396,236,395,219,406,211,406,202,421,190,448,175,467,167,489,167,508,174,536,190,550,201,550,211,563,219,560,236,570,236,570,238,599,238,586,199,619,151,672,105,698,77,808,0,960,0],
-      pivot:[382,574,236,2.6],bays:[424,435,449,459,473,484,499,510,523,534],row:[294,347]
+      height:550,axis:479,crown:167,foot:366,paving:379,
+      edge:[0,0,257,0,281,42,320,105,355,147,364,186,353,217,345,238,387,238,388,236,396,236,395,219,406,211,406,202,421,190,448,175,467,167,489,167,508,174,536,190,550,201,550,211,563,219,560,236,570,236,570,238,599,238,586,199,619,151,672,105,698,77,808,0,960,0],
+      pivot:[382,574,236,2.6],bays:[423.5,437,447,462,470.5,487,496,511.5,520.5,534.5],row:[292.5,346]
     },
     night:{
       asset:"mit-night",file:"MIT, MA, USA - panoramio.jpg",author:"René Schwietzke",license:"by-sa/3.0",
-      height:540,axis:486,crown:180,foot:385,
-      edge:[0,0,194,0,246,56,302,90,344,143,366,168,371,222,368,250,402,250,401,233,412,223,412,215,431,203,449,194,470,182,483,180,498,181,516,189,536,201,556,212,558,223,571,232,569,249,591,250,600,207,651,151,694,89,781,48,870,17,954,0,960,0],
-      pivot:[393,583,250,2.6],bays:[432,445,456,470,480,494,504,519,530,545],row:[306,375]
+      height:540,axis:486,crown:180,foot:385,paving:393,
+      edge:[0,0,194,0,246,56,302,90,344,143,366,168,376,211,377,249,402,250,401,233,412,223,412,215,431,203,449,194,470,182,483,180,498,181,516,189,536,201,556,212,558,223,571,232,569,249,591,250,600,207,651,151,694,89,781,48,870,17,954,0,960,0],
+      pivot:[393,583,250,2.6],bays:[431.5,445,455,470.5,478.5,495,504,519.5,529,544.5],row:[306,372]
     }
   },
   uk:{
     day:{
       asset:"kings-day",file:"Cambridge 14000 12.jpg",author:"FrDr",license:"by-sa/4.0",
-      height:640,axis:304,crown:193,foot:555,
-      edge:[0,396,22,398,23,375,44,376,46,400,62,400,65,358,82,359,82,395,100,395,105,369,119,369,118,400,151,400,155,377,183,377,186,361,196,351,203,317,211,351,223,311,232,352,230,410,252,410,258,346,270,302,276,296,290,281,295,258,296,225,308,193,317,227,314,263,319,284,334,300,338,340,334,387,344,381,359,389,364,351,371,326,380,318,391,354,403,307,414,352,414,379,422,375,453,409,458,370,469,342,478,374,477,422,538,422,544,356,553,326,560,359,560,419,646,399,645,337,653,302,664,336,664,400,768,392,768,310,778,277,790,314,794,391,960,375],
-      pivot:[254,344,378,4.2]
+      height:640,axis:304,crown:193,foot:555,paving:599,
+      edge:[0,398,19,398,22,375,43,376,45,400,58,400,59,371,64,369,65,358,82,359,82,395,87,395,88,375,101,377,101,397,104,397,105,369,121,369,118,400,151,403,155,382,166,382,166,401,173,401,174,374,181,371,186,359,194,355,203,317,211,351,223,311,232,352,230,410,252,410,258,346,270,302,275,294,287,285,292,275,294,264,295,225,302,210,308,191,312,211,317,227,314,263,319,284,334,300,338,340,334,387,341,380,359,387,364,351,371,326,380,318,391,354,403,307,414,352,414,379,422,375,453,409,458,370,469,342,478,374,477,422,500,422,500,401,511,401,511,420,525,414,532,420,538,420,544,356,553,326,560,359,560,419,646,399,645,337,653,302,664,336,664,400,768,392,768,310,778,277,790,314,794,391,816,383,829,391,849,381,861,389,889,373,900,383,916,381,918,357,921,381,960,375],
+      pivot:[247,346,373,4.2]
     },
     sunset:{
       asset:"kings-sunset",file:"King's College, Cambridge - geograph.org.uk - 4369767.jpg",author:"Hugh Chevallier",license:"by-sa/2.0",
-      height:520,axis:202,crown:14,foot:492,
-      edge:[0,225,17,191,35,143,48,204,45,239,59,239,65,201,90,143,101,198,94,297,105,297,108,260,128,198,137,264,143,271,149,184,161,146,188,130,195,100,199,55,215,14,228,62,223,106,230,137,248,151,254,184,250,233,273,232,273,205,296,135,310,198,309,261,327,260,347,190,361,251,360,279,371,268,400,293,428,292,431,235,441,210,452,247,464,250,475,347,568,349,568,284,579,250,588,284,592,347,709,347,711,282,719,246,728,281,735,347,757,347,755,216,766,186,783,222,794,229,806,224,824,190,841,229,845,168,857,213,867,142,884,196,896,110,915,164,926,75,949,133,960,123],
-      pivot:[145,254,230,4]
+      height:520,axis:202,crown:14,foot:492,paving:516,
+      edge:[0,225,17,191,35,143,48,204,45,239,59,239,65,201,90,143,101,198,94,297,105,297,108,260,128,198,137,264,142,271,145,194,151,174,161,146,188,130,195,100,198,67,201,53,208,42,215,12,218,35,227,58,227,70,223,106,230,137,240,142,248,155,254,184,250,233,273,232,273,205,296,135,310,198,309,261,327,260,347,190,361,251,360,279,371,268,400,293,428,292,431,235,441,210,452,247,452,273,458,270,463,247,469,267,475,347,487,347,512,343,519,348,544,342,553,349,568,349,568,284,579,250,588,284,592,347,614,343,624,348,652,342,661,348,683,342,691,347,709,347,711,282,719,246,728,281,735,347,757,347,755,216,766,186,783,222,789,272,795,224,799,223,804,266,810,240,812,208,819,236,825,253,826,190,838,220,843,230,845,168,857,216,864,213,867,142,884,196,891,189,896,110,915,164,921,153,926,75,946,151,960,123],
+      pivot:[138,263,230,4]
     },
     night:{
       asset:"kings-night",file:"Filming Carols from King's (8384392489).jpg",author:"James Petts",license:"by-sa/2.0",
-      height:691,axis:255,crown:10,foot:502,
-      edge:[0,270,16,266,30,308,51,302,60,265,75,264,84,300,100,302,102,249,117,188,133,242,149,182,162,248,162,319,178,312,190,286,203,300,209,170,218,150,235,135,240,108,241,60,254,23,266,62,268,106,279,141,299,159,306,235,308,297,319,302,337,274,350,288,351,240,365,176,380,235,402,166,419,243,420,285,448,242,468,290,482,281,496,304,502,219,524,226,534,342,583,330,630,320,632,234,640,202,650,242,655,319,698,314,721,317,761,303,764,220,778,176,792,213,795,307,890,296,922,296,926,188,942,148,956,193,960,191],
-      pivot:[202,310,279,4.7]
+      height:691,axis:255,crown:7,foot:502,paving:685,
+      edge:[0,269,16,265,28,285,31,279,40,278,40,302,52,301,60,265,75,264,84,300,100,302,102,249,117,188,133,242,149,182,162,248,162,319,175,312,183,298,186,257,200,255,202,294,209,170,218,150,235,135,240,108,241,60,248,44,251,20,255,7,259,24,260,43,269,63,268,106,279,141,299,159,306,235,308,297,319,302,337,274,350,288,351,240,365,176,380,235,402,166,419,243,420,285,448,242,467,290,469,274,485,273,496,304,501,243,503,219,511,237,517,242,522,224,531,249,534,342,546,339,547,314,556,314,556,336,562,335,563,307,579,306,579,329,590,326,591,313,603,312,603,329,630,320,632,234,640,202,650,242,655,319,698,314,721,317,761,303,764,220,778,176,792,213,795,307,818,295,829,304,836,301,836,287,848,287,848,300,856,292,865,301,868,298,868,284,886,284,890,296,922,296,926,188,942,148,956,193,960,191],
+      pivot:[196,316,274,4.7]
     }
   }
 };
@@ -87,8 +87,93 @@ function perimeter(parent,low,view) {
   parent.append(ctx.canvas);
 }
 
-function separate(view,image,density) {
-  const {height,foot,edge,pivot}=view;
+// Colour limits measured separately on each daylight plate. A value below
+// zero identifies open sky, including the gaps between fine branches.
+function solid(asset,r,g,b) {
+  switch(asset) {
+    case "kings-day": return Math.max((76-b+r)/38,(176-b)/30);
+    case "kings-sunset": return Math.max((164-r)/56,(80-g)/37);
+    case "mit-day": return Math.max((33-b+r)/18,(176-b)/30);
+    case "mit-sunset": return Math.max((70-b+r)/45,(173-b)/48);
+  }
+}
+
+// Reject mixed pixels along the edge of a branch or a lit pinnacle.
+// Otherwise a blurred copy of that edge travels with the sky on a tilt.
+function skySampler(asset,{width,data},inner) {
+  const free=new Uint8Array(width*Math.max(...inner));
+  for(let x=0;x<width;x++) {
+    for(let y=0;y<inner[x]-2;y++) {
+      const p=y*width+x,i=4*p;
+      free[p]=solid(asset,data[i],data[i+1],data[i+2])<0;
+    }
+  }
+  return (x,y)=>{
+    if(x<3 || x>=width-3 || y<3 || y>=inner[x]-3) return false;
+    const p=y*width+x;
+    for(let j=p-3*width;j<=p+3*width;j+=width) {
+      if(!free[j-3] || !free[j-2] || !free[j-1] || !free[j] || !free[j+1] || !free[j+2] || !free[j+3]) return false;
+    }
+    return true;
+  };
+}
+
+// Compare the uncut plate with the clean sky at native canvas resolution.
+// Only key the narrow band along the surveyed perimeter. Deep window
+// recesses, stone and reflections inside the building must stay opaque.
+function roofMatte(ctx,cut,pixels,view,texture) {
+  const {width,height}=ctx.canvas;
+  const {a:sx,d:sy}=ctx.getTransform();
+  const [left,right]=view.pivot;
+  const night=view.asset.endsWith("-night");
+  const radius=x=>view.bays && (x<left-5 || x>right+5) ? 16 : 6;
+  const band=(x,r)=>cut.subarray(Math.max(0,x-r),x+r+1);
+  const outer=cut.map((y,x)=>{
+    // Avoid isolated slivers between the canopy and the dome. In the
+    // long exposure a horizontal light streak actually joins the two.
+    const fringe=view.bays && (x<left+16 || x>right-16) ? 16 : 6;
+    const top=Math.min(...band(x,fringe))-fringe;
+    if(view.asset==="mit-night" && x>=556 && x<=605) return Math.min(top,205);
+    return top;
+  });
+  const inner=cut.map((y,x)=>{
+    const limit=Math.max(...band(x,radius(x)))+radius(x);
+    // A vertical skyline can pass through the same crown several times.
+    // Keep looking for blue through to the base of each tree canopy.
+    if(!night && view.bays && (x<left || x>right)) return Math.max(limit,266);
+    if(view.asset==="kings-sunset") return Math.max(limit,366);
+    if(view.asset==="kings-day") return Math.max(limit,430);
+    return limit;
+  });
+  const plate=ctx.getImageData(0,0,width,height);
+  // Never interpolate through the MIT canopies. Even a small twig
+  // surrounded by blue contributes a dark spot to a downsampled image.
+  const sample=night || view.bays ? null : skySampler(view.asset,pixels,inner);
+  reveal(ctx,outer,pixels,null,{sky:true,sample,texture});
+  const sky=night && ctx.getImageData(0,0,width,height).data;
+  const rgba=plate.data;
+  for(let u=0;u<width;u++) {
+    const x=Math.floor(u/sx);
+    const lo=Math.max(0,Math.floor(outer[x]*sy));
+    const hi=Math.min(height,Math.ceil(inner[x]*sy));
+    for(let v=0;v<lo;v++) rgba[(v*width+u)*4+3]=0;
+    for(let v=lo;v<hi;v++) {
+      const i=(v*width+u)*4;
+      const detail=night
+        ? (Math.max(Math.abs(rgba[i]-sky[i]),Math.abs(rgba[i+1]-sky[i+1]),Math.abs(rgba[i+2]-sky[i+2]))-5)/10
+        : solid(view.asset,rgba[i],rgba[i+1],rgba[i+2]);
+      const feather=lo===0 ? 1 : Math.min(1,(v-lo+1)/(2*sy));
+      const interior=night ? Math.max(1-(hi-v)/(3*sy),(v/sy-cut[x]-1)/3) : 1-(hi-v)/(3*sy);
+      rgba[i+3]=255*feather*Math.max(interior,Math.min(1,detail));
+    }
+  }
+  const mask=surface(width,height);
+  mask.putImageData(plate,0,0);
+  return mask.canvas;
+}
+
+function separate(view,image,density,texture) {
+  const {height,paving,edge,pivot}=view;
   const frame=part(null,"court-frame");
   const low=surface(960,height);
   low.drawImage(image,0,0,960,height);
@@ -96,8 +181,6 @@ function separate(view,image,density) {
   const roof=refineContour(edge,pixels);
   const cut=profile(roof);
   const [left,right,hinge,travel]=pivot;
-  const padding=x=>view.bays && (x<left-5 || x>right+5) ? 19 : 7;
-  const mask=outlineMask(cut,height,padding);
   perimeter(frame,low.canvas,view);
   const focus=part(frame,"court-focus");
   function paint(parent,name,x,y,w,h,draw) {
@@ -112,38 +195,44 @@ function separate(view,image,density) {
     return ctx;
   }
   const photo=ctx=>ctx.drawImage(image,0,0,960,height);
-  const apron=paint(focus,"court-sky",0,0,960,Math.max(...cut)+22,ctx=>{
-    photo(ctx);
-    const skyEdge=cut.map((y,x)=>{
-      const r=padding(x);
-      return Math.min(...cut.subarray(Math.max(0,x-r),x+r+1))-r;
-    });
-    reveal(ctx,skyEdge,pixels);
-  });
+  const skyHeight=Math.max(Math.max(...cut)+22,view.bays ? 280 : 0);
+  const apron=paint(focus,"court-sky",0,0,960,skyHeight,photo);
+  const mask=roofMatte(apron,cut,pixels,view,texture);
   const stone=part(focus,"court-stone");
   const architecture=ctx=>{
     photo(ctx);
     ctx.globalCompositeOperation="destination-in";
-    ctx.drawImage(mask,0,0);
+    // Limit the matte to the sky strip, leaving the lower facade intact.
+    ctx.beginPath();
+    ctx.rect(0,0,960,skyHeight-2);
+    ctx.save();
+    ctx.clip();
+    ctx.drawImage(mask,0,0,960,skyHeight);
+    ctx.restore();
     ctx.globalCompositeOperation="source-over";
   };
-  const walls=paint(stone,"court-front",0,0,960,foot+2,architecture);
+  const walls=paint(stone,"court-front",0,0,960,paving+2,architecture);
   // Make the spire or dome pivot at the first unbroken course of masonry.
   const top=Math.max(0,view.crown-22);
   const tower=paint(stone,"court-landmark",left,top,right-left,hinge-top+1,architecture);
-  walls.clearRect(left,top,right-left,hinge-top);
+  // The night light trail crosses the right-hand joint. Keep two units
+  // beneath the moving half, covering its travel at the height of the line.
+  const overlap=view.asset==="mit-night" ? 2 : 0;
+  walls.clearRect(left,top,right-left-overlap,hinge-top);
   const glass=[];
   for(let i=0;i<(view.bays?.length || 0);i+=2) {
     const l=view.bays[i],w=view.bays[i+1]-l;
     const [y,end]=view.row;
     const slot=part(stone,"court-opening");
     Object.assign(slot.style,{left:l/9.6+"%",top:y/height*100+"%",width:w/9.6+"%",height:(end-y)/height*100+"%"});
-    const pane=paint(slot,"court-window",l,y,w,end-y,photo);
-    Object.assign(pane.canvas.style,{left:"-4%",width:"108%",top:"-2%",height:"104%"});
+    // One unit of genuine overscan on each side. Stretching just the
+    // visible glass would break the continuity of the horizontal bars.
+    const pane=paint(slot,"court-window",l-1,y-1,w+2,end-y+2,photo);
+    Object.assign(pane.canvas.style,{left:-100/w+"%",width:100+200/w+"%",top:-100/(end-y)+"%",height:100+200/(end-y)+"%"});
     glass.push(pane.canvas);
   }
-  const ground=paint(focus,"court-paving",0,foot,960,height-foot,photo);
-  stone.style.transformOrigin="50% "+foot/height*100+"%";
+  const ground=paint(focus,"court-paving",0,paving,960,height-paving,photo);
+  stone.style.transformOrigin="50% "+paving/height*100+"%";
   return motion(frame,apron.canvas,stone,ground.canvas,tower.canvas,travel/(hinge-top),glass);
 }
 
@@ -162,14 +251,16 @@ function motion(frame,sky,stone,ground,tower,relief,glass) {
   };
 }
 
-async function build({view},width,portrait,isCurrent,beforePaint) {
+async function build({view,mode},width,portrait,isCurrent,beforePaint) {
   const image=new Image();
   image.fetchPriority=isCurrent() ? "high" : "low";
   image.src=new URL("../assets/images/home/courts/"+view.asset+".webp",import.meta.url).href;
-  await image.decode();
+  const [atlas]=await Promise.all([loadFills(),image.decode()]);
   await beforePaint();
   try {
-    return separate(view,image,Math.min(image.naturalWidth/960,portrait ? 2 : 2.6,Math.max(1,width/960)));
+    const texture=fillTexture(atlas,view.bays ? "mit" : "kings",mode,view.height);
+    const density=Math.min(image.naturalWidth/960,portrait ? 2 : 2.6,Math.max(1,width/960));
+    return separate(view,image,density,texture);
   } catch(error) {
     // Some file:// previews block pixel readback. Keep the actual photo.
     console.warn("Static campus",error);

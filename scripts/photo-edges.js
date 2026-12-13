@@ -18,6 +18,37 @@ export function surface(w,h) {
   return c.getContext("2d");
 }
 
+// One small atlas for all nine photographs. It contains no architecture.
+// If it is unavailable the same masks work with photo-only interpolation.
+let fills;
+export function loadFills() {
+  if(!fills) {
+    const image=new Image();
+    image.src=new URL("../assets/images/home/edge-fills.webp?v=58cdb7d046fe",import.meta.url).href;
+    fills=image.decode().then(()=>image,()=>null);
+  }
+  return fills;
+}
+
+// Skip the seams of the atlas. For Hong Kong sample only the clear sky
+// and the wooded slope, never the generated horizon between them.
+export function textureRegion(atlas,location,mode,slope=false) {
+  const row=["mit","kings","central"].indexOf(location);
+  const col=["day","sunset","night"].indexOf(mode);
+  const w=atlas.naturalWidth/3,h=atlas.naturalHeight/3;
+  const start=slope ? .67 : 0;
+  const end=location==="central" && !slope ? .43 : 1;
+  return [col*w+4,(row+start)*h+4,w-8,h*(end-start)-8];
+}
+
+export function fillTexture(atlas,location,mode,height,hills) {
+  if(!atlas) return null;
+  const ctx=surface(960,height);
+  const top=hills ? Math.min(...hills)-2 : 0;
+  ctx.drawImage(atlas,...textureRegion(atlas,location,mode,!!hills),0,top,960,height-top);
+  return ctx.getImageData(0,0,960,height).data;
+}
+
 // Fill occluded edges from the same depth band. Downsampling a masked
 // image averages only the visible pixels (premultiplied alpha). Upsampling
 // from coarse to fine extends that colour behind the skyline without copying
@@ -63,6 +94,21 @@ function skyGradient(mask) {
     const unknown=[];
     for(let i=0;i<rgb.length;i+=4) {
       if(known.data[i+3]<240) unknown.push(i);
+    }
+    // Start the coarsest pass with actual nearby sky, particularly for
+    // large occlusions at both sides of a court framed by trees.
+    if(!solution) {
+      const samples=[];
+      for(let i=0;i<rgb.length;i+=4) if(known.data[i+3]>=240) samples.push(i);
+      for(const i of unknown) {
+        if(known.data[i+3]) continue;
+        let dist=Infinity,nearest=i;
+        for(const j of samples) {
+          const dx=(i/4)%w-(j/4)%w,dy=Math.floor(i/4/w)-Math.floor(j/4/w);
+          if(dx*dx+dy*dy<dist) { dist=dx*dx+dy*dy; nearest=j; }
+        }
+        for(let c=0;c<3;c++) rgb[i+c]=rgb[nearest+c];
+      }
     }
     for(let pass=0;pass<(solution ? 10 : 42);pass++) {
       for(const i of unknown) {
@@ -117,11 +163,10 @@ export function refineContour(points,source,occluder) {
   return result;
 }
 
-// Continue fine texture from the same depth surface underneath an occluder.
-// The pyramid supplies the low frequencies. A reflected, bounded residual
-// carries cloud grain, roof detail or hillside texture across the cut without
-// duplicating bright windows. Deeper into the gap the residual fades away.
-export function reveal(ctx,edge,source,ridge,{sky=false}={}) {
+// Interpolate the difference from the clean plate, then add the texture
+// back inside the cut. This matches the actual exposure at either side
+// of a gap without stretching a bright window or a branch into it.
+export function reveal(ctx,edge,source,ridge,{sky=false,sample,texture}={}) {
   const {width,height,data}=source;
   const pad=ridge ? 2 : 3;
   const safe=edge.map((y,x)=>Math.min(...edge.subarray(Math.max(0,x-pad),x+pad+1))-pad);
@@ -131,7 +176,11 @@ export function reveal(ctx,edge,source,ridge,{sky=false}={}) {
   for(let x=0;x<width;x++) {
     const start=ridge ? ridge[x]+2 : 0;
     for(let y=0;y<height;y++) {
-      if(y>=safe[x] || y<start) pixels.data[(y*width+x)*4+3]=0;
+      const i=(y*width+x)*4;
+      if((y>=safe[x] && !sample?.(x,y)) || y<start) pixels.data[i+3]=0;
+      else if(texture) {
+        for(let c=0;c<3;c++) pixels.data[i+c]=128+data[i+c]-texture[i+c];
+      }
     }
   }
   mask.putImageData(pixels,0,0);
@@ -145,17 +194,20 @@ export function reveal(ctx,edge,source,ridge,{sky=false}={}) {
       const i=(y*width+x)*4;
       const inside=y-safe[x];
       if(inside<0) {color[i+3]=0;continue;}
+      if(texture) {
+        for(let c=0;c<3;c++) color[i+c]+=texture[i+c]-128;
+      }
       if(y>upper) continue;
       // Full opacity by the silhouette itself, no blurred band over the
       // original photo. Avoid forcing a seam along a vertical tower wall.
-      const depth=Math.min(inside,range);
+      const depth=Math.min(inside,texture ? pad : range);
       let best=depth,dx=0,dy=-1;
       for(let j=1;j<=best;j++) {
         if(x>=j && safe[x-j]>y) {best=j;dx=-1;dy=0;break;}
         if(x+j<width && safe[x+j]>y) {best=j;dx=1;dy=0;break;}
       }
       color[i+3]=Math.min(255,255*(best+1)/pad);
-      if(best>=range) continue;
+      if(texture || best>=range) continue;
       const sx=clamp(x+dx*(2*best+1),0,width-1),sy=y+dy*(2*best+1);
       if(sy<1 || sy>=safe[sx] || (ridge && sy<ridge[sx]+2)) continue;
       const j=(sy*width+sx)*4;
