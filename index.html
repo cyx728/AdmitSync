@@ -8,12 +8,12 @@
     <link rel="stylesheet" href="css/style.css?v=94435a4026d4" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=e60d3e6881be" />
+    <link rel="stylesheet" href="css/home.css?v=4ade289cd4de" />
     <script src="scripts/main.js?v=7003a84145ae" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
-    <script src="scripts/home.js?v=40f56f42577d" defer></script>
-    <script type="module" src="scripts/stills.js?v=026299b9db27"></script>
+    <script src="scripts/home.js?v=9581e88e3b9d" defer></script>
+    <script type="module" src="scripts/stills.js?v=c9c9af1a8a55"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -67,6 +67,13 @@
           <h2 id="pinned-countdowns-title">固定倒计时</h2>
           <ul></ul>
         </aside>
+        <button hidden type="button" class="tilt" aria-pressed="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(18 12 12)"/>
+            <path d="M4 6a10 10 0 0 0-2 7m18 5a10 10 0 0 0 2-7" stroke-linecap="round"/>
+          </svg>
+          <span aria-live="polite">启用陀螺仪</span>
+        </button>
         <a class="next" href="#us" aria-label="美国本科" data-i18n-label="undergraduate"></a>
       </section>
       <section id="us" class="scene split night" aria-labelledby="us-title">

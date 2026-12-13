@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=91bb35ce2169";
+import { buildDiorama, disposeScene } from "../scripts/dioramas.js?v=ed23ead5a753";
 
 // Luminance SSIM, Gaussian window (11x11, sigma 1.5), valid pixels only.
 // Compute the five local moments with a separable filter and an 11-row ring.
@@ -49,18 +49,8 @@ const yaw=document.querySelector("#yaw");
 let renderer, current, version=0;
 function display(plain) {
   const {scene}=current;
-  if(scene.userData.puffs) {
-    let bank=scene.getObjectByName("Cloud lobes");
-    if(plain && !bank) {
-      const {puffs}=scene.userData;
-      bank=new T.InstancedMesh(new T.SphereGeometry(1,12,8),highlight,puffs.length);
-      puffs.forEach(([x,y,z,r],i)=>bank.setMatrixAt(i,new T.Matrix4().makeScale(r,r*.84,r*1.32).setPosition(x,-y,z)));
-      bank.name="Cloud lobes";
-      scene.add(bank);
-    }
-    if(bank) bank.visible=plain;
-    scene.getObjectByName("Sunlit cloud volume").visible=!plain;
-  }
+  const clouds=scene.getObjectByName("Cloud bank");
+  if(clouds) clouds.visible=!plain;
   plainButton.hidden=!scene.userData.detail;
   if(scene.userData.detail) {
     const enabled=plainButton.getAttribute("aria-pressed")!=="true";

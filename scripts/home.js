@@ -152,10 +152,11 @@
     }, { rootMargin: "-49% 0px -49%" });
     const reveal = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
+        if (target.id==="about") target.classList.toggle("floating",isIntersecting);
         if (!isIntersecting) continue;
         target.classList.add("in-view");
         if (target.id === "map") loadMap();
-        reveal.unobserve(target);
+        if(target.id!=="about") reveal.unobserve(target);
       }
     }, { threshold: .08 });
     scenes.forEach((scene) => { current.observe(scene); reveal.observe(scene); });

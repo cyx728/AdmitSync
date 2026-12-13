@@ -1,5 +1,6 @@
+import { startFlight } from "./flight.js?v=d02fe24f5aa9";
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { buildDiorama, disposeScene } from "./dioramas.js?v=91bb35ce2169";
+import { buildDiorama, disposeScene } from "./dioramas.js?v=ed23ead5a753";
 import { pin, medallions } from "./models.js";
 
 const scenes={intro:"plane",us:"america",hk:"hk",uk:"britain",other:"earth",summer:"summer"};
@@ -11,7 +12,7 @@ function fallback(section) {
   if(template && !section.querySelector(".art")) template.after(template.content.cloneNode(true));
 }
 
-function liveSky(section) {
+function liveSky(section,flight) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   const canvas=renderer.domElement;
@@ -26,6 +27,10 @@ function liveSky(section) {
     const {scene,camera}=current;
     if(last) elapsed+=Math.min(now-last,250)/1000;
     scene.userData.cloudTime.value=reduced.matches ? 0 : elapsed;
+    const trace=1-Math.min(1,scrollY/(innerHeight*.22));
+    for(const line of scene.getObjectByName("Vapour trail").children) {
+      line.material.opacity=line.material.userData.strength*trace;
+    }
     renderer.render(scene,camera);
     if(!last) canvas.dataset.triangles=renderer.info.render.triangles;
     if(!reduced.matches) fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
@@ -53,7 +58,7 @@ function liveSky(section) {
   }
   async function load() {
     const ticket=++revision;
-    const model=await buildDiorama(sceneKey("intro"));
+    const model=await buildDiorama(sceneKey("intro"),{includePlane:!flight});
     if(ticket!==revision) return disposeScene(model.scene);
     if(current) disposeScene(current.scene);
     current=model;
@@ -62,6 +67,7 @@ function liveSky(section) {
       section.querySelector("picture.art")?.remove();
       section.querySelector("template").after(canvas);
     }
+    flight?.(canvas);
     resume();
   }
   function refresh() {
@@ -90,6 +96,9 @@ function liveSky(section) {
 
 // The static sections share a separate context and release geometry after rendering.
 function mount(renderer) {
+  let flight;
+  try { flight=startFlight(); }
+  catch(error) { console.warn("Using fixed paper planes",error); }
   const cache = new WeakMap();
   const nearby = new Set();
   const compact = matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
@@ -105,7 +114,7 @@ function mount(renderer) {
     if (previous?.source === source || !nearby.has(section)) return;
     let scene, camera;
     let width=image?1920:512, height=image?1080:512;
-    const still = document.createElement("canvas");
+    const still = document.createElement(image?"div":"canvas");
     still.setAttribute("aria-hidden","true");
     still.className = model ? "art" : image?.className ?? "marker";
     if (id === "about") {
@@ -125,19 +134,32 @@ function mount(renderer) {
       key.position.set(-4,7,4);
       scene.add(marker,key,new T.HemisphereLight(0xf9fcff,0x95afea,1.57));
     } else {
-      ({scene,camera,pixelsX:width,pixelsY:height}=await buildDiorama(model));
+      ({scene,camera,pixelsX:width,pixelsY:height}=await buildDiorama(model,{includePlane:!flight}));
     }
     try {
       if (model && model!==sceneKey(id)) return;
       if (cache.get(section)?.source===source) return;
       if (renderer.getContext().isContextLost() || !nearby.has(section)) return;
       renderer.setSize(width,height,false);
-      renderer.render(scene,camera);
+      function capture(canvas) {
+        renderer.render(scene,camera);
+        canvas.width=width;
+        canvas.height=height;
+        canvas.getContext("2d").drawImage(renderer.domElement,0,0);
+        canvas.dataset.triangles=renderer.info.render.triangles;
+      }
+      if(image) {
+        // Render the four original concentric rings once. Their independent
+        // compositor transforms let the logos float without a WebGL draw loop.
+        const rings=scene.children.filter(o=>o.isGroup);
+        for(const ring of rings) {
+          for(const other of rings) other.visible=other===ring;
+          const layer=document.createElement("canvas");
+          capture(layer);
+          still.append(layer);
+        }
+      } else capture(still);
       if (renderer.getContext().isContextLost()) return;
-      still.width=width;
-      still.height=height;
-      still.getContext("2d").drawImage(renderer.domElement,0,0);
-      still.dataset.triangles = renderer.info.render.triangles;
       const poster=image ?? section.querySelector("picture.art,img.art");
       const existing=cache.get(section);
       if (existing) existing.still.replaceWith(still);
@@ -145,6 +167,7 @@ function mount(renderer) {
       else if (model) section.querySelector("template.fallback").after(still);
       else section.prepend(still);
       if (poster) poster.dataset.poster = "";
+      if(model) flight?.(still);
       cache.set(section,{source,still});
     } finally {
       disposeScene(scene);
@@ -171,7 +194,7 @@ function mount(renderer) {
   },{rootMargin:"350px 0px"});
   for (const section of document.querySelectorAll(".scene:not(#intro)")) observer.observe(section);
   const intro = document.getElementById("intro");
-  try { liveSky(intro); } catch { fallback(intro); }
+  try { liveSky(intro,flight); } catch { fallback(intro); }
   compact.addEventListener("change",()=>nearby.forEach(show));
   renderer.domElement.addEventListener("webglcontextrestored",()=>nearby.forEach(show));
 }

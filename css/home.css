@@ -289,3 +289,75 @@ button:active, .actions a:active { transform: scale(.97); }
   .schedule a { transition: background-color .3s, padding-left .35s var(--ease); }
   .schedule a:hover { padding-left: 5%; }
 }
+
+/* The glider crosses section boundaries without intercepting links or scroll. */
+.journey {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: inset(var(--mast) 0 0);
+}
+.journey canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+#flight-path { position: absolute; inset: 0; }
+#flight-path path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 9; }
+#flight-path path:first-child { stroke: #48699452; stroke-width: 3.5; }
+
+#about div.crests { position: relative; aspect-ratio: 16 / 9; }
+#about .crests canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes glide {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+  }
+  .journey.cruising canvas { animation: glide 4.9s ease-in-out infinite; }
+  @keyframes crest-rise {
+    from { opacity: 0; transform: translateY(42px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes crest-drift {
+    0%, 100% { translate: 0 0; }
+    25% { translate: 1px -5px; }
+    50% { translate: 0 -10px; }
+    75% { translate: -1px -5px; }
+  }
+  #about.in-view .crests { animation: crest-rise 1.1s var(--ease) backwards; }
+  #about.in-view .crests canvas, #about.in-view img.crests {
+    animation: crest-drift 6.4s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  #about.in-view .crests canvas:nth-child(2) { animation-delay: -.75s; }
+  #about.in-view .crests canvas:nth-child(3) { animation-delay: -1.5s; }
+  #about.in-view .crests canvas:nth-child(4) { animation-delay: -2.25s; }
+  #about.floating .crests canvas, #about.floating img.crests { animation-play-state: running; }
+}
+
+#intro .tilt:not([hidden]) {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(22px, 4svh);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: #ffffffbd;
+  backdrop-filter: blur(12px);
+  color: #142b49;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+#intro .tilt[aria-pressed="true"] { color: #0059ae; }
+@media (max-width: 330px) {
+  #intro .tilt:not([hidden]) { padding: 0 8px; left: 6px; font-size: 12px; }
+}

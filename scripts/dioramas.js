@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=36064bec066a";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudVolume } from "./clouds.js?v=1a7ffa97ce1f";
+import { cloudBank } from "./clouds.js?v=5310dc40ddb2";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.
@@ -186,25 +186,26 @@ function studio(key) {
     g.computeVertexNormals();
     return add(name,g,0,0,0,finish);
   }
-  function facet(name,finish,...vertices) {
-    const g = new T.BufferGeometry().setFromPoints(vertices.map(point));
-    g.setIndex(vertices.length===4 ? [0,1,2,0,2,3] : [0,1,2]);
-    g.computeVertexNormals();
-    return add(name,g,0,0,0,finish);
-  }
   sky();
-  return {key,pixelsX,pixelsY,paint,random,camera,scene,width,height,block,ball,column,pipe,cut,sky,grid,facet,add};
+  return {key,pixelsX,pixelsY,paint,random,camera,scene,width,height,block,ball,column,pipe,cut,grid,add};
 }
 
 // Folded paper. Vertex tints define the blue bounce inside the pleats.
-function plane(s,corners,z,scale) {
+function foldedPaper(key,corners,z,scale) {
+  const model=new T.Group();
+  model.name="Paper aircraft";
   const [tail,far,ridge,keel,fold,near,nose]=corners.map(([x,y],i)=>
     [x,y,z+scale*[-31,-45,0,4,19,66,0][i]]);
-  const blue=s.key==="summer";
+  const blue=key==="summer";
   const paper=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true});
   paper.onBeforeCompile=grain;
   function face(name,vertices,white,navy) {
-    const mesh=s.facet(name,paper,...vertices);
+    const g=new T.BufferGeometry().setFromPoints(vertices.map(point));
+    g.setIndex(vertices.length===4 ? [0,1,2,0,2,3] : [0,1,2]);
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,paper);
+    mesh.name=name;
+    model.add(mesh);
     const colors=(blue?navy:white).flatMap(hex=>new T.Color(hex).toArray());
     mesh.geometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));
     mesh.castShadow=true;
@@ -215,60 +216,48 @@ function plane(s,corners,z,scale) {
   const lip=[ridge[0],ridge[1]+(keel[1]-ridge[1])*.39,z];
   face("Trailing edge",[tail,ridge,lip],[0xcad7e9,0x63799e,0x49658e],[0x0f2763,0x15265d,0x081645]);
   const edge=[near[0]+scale*47,near[1]-scale*16,z+scale*36];
-  if(s.key==="plane-mobile") {
+  if(key==="plane-mobile") {
     face("Return fold",[keel,fold,[84,248,z+15]],[0x6f91ca,0x99b7ec,0xdcecff],[0,0,0]);
   }
-  if(s.key==="plane") {
+  if(key==="plane") {
     face("Return fold",[fold,edge,nose],[0x6187cb,0x6391ca,0xe6f1ff],[0,0,0]);
     face("Wing underside",[fold,near,edge],[0x638ac5,0xa6cbec,0x759ede],[0,0,0]);
   }
   face("Near wing",[fold,nose,near],[0xe4edff,0xffffff,0xfdfdfd],[0x244187,0x3981eb,0x335ec3]);
+  return model;
+}
+
+function plane(s,corners,z,scale) {
+  if(s.includePlane) s.scene.add(foldedPaper(s.key,corners,z,scale));
+}
+
+function outlineFor(mobile) {
+  return mobile ?
+    [[24,216],[96,202],[43,226],[44,261],[64,238],[99,262],[190,186]] :
+    [[193,254],[224,220],[228,246],[230,292],[248,256],[299,271],[450,191]];
+}
+
+export function flightModel(mobile) {
+  const paper=foldedPaper(mobile?"plane-mobile":"plane",outlineFor(mobile),0,mobile ? .68 : 1);
+  const center=new T.Box3().setFromObject(paper).getCenter(new T.Vector3());
+  const span=mobile?166:257;
+  for(const part of paper.children) part.geometry.translate(-center.x,-center.y,-center.z).scale(1/span,1/span,1/span);
+  return paper;
 }
 
 async function clouds(s) {
   const mobile=s.key==="plane-mobile";
-  const folds=mobile ?
-    [[24,216],[96,202],[43,226],[44,261],[64,238],[99,262],[190,186]] :
-    [[193,254],[224,220],[228,246],[230,292],[248,256],[299,271],[450,191]];
   const trail=mobile ? [[53,235,-80],[14,248,-42],[5,260,-25],[19,267,0],[54,262,67]] :
     [[-4,226,-82],[47,222,-55],[163,257,10],[228,262,98]];
   for (let i=0;i<12;i++) {
     const path=trail.map(([x,y,z],j)=>[x,y+(s.random()-.5)*(j===0?10:5),z+i*.3]);
-    const mist=new T.MeshBasicMaterial({transparent:true,opacity:i ? .09 : .51,depthWrite:false});
+    const mist=new T.MeshBasicMaterial({transparent:true,opacity:i ? .074 : .38,depthWrite:false});
+    mist.userData.strength=mist.opacity;
     s.pipe("Vapour trail",path,i?1.1:.65,60,mist);
   }
 
-  // The same lobes define the volume and the inspection mesh.
-  const puffs=[];
-  const w=s.width,h=s.height;
-  for(let layer=0;layer<4;layer++) {
-    for(let x=-10;x<w+28;x+=5+s.random()*12) {
-      const side=Math.pow(Math.abs(2*x/w-1),3);
-      const bank=mobile ? Math.exp(-(((x-166)/27)**2))*37 :
-        36*Math.exp(-(((x-592)/45)**2))+side*35;
-      const y=h*.83+layer*19+10*Math.sin(x/35+2*layer)+17*(s.random()-.5)-bank*(1-.1*layer);
-      const z=-255+layer*65+s.random()*38;
-      const r=8+layer*3+bank*.32+s.random()*14;
-      puffs.push([x,y+r*.67,z,r]);
-      for(let i=0;i<16;i++) {
-        const a=s.random()*2*pi, b=s.random()*pi;
-        const k=r*(.71+s.random()*.27);
-        puffs.push([x+k*Math.cos(a)*Math.sin(b),y+r*.67+k*.85*Math.sin(a)*Math.sin(b),
-          z+k*Math.cos(b),r*(.14+s.random()*.42)]);
-      }
-    }
-  }
-  // Offset taller foreground formations break up the distant horizon.
-  for(let i=0;i<180;i++) {
-    const x=w*s.random();
-    const base=mobile ? 166 : 583;
-    const lift=47*Math.exp(-(((x-base)/38)**2))+30*Math.exp(-(((x-19)/38)**2));
-    const y=h+16-lift+11*Math.cos(x/37)+22*(s.random()-.5);
-    puffs.push([x,y,-43+s.random()*26,8+s.random()*15]);
-  }
-  await cloudVolume(s,puffs);
-  s.scene.userData.puffs=puffs;
-  plane(s,folds,160,mobile ? .68 : 1);
+  await cloudBank(s);
+  plane(s,outlineFor(mobile),160,mobile ? .68 : 1);
 }
 
 // Cut stone mouldings and vertical glazing share the local frame of each opening.
@@ -655,8 +644,9 @@ function batchBlocks(scene) {
 
 const builders={plane:clouds,"plane-mobile":clouds,america:portico,hk:victoria,britain:college,earth:atlas,summer:popUp};
 
-export async function buildDiorama(key) {
+export async function buildDiorama(key,{includePlane=true}={}) {
   const s=studio(key);
+  s.includePlane=includePlane;
   await builders[key](s);
   if (surfaceGroups[key]) await addSurfaceDetail(s);
   batchBlocks(s.scene);

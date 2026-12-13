@@ -23,8 +23,11 @@ property of their respective institutions.
 
 The seven WebP illustrations from commit `600690a` are unchanged. They serve
 as fallback posters, references, and source textures for selected surfaces.
-The homepage renders the paper plane and volumetric cloud bank in a live
-WebGL 2 context. Other sections share a renderer that draws once on demand.
+The homepage renders a folded Three.js plane over a 2D cloud layer.
+The cloud shader samples only the cloud bank of the desktop or portrait
+illustration. The aircraft moves along the scroll path independently.
+The remaining dioramas and four crest layers share a renderer that draws
+once on demand.
 
 The Oxford diorama uses façade detail and shallow parallax near the original
 view. The globe combines the visible paper relief with worldwide Natural Earth
