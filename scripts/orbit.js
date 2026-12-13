@@ -193,17 +193,19 @@ async function compose() {
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
+  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departure=null,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now,force=false) {
     frame=0;
-    if(!renderer || !visible || document.hidden || renderer.getContext().isContextLost()) return;
+    if(!renderer || (!visible && departure===null) || document.hidden || renderer.getContext().isContextLost()) return;
     const quiet=reduced.matches;
-    if(!quiet) frame=requestAnimationFrame(draw);
+    // During departure the flight overlay supplies the animation frames,
+    // including after the Earth section has left the viewport.
+    if(!quiet && (departure===null || (departure===1 && shared))) frame=requestAnimationFrame(draw);
     if(!force && last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,visible,shared,mobile.matches,quiet,tx,ty,departure);
+    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departure);
     renderer.render(view.scene,view.camera);
     if(!shared) notifyFlight?.();
   }
@@ -212,34 +214,47 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     last=0;
     draw(performance.now());
   }
-  // A scroll-driven lap must update in the same frame as the page, even
-  // between the Earth's normal 30fps idle frames. Preserve its spin clock.
-  function shareDepth(value,lap) {
-    if(shared===value && departure===lap) return;
+  let floatingWidth=null;
+  function fit() {
+    const width=floatingWidth ?? slot.clientWidth;
+    const pixels=T.MathUtils.clamp(Math.round(width*Math.max(1.35,devicePixelRatio)),512,1280);
+    if(renderer.domElement.width!==pixels) renderer.setSize(pixels,pixels,false);
+  }
+  function shareDepth(value,lap,width=null) {
+    const resized=floatingWidth!==width;
+    if(!resized && shared===value && departure===lap) return;
+    if(resized) {
+      floatingWidth=width;
+      fit();
+    }
+    const changed=resized || shared!==value || (lap===null)!==(departure===null) || (lap===1 && departure!==1);
     departure=lap;
     shared=value;
+    if(!visible && lap===null) view.resetLap();
     cancelAnimationFrame(frame);
-    draw(performance.now(),true);
+    draw(performance.now(),changed);
   }
   async function load() {
     view=await compose();
     renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
     const canvas=renderer.domElement;
-    canvas.className="art";
-    canvas.setAttribute("aria-hidden","true");
-    section.querySelector("template").after(canvas);
+    slot=document.createElement("div");
+    slot.className="art globe-slot";
+    slot.setAttribute("aria-hidden","true");
+    canvas.className="orbit-globe";
+    slot.append(canvas);
+    section.querySelector("template").after(slot);
     const resize=new ResizeObserver(()=>{
-      const pixels=T.MathUtils.clamp(Math.round(canvas.clientWidth*Math.max(1.35,devicePixelRatio)),512,1280);
-      if(canvas.width!==pixels) renderer.setSize(pixels,pixels,false);
+      fit();
       resume();
     });
-    resize.observe(canvas);
+    resize.observe(slot);
     canvas.addEventListener("webglcontextlost",resume);
     canvas.addEventListener("webglcontextrestored",resume);
     document.addEventListener("visibilitychange",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    notifyFlight=flight?.observeOrbit(canvas,shareDepth,view.planes);
+    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{
@@ -248,7 +263,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     load().catch(error=>{
       console.warn("Live Earth unavailable",error);
       cancelAnimationFrame(frame);
-      renderer?.domElement.remove();
+      section.querySelector(".globe-slot")?.remove();
       renderer?.dispose();
       renderer=null;
       fallback(section);
@@ -258,7 +273,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       visible=entry.isIntersecting;
-      if(!visible) view?.resetLap();
+      if(!visible && departure===null) view?.resetLap();
     }
     resume();
   },viewport).observe(section);

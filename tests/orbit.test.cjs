@@ -93,51 +93,56 @@ test("both gliders point along the flight path even when banking", async () => {
   }
 });
 
-test("the exit lap advances with the page and ends before the summer landing", async () => {
-  const {globeDeparture,departureLap}=await import("../scripts/flight.js");
+test("instant page turns and slow swipes show the same timed lap before descent", async () => {
+  const {globeDeparture}=await import("../scripts/flight.js");
   const {orbitMotion,lapSeconds}=await orbit;
-  for(const end of [.26,.36,.56]) {
-    const departure=globeDeparture(), advance=orbitMotion();
-    assert.equal(departure(280,700,true),null);
-    assert.equal(departure(0,700,true),null);
-    advance(lapSeconds,true,false);
-    let last=1;
-    for(let offset=2;offset<699;offset++) {
-      const fraction=departure(offset,700,true);
-      assert.equal(fraction,offset/700);
-      const lap=departureLap(fraction,end);
-      const p=advance(.01,true,false,lap).progress;
-      if(fraction<end) assert.ok(p>last && p<2);
-      else assert.equal(p,2);
-      last=p;
-    }
-    assert.equal(departure(700,700,true),null);
+  const fast=globeDeparture(),slow=globeDeparture(),advance=orbitMotion();
+  assert.equal(fast(280,700,true,0),null);
+  for(const step of [fast,slow]) assert.equal(step(0,700,true,5),null);
+  advance(lapSeconds,true,false);
+  for(let t=0;t<5400;t+=50) {
+    const frame=fast(700,700,true,10+t);
+    assert.deepEqual(frame,slow(Math.min(700,5+t*.2),700,true,10+t));
+    assert.equal(frame.lap,Math.min(1,t/4200));
+    assert.equal(frame.fly,Math.max(0,t-4200)/1200);
+    assert.equal(advance(.05,true,false,frame.lap).progress,1+frame.lap);
   }
+  assert.equal(fast(700,700,true,5410),null);
+  assert.equal(fast(700,700,true,8000),null);
 });
 
-test("upward scroll, reduced motion and direct jumps bypass the extra lap", async () => {
+test("reversing, jumping past summer or reducing motion releases the floating globe", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
   const step=globeDeparture();
-  for(const [offset,enabled] of [[-50,true],[240,false],[700,true],[1400,true]]) {
-    step(0,700,true);
-    assert.equal(step(offset,700,enabled),null);
-    assert.equal(step(300,700,true),null);
+  for(const [offset,enabled] of [[-50,true],[240,false],[600,true],[1400,true]]) {
+    step(0,700,true,0);
+    assert.equal(step(700,700,true,10).lap,0);
+    assert.equal(step(offset,700,enabled,50),null);
+    assert.equal(step(300,700,true,60),null);
   }
 });
 
-test("stopping or reversing a drag tracks its position without a timer", async () => {
-  const {globeDeparture,departureLap}=await import("../scripts/flight.js");
+test("a stalled drag lets the lap finish but cannot send the glider off screen", async () => {
+  const {globeDeparture}=await import("../scripts/flight.js");
   const read=globeDeparture();
-  read(0,800,true);
-  const at=offset=>departureLap(read(offset,800,true),.5);
-  const first=at(60);
-  assert.ok(first>0 && first<1);
-  assert.equal(at(60),first);
-  assert.equal(at(540),1);
-  assert.equal(at(60),first);
-  assert.equal(read(0,800,true),null);
-  assert.equal(at(60),first);
-  assert.equal(read(-60,800,true),null);
+  read(0,800,true,0);
+  for(let t=10;t<6000;t+=100) assert.equal(read(80,800,true,t).fly,0);
+  assert.equal(read(80,800,true,6010).lap,1);
+  assert.ok(read(800,800,true,6110).fly>0);
+  assert.equal(read(0,800,true,6150),null);
+  assert.equal(read(800,800,true,6200).lap,0);
+  assert.ok(read(800,800,true,50000).lap<.05);
+});
+
+test("the full orbit fits in the sky clear of the summer title and buttons", async () => {
+  const {summerGlobe}=await import("../scripts/flight.js");
+  for(const args of [[1280,760,56,924,335,443],[390,844,52,342,356,634],[320,568,52,295,235,431]]) {
+    const [width,height,top,right,bottom,landing]=args;
+    const [x,y,size]=summerGlobe(...args),r=size/2;
+    assert.ok(size>150 && x>=r && x+r<=width && y-r>=top && y+r<=height);
+    assert.ok(x-r>=right || y-r>=bottom);
+    assert.ok(y<landing);
+  }
 });
 
 test("the flight renderer cannot intercept input or move the document", () => {
