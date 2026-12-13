@@ -13,6 +13,7 @@ function fallback(section) {
 }
 
 function liveSky(section,flight) {
+  const cloudSpeed=0.5;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   const canvas=renderer.domElement;
@@ -26,7 +27,7 @@ function liveSky(section,flight) {
     if (!current) return;
     const {scene,camera}=current;
     if(last) elapsed+=Math.min(now-last,500)/1000;
-    scene.userData.cloudTime.value=reduced.matches ? 0 : elapsed;
+    scene.userData.cloudTime.value=reduced.matches ? 0 : elapsed*cloudSpeed;
     const trace=1-Math.min(1,scrollY/(innerHeight*.22));
     for(const line of scene.getObjectByName("Vapour trail").children) {
       line.material.opacity=line.material.userData.strength*trace;
