@@ -385,6 +385,8 @@ button:active, .actions a:active { transform: scale(.97); }
   .depth-scene.playing > :is(canvas, svg) { will-change: transform; }
 }
 .depth-scene img { width: 100%; height: 100%; object-fit: cover; }
+/* Let the browser lazy-load both sources together without painting the restoration atlas. */
+.depth-scene .depth-atlas { position: absolute; inset: 0; visibility: hidden; }
 .depth-scene .junk { transform-origin: 50% 88%; }
 #us .depth-scene, #uk .depth-scene {
   bottom: max(-1.2vw, -2svh); width: min(54.5vw, var(--screen)); height: auto;

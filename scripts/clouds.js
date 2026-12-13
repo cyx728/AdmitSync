@@ -52,6 +52,9 @@ export async function cloudBank(s) {
   const path=new URL("../assets/images/home/"+s.key+".webp",import.meta.url);
   const map=await new T.TextureLoader().loadAsync(path.href);
   map.colorSpace=T.SRGBColorSpace;
+  // All cloud samples explicitly read level zero, including at the seam.
+  map.generateMipmaps=false;
+  map.minFilter=T.LinearFilter;
   map.wrapS=map.wrapT=T.MirroredRepeatWrapping;
   const time={value:0},driftTime={value:0},detail={value:1};
   const material=new T.ShaderMaterial({

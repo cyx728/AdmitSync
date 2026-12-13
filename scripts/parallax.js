@@ -1,11 +1,11 @@
 import { harbour } from "./harbour.js?v=269370aa38fd";
-import { cameraProjection, oxford, rotunda } from "./architecture.js?v=34c4c8308868";
+import { cameraProjection, oxford, rotunda } from "./architecture.js?v=c6dad8116649";
 
 // Architecture uses the photographs' shared optical centre. The harbour
 // keeps its independent, wide vector coordinate system.
-function planes(stage,image) {
-  const w=image?.naturalWidth ?? 1672,h=image?.naturalHeight ?? 941;
-  const scale=Math.min(1.5,Math.max(1,stage.clientWidth*devicePixelRatio/w));
+function planes(stage,image,sheet,displayWidth) {
+  const w=image?.naturalWidth ?? image?.width ?? 1672,h=image?.naturalHeight ?? image?.height ?? 941;
+  const scale=Math.min(1.5,Math.max(1,Math.round(displayWidth)*devicePixelRatio/w));
   const layers=[];
   function add(element,name,depth,x,y,width,height,slope=0) {
     element.setAttribute("class",name);
@@ -32,17 +32,42 @@ function planes(stage,image) {
     add(svg,name,depth,x,y,width,height);
   }
   if(stage.closest("#uk")) {
-    oxford(paint,image);
+    oxford(paint,image,sheet);
     layers.reverse();
-  } else if(image) rotunda(paint,image);
+  } else if(image) rotunda(paint,image,sheet);
   else harbour(vector);
   stage.replaceChildren(...layers.map(l=>l.element));
-  return {layers,width:w,scale:stage.clientWidth/w,architecture:!!image};
+  return {layers,width:w,scale:displayWidth/w,architecture:!!image};
+}
+
+// drawImage can synchronously decode WebP again even after img.decode().
+// Decode the cached response off the rendering path, never request it twice.
+async function cachedBitmap(image) {
+  if(typeof createImageBitmap==="undefined") return null;
+  try {
+    const response=await fetch(image.currentSrc,{cache:"only-if-cached",mode:"same-origin"});
+    if(response.ok) return await createImageBitmap(await response.blob());
+  } catch {
+    // Private browsing and disabled caches can make this unavailable.
+  }
+  return null;
+}
+
+async function campusLayers(image,sheet) {
+  image.loading="eager";
+  if(sheet) sheet.loading="eager";
+  // The source remains visible during decoding. If the atlas is unavailable,
+  // rebuild from the source photograph with the original canvas algorithm.
+  await image.decode();
+  const height=image.closest("#us") ? 1072 : 3762;
+  const valid=sheet?.complete && sheet.naturalWidth===1254 && sheet.naturalHeight===height;
+  return Promise.all([cachedBitmap(image),valid ? cachedBitmap(sheet) : null]);
 }
 
 export function startParallax(reduced,viewport) {
   const visible=new Set();
   const scenes=new Map();
+  const widths=new WeakMap();
   let x=0,y=0,tx=0,ty=0,frame=0,last=0,time=0;
   function draw(now) {
     frame=0;
@@ -90,20 +115,26 @@ export function startParallax(reduced,viewport) {
   }
   const resize=new ResizeObserver(entries=>{
     for(const {target,contentRect} of entries) {
+      widths.set(target,contentRect.width);
       const scene=scenes.get(target);
-      scene.scale=contentRect.width/scene.width;
+      if(scene) scene.scale=contentRect.width/scene.width;
     }
     wake();
   });
   const prepare=new IntersectionObserver(entries=>{
-    for(const {target:stage,isIntersecting} of entries) {
+    for(const {target:stage,isIntersecting,boundingClientRect} of entries) {
       if(!isIntersecting) continue;
       prepare.unobserve(stage);
-      const image=stage.querySelector("img");
-      if(image) image.loading="eager";
-      Promise.resolve(image?.decode()).then(()=>{
-        scenes.set(stage,planes(stage,image));
-        resize.observe(stage);
+      const image=stage.querySelector("img:not(.depth-atlas)");
+      const ready=image ? campusLayers(image,stage.querySelector(".depth-atlas")) : Promise.resolve([]);
+      ready.then(([source,sheet])=>{
+        // Avoid forcing layout while inserting a stack of new canvases.
+        try {
+          scenes.set(stage,planes(stage,source || image,sheet,widths.get(stage) ?? boundingClientRect.width));
+        } finally {
+          source?.close();
+          sheet?.close();
+        }
         wake();
       }).catch(error=>console.warn("Could not prepare parallax",error));
     }
@@ -117,6 +148,7 @@ export function startParallax(reduced,viewport) {
     wake();
   },viewport);
   for(const stage of document.querySelectorAll(".depth-scene")) {
+    resize.observe(stage);
     prepare.observe(stage);
     exposure.observe(stage);
   }

@@ -9,12 +9,16 @@
     <link rel="stylesheet" href="css/style.css?v=3f67a0a2638b" />
     <link rel="stylesheet" href="css/countdowns.css?v=2422bdd81e64" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=bfc316ff927f" />
+    <link rel="stylesheet" href="css/home.css?v=470fd9f4becb" />
+    <link rel="preload" as="image" href="assets/images/home/plane-mobile.webp" media="(max-aspect-ratio: 4/5)" crossorigin />
+    <link rel="preload" as="image" href="assets/images/home/plane.webp" media="not all and (max-aspect-ratio: 4/5)" crossorigin />
+    <link rel="modulepreload" href="assets/vendor/three/three.module.min.js" />
+    <link rel="modulepreload" href="assets/vendor/three/three.core.min.js" />
     <script src="scripts/main.js?v=97a2c71bb948" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
     <script src="scripts/home.js?v=44b0a646b901" defer></script>
-    <script type="module" src="scripts/stills.js?v=212cf5e38ac9"></script>
+    <script type="module" src="scripts/stills.js?v=98849f9c0f24"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -78,6 +82,7 @@
         <div class="scene-visual" aria-hidden="true">
           <div class="art depth-scene">
             <img src="assets/images/home/america.webp" loading="lazy" alt="" />
+            <img class="depth-atlas" src="assets/images/home/baked/america-depth.webp" loading="lazy" fetchpriority="low" alt="" />
           </div>
         </div>
         <div class="copy">
@@ -108,6 +113,7 @@
         <div class="scene-visual" aria-hidden="true">
           <div class="art depth-scene">
             <img src="assets/images/home/britain.webp" loading="lazy" alt="" />
+            <img class="depth-atlas" src="assets/images/home/baked/britain-depth.webp" loading="lazy" fetchpriority="low" alt="" />
           </div>
         </div>
         <div class="copy">

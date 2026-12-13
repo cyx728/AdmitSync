@@ -7,6 +7,58 @@ const sharp = require("sharp");
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "assets/images/home/baked");
 
+// Run inside the same browser as the source artwork. Each depth layer
+// reuses unchanged pixels from the previous one, including the original
+// WebP. Saving the entire decoded photograph again would cost megabytes.
+async function bakeCampuses() {
+  const { rotunda, oxford } = await import("/scripts/architecture.js");
+  for (const [name, build] of [["america", rotunda], ["britain", oxford]]) {
+    const image = new Image();
+    image.src = "/assets/images/home/" + name + ".webp";
+    await image.decode();
+    const w = image.naturalWidth;
+    if (w !== 1254 || image.naturalHeight !== w) throw Error("Unexpected campus size");
+    const gallery = build === rotunda;
+    const y = gallery ? 576 : 0, h = gallery ? 536 : w;
+    function surface(height) {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = height;
+      return canvas.getContext("2d");
+    }
+    const source = surface(w);
+    source.drawImage(image, 0, 0);
+    const atlas = surface(h * (gallery ? 2 : 3));
+    const pixels = ctx => new Uint32Array(ctx.getImageData(0, y, w, h).data.buffer);
+    let previous = pixels(source), row = 0;
+    function capture(ctx) {
+      const next = pixels(ctx);
+      const patch = atlas.createImageData(w, h);
+      const rgba = new Uint32Array(patch.data.buffer);
+      for (let i = 0; i < next.length; i++) {
+        if (next[i] !== previous[i]) rgba[i] = next[i];
+        previous[i] = next[i] === previous[i] ? 0xffffffff : 0;
+      }
+      if (gallery) {
+        const mask = atlas.createImageData(w, h);
+        new Uint32Array(mask.data.buffer).set(previous);
+        atlas.putImageData(mask, 0, row);
+        row += h;
+      }
+      atlas.putImageData(patch, 0, row);
+      row += h;
+      previous = next;
+    }
+    // Oxford captures the three restored backgrounds between its vector
+    // cuts. Only the US gallery needs to execute its paint callback.
+    build((layer, depth, x, top, width, height, draw) => {
+      if (layer === "gallery") draw(surface(w));
+    }, image, null, capture);
+    if (row !== atlas.canvas.height) throw Error("Incomplete campus atlas");
+    await window.saveLayer(name + "-depth", atlas.canvas.toDataURL());
+  }
+}
+
 async function bake() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -37,6 +89,8 @@ async function bake() {
       if (!(await pixels(data)).equals(await pixels(file))) throw Error("Pixel mismatch: " + name);
       console.log(name, size);
     });
+    await page.evaluate(bakeCampuses);
+    if (process.argv.includes("--campuses")) return;
     await page.evaluate(async () => {
       const T = await import("/assets/vendor/three/three.module.min.js");
       const { buildDiorama, disposeScene } = await import("/scripts/dioramas.js");

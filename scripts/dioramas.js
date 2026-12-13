@@ -1,6 +1,6 @@
 import { globe } from "./globe.js?v=fb3acec1d77e";
 import { oxford } from "./oxford.js?v=c9d2afbd4ddf";
-import { cloudBank } from "./clouds.js?v=4cc33e578147";
+import { cloudBank } from "./clouds.js?v=d02e29e56054";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Coordinates in the model builders use x right, y down and z toward the lens.
@@ -94,25 +94,31 @@ function studio(key) {
   }
   function sky() {
     const g=new T.PlaneGeometry(width*3,height*2,28,96);
-    const p=g.attributes.position,colors=[];
+    const p=g.attributes.position,colors=new Float32Array(3*p.count);
     const [top,mid,low]=skies[key].map(hex=>new T.Color(hex));
     const isPlane=key.startsWith("plane");
     const knee=isPlane ? .66:.52;
+    const blue=new T.Color(0x279bff), row=new T.Color(), c=new T.Color();
+    let previousY;
     for(let i=0;i<p.count;i++) {
       const v=T.MathUtils.clamp(.5-p.getY(i)/height,0,1);
-      const t=T.MathUtils.smoothstep(v,knee,isPlane ? .88:1);
-      const c=top.clone().lerp(mid,Math.min(1,v/knee)).lerp(low,t);
+      if(v!==previousY) {
+        const t=T.MathUtils.smoothstep(v,knee,isPlane ? .88:1);
+        row.copy(top).lerp(mid,Math.min(1,v/knee)).lerp(low,t);
+        previousY=v;
+      }
+      c.copy(row);
       if (isPlane) {
         const edge=Math.min(1,Math.abs(p.getX(i)/width)*2);
-        c.lerp(new T.Color(0x279bff),edge*v*.5);
+        c.lerp(blue,edge*v*.5);
       }
       if(key==="earth") {
         const d=(p.getX(i)/109)**2+((p.getY(i)+146)/13)**2;
         c.lerp(new T.Color(0x445b78),Math.exp(-d)*.96);
       }
-      colors.push(...c.toArray());
+      c.toArray(colors,i*3);
     }
-    g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+    g.setAttribute("color",new T.BufferAttribute(colors,3));
     const backdrop=new T.MeshBasicMaterial({vertexColors:true});
     backdrop.onBeforeCompile=shader=>{
       shader.fragmentShader=shader.fragmentShader.replace("#include <colorspace_fragment>",`

@@ -1,5 +1,5 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
-import { flightModel } from "./dioramas.js?v=f98db83d27b1";
+import { flightModel } from "./dioramas.js?v=15d95a58098a";
 import { rotatingEarth } from "./globe.js?v=fb3acec1d77e";
 
 const tau=2*Math.PI;

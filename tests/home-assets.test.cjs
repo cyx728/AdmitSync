@@ -31,6 +31,20 @@ test("baked layers use lossless WebP at the original canvas dimensions", () => {
     assert.equal(((dimensions >>> 14) & 0x3fff) + 1, height, name);
   }
   check("summer", 1672, 941);
+  check("america-depth", 1254, 2 * 536);
+  check("britain-depth", 1254, 3 * 1254);
   for (const id of ["flags", "map"]) check(id, 512, 512);
   for (let ring = 1; ring <= 4; ring++) check("crests-" + ring, 1920, 1080);
+});
+
+test("campus scenes pair a lazy source with its matching restoration atlas", () => {
+  const html = read("index.html").toString();
+  for (const [id, name] of [["us", "america"], ["uk", "britain"]]) {
+    const section = html.split('<section id="' + id + '"')[1].split("</section>")[0];
+    const images = section.match(/<img\b[^>]+>/g);
+    assert.ok(images.some(tag => tag.includes("/" + name + '.webp"')));
+    const atlas = images.find(tag => tag.includes('class="depth-atlas"'));
+    assert.ok(atlas.includes("baked/" + name + '-depth.webp"'));
+    assert.ok(atlas.includes('loading="lazy"'));
+  }
 });

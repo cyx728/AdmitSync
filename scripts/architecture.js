@@ -90,7 +90,19 @@ function cut(ctx,image,path) {
   ctx.restore();
 }
 
-export function rotunda(paint,image) {
+// The baked gallery keeps a binary mask for the original photograph and
+// a lossless overlay for the reconstructed columns and antialiased edges.
+function restoreGallery(image,sheet) {
+  const wall=surface(1254,1254);
+  wall.drawImage(sheet,0,0,1254,536,0,576,1254,536);
+  wall.globalCompositeOperation="source-in";
+  wall.drawImage(image,0,0);
+  wall.globalCompositeOperation="source-over";
+  wall.drawImage(sheet,0,536,1254,536,0,576,1254,536);
+  return wall.canvas;
+}
+
+export function rotunda(paint,image,sheet,capture) {
   paint("stars",-25,0,0,1254,520,c=>{
     for(let i=0;i<105;i++) {
       const x=(i*593.36)%1254,y=(293*i*i+7.13*i)%520;
@@ -122,7 +134,8 @@ export function rotunda(paint,image) {
     `M${l} 594H${r}L${br} 1029L${pr} 1058V1094H${pl}V1058L${bl} 1029Z`).join("");
   const recess=5;
   paint("gallery",recess,110,572,1030,540,c=>{
-    const wall=gallery(image,new Path2D(gaps));
+    const wall=sheet ? restoreGallery(image,sheet) : gallery(image,new Path2D(gaps));
+    capture?.(wall.getContext("2d"));
     c.drawImage(wall,0,0);
     wall.width=0;
   });
@@ -192,12 +205,20 @@ const halls=`M0 627L48 627L51 590L56 583L63 627L68 622L75 573L84 622L120 634
   L1127 529L1149 528L1158 470L1167 518L1186 518L1194 434L1205 518L1217 517
   L1225 527L1234 526L1243 466L1251 529H1254V1254H0Z`;
 
-export function oxford(paint,image) {
+export function oxford(paint,image,sheet,capture) {
   const base=surface(1254,1254);
   base.drawImage(image,0,0);
+  let row=0;
   function lift(name,depth,outline,x,y,w,h,patches=[]) {
     const mask=new Path2D(outline);
     paint(name,depth,x,y,w,h,c=>cut(c,base.canvas,mask));
+    // One delta per successive depth plane. Keep the vector cut at the
+    // actual display scale so fractional DPR and the camera stay unchanged.
+    if(sheet) {
+      base.drawImage(sheet,0,row,1254,1254,0,0,1254,1254);
+      row+=1254;
+      return;
+    }
     base.save();
     base.globalCompositeOperation="destination-out";
     base.lineJoin="round";
@@ -220,6 +241,7 @@ export function oxford(paint,image) {
     }
     base.restore();
     extend(base);
+    capture?.(base);
   }
   lift("parapet",22,parapet,0,778,1254,476,[
     [151,62,30,130,770,822],[148,21,31,144,822,899],[256,35,155,115,816,901],
@@ -245,8 +267,9 @@ export function oxford(paint,image) {
     [265,46,310,78,627,837],[941,42,869,75,625,771],
     [933,51,883,58,771,919],
   ]);
-  // Omit the printed aircraft. The live glider occupies the same sky.
-  base.clearRect(878,265,90,52);
+  // The last baked delta already removes the printed aircraft. Clearing
+  // twice would leave holes wherever the replacement colour was identical.
+  if(!sheet) base.clearRect(878,265,90,52);
   lift("halls",-6,halls,0,425,1254,829);
   paint("spires",-18,0,0,1254,1254,c=>c.drawImage(base.canvas,0,0));
   base.canvas.width=0;
