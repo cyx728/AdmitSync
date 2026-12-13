@@ -30,12 +30,14 @@ function landing(section,compact,portrait,top,height,width) {
       const y=art.top+scrollY+art.height*.105;
       return [Math.min(width-span*.82,art.left+art.width*.864),Math.max(y,top+span*.75),span];
     }
-    const span=Math.min(132,width*(compact ? .17 : .083));
-    const skyline=art.bottom+scrollY-art.height*(compact ? .5 : .4);
+    const portraitHarbour=width<=innerHeight;
+    const span=Math.min(132,width*(portraitHarbour ? .17 : .083),(art.bottom-copy.bottom)*.25);
+    const skyline=art.bottom+scrollY-art.height*(portraitHarbour ? .5 : .4);
     const y=Math.max((copy.bottom+scrollY+skyline)/2,copy.bottom+scrollY+span*.43+16);
     // Leave room for the IFC spire when a short portrait screen crops the harbour.
     const tower=art.left+art.width*.68;
-    const x=compact ? clamp(tower+span*1.14,width*.39,width*.61) : width*.225;
+    const bank=art.left+art.width*.25;
+    const x=portraitHarbour ? clamp(tower+span*1.14,width*.39,width*.61) : Math.min(width*.225,bank-span*.73);
     return [x,y,span];
   }
   const image=section.querySelector("canvas.art");

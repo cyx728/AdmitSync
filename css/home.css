@@ -119,8 +119,8 @@ button:active, .actions a:active { transform: scale(.97); }
 #intro:has(.pinned-countdowns:not([hidden])) { padding-bottom: 120px; }
 #hk {
   --tone: #211637; --button: #442783;
-  background: radial-gradient(ellipse 67% 42% at 67% 86%, #ffe6ce, transparent),
-    linear-gradient(170deg,#d4c6fa,#ead6fb 50%,#ffcfe9 85%);
+  background: radial-gradient(ellipse 57% 24% at 70% 79%, #ffdbdf, transparent),
+    linear-gradient(#dacbfc, #e4cefb 48%, #fbd4ee 76%, #f5cfed);
 }
 #summer { --paper: #ffb185; --tone: #36180d; --button: #371b13; }
 #summer .art { object-position: center 35%; }
@@ -277,29 +277,72 @@ button:active, .actions a:active { transform: scale(.97); }
   right: -1.8%; bottom: -1.2vw; width: min(54.5vw, 98svh); height: auto;
   aspect-ratio: 1; mask-image: linear-gradient(to right, transparent 2%, black 15%);
 }
-#hk.scene { padding-bottom: min(32vw, 53svh); }
-#hk .art.depth-scene {
-  width: 104vw; height: min(58.53vw, 99svh); left: 50%; translate: -50% 0;
-  mask-image: none; bottom: -1px;
+/* The skyline occupies the lower half of the SVG. Fit that half in the
+   space left by the translated copy, leaving room for the glider. */
+#hk.scene { padding: clamp(22px, 7svh, 100px) 0 0; }
+#hk .copy { max-width: 88vw; }
+#hk .harbour-frame {
+  width: 100%; flex: 1 0 150px; position: relative; z-index: -1;
+  container-type: size; pointer-events: none;
 }
+#hk .art.depth-scene {
+  width: 104vw; width: clamp(73vw, 350cqh - 92px, 104vw);
+  height: auto; aspect-ratio: 1672 / 941; max-height: calc(200% - 42px);
+  left: 50%; translate: -50% 0; mask-image: none; bottom: -1px;
+}
+#hk .harbour-frame::after {
+  content: ""; position: absolute; inset: 0; opacity: .13;
+  mask-image: linear-gradient(transparent, black 68%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+#hk .harbour-lamps { opacity: .8; }
 @media (max-width:800px), (max-aspect-ratio:1/1) {
   #us .depth-scene {
     width: 104vw; max-height: none; bottom: -2vw; right: auto; flex: none;
     mask-image: linear-gradient(transparent, black 10%); margin-top: auto;
   }
-  #hk.scene { padding-bottom: calc(min(76.3vw, 47.3svh) + 68px); }
+}
+@media (max-aspect-ratio:1/1) {
   #hk .art.depth-scene {
-    width: min(271vw, 168svh); height: auto; aspect-ratio: 1672 / 941;
-    min-width: 105vw; left: 96.5%; translate: -96.5% 0;
+    width: min(271vw, 168svh); width: clamp(104vw, 350cqh - 190px, 271vw);
+    left: 96.5%; translate: -96.5% 0;
   }
 }
 @media (max-width:800px) and (max-height:750px) and (orientation:portrait) {
   #us.scene, #hk.scene { padding-top: 5svh; }
   #us .depth-scene { height: min(104vw, 51svh); }
-  #hk.scene { padding-bottom: calc(36.9svh + 50px); }
-  #hk .art.depth-scene { width: 131svh; }
+}
+@media (max-height: 640px) {
+  #hk.scene { padding-top: 3svh; }
+  #hk .copy .eyebrow { font-size: 14px; margin-bottom: 5px; }
+  #hk .copy h2 { font-size: clamp(29px, 7svh, 42px); }
+  #hk .copy h2 + p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+  #hk .copy .actions { margin-top: 12px; gap: 8px 14px; }
+  #hk .actions a { min-height: 38px; font-size: 14px; }
+  #hk .primary { padding: 8px 14px; }
+  #hk .harbour-frame { flex-basis: min(28svh, 120px); }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  #hk.scene { padding-top: 2svh; }
+  #hk .copy .eyebrow { font-size: 13px; line-height: 1.15; margin-bottom: 2px; }
+  #hk .copy h2 { font-size: 26px; }
+  #hk .copy h2 + p { font-size: 15px; line-height: 1.3; margin-top: 4px; }
+  #hk .copy .actions { margin-top: 8px; }
+  #hk .art.depth-scene {
+    width: clamp(73vw, 350cqh - 32px, 104vw);
+    max-height: calc(200% - 18px);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes harbour-windows {
+    0%, 16%, 86%, 100% { opacity: .05; }
+    23%, 54%, 68%, 77% { opacity: 1; }
+    61% { opacity: .45; }
+  }
+  #hk .harbour-lamps {
+    animation: harbour-windows var(--period) ease-in-out var(--offset) infinite paused;
+  }
+  #hk .depth-scene.playing .harbour-lamps { animation-play-state: running; }
   @keyframes starlight { 50% { opacity: .46; } }
   @keyframes evening {
     0%,100% { transform: translate3d(-7%,0,0); opacity: .32; }
@@ -310,7 +353,7 @@ button:active, .actions a:active { transform: scale(.97); }
   .depth-scene.playing :is(.stars,.reflections) { animation-play-state: running; }
   #hk .depth-scene::before, #us .depth-scene::before {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 39% 11% at 69% 69%, #ffefbc, transparent);
+    background: radial-gradient(ellipse 46% 15% at 69% 69%, #ffe3d7, transparent);
     animation: evening 16s ease-in-out infinite paused;
   }
   #us .depth-scene::before { background: radial-gradient(ellipse 36% 24% at 65% 28%, #1756c7, transparent); }

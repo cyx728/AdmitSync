@@ -1,8 +1,8 @@
-import { startFlight } from "./flight.js?v=6e6ff340d384";
+import { startFlight } from "./flight.js?v=52a5652b1f0d";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=dbbcb817d265";
 import { pin, medallions } from "./models.js";
-import { startParallax } from "./parallax.js?v=0227a32cf6ba";
+import { startParallax } from "./parallax.js?v=0e41de408765";
 import { tiltControl } from "./tilt.js?v=9308742b9f95";
 
 const scenes={intro:"plane",uk:"britain",other:"earth",summer:"summer"};
