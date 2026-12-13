@@ -6,13 +6,14 @@ const tau=2*Math.PI;
 export const lapSeconds=5.4;
 export const rotationSeconds=48;
 
-// Orthogonal, equal-length radii define a circle centred on the Earth.
-// Tilt it away from the viewer just enough to pass behind the globe.
-export function orbitPath() {
-  const start=new T.Vector3(115,105,6);
-  const quarter=new T.Vector3(start.y,-start.x,0)
-    .setLength(start.length())
-    .applyAxisAngle(start.clone().normalize(),T.MathUtils.degToRad(38));
+// Local +Y is the model's spin axis. Start on the visible, right-hand
+// part of its equator and travel in the same direction as the Earth.
+export function orbitPath(earth) {
+  const axis=new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
+  const start=new T.Vector3(axis.y,-axis.x,0);
+  if(start.lengthSq()<1e-10) start.set(1,0,0);
+  start.setLength(161).applyAxisAngle(axis,T.MathUtils.degToRad(-32));
+  const quarter=new T.Vector3().crossVectors(axis,start);
   return {
     length:tau*start.length(),
     getPointAt(u,target=new T.Vector3()) {
@@ -134,11 +135,12 @@ function vapour(curve) {
 
 export function orbitMotion() {
   let seconds=0,lap=0;
-  return (dt,docked,quiet)=>{
+  return (dt,active,quiet)=>{
     if(!quiet) seconds+=dt;
-    if(!docked) lap=0;
+    if(!active) lap=0;
     else lap=quiet ? 1 : Math.min(1,lap+dt/lapSeconds);
-    return {seconds,progress:lap*lap*(3-2*lap)};
+    // Take off as the page moves and ease to rest at the end of the lap.
+    return {seconds,progress:lap*(.5+lap*(2-1.5*lap))};
   };
 }
 
@@ -148,21 +150,19 @@ async function compose() {
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
-  const curve=orbitPath(),wake=vapour(curve);
+  const curve=orbitPath(earth),wake=vapour(curve);
   const pilots=[orbitPilot(false),orbitPilot(true)];
-  const dockPoses=pilots.map(({plane,aim})=>{
-    aim(curve.getTangentAt(0));
-    return plane.quaternion.clone();
-  });
-  scene.add(softShadow(),earth,wake.ribbon,...pilots.map(pilot=>pilot.plane));
+  const planes=pilots.map(pilot=>pilot.plane);
+  scene.add(softShadow(),earth,wake.ribbon,...planes);
   const motion=orbitMotion();
   const tangent=new T.Vector3();
   let pitch=0,yaw=0,rest=0;
-  function animate(dt,docked,mobile,quiet,tx,ty) {
-    const {seconds,progress}=motion(dt,docked,quiet);
+  function animate(dt,active,shared,mobile,quiet,tx,ty) {
+    const {seconds,progress}=motion(dt,active,quiet);
     earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
-    pilots[0].plane.visible=docked && !mobile;
-    pilots[1].plane.visible=docked && mobile;
+    planes[0].visible=shared && !mobile;
+    planes[1].visible=shared && mobile;
+    wake.ribbon.visible=shared;
     const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
     curve.getTangentAt(progress,tangent);
@@ -178,16 +178,16 @@ async function compose() {
     plane.rotateY(idle*(.17*yaw+.013*Math.sin(t*.73)));
     plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
-    plane.scale.setScalar(57*(1+(plane.position.z-6)*.00062));
+    plane.scale.setScalar(57*(1+plane.position.z*.00062));
     wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,dockPoses,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,planes,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,frame=0,last=0,visible=false,docked=false,tx=0,ty=0;
+  let view,renderer,notifyFlight,frame=0,last=0,visible=false,shared=!flight,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -197,19 +197,20 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,docked,mobile.matches,quiet,tx,ty);
+    view.animate(dt,visible,shared,mobile.matches,quiet,tx,ty);
     renderer.render(view.scene,view.camera);
+    if(!shared) notifyFlight?.();
   }
   function resume() {
     cancelAnimationFrame(frame);
     last=0;
     draw(performance.now());
   }
-  function dock(value) {
-    if(docked===value) return;
-    docked=value;
-    // A direct jump to another chapter can stop drawing before the next tick.
-    if(!value) view.resetLap();
+  // This switch only moves the glider between renderers. Its lap is
+  // already running while the incoming chapter is partially visible.
+  function shareDepth(value) {
+    if(shared===value) return;
+    shared=value;
     resume();
   }
   async function load() {
@@ -230,9 +231,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     document.addEventListener("visibilitychange",resume);
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    if(flight) flight.observeOrbit(canvas,dock,view.dockPoses);
-    else new IntersectionObserver(([entry])=>dock(entry.intersectionRatio>=.9),
-      {...viewport,threshold:.9}).observe(section);
+    notifyFlight=flight?.observeOrbit(canvas,shareDepth,view.planes);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{
@@ -248,8 +247,11 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     });
   },{rootMargin:"450px 0px"});
   preload.observe(section);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+  new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      visible=entry.isIntersecting;
+      if(!visible) view?.resetLap();
+    }
     resume();
   },viewport).observe(section);
   return (x,y)=>{tx=x;ty=y;};

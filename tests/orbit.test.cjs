@@ -1,12 +1,22 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const orbit = import("../scripts/orbit.js");
+const three = import("../assets/vendor/three/three.module.min.js");
 
-test("a single tilted circle returns to the same dock on the same heading", async () => {
+async function spinningEarth() {
+  const T = await three;
+  const earth = new T.Object3D();
+  earth.rotation.set(12*Math.PI/180,1.3,-23.44*Math.PI/180,"ZXY");
+  return earth;
+}
+
+test("the circle stays in the equatorial plane throughout a full rotation", async () => {
   const {orbitPath} = await orbit;
-  const path = orbitPath();
+  const T = await three;
+  const earth = await spinningEarth();
+  const path = orbitPath(earth);
   const start = path.getPointAt(0);
-  assert.deepEqual(start.toArray(),[291-176,174-69,6]);
+  assert.ok(start.z>0 && Math.hypot(start.x,start.y)>132);
   assert.ok(start.distanceTo(path.getPointAt(1)) < 1e-6);
   assert.ok(path.getTangentAt(0).dot(path.getTangentAt(1)) > .999);
   let front = false, back = false, turns = 0;
@@ -18,7 +28,11 @@ test("a single tilted circle returns to the same dock on the same heading", asyn
     assert.ok(Math.abs(tangent.dot(p))<1e-6);
     assert.ok(tangent.dot(path.getPointAt(u+.0001).sub(path.getPointAt(u-.0001)).normalize())>.999999);
     const projected = Math.hypot(p.x,p.y);
-    assert.ok(projected>start.length()*.78);
+    earth.rotation.y+=2*Math.PI/500;
+    const axis = new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
+    assert.ok(Math.abs(axis.dot(p))<1e-6);
+    assert.ok(Math.abs(axis.dot(tangent))<1e-6);
+    assert.ok(orbitPath(earth).getPointAt(u).distanceTo(p)<1e-6);
     if (projected<128) {
       front ||= p.z>0;
       back ||= p.z<0;
@@ -30,9 +44,26 @@ test("a single tilted circle returns to the same dock on the same heading", asyn
   assert.ok(Math.abs(Math.abs(turns)-2*Math.PI)<1e-6);
 });
 
+test("the path follows the model axis even when the globe tilt changes", async () => {
+  const {orbitPath} = await orbit;
+  const T = await three;
+  const earth = await spinningEarth();
+  for(const tilt of [0,.65,Math.PI/2]) {
+    earth.rotation.x=tilt;
+    const path = orbitPath(earth);
+    const axis = new T.Vector3(0,1,0).applyQuaternion(earth.quaternion);
+    for(const u of [0,.25,.5,.75]) {
+      const point = path.getPointAt(u);
+      assert.ok(Math.abs(point.dot(axis))<1e-6);
+      assert.ok(point.length()>150);
+      assert.ok(axis.clone().cross(point).normalize().dot(path.getTangentAt(u))>.999999);
+    }
+  }
+});
+
 test("both gliders point along the flight path even when banking", async () => {
   const {orbitPath,orbitPilot} = await orbit;
-  const path = orbitPath();
+  const path = orbitPath(await spinningEarth());
   for(const mobile of [false,true]) {
     const {plane,aim} = orbitPilot(mobile);
     const keel = plane.getObjectByName("Keel").geometry.attributes.position;
@@ -50,7 +81,10 @@ test("each visit starts exactly one lap without resetting the Earth or wake cloc
   const {orbitMotion,lapSeconds} = await orbit;
   const advance = orbitMotion();
   assert.equal(advance(1,false,false).progress,0);
-  assert.equal(advance(lapSeconds/2,true,false).progress,.5);
+  const firstFrame = advance(1/60,true,false);
+  assert.ok(firstFrame.progress>.001);
+  const halfway = advance(lapSeconds/2-1/60,true,false);
+  assert.ok(halfway.progress>.5 && halfway.progress<.6);
   const end = advance(lapSeconds/2,true,false);
   assert.equal(end.progress,1);
   assert.equal(advance(lapSeconds*2,true,false).progress,1);
@@ -58,7 +92,7 @@ test("each visit starts exactly one lap without resetting the Earth or wake cloc
     assert.equal(advance(0,false,false).progress,0);
     assert.equal(advance(0,true,false).progress,0);
     const again = advance(lapSeconds/2,true,false);
-    assert.equal(again.progress,.5);
+    assert.ok(Math.abs(again.progress-halfway.progress)<1e-6);
     assert.ok(again.seconds>end.seconds);
     assert.equal(advance(lapSeconds,true,false).progress,1);
   }
