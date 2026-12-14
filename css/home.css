@@ -192,14 +192,16 @@ button:active, .actions a:active { transform: scale(.97); }
 .next:hover::before { translate: 0 3px; }
 #intro .pinned-countdowns {
   width: min(100%, 510px); margin: 18px 0 0; padding: 14px 20px; text-align: left;
-  flex: 1 0 96px; max-height: max-content; overflow: auto;
+  flex: 1 0 96px; max-height: max-content; overflow: auto; color: var(--text);
   border-radius: 22px; border-color: #fffc; background: #fffffff0; backdrop-filter: blur(24px);
 }
+#intro .pinned-countdowns:has(li:nth-child(4)) li { padding-block: 5px; }
 #intro .pinned-countdown-title {
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "PuHuiTi Pins", "Alibaba PuHuiTi", sans-serif;
 }
 #intro:has(.pinned-countdowns:not([hidden])) {
-  padding-block: 4svh 100px;
+  /* Keep a landing area between the countdowns and the next-page button. */
+  padding-block: 4svh clamp(150px, 28svh, 330px);
 }
 #intro .copy { flex: none; }
 #summer { --paper: #193751; --tone: white; --button: white; --label: #102f50; }
@@ -413,7 +415,7 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 @media (max-height: 580px) {
   #intro .next, #intro .tilt:not([hidden]) { bottom: 10px; }
-  #intro:has(.pinned-countdowns:not([hidden])) { padding-block: 2svh 76px; }
+  #intro:has(.pinned-countdowns:not([hidden])) { padding-block: 2svh 142px; }
   #intro .pinned-countdowns { padding: 8px 12px; margin-top: 10px; }
   .feature { padding-block: 2svh; }
   .feature .copy h2, #other .copy h2, .scene .copy h2 { font-size: clamp(24px, 6.4svh, 34px); }
@@ -459,12 +461,31 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 @media (min-width: 900px) and (orientation: landscape), (max-height: 540px) and (min-aspect-ratio: 6/5) {
   #intro:has(.pinned-countdowns:not([hidden])) {
-    flex-direction: row; justify-content: space-evenly; gap: 3vw; padding: 2svh 3vw 80px;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 4vw;
+    padding: 3svh 6vw calc(var(--screen) * .45);
   }
-  #intro:has(.pinned-countdowns:not([hidden])) .copy { width: 46%; }
+  #intro:has(.pinned-countdowns:not([hidden])) .copy { width: 50%; }
   #intro .pinned-countdowns {
-    flex: 0 1 510px; margin: 0; max-height: calc(var(--screen) - 2svh - 80px);
+    flex: 0 1 460px;
+    margin: 0;
+    max-height: calc(var(--screen) * .55 - 3svh);
   }
+}
+@media (min-width: 900px) and (min-height: 541px) and (orientation: landscape) {
+  #intro .pinned-countdowns:not(:has(li:nth-child(3))) {
+    align-self: flex-start;
+    margin-top: 6svh;
+    max-height: calc(var(--screen) * .55 - 9svh);
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  #intro:has(.pinned-countdowns:not([hidden])) {
+    padding: 2svh 4vw calc(var(--screen) * .4);
+    gap: 3vw;
+  }
+  #intro .pinned-countdowns { max-height: calc(var(--screen) * .6 - 2svh); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive { from { opacity: 0; transform: translateY(18px); } }

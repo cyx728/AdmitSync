@@ -243,3 +243,57 @@ test("the large hero stays centered with the actual canvas in both layouts",asyn
     assert.ok(size>width*.35 && size<=width*.87);
   }
 });
+
+test("pinned countdowns leave a centered landing clear of the copy, list and next arrow",async t=>{
+  const {landing}=await import("../scripts/flight.js");
+  const {flightModel}=await import("../scripts/dioramas.js");
+  const {Box3}=await import("../assets/vendor/three/three.module.min.js");
+  global.scrollY=160;
+  t.after(()=>delete global.scrollY);
+  for(const [width,height,top,copyBottom,panels,next,portrait] of [
+    [1690,772,56,419,[240,298,393,413,447],751,false],
+    [390,792,52,276,[423,503,580,608,608],766,true],
+    [320,516,52,231,[380,426],514,true],
+    [844,334,56,224,[181,256],336,false],
+  ]) {
+    const plane=flightModel(portrait);
+    const box=rect=>({getBoundingClientRect:()=>rect});
+    for(const panelBottom of panels) {
+      const intro={id:"intro",querySelector:selector=>({
+        ".copy":box({bottom:copyBottom-scrollY}),
+        ".pinned-countdowns:not([hidden])":box({bottom:panelBottom-scrollY}),
+        ".next":box({top:next-scrollY}),
+      })[selector]};
+      const [x,y,size]=landing(intro,portrait,portrait,top,height,width,{});
+      assert.equal(x,width/2);
+      assert.ok(size>Math.min(.3*width,.30*height));
+      for(const mx of [-1,0,1]) for(const my of [-1,0,1]) {
+        plane.rotation.set(.11*my,.18*mx,.06*mx-.135*my,"ZXY");
+        const bounds=new Box3().setFromObject(plane,true);
+        assert.ok(y-bounds.max.y*size>Math.max(copyBottom,panelBottom));
+        assert.ok(y-bounds.min.y*size<next);
+      }
+    }
+  }
+});
+
+test("the pinned sky plume tracks the rotating crease and resets after removing the last pin",async()=>{
+  const {fitSkyWake}=await import("../scripts/flight.js");
+  const T=await import("../assets/vendor/three/three.module.min.js");
+  for(const portrait of [false,true]) {
+    const group=new T.Group();
+    const sky={portrait,sx:2.3,sy:2.3,span:portrait?166:257,left:-22,top:35};
+    const dock=portrait?[195,647,210]:[845,585,517];
+    for(const tilt of [-.18,0,.18]) {
+      const rotation=new T.Quaternion().setFromEuler(new T.Euler(.04,tilt,tilt,"ZXY"));
+      fitSkyWake(group,sky,dock,rotation);
+      const joint=group.localToWorld(new T.Vector3(portrait?54:228,-262,0));
+      const tail=new T.Vector3(-.34,portrait?-.12:-.054,-.04).applyQuaternion(rotation);
+      assert.ok(Math.abs(sky.left+joint.x*sky.sx-dock[0]-tail.x*dock[2])<1e-6);
+      assert.ok(Math.abs(sky.top-joint.y*sky.sy-dock[1]+tail.y*dock[2])<1e-6);
+    }
+    fitSkyWake(group,sky,null);
+    assert.deepEqual(group.scale.toArray(),[1,1,1]);
+    assert.deepEqual(group.position.toArray(),[0,0,0]);
+  }
+});

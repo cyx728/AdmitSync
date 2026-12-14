@@ -10,9 +10,40 @@ const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
 const mix=(a,b,t)=>a+(b-a)*t;
 
+// Project the sky canvas, including the object-fit crop, into document pixels.
+function skyFrame(image,portrait) {
+  if(!image) return null;
+  const [cy,span,w,h]=portrait ? [224,166,202,358.93] : [241.5,257,640,360.19];
+  const box=image.getBoundingClientRect(),css=getComputedStyle(image);
+  const v=parseFloat(css.objectPosition.split(" ")[1])/100;
+  let sx=box.width/w,sy=box.height/h;
+  if(css.objectFit==="cover") sx=sy=Math.max(sx,sy);
+  if(css.objectFit==="contain") sx=sy=Math.min(sx,sy);
+  return {sx,sy,cy,span,portrait,left:box.left+(box.width-w*sx)/2,
+    top:box.top+scrollY+(box.height-h*sy)*v};
+}
+
+// The sky and the glider use separate cameras. Place the sky's original
+// vapour tubes under the moving fold, without translating the clouds.
+export function fitSkyWake(group,frame,dock,rotation) {
+  if(!frame || !dock) {
+    group.scale.set(1,1,1);
+    group.position.set(0,0,0);
+    return;
+  }
+  const {sx,sy,span,portrait,left,top}=frame;
+  const [x,y,size]=dock;
+  const tail=group.position.set(-.34,portrait ? -.12 : -.054,-.04).applyQuaternion(rotation);
+  const ax=(x+tail.x*size-left)/sx,ay=(y-tail.y*size-top)/sy;
+  // Preserve the loop on phones and extend the desktop plume to the left edge.
+  const [tx,ty]=portrait ? [54,262] : [228,262];
+  group.scale.set(portrait ? size/(span*sx) : ax/tx,size/(span*sy),1);
+  group.position.set(ax-tx*group.scale.x,ty*group.scale.y-ay,0);
+}
+
 // All landings use the section below the fixed mast. Leave room for
 // photo credits, navigation dots and the introductory text on phones.
-export function landing(section,compact,portrait,top,height,width) {
+export function landing(section,compact,portrait,top,height,width,sky) {
   const {id}=section;
   const copy=section.querySelector(".copy").getBoundingClientRect();
   if(id!=="intro") {
@@ -44,23 +75,24 @@ export function landing(section,compact,portrait,top,height,width) {
       }
     }
   }
-  // Original sky crop and model proportions. Keep the whole wingspan in
-  // view on portrait displays, where it nearly fills the available width.
-  const image=section.querySelector("canvas.art");
-  if(!image) return [width*.5,top+height*.67,width*.4];
-  const [cy,span,w,h]=portrait ? [224,166,202,358.93] : [241.5,257,640,360.19];
-  const box=image.getBoundingClientRect(),css=getComputedStyle(image);
-  const v=parseFloat(css.objectPosition.split(" ")[1])/100;
-  let sx=box.width/w,sy=box.height/h;
-  if(css.objectFit==="cover") sx=sy=Math.max(sx,sy);
-  if(css.objectFit==="contain") sx=sy=Math.min(sx,sy);
+  const frame=sky ?? skyFrame(section.querySelector("canvas.art"),portrait);
+  if(!frame) return [width*.5,top+height*.67,width*.4];
   const pinned=section.querySelector(".pinned-countdowns:not([hidden])");
-  const size=pinned ? Math.min(115,width*.24) : Math.min(span*sx,width*.87,height*.78);
-  if(pinned) return [width*.26,top+height-44,size];
-  const px=width*.5;
-  const py=box.top+scrollY+(box.height-h*sy)*v+cy*sy;
+  if(pinned) {
+    const above=Math.max(copy.bottom,pinned.getBoundingClientRect().bottom)+scrollY;
+    const below=section.querySelector(".next").getBoundingClientRect().top+scrollY;
+    const gap=Math.max(1,below-above);
+    const pad=Math.min(16,gap*.09);
+    // Include the wingtips at the extremes of mouse and device steering.
+    const half=portrait ? .33 : .29;
+    const size=Math.min(width*(compact ? .78 : .38),height*.76,(gap-2*pad)/(2*half));
+    const margin=size*half+pad;
+    return [width*.5,clamp(top+height*.69,above+margin,below-margin),size];
+  }
+  const size=Math.min(frame.span*frame.sx,width*.87,height*.78);
+  const py=frame.top+frame.cy*frame.sy;
   const minimum=copy.bottom+scrollY+size*.21+9;
-  return [px,clamp(py,minimum,top+height-size*.23),size];
+  return [width*.5,clamp(py,minimum,top+height-size*.23),size];
 }
 
 export function startFlight() {
@@ -75,6 +107,7 @@ export function startFlight() {
   const scenes=[...document.querySelectorAll(".scene")];
   const earth=scenes.findIndex(s=>s.id==="other");
   let globe,globeBox,gate;
+  let sky,skyWake,pinned;
   let previous=0,direction=1,leg=-1,travel=1;
   const followPage=followScroll();
   const mist=flightWake();
@@ -119,7 +152,9 @@ export function startFlight() {
       const box=globe.image.getBoundingClientRect();
       globeBox={left:box.left,top:box.top+scrollY-stops[earth],width:box.width};
     }
-    path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
+    sky=skyFrame(scenes[0].querySelector("canvas.art"),portrait.matches);
+    pinned=!!scenes[0].querySelector(".pinned-countdowns:not([hidden])");
+    path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width,sky));
     // Measure individual lines once per layout. Empty space in a wide
     // copy column should not cut a gap between the mist and the aircraft.
     bounds=[];
@@ -170,7 +205,8 @@ export function startFlight() {
     frame=0;
     clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
-    if(dirty) layout();
+    const relayout=dirty;
+    if(relayout) layout();
     const y=Math.max(0,position ?? scrollY);
     const quiet=reduced.matches,turning=document.documentElement.hasAttribute("data-chapter-turn");
     let index=0;
@@ -241,6 +277,11 @@ export function startFlight() {
         aimPlane(plane,heading+side*steer*.54,roll,pitch);
       }
     } else aimPlane(plane,heading,roll,pitch);
+    if(skyWake && (relayout || (pinned && p<.2))) {
+      // The sky scrolls with its section while the flight overlay stays fixed.
+      fitSkyWake(skyWake.group,sky,pinned ? [x,h+y,span] : null,plane.quaternion);
+      if(quiet) skyWake.redraw();
+    }
     const period=document.documentElement.dataset.time;
     const tint=id=>period!=="night" && (id==="map" || id==="about") ? .67 : 0;
     const light=lightAircraft(plane,period,mix(tint(scenes[i].id),tint(scenes[i+1].id),ease(t)));
@@ -307,6 +348,7 @@ export function startFlight() {
   addEventListener("resize",resize);
   addEventListener("admitsync:time",wake);
   addEventListener("admitsync:language",resize);
+  addEventListener("admitsync:countdowns",resize);
   document.fonts.ready.then(resize);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
@@ -321,9 +363,17 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
   function observe(image) { observer.observe(image);resize(); }
+  function skyFade() {
+    // On return let the cross-page plume recede before the sky takes over.
+    return pinned ? 1-ease(clamp(previous/(direction>0 ? .18 : .085))) : null;
+  }
+  function observeSky(image,group,redraw) {
+    skyWake={group,redraw};
+    observe(image);
+  }
   function observeOrbit(image,shareDepth,curve) {
     globe={image,shareDepth,curve};
     observe(image);
   }
-  return {steer,observe,observeOrbit};
+  return {steer,observe,observeSky,observeOrbit,skyFade};
 }

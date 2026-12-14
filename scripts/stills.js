@@ -1,4 +1,4 @@
-import { startFlight } from "./flight.js?v=9914a72de7a6";
+import { startFlight } from "./flight.js?v=a82c4acdeffa";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
 import { startParallax } from "./parallax.js?v=1d6af9fd37b8";
@@ -59,7 +59,7 @@ function liveSky(section,flight) {
     scene.userData.cloudTime.value=reduced.matches ? 0 : evolution;
     scene.userData.driftTime.value=time*driftSpeed;
     scene.userData.wakeTime.value=time;
-    scene.userData.wakeFade.value=1-Math.min(1,scrollY/(innerHeight*.22));
+    scene.userData.wakeFade.value=flight?.skyFade() ?? 1-Math.min(1,scrollY/(innerHeight*.22));
     renderer.render(scene,camera);
     if(!last) canvas.dataset.triangles=renderer.info.render.triangles;
     if(!reduced.matches) fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
@@ -96,7 +96,7 @@ function liveSky(section,flight) {
       section.querySelector("picture.art")?.remove();
       section.querySelector("template").after(canvas);
     }
-    flight?.observe(canvas);
+    flight?.observeSky(canvas,model.scene.getObjectByName("Vapour trail"),resume);
     resume();
   }
   function refresh() {
