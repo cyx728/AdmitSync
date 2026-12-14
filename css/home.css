@@ -142,7 +142,12 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 [data-time="sunset"] #intro { --paper: #49496b; }
 [data-time="night"] #intro { --paper: #06070a; }
-[data-time="night"] .home-page .mast[data-night] { background: color-mix(in srgb, var(--nav-paper) 29%, #050506ca); }
+/* Scroll position already interpolates the colour, including the mobile menu. */
+.home-page .mast, .home-page .mast[data-compact] #main-nav {
+  background: var(--nav-paper);
+  transition: none;
+}
+.home-page .mast::before { content: none; }
 [data-time="night"] .home-page .mast[data-night] :is(.locale,.daylight) { background: #ffffff17; }
 [data-time="night"] #intro .pinned-countdowns {
   --text: #f4f4f5; --secondary-text: #b1b1b6; --warning: #ffd367; --danger: #ff8888;
@@ -613,8 +618,8 @@ button:active, .actions a:active { transform: scale(.97); }
   will-change: transform;
 }
 #flight-path { position: absolute; inset: 0; }
-#flight-path path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 9; }
-#flight-path path:first-child { stroke: #48699452; stroke-width: 3.5; }
+#flight-path path { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 7 8; }
+#flight-path path:first-child { stroke: #284c80a6; stroke-width: 4.5; }
 [data-time="sunset"] #flight-path path:last-child { stroke: #ffdec0; }
 [data-time="night"] #flight-path path:last-child { stroke: #bdd7ff; }
 

@@ -30,3 +30,38 @@ for(const {width,seam,us,hk,start,end} of layouts) {
     }
   });
 }
+
+test("native scroll glides for 2.4s, reverses in place and skips distant stops", async () => {
+  const {followScroll}=await import("../scripts/flight-timing.js");
+  const glide=followScroll();
+  assert.equal(glide(2,0),2);
+  for(let t=100;t<=2400;t+=100) {
+    assert.ok(Math.abs(glide(3,t)-(2+t/2400))<1e-9);
+  }
+  assert.ok(glide(2,2500)<3);
+  assert.equal(glide(3,2600),3);
+  assert.equal(glide(7,2700),7);
+  assert.equal(glide(6,2800,true),6);
+});
+
+test("a wheel turn carries the glider off the globe without a second delay",async()=>{
+  const {globeDeparture}=await import("../scripts/flight.js");
+  const glide=globeDeparture();
+  glide(0,800,true,0,true);
+  assert.deepEqual(glide(400,800,true,1200,true),{fly:.5,moving:false});
+  assert.equal(glide(800,800,true,2400,true),null);
+});
+
+test("a narrow path clears stacked copy and returns to its original dock",async()=>{
+  const {passCopy}=await import("../scripts/flight.js");
+  for(const width of [320,390,768]) {
+    const blocks=[{top:100,bottom:350,clearance:42}];
+    for(let y=100;y<=350;y+=5) {
+      const [x,h,bank]=passCopy(width*.38,y,width,blocks);
+      assert.ok(x>0 && x<width*.06);
+      assert.equal(h,y);
+      assert.equal(bank,1);
+    }
+    assert.deepEqual(passCopy(98,392,width,blocks),[98,392,0]);
+  }
+});

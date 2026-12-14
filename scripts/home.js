@@ -151,39 +151,53 @@
   select(selected);
   translate();
 
-  // The sticky header sits over the previous chapter at a snap point.
-  // Tint its glass from the active chapter, including direct anchor visits.
+  // Cache the chapter colours and boundaries. A sticky translucent header
+  // would otherwise show the previous chapter even at a perfect snap.
   const mast = document.querySelector(".mast");
-  let active;
-  function showChapter(target, refresh = false) {
-    if (active === target && !refresh) return;
+  let active, bottoms, papers, viewport;
+  function readPapers() {
+    papers = scenes.map(scene => {
+      const hex = getComputedStyle(scene).getPropertyValue("--paper").trim();
+      return /^#[0-9a-f]{6}$/i.test(hex)
+        ? hex.slice(1).match(/../g).map(pair => parseInt(pair, 16))
+        : [245, 246, 249];
+    });
+  }
+  function syncChapter() {
+    const bottom = scrollY + innerHeight;
+    const next = bottoms.findIndex(y => y >= bottom - .5);
+    const i = next < 0 ? scenes.length - 1 : next;
+    // Start blending only when the next chapter actually enters the viewport.
+    const t = i ? Math.max(0, Math.min(1, (bottom - bottoms[i - 1]) / viewport)) : 1;
+    const from = papers[Math.max(0, i - 1)];
+    const rgb = papers[i].map((channel, k) => Math.round(from[k] + (channel - from[k]) * t));
+    mast.style.setProperty("--nav-paper", "rgb(" + rgb.join(",") + ")");
+    const [r, g, b] = rgb.map(n => n <= 10 ? n / 3294.6 : ((n / 255 + .055) / 1.055) ** 2.4);
+    mast.toggleAttribute("data-night", .2126 * r + .7152 * g + .0722 * b < .18);
+
+    const target = scenes[t < .5 ? i - 1 : i];
+    if (active === target) return;
     active = target;
     const period = document.documentElement.dataset.time;
-    const night = target.classList.contains("night") || period === "night" ||
-      (target.id === "intro" && period === "sunset");
-    mast.style.setProperty("--nav-paper", getComputedStyle(target).getPropertyValue("--paper"));
-    mast.toggleAttribute("data-night", night);
-    chapters.classList.toggle("light", night);
-    steps.forEach((step, i) => {
-      if (scenes[i] === target) step.setAttribute("aria-current", "location");
+    chapters.classList.toggle("light", target.classList.contains("night") || period === "night" ||
+      (target.id === "intro" && period === "sunset"));
+    steps.forEach((step, j) => {
+      if (scenes[j] === target) step.setAttribute("aria-current", "location");
       else step.removeAttribute("aria-current");
     });
   }
-  showChapter(scenes.find(scene => scene.id === location.hash.slice(1)) || scenes[0]);
-  window.addEventListener("admitsync:time", () => showChapter(active, true));
-
-  // A resize can move several chapters through the viewport in one frame.
-  // Read the new boundaries together, then use only scrollY during flight.
-  let bottoms = [], centre = 0;
-  function syncChapter() {
-    const index = bottoms.findIndex(y => y > scrollY + centre);
-    if (index >= 0) showChapter(scenes[index]);
-  }
   function measureChapters() {
-    centre = (innerHeight + mast.offsetHeight) / 2;
+    viewport = Math.max(1, innerHeight - mast.offsetHeight);
     bottoms = scenes.map(scene => scene.getBoundingClientRect().bottom + scrollY);
+    readPapers();
     syncChapter();
   }
+  measureChapters();
+  window.addEventListener("admitsync:time", () => {
+    active = null;
+    readPapers();
+    syncChapter();
+  });
   const layout = new ResizeObserver(measureChapters);
   for (const scene of scenes) layout.observe(scene);
   layout.observe(mast);

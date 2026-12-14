@@ -1,4 +1,4 @@
-"use strict";
+import { chapterMs } from "./flight-timing.js?v=d6b472befa3d";
 
 // Only wheel-driven chapter changes need custom timing. Leave touch, keyboard,
 // hash navigation and scrolling within taller chapters to the browser.
@@ -7,7 +7,6 @@
   const mast = document.querySelector(".mast");
   const scenes = [...document.querySelectorAll(".scene")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 1000;
   const threshold = 48;
   let frame = 0;
   let direction = 0;
@@ -29,8 +28,9 @@
     if (frame) cancelAnimationFrame(frame);
     const from = scrollY;
     const span = Math.min(1, Math.abs(to - from) / (innerHeight - mast.offsetHeight));
-    const time = duration * Math.sqrt(span);
-    let previous = performance.now();
+    const time = chapterMs * Math.sqrt(span);
+    const start = performance.now();
+    let previous = start;
     let elapsed = 0;
     direction = Math.sign(to - from);
     root.setAttribute("data-chapter-turn", "");
@@ -40,9 +40,10 @@
       // A late frame while a scene loads should not skip most of the glide.
       elapsed += Math.max(0, Math.min(90, now - previous));
       previous = now;
-      const t = Math.min(1, elapsed / time);
-      // Quintic smootherstep keeps velocity and acceleration at zero at both ends.
-      const progress = t * t * t * (10 + t * (6 * t - 15));
+      // Keep slow image decodes from extending a full turn beyond 2.8s.
+      const t = Math.min(1, Math.max(elapsed / time, (now - start) / (time + 400)));
+      // Gentle take-off and landing without rushing through the middle.
+      const progress = t * t * (3 - 2 * t);
       window.scrollTo({ top: from + (to - from) * progress, behavior: "instant" });
       if (t < 1) frame = requestAnimationFrame(step);
       else stop();
