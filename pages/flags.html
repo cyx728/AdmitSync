@@ -21,10 +21,10 @@
     <script src="../scripts/us-simulation.js?v=0fd70324defa" defer></script>
     <link rel="stylesheet" href="../css/university-outcomes.css?v=76f263b3649d" />
     <script src="../scripts/university-outcomes.js?v=df24f2cb64a1" defer></script>
-    <script src="../scripts/summer.js?v=898f607c6319" defer></script>
+    <script src="../scripts/summer.js?v=fe8a219d43b2" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
-    <link rel="stylesheet" href="../css/applications.css?v=992931799769" />
-    <script src="../scripts/applications.js?v=87a879b1ed6b" defer></script>
+    <link rel="stylesheet" href="../css/applications.css?v=9b4cfabba4f2" />
+    <script src="../scripts/applications.js?v=0c9ab6765e78" defer></script>
   </head>
   <body class="summer-page" data-catalog="flags">
     <header class="mast site-header">
@@ -178,7 +178,12 @@
         <input name="username" autocomplete="off" required maxlength="64" />
         <button type="submit" data-app="invite">发送申请</button>
       </form>
-      <p class="friends-note" data-app="privacy">好友之间仅显示用户名，联系方式和申请记录仅自己可见。</p>
+      <details id="sharing-options">
+        <summary data-app="sharing">好友可见范围</summary>
+        <p class="friends-note" data-app="privacy"></p>
+        <div class="sharing-fields"></div>
+        <p class="friends-note" data-app="pinPrivacy"></p>
+      </details>
       <p class="friends-status" role="status"></p>
       <div class="friends-list"></div>
     </template>

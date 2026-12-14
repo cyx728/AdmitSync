@@ -1931,5 +1931,14 @@
   document.addEventListener("scroll", placePopover, true);
   window.addEventListener("resize", placePopover);
 
-  load();
+  const ready = load();
+  // Reuse the comparison page's catalogs instead of downloading them again.
+  if (compareFlags) window.flynProgramNames = async selections => {
+    await ready;
+    return Object.entries(selections).flatMap(([name, ids]) => {
+      const programs = loadedCatalogs.get(name)?.programs ?? [];
+      const names = new Map(programs.map(program => [program.id, local(program.name)]));
+      return ids.map(id => names.get(id) ?? id);
+    });
+  };
 })();

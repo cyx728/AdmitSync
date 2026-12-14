@@ -21,7 +21,14 @@
     uploadCover: ["上传背景图", "Upload background"], defaultCover: ["恢复默认背景", "Reset background"],
     friends: ["好友", "Friends"], incoming: ["收到的申请", "Incoming requests"], outgoing: ["已发送", "Sent requests"],
     invite: ["发送申请", "Send request"], inviteHint: ["输入对方的完整用户名", "Enter their exact username"],
-    privacy: ["好友之间仅显示用户名，联系方式和申请记录仅自己可见。", "Friends only see your username. Contacts and applications stay private."],
+    sharing: ["好友可见范围", "What friends can see"],
+    privacy: ["默认只显示用户名。开启后，所有已确认的好友都能看到该项的最新内容。联系方式始终保密。", "Only your username is visible by default. All confirmed friends can see the latest items you enable. Contacts stay private."],
+    pinPrivacy: ["倒计时的标题和日期可能透露院校或项目名称。", "Countdown titles and dates may reveal schools or programs."],
+    shareUniversities: ["已标记的本科院校", "Flagged universities"], shareSummer: ["已标记的夏校", "Flagged summer programs"],
+    shareBio: ["个人介绍", "Bio"], shareAvatar: ["头像", "Avatar"], shareCover: ["背景图", "Background"],
+    view: ["查看资料", "View profile"], back: ["返回好友列表", "Back to friends"],
+    private: ["对方暂未分享其他资料。", "No other details shared."],
+    sharedSaved: ["可见范围已更新。", "Sharing updated."],
     accept: ["同意", "Accept"], decline: ["拒绝", "Decline"], cancel: ["撤回", "Withdraw"],
     unfriend: ["删除好友", "Remove"], confirmRemove: ["确认删除", "Confirm removal"], keep: ["取消", "Cancel"],
     noFriends: ["还没有好友，输入用户名发送第一条申请吧。", "No friends yet. Enter a username to send a request."],
@@ -338,6 +345,22 @@
     input.setAttribute("aria-label", input.placeholder);
     const message = body.querySelector(".friends-status");
     const list = body.querySelector(".friends-list");
+    const sharing = body.querySelector("#sharing-options");
+    const fields = { universities: "shareUniversities", summer: "shareSummer", countdowns: "countdowns",
+      bio: "shareBio", avatar: "shareAvatar", cover: "shareCover" };
+    const toggles = new Map();
+    for (const [field, key] of Object.entries(fields)) {
+      const label = document.createElement("label");
+      const toggle = document.createElement("input");
+      toggle.type = "checkbox";
+      toggle.name = field;
+      toggle.disabled = true;
+      toggle.onchange = () => load({ action: "share", field, enabled: toggle.checked });
+      label.append(node("span", text(key)), toggle);
+      sharing.querySelector(".sharing-fields").append(label);
+      toggles.set(field, toggle);
+    }
+    let savedFields;
     const refresh = node("button", text("retry"));
     refresh.className = "refresh-friends";
     refresh.onclick = () => load();
@@ -346,7 +369,7 @@
 
     function options(row, item, confirm = false) {
       const actions = item.state === "incoming" ? ["accept", "decline"] :
-        item.state === "outgoing" ? ["cancel"] : confirm ? ["confirmRemove", "keep"] : ["remove"];
+        item.state === "outgoing" ? ["cancel"] : confirm ? ["confirmRemove", "keep"] : ["view", "remove"];
       row.replaceChildren();
       for (const action of actions) {
         const button = node("button", text(action === "remove" ? "unfriend" : action));
@@ -383,24 +406,89 @@
       }
     }
 
+    async function showFriend(shared) {
+      const detail = document.createElement("section");
+      detail.className = "friend-detail";
+      const back = node("button", "‹ " + text("back"));
+      back.onclick = () => {
+        detail.remove();
+        form.hidden = sharing.hidden = list.hidden = refresh.hidden = false;
+        load();
+      };
+      const name = node("h3", shared.username);
+      const photo = (src, className) => {
+        const img = document.createElement("img");
+        img.className = className;
+        img.alt = "";
+        img.src = src;
+        return img;
+      };
+      detail.append(back);
+      if (shared.cover) detail.append(photo(shared.cover, "shared-cover"));
+      if (shared.avatar) name.prepend(photo(shared.avatar, "shared-avatar"));
+      detail.append(name);
+      if (shared.bio) {
+        const bio = node("p", characters(shared.bio).slice(0, bioLimit).join(""));
+        bio.className = "profile-bio";
+        detail.append(bio);
+      }
+      const locale = document.documentElement.lang;
+      for (const field of ["universities", "summer", "countdowns"]) {
+        const value = shared[field];
+        if (!value) continue;
+        const rows = field === "countdowns"
+          ? value.sort((a, b) => a.timestamp - b.timestamp).map(pin =>
+            (pin.precision === "exact" ? "" : "≈ ") + new Date(pin.timestamp).toLocaleDateString(locale) + " · " + pin.title[locale])
+          : await window.flynProgramNames(field === "summer" ? { summer: value } : value);
+        const section = document.createElement("section");
+        section.dataset.shared = field;
+        section.append(node("h4", text(fields[field]) + " · " + rows.length));
+        const ul = document.createElement("ul");
+        for (const row of rows) ul.append(node("li", row));
+        section.append(ul);
+        detail.append(section);
+      }
+      if (detail.children.length === 2 && !shared.avatar) {
+        const note = node("p", text("private"));
+        note.className = "friend-private";
+        detail.append(note);
+      }
+      form.hidden = sharing.hidden = list.hidden = refresh.hidden = true;
+      body.append(detail);
+      body.closest("dialog")?.scrollTo(0, 0);
+      back.focus();
+    }
+
     async function load(change) {
       if (busy || flynAuth.user?.id !== user.id) return;
       busy = true;
       message.classList.remove("panel-error");
       message.textContent = text("loading");
       body.querySelectorAll("button").forEach(button => button.disabled = true);
+      toggles.forEach(toggle => toggle.disabled = true);
       try {
         const result = await flynAuth.friends(change && { ...change, userId: user.id });
         if (result.userId !== user.id || flynAuth.user?.id !== user.id) throw new Error("account_changed");
+        if (change?.action === "view") {
+          await showFriend(result.shared);
+          message.textContent = "";
+          return;
+        }
+        savedFields = result.sharing;
         invitationCount(result.items.filter(item => item.state === "incoming").length);
         draw(result.items);
         if (change?.action === "request") form.reset();
-        message.textContent = change?.action === "request" ? text("requested") : "";
-        if (change) flynAuth.probe();
+        message.textContent = change?.action === "request" ? text("requested") :
+          change?.action === "share" ? text("sharedSaved") : "";
+        if (change && change.action !== "share") flynAuth.probe();
       } catch (error) {
         message.classList.add("panel-error");
         message.textContent = text(error.message);
       } finally {
+        for (const [field, toggle] of toggles) {
+          toggle.checked = savedFields?.includes(field) ?? false;
+          toggle.disabled = !savedFields;
+        }
         body.querySelectorAll("button").forEach(button => button.disabled = false);
         busy = false;
       }

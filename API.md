@@ -39,7 +39,7 @@ updateAccountEntry();
 | GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test"}` |
 | GET me | 无 | 200，`{"user":null}` 或 `{"user":{…}}` |
 | GET friends | 无 | 当前账号的好友、收到及发出的请求 |
-| POST friends | userId、action 和 username 或 requestId | 更新后的完整关系列表 |
+| POST friends | userId、action 和对应参数 | 关系、可见范围或指定好友的分享内容 |
 | GET me/cover | 无 | 200，当前账号的 WebP 封面，无自定义封面返回 404 |
 | POST auth/profile | userId 以及修改的字段 | 200，返回更新后的 user |
 | GET sync | 可选查询参数 since | 200，当前账号的版本与快照，版本相同时省略 data 和 counts |
@@ -113,9 +113,9 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 
 ## 好友
 
-登录后，`user.invitations` 返回待处理的好友申请数。`GET friends` 返回 `{ userId, items }`，每项仅含关系的 `id`、对方的 `username` 和 `state`（incoming、outgoing 或 friends）。好友关系不共享个人介绍、联系方式、背景图或申请记录。
+登录后，`user.invitations` 返回待处理的好友申请数。`GET friends` 返回 `{ userId, items, sharing }`，每项仅含关系的 `id`、对方的 `username` 和 `state`（incoming、outgoing 或 friends）。`sharing` 是当前账号已开启的字段列表，初始为空。
 
-`POST friends` 传当前账号的 `userId`、操作 `action` 以及下列参数。成功后返回和查询相同的结构。
+`POST friends` 传当前账号的 `userId`、操作 `action` 以及下列参数。除 view 外，成功后返回和查询相同的结构。
 
 | action | 参数 | 操作方 |
 | --- | --- | --- |
@@ -123,8 +123,14 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 | accept、decline | requestId，即关系 id | 收件人 |
 | cancel | requestId | 申请人 |
 | remove | requestId | 已成为好友的任一方 |
+| share | field、enabled（布尔值） | 本人 |
+| view | requestId | 已成为好友的任一方 |
 
-同一对账号只能有一条关系。状态已改变时刷新列表。每个账号每 5 分钟最多发送 15 次申请，所有好友写操作合计不超过 60 次。
+`share` 逐项设置所有已确认好友可见的内容。可选字段为 universities（按地区分组的本科院校标记 ID）、summer（夏校标记 ID）、countdowns（倒计时标题、时间和精度）、avatar、cover、bio。倒计时标题可能包含院校和项目名称。名单反映最新同步的标记，不代表已经递交申请。
+
+`view` 返回 `{ userId, shared }`，其中 userId 为查看人。每次读取时服务端检查双方关系和对方设置，只返回用户名和已开启的内容。邮箱、手机、申请身份、筛选偏好等均不返回。取消分享或删除好友后，后续请求不再获得相应资料。
+
+同一对账号只能有一条关系。状态已改变时刷新列表。每个账号每 5 分钟最多尝试发送 15 次申请，好友关系变更合计不超过 60 次。
 
 ## 申请数据同步
 
