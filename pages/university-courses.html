@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="按大学地区、学校、专业类型和 AP 成绩筛选本科课程与可抵学分，查阅大学官方目录及学分政策。" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/flyn-en.svg" />
+    <title>大学课程 | Flyn 飞临</title>
+    <script src="../scripts/daylight.js?v=899a38a99e9e"></script>
+    <link rel="stylesheet" href="../css/style.css?v=68601c907a28" />
+    <script src="../scripts/main.js?v=2e0a9f0ba368" defer></script>
+    <link rel="stylesheet" href="../css/site-search.css?v=be57379c4e8c" />
+    <script src="../scripts/site-search.js?v=23559a0e96f1" defer></script>
+    <script src="../scripts/campus-data.js?v=cab28d5d97f2" defer></script>
+    <script src="../scripts/university-courses.js?v=b641194ba7db" defer></script>
+    <link rel="stylesheet" href="../css/university-courses.css?v=800331acc92f" />
+    <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
+  </head>
+  <body>
+    <header class="mast site-header">
+      <div class="mast-inner">
+        <a class="brand" href="../index.html" data-site-link>
+          <img src="../assets/images/flyn-en.svg" width="1100" height="630" alt="Flyn" />
+        </a>
+        <nav id="main-nav" data-i18n-label="navigation" aria-label="主导航">
+          <a href="us-undergraduate.html" data-site-link data-i18n="navUs">美国本科</a>
+          <a href="hk-undergraduate.html" data-site-link data-i18n="navHk">香港本科</a>
+          <a href="uk-undergraduate.html" data-site-link data-i18n="navUk">英国本科</a>
+          <a href="overseas-undergraduate.html" data-site-link data-i18n="navOther">其他海外本科</a>
+          <a href="us-summer.html" data-site-link data-i18n="navSummer">美国夏校</a>
+          <a href="university-courses.html" aria-current="page" data-site-link data-i18n="navCourses">大学课程</a>
+          <a href="flags.html" data-site-link data-i18n="navFlags">标记对比</a>
+          <a href="admission-cases.html" data-site-link data-i18n="navCases">录取案例</a>
+          <a href="university-map.html" data-site-link data-i18n="campusMap">院校地图</a>
+          <a href="about.html" data-site-link data-i18n="about">关于</a>
+        </nav>
+        <div class="locale" role="group" aria-label="语言" data-i18n-label="language">
+          <button type="button" lang="zh-CN" aria-pressed="true" data-language="zh-CN">中</button>
+          <button type="button" lang="en-US" aria-pressed="false" data-language="en-US">EN</button>
+        </div>
+        <button class="menu" type="button" data-i18n-label="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="main-nav"></button>
+      </div>
+    </header>
+
+    <main class="simple-page courses">
+      <h1 data-i18n="navCourses">大学课程</h1>
+      <p id="coverage"></p>
+      <details id="course-help">
+        <summary></summary>
+        <p></p>
+      </details>
+      <form id="course-filters" hidden>
+        <div class="course-find">
+          <input type="search" name="q" autocomplete="off" />
+          <button type="reset"></button>
+        </div>
+        <label><span></span><select name="region"></select></label>
+        <label><span></span><select name="school"></select></label>
+        <label><span></span><select name="field"></select></label>
+        <label><span></span><select name="kind"></select></label>
+        <label><span></span><select name="ap"></select></label>
+        <label><span></span><select name="score"></select></label>
+      </form>
+      <p id="course-status" role="status">正在读取课程…</p>
+      <div id="course-results"></div>
+      <noscript>请启用 JavaScript 后查看课程。</noscript>
+    </main>
+  </body>
+</html>

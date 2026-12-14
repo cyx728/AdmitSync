@@ -8,6 +8,14 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 [美国本科](pages/us-undergraduate.html)收录 2027 年秋季本科新生申请数据，包括按 [QS 2027 世界榜](https://www.topuniversities.com/where-to-study/north-america/united-states/ranked-top-100-us-universities)选取的 50 所美国院校和 [U.S. News 2027 文理学院榜单](https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges)中排名最高的 30 所非军事院校。表格逐行标注排名来源，学校类型可按公立、私立或文理筛选。申请日期、日期精度和官方出处保存在 [美国本科数据](data/us-undergraduate.json)。
 
+## 大学课程
+
+[大学课程](pages/university-courses.html)精选 6 个国家和地区、30 所大学的本科课程与 AP 规则。可按地区、学校、专业类型、学分认定方式、AP 科目和实考分数筛选，也可分享[微积分 BC 取得 5 分可抵课程学分的结果](pages/university-courses.html?ap=bc&score=5&kind=credit)。
+
+- [课程数据](data/university-courses.json)复用地图中的学校 ID。100 条课程目录记录与 281 条 AP 规则分别计数。同一考试的不同分数档可能对应不同课程组合，记录数不能当作开课总数。
+- 每校保留官网来源和适用范围。AP 规则中的 `ap` 列出必须同时满足的考试，`scores` 列出各科适用分数，`credits` 缺省时请查原文。分班、免修和不给学分分开标注。只有课程目录且无学分政策时显示“未核实”。
+- 更新时按入学年度和学院复核官网，运行 `node --test tests/university-courses.test.cjs` 校验数据与导航。
+
 ## 真实录取案例
 
 [录取案例](pages/admission-cases.html)收录 2024–2026 年入学的本科申请者。按申请时的就读地筛选美国、中国大陆、中国港澳台或其他地区，再按入学年、院校地区、院校及材料类型缩小范围。中国大陆细分北京、上海、深圳和其它。点开一行可对照成绩、经历、荣誉、申请过程和逐校出处。点击校名查看该校的申请时间线。

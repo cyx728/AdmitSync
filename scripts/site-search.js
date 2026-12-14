@@ -29,16 +29,21 @@
   const terms = values => values.flatMap(value => typeof value === "string" ? value : Object.values(value))
     .map(label => label.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const labels = key => [admitSync.translate(key, "zh-CN"), admitSync.translate(key, "en-US")];
-  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navFlags", "navCases", "campusMap", "about", "home", "login"];
+  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navCourses", "navFlags", "navCases", "campusMap", "about", "home", "login"];
   const regions = { us: "navUs", hk: "navHk", uk: "navUk", overseas: "navOther" };
   const paths = { home: "index.html", login: "pages/verification.html", about: "pages/about.html" };
   for (const link of mast.querySelectorAll("#main-nav a")) {
     if (!link.hash) paths[link.dataset.i18n] = link.href;
   }
+  const pageTags = {
+    home: ["首页", "flyn", "飞临"],
+    navCourses: ["大学学分", "ap", "ap credit", "课程兑换", "大学课程", "university courses", "抵学分"],
+    navCases: ["真实录取案例", "申请材料", "admission profiles", "college results"],
+  };
   const entries = pages.map(key => ({
     title: () => admitSync.translate(key), path: paths[key],
     names: terms(labels(key)),
-    tags: key === "home" ? ["首页", "flyn", "飞临"] : key === "navCases" ? ["真实录取案例", "申请材料", "admission profiles", "college results"] : [],
+    tags: pageTags[key] || [],
   }));
 
   function schoolEntries({ universities }) {
