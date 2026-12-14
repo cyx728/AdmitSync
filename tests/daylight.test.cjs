@@ -180,12 +180,12 @@ test("retargeting a harbour fade keeps the composite opaque and preserves the cu
   }
 });
 
-test("all aircraft share the selected light, including the summer blue paper",async()=>{
+test("all aircraft share the selected light, including tinted paper on light backgrounds",async()=>{
   const {flightModel,lightAircraft}=await import("../scripts/dioramas.js");
   for(const mobile of [false,true]) {
     const plane=flightModel(mobile);
-    for(const summer of [0,1]) {
-      const colors=["day","sunset","night"].map(mode=>lightAircraft(plane,mode,summer).getHex());
+    for(const tint of [0,.67]) {
+      const colors=["day","sunset","night"].map(mode=>lightAircraft(plane,mode,tint).getHex());
       assert.equal(new Set(colors).size,3);
     }
   }

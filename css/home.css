@@ -302,7 +302,11 @@ button:active, .actions a:active { transform: scale(.97); }
   margin: 0; position: absolute; bottom: 32px; left: 10%; width: 80%; z-index: 800;
   background: #fffffff0; padding: 12px; font-size: 14px; border-radius: 12px;
 }
-#about { --paper: #fbf5e7; }
+#about {
+  --paper: #fbf5e7;
+  /* Leave the centre of the bottom margin clear for the last landing. */
+  padding-bottom: clamp(45px, 9.5svh, 94px);
+}
 .crest-frame {
   width: min(100%, 950px); flex: 1 0 100px; max-height: min(51svh, 534px);
   container-type: size; display: grid; place-items: center; margin: 12px 0;
@@ -429,6 +433,7 @@ button:active, .actions a:active { transform: scale(.97); }
    in landscape. Each column retains its intrinsic minimum for text zoom. */
 @media (max-height: 540px) and (min-aspect-ratio: 6/5) {
   .scene { --gutter: 4vw; }
+  #about { padding-bottom: 40px; }
   .split .actions { justify-content: flex-start; }
   .split .copy { width: 49%; }
   #intro .copy h1 { font-size: clamp(34px, 11svh, 58px); }

@@ -1,4 +1,4 @@
-import { chapterMs } from "./flight-timing.js?v=1a20d00a5045";
+import { chapterMs, turnProgress } from "./flight-timing.js?v=fc7a7928e41d";
 
 // Only wheel-driven chapter changes need custom timing. Leave touch, keyboard,
 // hash navigation and scrolling within taller chapters to the browser.
@@ -28,7 +28,11 @@ import { chapterMs } from "./flight-timing.js?v=1a20d00a5045";
     if (frame) cancelAnimationFrame(frame);
     const from = scrollY;
     const span = Math.min(1, Math.abs(to - from) / (innerHeight - mast.offsetHeight));
-    const time = chapterMs * Math.sqrt(span);
+    const earth = document.getElementById("other").getBoundingClientRect().top + from - mast.offsetHeight;
+    const leaving = Math.abs(earth-from)<1;
+    const entering = Math.abs(earth-to)<1;
+    const duration = leaving ? 2090 : entering ? 1730 : chapterMs;
+    const time = duration * Math.sqrt(span);
     const start = performance.now();
     direction = Math.sign(to - from);
     root.setAttribute("data-chapter-turn", "");
@@ -38,8 +42,12 @@ import { chapterMs } from "./flight-timing.js?v=1a20d00a5045";
       // Keep the plane and chapter on one clock even if a frame is late.
       const t = Math.max(0, Math.min(1, (now - start) / time));
       // Gentle take-off and landing without rushing through the middle.
-      const progress = t * t * (3 - 2 * t);
-      window.scrollTo({ top: from + (to - from) * progress, behavior: "instant" });
+      const progress = turnProgress(t,leaving,entering);
+      const position = from + (to - from) * progress;
+      window.scrollTo({ top: position, behavior: "instant" });
+      // Native scroll offsets round to device pixels. Pass the full precision
+      // through to the orbit, where a single pixel spans several degrees.
+      window.dispatchEvent(new CustomEvent("admitsync:chapter-frame", { detail: { position, now } }));
       if (t < 1) frame = requestAnimationFrame(step);
       else stop();
     }

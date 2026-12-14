@@ -18,3 +18,12 @@ export function followScroll() {
     return position === destination ? target : position / chapterMs;
   };
 }
+
+// Use a little more of the turn for the orbit, while the Earth is still
+// in view. The page moves immediately, including on interrupted turns.
+export const orbitWindow=.075;
+export function turnProgress(t,earthAtStart,earthAtEnd) {
+  const s=t*t*(3-2*t);
+  const slow=u=>u*(.09+.91*u);
+  return earthAtStart ? slow(s) : earthAtEnd ? 1-slow(1-s) : s;
+}

@@ -1,9 +1,9 @@
-import { startFlight } from "./flight.js?v=09f032a3a118";
+import { startFlight } from "./flight.js?v=913b2cef95ef";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
 import { startParallax } from "./parallax.js?v=1d6af9fd37b8";
-import { tiltControl } from "./tilt.js?v=4734c460a0c7";
-import { mountOrbit } from "./orbit.js?v=513b62b776b0";
+import { tiltControl } from "./tilt.js?v=0dbd20244c4c";
+import { mountOrbit } from "./orbit.js?v=80dfa262a076";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -193,7 +193,7 @@ let flight,steerOrbit;
 function steer(x,y,pointer) {
   pan(x,y);
   steerOrbit?.(x,y,pointer);
-  if(scrollY<innerHeight*.65) flight?.steer(x,y);
+  flight?.steer(x,y);
 }
 function reset() { steer(0,0); }
 tiltControl(reduced,steer,viewport);

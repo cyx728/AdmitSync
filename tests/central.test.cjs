@@ -60,14 +60,18 @@ test("mobile crops clear both languages and never stretch the last row of the wa
   }
 });
 
-test("the flight passes right of the Hong Kong heading before landing below it",async()=>{
-  const {chapterPoint}=await import("../scripts/flight.js");
-  const a=[.79,.125,.066],b=[.145,.685,.066];
-  for(let i=0;i<=500;i++) {
-    const u=i/500;
-    const {x,h,span}=chapterPoint("us",a,b,u,0,1);
-    const y=h+u-1;
-    if(y>=.08 && y<=.445) assert.ok(x-span*.5>.50);
-    if(i===500) assert.ok(x<.2 && y>.6);
+test("the glider banks down beside MIT and arrives over the lower right of the harbour",async()=>{
+  const {makeRoute}=await import("../scripts/flight-route.js");
+  for(const [w,h,from,to] of [[1440,844,[1148,100,95],[1202,730,95]],[390,792,[318,302,51],[316,685,51]]]) {
+    const at=makeRoute("us","hk",from,to,w,0,h);
+    let rightmost=0;
+    for(let i=0;i<=500;i++) {
+      const {x,h:y,span,dx,dh}=at(i/500);
+      assert.ok(x-span*.5>.5*w && x+span*.45<w);
+      if(i===0) assert.ok(dx>0 && dh<0);
+      if(x>rightmost) rightmost=x;
+      if(i===500) assert.ok(x>.8*w && y>.83*h && dx<0 && dh<0);
+    }
+    assert.ok(rightmost>.932*w);
   }
 });
