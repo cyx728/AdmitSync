@@ -10,10 +10,11 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 ## 大学课程
 
-[大学课程](pages/university-courses.html)精选 6 个国家和地区、30 所大学的本科课程与 AP 规则。可按地区、学校、专业类型、学分认定方式、AP 科目和实考分数筛选，也可分享[微积分 BC 取得 5 分可抵课程学分的结果](pages/university-courses.html?ap=bc&score=5&kind=credit)。
+[大学课程](pages/university-courses.html)覆盖院校地图中的全部 231 所院校，涉及 20 个国家和地区。可按地区、学校和专业类型查看[课程选录](pages/university-courses.html?kind=courses)，也可以按 AP 科目、成绩和认定方式筛选，例如[微积分 BC 取得 5 分可抵课程学分的结果](pages/university-courses.html?ap=bc&score=5&kind=credit)。各校申请时间线也可直接打开对应学校的课程页。
 
-- [课程数据](data/university-courses.json)复用地图中的学校 ID。100 条课程目录记录与 281 条 AP 规则分别计数。同一考试的不同分数档可能对应不同课程组合，记录数不能当作开课总数。
-- 每校保留官网来源和适用范围。AP 规则中的 `ap` 列出必须同时满足的考试，`scores` 列出各科适用分数，`credits` 缺省时请查原文。分班、免修和不给学分分开标注。只有课程目录且无学分政策时显示“未核实”。
+- [课程数据](data/university-courses.json)复用地图中的学校 ID。845 条代表课程与 45 所院校的 374 条 AP 规则分别计数。每校至少两条具名课程，部分取自往年教学手册。记录数不能当作学校开课总数，具体学期开课情况请核对校方最新目录。
+- 有分科 AP 规则的学校通过 `source` 引用政策，通过 `courseSource` 或 `catalog` 引用课程资料。其他学校通过 `source` 引用课程资料，`policy` 可链接到校方的学分说明。仅有政策链接时仍标明 AP 对应关系未核实。研究生课程标为不适用。
+- AP 规则中的 `ap` 列出必须同时满足的考试，`scores` 列出各科适用分数，`credits` 缺省时请查原文。分班、免修和不给学分分开标注。同一考试的不同分数档可能对应不同课程组合。
 - 更新时按入学年度和学院复核官网，运行 `node --test tests/university-courses.test.cjs` 校验数据与导航。
 
 ## 真实录取案例

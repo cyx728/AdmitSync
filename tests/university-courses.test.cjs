@@ -3,16 +3,35 @@ const assert = require("node:assert/strict");
 const { readFileSync, readdirSync } = require("node:fs");
 const { schools, exams, fields, regions } = require("../data/university-courses.json");
 const { universities } = require("../data/university-map.json");
+const { institutions } = require("../data/university-outcomes.json");
 
 function bilingual(value) {
   assert.equal(value.length, 2);
   for (const label of value) assert.ok(label.trim());
 }
-function official(url) {
+function official(url, id) {
   const link = new URL(url);
   assert.equal(link.protocol, "https:");
-  assert.match(link.hostname, /\.(edu|edu\.au|ac\.uk|edu\.hk|hk|edu\.sg|ca|cleancatalog\.net)$/);
+  const domain = new URL(institutions[id].homepage).hostname.replace(/^(?:www|en|college|new|twin-cities)\./, "");
+  if (id === "wpi" && link.hostname === "wpi.cleancatalog.net") return;
+  assert.ok(link.hostname === domain || link.hostname.endsWith("." + domain), id + " " + url);
 }
+
+test("every mapped school has named courses and the same region as the school directory", () => {
+  assert.deepEqual(schools.map(s => s.id).sort(), universities.map(s => s.id).sort());
+  assert.deepEqual(new Set(schools.map(s => s.region)), new Set(Object.keys(regions)));
+  for (const school of schools) {
+    const country = institutions[school.id].region;
+    assert.equal(school.region, country === "GB" ? "uk" : country.toLowerCase(), school.id);
+    const courses = school.entries.filter(e => !e.ap);
+    assert.ok(courses.length >= 2, school.id);
+    assert.equal(new Set(courses.map(e => e.name[1])).size, courses.length, school.id);
+    const rules = school.entries.filter(e => e.ap);
+    if (rules.length) assert.ok(school.catalog || school.courseSource, school.id);
+    if (school.noApCredit) assert.ok(school.policy, school.id);
+    if (school.noApCredit || school.graduate) assert.equal(rules.length, 0);
+  }
+});
 
 test("course directory uses existing university IDs, academic sources and bilingual labels", () => {
   assert.equal(new Set(schools.map(s => s.id)).size, schools.length);
@@ -24,13 +43,12 @@ test("course directory uses existing university IDs, academic sources and biling
   for (const school of schools) {
     assert.ok(universities.some(u => u.id === school.id), school.id);
     assert.ok(regions[school.region]);
-    official(school.source);
-    if (school.catalog) official(school.catalog);
-    if (school.policy) official(school.policy);
+    official(school.source, school.id);
+    for (const url of [school.catalog, school.policy, school.courseSource].filter(Boolean)) official(url, school.id);
     bilingual(school.scope);
     assert.ok(school.entries.length);
     for (const entry of school.entries) {
-      if (entry.source) official(entry.source);
+      if (entry.source) official(entry.source, school.id);
       if (entry.note) bilingual(entry.note);
       if (!entry.ap) {
         bilingual(entry.name);

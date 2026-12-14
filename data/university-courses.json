@@ -6,7 +6,21 @@
     "hk": ["中国香港", "Hong Kong"],
     "uk": ["英国", "United Kingdom"],
     "sg": ["新加坡", "Singapore"],
-    "au": ["澳大利亚", "Australia"]
+    "au": ["澳大利亚", "Australia"],
+    "nz": ["新西兰", "New Zealand"],
+    "jp": ["日本", "Japan"],
+    "kr": ["韩国", "South Korea"],
+    "nl": ["荷兰", "Netherlands"],
+    "se": ["瑞典", "Sweden"],
+    "fi": ["芬兰", "Finland"],
+    "de": ["德国", "Germany"],
+    "fr": ["法国", "France"],
+    "es": ["西班牙", "Spain"],
+    "ch": ["瑞士", "Switzerland"],
+    "ae": ["阿联酋", "United Arab Emirates"],
+    "sa": ["沙特阿拉伯", "Saudi Arabia"],
+    "il": ["以色列", "Israel"],
+    "qa": ["卡塔尔", "Qatar"]
   },
   "fields": {
     "math": ["数学与统计", "Math & statistics"],
@@ -73,8 +87,12 @@
         {"ap":["pm"],"scores":[4],"kind":"credit","code":"PHYSICS 21","credits":4},
         {"ap":["pm"],"scores":[5],"kind":"credit","code":"PHYSICS 41","credits":4},
         {"ap":["pe"],"scores":[4],"kind":"credit","code":"PHYSICS 23","credits":4},
-        {"ap":["pe"],"scores":[5],"kind":"credit","code":"PHYSICS 43","credits":4}
-      ]
+        {"ap":["pe"],"scores":[5],"kind":"credit","code":"PHYSICS 43","credits":4},
+        {"field":"math","code":"MATH 18","name":["微积分基础","Foundations for Calculus"]},
+        {"field":"math","code":"MATH 19","name":["微积分","Calculus"]},
+        {"field":"math","code":"MATH 110","name":["密码学数论","Number Theory for Cryptography"]}
+      ],
+      "courseSource": "https://mathematics.stanford.edu/academics/math-course-flowchart"
     },
     {
       "id": "mit",
@@ -90,8 +108,11 @@
         {"ap":["bio"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
         {"ap":["chem"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
         {"ap":["csa"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
-        {"ap":["csp"],"scores":[1,2,3,4,5],"kind":"none","credits":0}
-      ]
+        {"ap":["csp"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
+        {"field":"math","code":"18.01","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"18.02","name":["微积分 II","Calculus II"]}
+      ],
+      "courseSource": "https://math.mit.edu/academics/undergrad/first/calculus.html"
     },
     {
       "id": "cmu",
@@ -113,8 +134,12 @@
         {"ap":["pe"],"scores":[5],"kind":"credit","code":"33-142","credits":12},
         {"ap":["pm"],"scores":[5],"kind":"credit","code":"33-141","credits":12},
         {"ap":["psy"],"scores":[4,5],"kind":"credit","code":"85-011","credits":9},
-        {"ap":["music"],"scores":[4,5],"kind":"credit","code":"57-012","credits":9,"note":["不替代艺术学院主辅修要求","Does not replace CFA major or minor requirements"]}
-      ]
+        {"ap":["music"],"scores":[4,5],"kind":"credit","code":"57-012","credits":9,"note":["不替代艺术学院主辅修要求","Does not replace CFA major or minor requirements"]},
+        {"field":"math","code":"21-120","name":["微积分","Differential and Integral Calculus"]},
+        {"field":"math","code":"21-259","name":["三元微积分","Calculus in Three Dimensions"]},
+        {"field":"math","code":"21-341","name":["线性代数","Linear Algebra"]}
+      ],
+      "courseSource": "https://coursecatalog.web.cmu.edu/schools-colleges/melloncollegeofscience/departmentofmathematicalsciences/mathematical-sciences-bs/"
     },
     {
       "id": "uw",
@@ -166,8 +191,12 @@
         {"ap":["lit"],"scores":[3,4,5],"kind":"credit","code":"ENGL 106","credits":5},
         {"ap":["music"],"scores":[3],"kind":"credit","code":"MUSIC 116","credits":2},
         {"ap":["music"],"scores":[4],"kind":"credit","code":"MUSIC 117","credits":2},
-        {"ap":["music"],"scores":[5],"kind":"credit","code":"MUSIC 113, 119","credits":4}
-      ]
+        {"ap":["music"],"scores":[5],"kind":"credit","code":"MUSIC 113, 119","credits":4},
+        {"field":"math","code":"MATH 124","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 125","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 208","name":["矩阵代数","Matrix Algebra"]}
+      ],
+      "courseSource": "https://math.washington.edu/ba-mathematics-standard-major-requirements"
     },
     {
       "id": "bu",
@@ -192,8 +221,13 @@
         {"ap":["lit"],"scores":[4,5],"kind":"credit","code":"CAS EN 100","credits":4},
         {"ap":["eng"],"scores":[4,5],"kind":"elective","credits":4},
         {"ap":["us"],"scores":[4,5],"kind":"elective","credits":4},
-        {"ap":["euro"],"scores":[4,5],"kind":"elective","credits":4}
-      ]
+        {"ap":["euro"],"scores":[4,5],"kind":"elective","credits":4},
+        {"field":"math","code":"CAS MA 123","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"CAS MA 124","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"CAS MA 225","name":["多元微积分","Multivariate Calculus"]},
+        {"field":"math","code":"CAS MA 226","name":["微分方程","Differential Equations"]}
+      ],
+      "courseSource": "https://www.bu.edu/eng/academics/resources/undergraduate-student-resources/eng-undergraduate-degree-requirements/"
     },
     {
       "id": "michigan",
@@ -211,8 +245,12 @@
         {"ap":["pm"],"scores":[5],"kind":"credit","code":"PHYSICS 140, 141","credits":5},
         {"ap":["pe"],"scores":[5],"kind":"credit","code":"PHYSICS 240, 241","credits":5},
         {"ap":["p1"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
-        {"ap":["p2"],"scores":[1,2,3,4,5],"kind":"none","credits":0}
-      ]
+        {"ap":["p2"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
+        {"field":"math","code":"MATH 115","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 116","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 417","name":["矩阵代数 I","Matrix Algebra I"]}
+      ],
+      "courseSource": "https://lsa.umich.edu/math/undergraduates/undergraduate-math-courses/courses-for-freshmen/standard-calc-sequence.html"
     },
     {
       "id": "duke",
@@ -243,8 +281,12 @@
         {"ap":["us"],"scores":[4,5],"kind":"credit","code":"HIST 23, 24"},
         {"ap":["music"],"scores":[4,5],"kind":"credit","code":"MUSIC 161"},
         {"ap":["gov"],"scores":[4,5],"kind":"credit","code":"POLSCI 20"},
-        {"ap":["compgov"],"scores":[4,5],"kind":"credit","code":"POLSCI 21"}
-      ]
+        {"ap":["compgov"],"scores":[4,5],"kind":"credit","code":"POLSCI 21"},
+        {"field":"math","code":"MATH 111L","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 112L","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 221","name":["线性代数","Linear Algebra"]}
+      ],
+      "courseSource": "https://undergraduate.bulletins.duke.edu/pages/HS40MvDXvxkBlMT13HjZ"
     },
     {
       "id": "tamu",
@@ -286,8 +328,11 @@
         {"ap":["world"],"scores":[3,4,5],"kind":"credit","code":"HIST 104","credits":3},
         {"ap":["compgov"],"scores":[3,4,5],"kind":"credit","code":"POLS 229","credits":3},
         {"ap":["geo"],"scores":[3,4,5],"kind":"credit","code":"GEOG 201","credits":3},
-        {"ap":["music"],"scores":[3,4,5],"kind":"credit","code":"MUSC 204, 208","credits":3}
-      ]
+        {"ap":["music"],"scores":[3,4,5],"kind":"credit","code":"MUSC 204, 208","credits":3},
+        {"field":"math","code":"MATH 171","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 172","name":["微积分 II","Calculus II"]}
+      ],
+      "courseSource": "https://catalog.tamu.edu/undergraduate/arts-and-sciences/mathematics/ba/ba_programrequirementstext.pdf#page=1"
     },
     {
       "id": "wpi",
@@ -313,8 +358,13 @@
         {"ap":["env"],"scores":[4,5],"kind":"elective","code":"ENV 1000","credits":3},
         {"ap":["art"],"scores":[4,5],"kind":"elective","code":"HU 1100","credits":3},
         {"ap":["music"],"scores":[4,5],"kind":"elective","code":"MU 1110","credits":3},
-        {"ap":["zh"],"scores":[4,5],"kind":"credit","code":"CN 1541","credits":3}
-      ]
+        {"ap":["zh"],"scores":[4,5],"kind":"credit","code":"CN 1541","credits":3},
+        {"field":"math","code":"MA 1021","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MA 1022","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MA 1023","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MA 1024","name":["微积分 IV","Calculus IV"]}
+      ],
+      "courseSource": "https://www.wpi.edu/academics/departments/mathematical-sciences/courses"
     },
     {
       "id": "asu",
@@ -344,8 +394,12 @@
         {"ap":["p2"],"scores":[4,5],"kind":"credit","code":"PHY 112, 114","credits":4},
         {"ap":["pm"],"scores":[3,4,5],"kind":"credit","code":"PHY 111, 113","credits":4},
         {"ap":["pe"],"scores":[3,4,5],"kind":"credit","code":"PHY 112, 114","credits":4},
-        {"ap":["psy"],"scores":[4,5],"kind":"credit","code":"PSY 101","credits":3}
-      ]
+        {"ap":["psy"],"scores":[4,5],"kind":"credit","code":"PSY 101","credits":3},
+        {"field":"math","code":"MAT 270","name":["解析几何与微积分 I","Calculus with Analytic Geometry I"]},
+        {"field":"math","code":"MAT 271","name":["解析几何与微积分 II","Calculus with Analytic Geometry II"]},
+        {"field":"math","code":"MAT 343","name":["应用线性代数","Applied Linear Algebra"]}
+      ],
+      "courseSource": "https://degrees.asu.edu/checksheet/2026/CLA/LAMATBS/null/fetchpdf#page=1"
     },
     {
       "id": "purdue",
@@ -375,8 +429,12 @@
         {"ap":["psy"],"scores":[4,5],"kind":"credit","code":"PSY 12000"},
         {"ap":["stat"],"scores":[3],"kind":"elective","code":"STAT 1XXXX"},
         {"ap":["stat"],"scores":[4,5],"kind":"credit","code":"STAT 30100"},
-        {"ap":["art"],"scores":[3,4,5],"kind":"elective","code":"A&D 1XXXX"}
-      ]
+        {"ap":["art"],"scores":[3,4,5],"kind":"elective","code":"A&D 1XXXX"},
+        {"field":"math","code":"MA 15300","name":["大学代数","College Algebra"]},
+        {"field":"math","code":"MA 16010","name":["应用微积分 I","Applied Calculus I"]},
+        {"field":"math","code":"MA 16020","name":["应用微积分 II","Applied Calculus II"]}
+      ],
+      "courseSource": "https://www.math.purdue.edu/academic/courses/"
     },
     {
       "id": "ubc",
@@ -403,8 +461,13 @@
         {"ap":["env"],"scores":[4,5],"kind":"elective","code":"EOSC_V 1st year","credits":3},
         {"ap":["us"],"scores":[4,5],"kind":"elective","code":"HIST_V 1st year","credits":6},
         {"ap":["world"],"scores":[4,5],"kind":"elective","code":"HIST_V 1st year","credits":3},
-        {"ap":["euro"],"scores":[4,5],"kind":"elective","code":"HIST_V 1st year","credits":6}
-      ]
+        {"ap":["euro"],"scores":[4,5],"kind":"elective","code":"HIST_V 1st year","credits":6},
+        {"field":"math","code":"MATH 223","name":["荣誉线性代数","Honours Linear Algebra"]},
+        {"field":"math","code":"MATH 226","name":["高等微积分 I","Advanced Calculus I"]},
+        {"field":"math","code":"MATH 227","name":["高等微积分 II","Advanced Calculus II"]},
+        {"field":"math","code":"MATH 253","name":["多元微积分","Multivariable Calculus"]}
+      ],
+      "courseSource": "https://www.math.ubc.ca/undergraduate/courses"
     },
     {
       "id": "mcgill",
@@ -430,8 +493,12 @@
         {"ap":["music"],"scores":[1,2,3,4,5],"kind":"none","credits":0},
         {"ap":["world"],"scores":[4,5],"kind":"elective","code":"HIST 1XX","credits":3},
         {"ap":["eng"],"scores":[4,5],"kind":"elective","code":"ESLN 1XX","credits":6},
-        {"ap":["lit"],"scores":[4,5],"kind":"elective","code":"ENGL 1XX","credits":6}
-      ]
+        {"ap":["lit"],"scores":[4,5],"kind":"elective","code":"ENGL 1XX","credits":6},
+        {"field":"math","code":"MATH 133","name":["线性代数与几何","Linear Algebra and Geometry"]},
+        {"field":"math","code":"MATH 222","name":["微积分 III","Calculus 3"]},
+        {"field":"math","code":"MATH 346","name":["数论","Number Theory"]}
+      ],
+      "courseSource": "https://www.mcgill.ca/mathstat/undergraduate/programs/b-sc/major-mathematics-b-sc"
     },
     {
       "id": "sfu",
@@ -457,8 +524,12 @@
         {"ap":["euro"],"scores":[4,5],"kind":"credit","code":"HIST 106","credits":3},
         {"ap":["env"],"scores":[4,5],"kind":"elective","code":"BISC 1XX","credits":3},
         {"ap":["lit"],"scores":[4,5],"kind":"elective","code":"ENGL 1XX","credits":3},
-        {"ap":["eng"],"scores":[4,5],"kind":"elective","code":"ENGL 1XX","credits":3}
-      ]
+        {"ap":["eng"],"scores":[4,5],"kind":"elective","code":"ENGL 1XX","credits":3},
+        {"field":"math","code":"MATH 152","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 232","name":["应用线性代数","Applied Linear Algebra"]},
+        {"field":"math","code":"MATH 240","name":["代数 I：线性代数","Algebra I: Linear Algebra"]}
+      ],
+      "courseSource": "https://www.sfu.ca/students/calendar/2026/fall/programs/mathematics/major/bachelor-of-science/"
     },
     {
       "id": "hkust",
@@ -472,8 +543,11 @@
         {"ap":["ab"],"scores":[5],"kind":"credit","code":"MATH1013","credits":3,"note":["微积分 I，优先认定","Calculus I takes precedence"]},
         {"ap":["bc"],"scores":[4],"kind":"credit","code":"MATH1003","credits":3,"note":["微积分与线性代数","Calculus and Linear Algebra"]},
         {"ap":["bc"],"scores":[4],"kind":"credit","code":"MATH1006","credits":4,"note":["微积分、向量与矩阵","Calculus, Vectors, and Matrices"]},
-        {"ap":["bc"],"scores":[5],"kind":"credit","code":"MATH1013","credits":3,"note":["微积分 I，优先认定","Calculus I takes precedence"]}
-      ]
+        {"ap":["bc"],"scores":[5],"kind":"credit","code":"MATH1013","credits":3,"note":["微积分 I，优先认定","Calculus I takes precedence"]},
+        {"field":"math","code":"MATH1003","name":["微积分与线性代数","Calculus and Linear Algebra"]},
+        {"field":"math","code":"MATH3131","name":["荣誉线性与抽象代数 II","Honors in Linear and Abstract Algebra II"]}
+      ],
+      "courseSource": "https://www.math.hkust.edu.hk/outline/"
     },
     {
       "id": "hku",
@@ -696,6 +770,2508 @@
         {"field":"econ","code":"ECON GU4228","name":["城市经济学","Urban Economics"]},
         {"field":"econ","code":"ECON GU4230","name":["纽约市经济学","Economics of New York City"]}
       ]
+    },
+    {
+      "id": "caltech",
+      "region": "us",
+      "source": "https://www.cms.caltech.edu/academics/courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CS 1","name":["计算机编程导论","Introduction to Computer Programming"]},
+        {"field":"cs","name":["C 语言软件设计导论","Introduction to Software Design in C"]}
+      ],
+      "policy": "https://mathematics.caltech.edu/academics/undergraduate-studies/faqs-for-prospective-undergraduate-math-students"
+    },
+    {
+      "id": "cornell",
+      "region": "us",
+      "source": "https://www1.math.cornell.edu/m/Courses/FSM/ap",
+      "scope": ["AP 数学 · 非工程专业", "AP math · Non-engineering"],
+      "entries": [
+        {"field":"econ","code":"ECON 1110","name":["微观经济学入门","Introductory Microeconomics"]},
+        {"field":"econ","code":"ECON 1120","name":["宏观经济学入门","Introductory Macroeconomics"]},
+        {"field":"math","code":"ECON 3130","name":["概率与统计","Probability and Statistics"]},
+        {"field":"econ","code":"ECON 3140","name":["计量经济学","Econometrics"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MATH 1106 / 1110"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":8,"code":"Calculus I + II"}
+      ],
+      "catalog": "https://catalog.cornell.edu/programs/economics-ba/"
+    },
+    {
+      "id": "yale",
+      "region": "us",
+      "source": "https://cogsci.yale.edu/the-undergraduate-program/course-concentrations/recommended-courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 1115","name":["微观经济学入门","Introductory Microeconomics"]},
+        {"field":"econ","code":"ECON 1116","name":["宏观经济学入门","Introductory Macroeconomics"]}
+      ],
+      "policy": "https://catalog.yale.edu/dus/dus-department/freshman-placement-acceleration-credit/"
+    },
+    {
+      "id": "hopkins",
+      "region": "us",
+      "source": "https://e-catalogue.jhu.edu/ksas-wse/undergraduate-policies/academic-policies/external-credit-policies/external-credit-policies.pdf#page=1",
+      "scope": ["文理及工程学院 · 另有专业限制", "Arts & Sciences and Engineering · Department rules apply"],
+      "entries": [
+        {"field":"bio","code":"020.151","name":["普通生物学 I","General Biology I"]},
+        {"field":"bio","code":"020.152","name":["普通生物学 II","General Biology II"]},
+        {"field":"bio","code":"020.303","name":["遗传学","Genetics"]},
+        {"field":"bio","code":"020.304","name":["分子生物学","Molecular Biology"]},
+        {"field":"bio","code":"020.306","name":["细胞生物学","Cell Biology"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"credits":4,"code":"AS.110.108"},
+        {"ap":["csa"],"kind":"credit","scores":[5],"credits":3,"code":"EN.500.112"},
+        {"ap":["chem"],"kind":"credit","scores":[4],"credits":4,"code":"AS.030.101, 030.105"},
+        {"ap":["chem"],"kind":"credit","scores":[5],"credits":8,"code":"AS.030.101, 102, 105, 106"},
+        {"ap":["bio"],"kind":"credit","scores":[5],"credits":6,"code":"AS.020.151, 020.152"},
+        {"ap":["macro"],"kind":"credit","scores":[5],"credits":3,"code":"AS.180.101"},
+        {"ap":["micro"],"kind":"credit","scores":[5],"credits":3,"code":"AS.180.102"}
+      ],
+      "catalog": "https://bio.jhu.edu/undergraduate/ba-requirements/"
+    },
+    {
+      "id": "berkeley",
+      "region": "us",
+      "source": "https://engineering.berkeley.edu/academics/undergraduate-programs/engineering-mathematics-statistics/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 51","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 52","name":["微积分 II","Calculus II"]}
+      ],
+      "policy": "https://ceu.berkeley.edu/transfer-credit/examinations/"
+    },
+    {
+      "id": "uchicago",
+      "region": "us",
+      "source": "https://voices.uchicago.edu/cognitivescience/formal-foundations-courses/",
+      "scope": ["分班起点另查校方要求", "Check university placement requirements"],
+      "entries": [
+        {"field":"math","code":"MATH 19620","name":["线性代数","Linear Algebra"]},
+        {"field":"econ","code":"ECON 11020","name":["计量经济学导论","Introduction to Econometrics"]},
+        {"field":"math","code":"MATH 15100","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 15200","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 15300","name":["微积分 III","Calculus III"]}
+      ],
+      "policy": "https://college.uchicago.edu/new-student-advising/mathematical-physical-and-biological-sciences"
+    },
+    {
+      "id": "northwestern",
+      "region": "us",
+      "source": "https://catalogs.northwestern.edu/undergraduate/arts-sciences/economics/economics-major/economics-major.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 201-0","name":["宏观经济学导论","Introduction to Macroeconomics"]},
+        {"field":"econ","code":"ECON 202-0","name":["微观经济学导论","Introduction to Microeconomics"]}
+      ],
+      "policy": "https://www.registrar.northwestern.edu/registration-graduation/transfer-and-test-credit/advanced-placement-and-international-baccalaureate-credits.html"
+    },
+    {
+      "id": "ucla",
+      "region": "us",
+      "source": "https://www.ioes.ucla.edu/wp-content/uploads/2025/09/IoES-Student-Handbook-25-26.pdf#page=25",
+      "scope": ["环境与可持续发展学院 · 2025–26", "Institute of the Environment and Sustainability · 2025–26"],
+      "entries": [
+        {"field":"math","code":"MATH 31A","name":["微积分","Differential and Integral Calculus"]},
+        {"field":"math","code":"MATH 31B","name":["积分与无穷级数","Integration and Infinite Series"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"code":"MATH 31A"},
+        {"ap":["bc"],"kind":"credit","scores":[4],"code":"MATH 31A"},
+        {"ap":["bc"],"kind":"credit","scores":[5],"code":"MATH 31A, 31B"}
+      ],
+      "catalog": "https://www.math.ucla.edu/ugrad/courses/index.shtml"
+    },
+    {
+      "id": "nyu",
+      "region": "us",
+      "source": "https://bulletins.nyu.edu/undergraduate/arts-science/admissions/",
+      "scope": ["文理学院", "College of Arts & Science"],
+      "entries": [
+        {"field":"math","code":"MATH-UA 121","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH-UA 122","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH-UA 123","name":["微积分 III","Calculus III"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MATH-UA 121"},
+        {"ap":["bc"],"kind":"credit","scores":[4],"credits":4,"code":"MATH-UA 121"},
+        {"ap":["bc"],"kind":"credit","scores":[5],"credits":8,"code":"MATH-UA 121, 122"},
+        {"ap":["csa"],"kind":"credit","scores":[4,5],"credits":4,"code":"CSCI-UA 101"}
+      ],
+      "catalog": "https://bulletins.nyu.edu/undergraduate/arts-science/courses/math-ua/"
+    },
+    {
+      "id": "brown",
+      "region": "us",
+      "source": "https://college.brown.edu/design-your-education/academic-policies/test-scores/advanced-placement-exams",
+      "scope": ["仅记录分班资格", "Placement notation only"],
+      "entries": [
+        {"field":"econ","code":"ECON 1130","name":["中级微观经济学（数学方法）","Intermediate Microeconomics (Mathematical)"]},
+        {"field":"econ","code":"ECON 1170","name":["福利经济学与社会选择","Welfare Economics and Social Choice"]},
+        {"ap":["ab"],"kind":"placement","scores":[4,5],"credits":0,"code":"MATH 0090"},
+        {"ap":["pre"],"kind":"none","scores":[1,2,3,4,5],"credits":0}
+      ],
+      "catalog": "https://bulletin.brown.edu/economics/economics.pdf#page=4"
+    },
+    {
+      "id": "ut-austin",
+      "region": "us",
+      "source": "https://testingservices.utexas.edu/search-undergraduate-exams",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"cs","code":"C S 312","name":["编程导论","Introduction to Programming"]},
+        {"field":"cs","code":"C S 314","name":["数据结构","Data Structures"]},
+        {"ap":["compgov"],"kind":"none","scores":[1,2,3,4,5],"credits":0}
+      ],
+      "catalog": "https://catalog.utexas.edu/courses/c_s/"
+    },
+    {
+      "id": "uiuc",
+      "region": "us",
+      "source": "https://catalog.illinois.edu/undergraduate/las/mathematics-bslas/mathematics-bslas.pdf#page=2",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 231","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 221","name":["微积分","Calculus"]},
+        {"field":"math","code":"MATH 241","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"STAT 400","name":["概率论","Probability Theory"]}
+      ],
+      "policy": "https://citl.illinois.edu/test-placement-proficiency/proficiency-testing/advanced-placement-ap-credit"
+    },
+    {
+      "id": "ucsd",
+      "region": "us",
+      "source": "https://seventh.ucsd.edu/academics/degree-requirements/degree-requirements-first.html",
+      "scope": ["第七学院 · 2026–27 学年 AP 对照表", "Seventh College · 2026–27 AP chart"],
+      "entries": [
+        {"field":"math","code":"MATH-010A","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH-010B","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH-018","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH-010C","name":["微积分 III","Calculus III"]}
+      ],
+      "policy": "https://seventh.ucsd.edu/_files/academics-files/Advanced%20Placement%20Credit%202026-27.docx.pdf#page=1"
+    },
+    {
+      "id": "penn-state",
+      "region": "us",
+      "source": "https://bulletins.psu.edu/undergraduate/colleges/university-college/biology-bs/biology-bs_programrequirementstext.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"chem","code":"CHEM 111","name":["实验化学 I","Experimental Chemistry I"]},
+        {"field":"chem","code":"CHEM 113","name":["实验化学 II","Experimental Chemistry II"]}
+      ],
+      "policy": "https://www.psu.edu/admission/undergraduate/credit/ap-credit?RELOADSERVER=false"
+    },
+    {
+      "id": "rice",
+      "region": "us",
+      "source": "https://chemistry.rice.edu/sites/g/files/bxs3986/files/inline-files/CHEM%20UG%20Advising%20Booklet%2025-26.pdf#page=15",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"chem","name":["普通化学 I","General Chemistry I"]},
+        {"field":"chem","name":["普通化学实验 I","General Chemistry Lab I"]},
+        {"field":"chem","name":["普通化学实验 II","General Chemistry Lab II"]}
+      ],
+      "policy": "https://registrar.rice.edu/students/ap-credit"
+    },
+    {
+      "id": "wisconsin",
+      "region": "us",
+      "source": "https://guide.wisc.edu/undergraduate/letters-science/computer-sciences/computer-sciences-bs/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"COMP SCI 300","name":["编程 II","Programming II"]},
+        {"field":"cs","code":"COMP SCI 400","name":["编程 III","Programming III"]},
+        {"field":"math","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 531","name":["概率论","Probability Theory"]}
+      ],
+      "policy": "https://registrar.wisc.edu/test-credit/"
+    },
+    {
+      "id": "uc-davis",
+      "region": "us",
+      "source": "https://economics.ucdavis.edu/economics-major-requirements",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECN 1A","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","code":"ECN 1B","name":["宏观经济学原理","Principles of Macroeconomics"]},
+        {"field":"econ","code":"ECN 100A","name":["中级微观理论：消费者与生产者","Intermediate Micro Theory: Consumer and Producer Theory"]}
+      ],
+      "policy": "https://catalog.ucdavis.edu/academic-information-policies-regulations/academic-credit/advanced-placement-ap-examinations/"
+    },
+    {
+      "id": "georgia-tech",
+      "region": "us",
+      "source": "https://catalog.gatech.edu/academics/undergraduate/credit-tests-scores/advanced-placement-exams/",
+      "scope": ["2026–27 · 入学前完成考试", "2026–27 · Exams before enrollment"],
+      "entries": [
+        {"field":"math","code":"MATH 1552","name":["积分学","Integral Calculus"]},
+        {"field":"math","code":"MATH 1554","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 3235","name":["概率论","Probability Theory"]},
+        {"field":"math","code":"MATH 4107","name":["抽象代数 I","Abstract Algebra I"]},
+        {"field":"math","code":"MATH 4317","name":["分析 I","Analysis I"]},
+        {"field":"math","code":"MATH 4320","name":["复分析","Complex Analysis"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":2,"code":"MATH 1551"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":6,"code":"MATH 1551, 1552"},
+        {"ap":["pre"],"kind":"credit","scores":[4,5],"credits":4,"code":"MATH 1113"},
+        {"ap":["csa"],"kind":"credit","scores":[4,5],"credits":3,"code":"CS 1301"},
+        {"ap":["csp"],"kind":"elective","scores":[4,5],"credits":3,"code":"CS 1XXX"},
+        {"ap":["eng"],"kind":"credit","scores":[4,5],"credits":3,"code":"ENGL 1101"},
+        {"ap":["lit"],"kind":"credit","scores":[4,5],"credits":3,"code":"ENGL 1101"},
+        {"ap":["psy"],"kind":"credit","scores":[4,5],"credits":3,"code":"PSYC 1101"},
+        {"ap":["bio"],"kind":"credit","scores":[4,5],"credits":4,"code":"BIOS 1107, 1107L"},
+        {"ap":["stat"],"kind":"none","scores":[1,2,3,4,5],"credits":0}
+      ],
+      "catalog": "https://math.gatech.edu/sites/default/files/images/ugrad/requirements.pdf#page=1"
+    },
+    {
+      "id": "usc",
+      "region": "us",
+      "source": "https://dornsife.usc.edu/econ/wp-content/uploads/sites/90/2024/09/Economics-B.A.-2024-2025.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 203","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","code":"ECON 205","name":["宏观经济学原理","Principles of Macroeconomics"]},
+        {"field":"econ","code":"ECON 303","name":["中级微观经济理论","Intermediate Microeconomic Theory"]}
+      ],
+      "policy": "https://arr.usc.edu/transfer-credit-services/"
+    },
+    {
+      "id": "unc",
+      "region": "us",
+      "source": "https://catalog.unc.edu/undergraduate/programs-study/statistics-analytics-majors-bs/statistics-analytics-majors-bs.pdf#page=2",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["离散数学","Discrete Mathematics"]},
+        {"field":"math","name":["离散结构","Discrete Structures"]},
+        {"field":"cs","name":["数据科学导论","Introduction to Data Science"]}
+      ],
+      "policy": "https://catalog.unc.edu/policies-procedures/credit-evaluation/credit-evaluation.pdf#page=1"
+    },
+    {
+      "id": "washu",
+      "region": "us",
+      "source": "https://registrar.washu.edu/classes-registration/class-schedule-search/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["微积分 II","Calculus II"]},
+        {"field":"math","name":["微积分 I","Calculus I"]},
+        {"field":"math","name":["微积分 III","Calculus III"]}
+      ],
+      "policy": "https://math.washu.edu/incoming-students"
+    },
+    {
+      "id": "ucsb",
+      "region": "us",
+      "source": "https://econ.ucsb.edu/programs/undergraduate/courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","name":["宏观经济学","Macroeconomics"]},
+        {"field":"econ","name":["微观经济理论","Microeconomic Theory"]}
+      ],
+      "policy": "https://www.math.ucsb.edu/undergraduate/course-placement-information"
+    },
+    {
+      "id": "msu",
+      "region": "us",
+      "source": "https://math.msu.edu/Academics/prepare_for_math_at_msu.aspx",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","code":"MTH 133","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MTH 309","name":["线性代数 I","Linear Algebra I"]},
+        {"field":"math","code":"LB 118","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"LB 220","name":["微积分 III","Calculus III"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MTH 132"},
+        {"ap":["bc"],"kind":"credit","scores":[3,4,5],"code":"MTH 132, 133"}
+      ],
+      "catalog": "https://reg.msu.edu/AcademicPrograms/ProgramDetail.aspx?PType=UGRD&Program=COMPAM_BS1"
+    },
+    {
+      "id": "emory",
+      "region": "us",
+      "source": "https://welcome.oxford.emory.edu/academics/college-credit/equivalencies.html",
+      "scope": ["2025–26 课程资料 · AP 规则适用于牛津学院", "2025–26 course information · AP rules for Oxford College"],
+      "entries": [
+        {"field":"math","code":"MATH 111","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 112","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 211","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"math","code":"MATH 221","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 361","name":["概率与统计 I","Probability and Statistics I"]},
+        {"field":"math","code":"MATH 362","name":["概率与统计 II","Probability and Statistics II"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MATH_OX 111"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"code":"MATH_OX 111, 112Z"}
+      ],
+      "catalog": "https://catalog.college.emory.edu/includes/documents/catalog-archives/2025-2026-catalog.pdf#page=73"
+    },
+    {
+      "id": "ohio-state",
+      "region": "us",
+      "source": "https://registrar.osu.edu/prior-learning-assessment/examination-credit/advanced-placement-ap/",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","code":"MATH 1151","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 1152","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 2568","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 2153","name":["微积分 III","Calculus III"]},
+        {"ap":["ab"],"kind":"credit","scores":[3,4,5],"credits":5,"code":"MATH 1151"},
+        {"ap":["bc"],"kind":"credit","scores":[3,4,5],"credits":10,"code":"MATH 1151, 1152"}
+      ],
+      "catalog": "https://academy-ccp.osu.edu/course-enrollment/level-one-courses"
+    },
+    {
+      "id": "florida",
+      "region": "us",
+      "source": "https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/CSC_BS/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"COP 3502C","name":["编程基础 1","Programming Fundamentals 1"]},
+        {"field":"cs","code":"COP 3503C","name":["编程基础 2","Programming Fundamentals 2"]},
+        {"field":"cs","code":"COP 4600","name":["操作系统","Operating Systems"]}
+      ],
+      "policy": "https://catalog.ufl.edu/UGRD/academic-advising/exam-credit/"
+    },
+    {
+      "id": "rochester",
+      "region": "us",
+      "source": "https://www.rochester.edu/College/CCAS/handbook/ap.html",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"econ","code":"ECON 108","name":["经济学原理","Principles of Economics"]},
+        {"field":"econ","code":"ECON 207","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"ECON 209","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"ap":["ab"],"kind":"placement","scores":[3],"credits":0,"code":"MATH 161"},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MATH 161"},
+        {"ap":["bc"],"kind":"credit","scores":[3],"code":"MATH 161"},
+        {"ap":["csa"],"kind":"credit","scores":[4,5],"code":"CSC 171"}
+      ],
+      "catalog": "https://sas.rochester.edu/eco/undergraduate/major.html"
+    },
+    {
+      "id": "uci",
+      "region": "us",
+      "source": "https://catalogue.uci.edu/schoolofphysicalsciences/departmentofmathematics/mathematics_bs/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 180A","name":["数论 I","Number Theory I"]},
+        {"field":"math","code":"MATH 121B","name":["线性代数 II","Linear Algebra II"]},
+        {"field":"math","code":"MATH 147","name":["复分析","Complex Analysis"]}
+      ],
+      "policy": "https://catalogue.uci.edu//informationforadmittedstudents/requirementsforabachelorsdegree/"
+    },
+    {
+      "id": "maryland",
+      "region": "us",
+      "source": "https://www.academiccatalog.umd.edu/undergraduate/colleges-schools/computer-mathematical-natural-sciences/biological-sciences/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","code":"BCHM461","name":["生物化学 I","Biochemistry I"]},
+        {"field":"bio","code":"BCHM465","name":["生物化学 III","Biochemistry III"]}
+      ],
+      "policy": "https://registrar.umd.edu/transfer-credit/prior-learning-credit"
+    },
+    {
+      "id": "minnesota",
+      "region": "us",
+      "source": "https://cse.umn.edu/math/ba-mathematics",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 1271","name":["微积分 I","Calculus I"]},
+        {"field":"physics","code":"PHYS 1301W","name":["物理 I","Physics I"]},
+        {"field":"physics","code":"PHYS 1302W","name":["物理 II","Physics II"]},
+        {"field":"math","code":"MATH 1272","name":["微积分 II","Calculus II"]}
+      ],
+      "policy": "https://admissions.tc.umn.edu/hs-counselor-guidebook/transferring-credit"
+    },
+    {
+      "id": "umass",
+      "region": "us",
+      "source": "https://www.umass.edu/registrar/advanced-placement-test-university-recommended-scorescredits",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"cs","code":"CICS 160","name":["面向对象编程","Object Oriented Programming"]},
+        {"field":"cs","code":"CICS 210","name":["数据结构","Data Structures"]},
+        {"field":"cs","code":"COMPSCI 220","name":["编程方法","Programming Methodology"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MATH 131"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":8,"code":"MATH 131, 132"},
+        {"ap":["bio"],"kind":"credit","scores":[4,5],"credits":4,"code":"BIOL 110"}
+      ],
+      "catalog": "https://www.cics.umass.edu/academics/academic-policies/undergraduate-programs-policies/ba-computer-science-degree-requirements/faq-ba-cs-d"
+    },
+    {
+      "id": "vanderbilt",
+      "region": "us",
+      "source": "https://as.vanderbilt.edu/math/calculus/",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"econ","code":"ECON 1010","name":["宏观经济学原理","Principles of Macroeconomics"]},
+        {"field":"econ","code":"ECON 1020","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","code":"ECON 3012","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON 3022","name":["宏观经济学","Macroeconomics"]},
+        {"ap":["ab"],"kind":"none","scores":[1,2,3,4],"credits":0},
+        {"ap":["ab"],"kind":"credit","scores":[5],"credits":4,"code":"MATH 1300"},
+        {"ap":["bc"],"kind":"credit","scores":[5],"credits":8,"code":"MATH 1300, 1301"}
+      ],
+      "catalog": "https://as.vanderbilt.edu/economics/major-minor/"
+    },
+    {
+      "id": "uva",
+      "region": "us",
+      "source": "https://registrar.virginia.edu/course-renumbering-crosswalk-z",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 1310","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 1320","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 2310","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 3250","name":["常微分方程","Ordinary Differential Equations"]},
+        {"field":"math","code":"MATH 4040","name":["离散数学","Discrete Mathematics"]}
+      ],
+      "policy": "https://college.as.virginia.edu/credits"
+    },
+    {
+      "id": "dartmouth",
+      "region": "us",
+      "source": "https://govt.dartmouth.edu/sites/department_government.prod/files/department_government/wysiwyg/mod_major_govt_fillable.pdf#page=2",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 21","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON 22","name":["宏观经济学","Macroeconomics"]}
+      ],
+      "policy": "https://registrar.dartmouth.edu/students/enrollment/prematriculation-credits-exemptions/credit-entranceexemption-charts"
+    },
+    {
+      "id": "pitt",
+      "region": "us",
+      "source": "https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27344",
+      "scope": ["2025–26 课程资料 · 匹兹堡校区", "2025–26 course information · Pittsburgh campus"],
+      "entries": [
+        {"field":"chem","code":"CHEM 0120","name":["普通化学 2","GENERAL CHEMISTRY 2"]},
+        {"field":"chem","code":"CHEM 0320","name":["有机化学 2","ORGANIC CHEMISTRY 2"]},
+        {"field":"chem","code":"CHEM 1130","name":["无机化学","INORGANIC CHEMISTRY"]},
+        {"field":"chem","code":"CHEM 1410","name":["物理化学 1","PHYSICAL CHEMISTRY 1"]},
+        {"field":"chem","code":"CHEM 1420","name":["物理化学 2","PHYSICAL CHEMISTRY 2"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MATH 0220"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":8,"code":"MATH 0220, 0230"}
+      ],
+      "catalog": "https://catalog.upp.pitt.edu/mime/media/view/235/27841/2025-2026%20UGRD%20Catalog.pdf#page=273"
+    },
+    {
+      "id": "georgetown",
+      "region": "us",
+      "source": "https://mathstat.georgetown.edu/undergraduate/advanced-placement/",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"cs","code":"COSC 1020","name":["计算机科学 I","Computer Science I"]},
+        {"field":"cs","code":"COSC 1030","name":["计算机科学 II","Computer Science II"]},
+        {"field":"math","code":"MATH 1350","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 1360","name":["微积分 II","Calculus II"]},
+        {"field":"cs","code":"COSC 2010","name":["数据结构","Data Structures"]},
+        {"field":"cs","code":"COSC 2310","name":["计算机组成","Computer Organization"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"credits":4,"code":"MATH-1350"},
+        {"ap":["bc"],"kind":"credit","scores":[4],"credits":4,"code":"MATH-1350"},
+        {"ap":["bc"],"kind":"credit","scores":[5],"credits":8,"code":"MATH-1350, 1360"}
+      ],
+      "catalog": "https://bulletin.georgetown.edu/programs/computer-science-bs/"
+    },
+    {
+      "id": "williams",
+      "region": "us",
+      "source": "https://hub.williams.edu/econ/major/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 110","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","code":"ECON 120","name":["宏观经济学原理","Principles of Macroeconomics"]}
+      ],
+      "policy": "https://registrar.williams.edu/course-registration/placement-information/ap-placement-guide/"
+    },
+    {
+      "id": "amherst",
+      "region": "us",
+      "source": "https://www.amherst.edu/academiclife/departments/mathematics/courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH-111","name":["微积分导论","Introduction to the Calculus"]},
+        {"field":"math","code":"MATH-121","name":["中级微积分","Intermediate Calculus"]},
+        {"field":"math","code":"MATH-211","name":["多元微积分","Multivariable Calculus"]}
+      ],
+      "policy": "https://www.amherst.edu/academiclife/departments/mathematics/math-major/getting-started-in-the-mathematics-major/placement-in-mathematics"
+    },
+    {
+      "id": "bowdoin",
+      "region": "us",
+      "source": "https://www.bowdoin.edu/economics/requirements/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 2555","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON 2556","name":["宏观经济学","Macroeconomics"]}
+      ],
+      "policy": "https://www.bowdoin.edu/registrar/students/completing-degree/advanced-placement-ib.html"
+    },
+    {
+      "id": "claremont-mckenna",
+      "region": "us",
+      "source": "https://www.cmc.edu/sites/default/files/First-Semester-Recommended-Courses.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH030","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH031","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH032","name":["微积分 III","Calculus III"]}
+      ],
+      "policy": "https://www.cmc.edu/registrar/new-student-academic-resources"
+    },
+    {
+      "id": "pomona",
+      "region": "us",
+      "source": "https://pages.pomona.edu/~ajr04747/",
+      "scope": ["AP 4 或 5 分可获学分，具体认定见官网", "AP scores of 4 or 5 earn credit. Check the policy for details"],
+      "entries": [
+        {"field":"math","name":["线性代数","Linear Algebra"]},
+        {"field":"math","name":["微积分 I","Calculus I"]}
+      ],
+      "policy": "https://www.pomona.edu/admissions/current-applicants/advanced-standing"
+    },
+    {
+      "id": "swarthmore",
+      "region": "us",
+      "source": "https://www.swarthmore.edu/sites/default/files/assets/documents/philosophy/PPE%20Major%20Requirements%2010%3A24.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 11","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"ECON 21","name":["中级宏观经济学","Intermediate Macroeconomics"]}
+      ],
+      "policy": "https://www.swarthmore.edu/sites/default/files/assets/documents/mathematics-statistics/Program-for-next-two-years-2025-1.pdf#page=2"
+    },
+    {
+      "id": "harvey-mudd",
+      "region": "us",
+      "source": "https://www.hmc.edu/hixon-center/course-descriptions/",
+      "scope": ["AP 成绩本身不授学分", "No credit based on AP scores alone"],
+      "entries": [
+        {"field":"physics","code":"PHYS117 HM","name":["统计力学与热力学","Statistical Mechanics and Thermodynamics"]},
+        {"field":"chem","code":"CHEM051 HM","name":["物理化学：热力学与动力学","Physical Chemistry: Thermodynamics and Kinetics"]},
+        {"field":"math","code":"MATH082 HM","name":["微分方程","Differential Equations"]}
+      ],
+      "policy": "https://www.hmc.edu/dean-of-faculty/academic-affairs/incoming-students/",
+      "noApCredit": true
+    },
+    {
+      "id": "wellesley",
+      "region": "us",
+      "source": "https://www.wellesley.edu/about-us/offices-departments/registrar/transfer-credit/ap-ib",
+      "scope": ["微积分 AB 和 BC 不叠加", "No combined AB and BC credit"],
+      "entries": [
+        {"field":"math","code":"MATH 115","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 116","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 206","name":["线性代数","Linear Algebra"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":1,"code":"MATH 115"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":2,"code":"MATH 115 + (116 / 120)"},
+        {"ap":["csa"],"kind":"credit","scores":[5],"credits":1,"code":"CS 111"},
+        {"ap":["chem"],"kind":"credit","scores":[5],"credits":1,"code":"CHEM 105 / 205"}
+      ],
+      "catalog": "https://catalog.wellesley.edu/index.php?doc=MATH+-+Mathematics+Courses&pos=54&view=courses&year=2026-2027",
+      "unit": "units"
+    },
+    {
+      "id": "vassar",
+      "region": "us",
+      "source": "https://www.vassar.edu/economics/courses-and-requirements/correlate-sequence-economics",
+      "scope": ["AP 4 或 5 分通常获 1 单位，考试学分合计上限 2 单位", "Usually 1 unit for AP 4 or 5, up to 2 exam units"],
+      "entries": [
+        {"field":"econ","code":"ECON 201","name":["微观经济理论","Microeconomic Theory"]},
+        {"field":"econ","code":"ECON 102","name":["经济学导论","Introduction to Economics"]},
+        {"field":"econ","code":"ECON 200","name":["宏观经济理论","Macroeconomic Theory"]},
+        {"field":"econ","code":"ECON 273","name":["发展经济学","Development Economics"]},
+        {"field":"econ","code":"ECON 203","name":["计量经济学导论","Introduction to Econometrics"]}
+      ],
+      "policy": "https://offices.vassar.edu/registrar/academic-information/transfer-credits/"
+    },
+    {
+      "id": "washington-lee",
+      "region": "us",
+      "source": "https://www.wlu.edu/university-registrar/policies-and-procedures/credit-from-away-policies",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","code":"MATH 2200","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 2002","name":["统计学","Statistics"]},
+        {"field":"math","code":"MATH 1400","name":["离散数学 I","Discrete Mathematics I"]},
+        {"field":"math","code":"MATH 2100","name":["多元微积分","Multivariable Calculus"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"credits":3,"code":"MATH 1210"}
+      ],
+      "catalog": "https://www.wlu.edu/university-registrar/policies-and-procedures/curricular-advice-for-new-students/course-recommendations-by-academic-department"
+    },
+    {
+      "id": "hamilton",
+      "region": "us",
+      "source": "https://my.hamilton.edu/admission/visiting/courses/all-courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 224W01","name":["线性代数","LINEAR ALGEBRA"]},
+        {"field":"math","code":"MATH 314W01","name":["实分析","REAL ANALYSIS"]}
+      ],
+      "policy": "https://www.hamilton.edu/placement-exams/math-faq"
+    },
+    {
+      "id": "wesleyan",
+      "region": "us",
+      "source": "https://owaprod-pub.wesleyan.edu/reg/%21wesmaps_page.html?group_list=MATH",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH121","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH122","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH223","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH222","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"math","code":"MATH226","name":["复分析","Complex Analysis"]},
+        {"field":"math","code":"MATH228","name":["离散数学","Discrete Mathematics"]}
+      ],
+      "policy": "https://www.wesleyan.edu/registrar/forms/ap_ib_credit.html"
+    },
+    {
+      "id": "carleton",
+      "region": "us",
+      "source": "https://cdn.carleton.edu/uploads/sites/839/2024/01/2023_24_Carleton_Academic_Catalog.pdf#page=90",
+      "scope": ["2023–24 课程资料", "2023–24 course information"],
+      "entries": [
+        {"field":"bio","code":"BIOL 240","name":["遗传学","Genetics"]},
+        {"field":"bio","code":"BIOL 280","name":["细胞生物学","Cell Biology"]},
+        {"field":"bio","code":"BIOL 310","name":["免疫学","Immunology"]},
+        {"field":"bio","code":"BIOL 234","name":["微生物学","Microbiology"]},
+        {"field":"bio","code":"BIOL 332","name":["人体生理学","Human Physiology"]},
+        {"field":"bio","code":"BIOL 350","name":["进化","Evolution"]}
+      ],
+      "policy": "https://cdn.carleton.edu/uploads/sites/848/2024/10/Carleton_AcademicCatalog_2024-25_v2.pdf#page=860"
+    },
+    {
+      "id": "davidson",
+      "region": "us",
+      "source": "https://www.davidson.edu/offices-and-services/registrar/transfer-credit/pre-college-credit/ap-exams",
+      "scope": ["2029、2030 届 · 入学前学分合计上限四门", "Classes of 2029 and 2030 · Four pre-college credits maximum"],
+      "entries": [
+        {"field":"math","code":"MAT 113","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MAT 150","name":["线性代数","Linear Algebra"]},
+        {"ap":["ab"],"kind":"credit","scores":[3,4,5],"code":"MAT 111"},
+        {"ap":["bc"],"kind":"credit","scores":[3],"code":"MAT 111"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"code":"MAT 111, 113"}
+      ],
+      "catalog": "https://www.davidson.edu/academic-departments/mathematics-and-computer-science/course-selection"
+    },
+    {
+      "id": "grinnell",
+      "region": "us",
+      "source": "https://www.grinnell.edu/about/leadership/offices-services/registrar/resources-students/advanced-placement",
+      "scope": ["2026–27 · 数学不计入专业，AB 和 BC 不叠加", "2026–27 · Math does not count toward major, no double credit"],
+      "entries": [
+        {"field":"math","code":"CSC 208","name":["离散结构","Discrete Structures"]},
+        {"field":"cs","code":"CSC 261","name":["人工智能","Artificial Intelligence"]},
+        {"field":"cs","code":"CSC 262","name":["计算机视觉","Computer Vision"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MAT-131"},
+        {"ap":["csa"],"kind":"elective","scores":[4,5],"credits":4,"code":"Science Division"},
+        {"ap":["bio"],"kind":"elective","scores":[4,5],"credits":4,"code":"Science Division"}
+      ],
+      "catalog": "https://www.grinnell.edu/academics/advising/advising-guide/computer-science"
+    },
+    {
+      "id": "barnard",
+      "region": "us",
+      "source": "https://catalog.barnard.edu/pdf/Barnard%20College%20Catalogue%202025-2026.pdf#page=284",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"math","code":"MATH UN1201","name":["微积分 III","CALCULUS III"]},
+        {"field":"econ","code":"ECON BC3018","name":["计量经济学","ECONOMETRICS"]},
+        {"field":"econ","code":"ECON BC3035","name":["中级微观经济学","INTERMEDIATE MICROECONOMICS"]}
+      ],
+      "policy": "https://barnard.edu/transfer-credits"
+    },
+    {
+      "id": "middlebury",
+      "region": "us",
+      "source": "https://courses.middlebury.edu/hub/mcug/202290/math",
+      "scope": ["2022 课程资料 · 2025 年夏起，AP 不计入毕业学分", "2022 course information · No AP graduation credit from summer 2025"],
+      "entries": [
+        {"field":"math","code":"MATH 0121A","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 0122A","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 0200A","name":["线性代数","Linear Algebra"]}
+      ],
+      "policy": "https://handbook.middlebury.edu/pages/ii-ug-college-policies/ug-policies/academics/degree-requires",
+      "noApCredit": true
+    },
+    {
+      "id": "richmond",
+      "region": "us",
+      "source": "https://math.richmond.edu/academics/courses/course-rotation.html",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 212","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 245","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 211","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 235","name":["多元微积分","Multivariate Calculus"]},
+        {"field":"math","code":"MATH 306","name":["抽象代数 I","Abstract Algebra I"]},
+        {"field":"math","code":"MATH 307","name":["抽象代数 II","Abstract Algebra II"]}
+      ],
+      "policy": "https://registrar.richmond.edu/services/policies/creditbyexamyear/exam-credit_2026policy.html"
+    },
+    {
+      "id": "colby",
+      "region": "us",
+      "source": "https://www.colby.edu/wp-content/uploads/2023/04/Econ-Major-Requirements-checklist-as-of-Feb-13-2023.pdf#page=1",
+      "scope": ["学分链接为 2022–23 年版，需复核入学年", "Credit link is for 2022–23. Check your entry year"],
+      "entries": [
+        {"field":"econ","code":"EC134","name":["宏观经济学原理","Principles of Macroeconomics"]},
+        {"field":"econ","code":"EC223","name":["微观经济理论","Microeconomic Theory"]}
+      ],
+      "policy": "https://www.colby.edu/wp-content/uploads/2023/01/catalogue.pdf#page=5"
+    },
+    {
+      "id": "colgate",
+      "region": "us",
+      "source": "https://www.colgate.edu/academics/departments-programs/department-mathematics/academic-program",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 485","name":["抽象代数 II","Abstract Algebra II"]},
+        {"field":"math","code":"MATH 161","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 162","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 163","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 214","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 307","name":["几何","Geometry"]}
+      ],
+      "policy": "https://www.colgate.edu/about/campus-services-and-resources/transfer-and-pre-matriculation-credit"
+    },
+    {
+      "id": "holy-cross",
+      "region": "us",
+      "source": "https://www.holycross.edu/incoming-students/first-year-courses",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"econ","name":["发展经济学","development economics"]},
+        {"field":"econ","code":"ECON 110","name":["经济学原理","Principles of Economics"]},
+        {"field":"math","code":"ECON 249","name":["统计学","Statistics"]},
+        {"field":"econ","code":"ECON 255","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON 256","name":["宏观经济学","Macroeconomics"]},
+        {"field":"econ","name":["计量经济学","Econometrics"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MATH 135"}
+      ],
+      "catalog": "https://www.holycross.edu/academics/program/economics"
+    },
+    {
+      "id": "smith",
+      "region": "us",
+      "source": "https://catalog.smith.edu/course-descriptions/mth/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MTH 112","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MTH 111","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MTH 211","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MTH 212","name":["多元微积分","Multivariable Calculus"]}
+      ],
+      "policy": "https://new.smith.edu/academics/registrar/transfer-credit"
+    },
+    {
+      "id": "bates",
+      "region": "us",
+      "source": "https://www.bates.edu/registrar/academic-record/non-bates-credit/advanced-placement/",
+      "scope": ["微积分 AB 和 BC 不叠加", "No combined AB and BC credit"],
+      "entries": [
+        {"field":"math","code":"MATH 106","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 105","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 205","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 206","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"math","code":"MATH 214","name":["概率论","Probability"]},
+        {"field":"math","code":"MATH 219","name":["微分方程","Differential Equations"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MATH 105"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"code":"MATH 105, 106"},
+        {"ap":["stat"],"kind":"credit","scores":[4,5],"code":"MATH 101"}
+      ],
+      "catalog": "https://www.bates.edu/mathematics/academics/academic-program/"
+    },
+    {
+      "id": "haverford",
+      "region": "us",
+      "source": "https://catalog.haverford.edu/programs/economics/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON H355","name":["高级微观经济学：不确定性","Advanced Microeconomics: Uncertainty"]},
+        {"field":"econ","code":"ECON H387","name":["宏观经济学计算方法研讨课","Junior Research Seminar: Computational Methods in Macroeconomics"]}
+      ],
+      "policy": "https://www.haverford.edu/sites/default/files/Office/Registrar/transfer-of-credit-policy.pdf#page=1"
+    },
+    {
+      "id": "macalester",
+      "region": "us",
+      "source": "https://catalog.macalester.edu/mime/media/4/1037/ECONMajorRequirementsforCatalog.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 119","name":["经济学原理","Principles of Economics"]},
+        {"field":"econ","code":"ECON 361","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"ECON 371","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"field":"econ","code":"ECON 381","name":["计量经济学导论","Introduction to Econometrics"]}
+      ],
+      "policy": "https://www.macalester.edu/registrar/policies-and-notifications/ap-ib/"
+    },
+    {
+      "id": "bucknell",
+      "region": "us",
+      "source": "https://coursecatalog.bucknell.edu/collegeofartsandsciencescurricula/areasofstudy/economicsecon/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 202","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"ECON 203","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"field":"math","code":"MATH 201","name":["微积分 I","Calculus I"]}
+      ],
+      "policy": "https://www.bucknell.edu/azdirectory/registrar/advanced-placement-ap-credit"
+    },
+    {
+      "id": "lafayette",
+      "region": "us",
+      "source": "https://math.lafayette.edu/advising-faqs/",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","code":"MATH 161","name":["微积分 I","Calculus 1"]},
+        {"field":"math","code":"MATH 162","name":["微积分 II","Calculus 2"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"code":"MATH 161"},
+        {"ap":["bc"],"kind":"credit","scores":[3],"code":"MATH 161"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"code":"MATH 161, 162"}
+      ],
+      "catalog": "https://math.lafayette.edu/paths-through-majors/"
+    },
+    {
+      "id": "bryn-mawr",
+      "region": "us",
+      "source": "https://www.brynmawr.edu/sites/default/files/media/documents/2024-09/2024-25-Undergraduate-Catalog_0.pdf#page=367",
+      "scope": ["2024–25 课程资料", "2024–25 course information"],
+      "entries": [
+        {"field":"math","code":"MATH B101","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH B102","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH B201","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"math","code":"MATH B203","name":["线性代数","Linear Algebra"]}
+      ],
+      "policy": "https://www.brynmawr.edu/inside/academic-information/registrar/registration/transfer-test-credit"
+    },
+    {
+      "id": "denison",
+      "region": "us",
+      "source": "https://denison.edu/academics/data-analytics/degree-requirements",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CS 105","name":["计算机科学导论","Introduction to Computer Science"]},
+        {"field":"math","code":"MATH 145","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"physics","code":"PHYS 121","name":["普通物理 I","General Physics I"]},
+        {"field":"econ","code":"ECON 102","name":["微观经济学入门","Introductory Microeconomics"]},
+        {"field":"econ","code":"GC 202","name":["商业统计","Business Statistics"]},
+        {"field":"econ","code":"ECON 307","name":["计量经济学基础","Introductory Econometrics"]}
+      ],
+      "policy": "https://denison.edu/forms/advanced-placement-chart-ap"
+    },
+    {
+      "id": "trinity-college",
+      "region": "us",
+      "source": "https://www.trincoll.edu/registrar/wp-content/uploads/sites/120/2025/11/2025-26-Trinity-College-Bulletin.pdf#page=125",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"cs","name":["计算机科学导论","Introduction to Computer Science"]},
+        {"field":"cs","code":"CPSC 215L","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"cs","code":"CPSC 275L","name":["计算机系统导论","Introduction to Computer Systems"]},
+        {"field":"cs","code":"CPSC 219","name":["计算理论","Theory of Computation"]},
+        {"field":"cs","code":"CPSC 333","name":["计算机网络","Computer Networks"]},
+        {"field":"cs","code":"CPSC 304","name":["计算机图形学","Computer Graphics"]}
+      ],
+      "policy": "https://www.trincoll.edu/registrar/students/transfer-credit-information/prospective-new-students/ap-ib-credits/"
+    },
+    {
+      "id": "polyu",
+      "region": "hk",
+      "source": "https://www.polyu.edu.hk/comp/-/media/department/comp/programme/private/scheme_comp_2025-26_241009.pdf?hash=A9058DBDFD2CF22DFB280BAE61D8A932&rev=4e4601def2414f5e8a31941150ace51c#page=2",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"cs","name":["编程基础","Programming Fundamentals"]},
+        {"field":"cs","name":["数据结构","Data Structures"]},
+        {"field":"math","name":["离散数学","Discrete Mathematics"]},
+        {"field":"cs","name":["面向对象编程","Object-oriented Programming"]},
+        {"field":"cs","name":["数据库系统","Database Systems"]},
+        {"field":"cs","name":["计算机组成","Computer Organization"]}
+      ]
+    },
+    {
+      "id": "cityuhk",
+      "region": "hk",
+      "source": "https://www.cityu.edu.hk/admo/programmes/bsc-computer-science",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CS1302A","name":["程序设计入门","Introduction to Computer Programming"]},
+        {"field":"math","code":"MA1508","name":["微积分","Calculus"]},
+        {"field":"cs","code":"CS2115","name":["计算机组成","Computer Organisation"]},
+        {"field":"cs","code":"CS2310","name":["计算机编程","Computer Programming"]}
+      ],
+      "policy": "https://www.cityu.edu.hk/admo/faq"
+    },
+    {
+      "id": "hkbu",
+      "region": "hk",
+      "source": "https://cmc.hkbu.edu.hk/content/dam/bba-assets/document/student-area/BBA%20Student%20Handbook%202025-26%20%28Aug2025%29.pdf#page=25",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"econ","name":["经济学原理 I","Principles of Economics I"]},
+        {"field":"econ","name":["经济学原理 II","Principles of Economics II"]},
+        {"field":"econ","name":["公司金融","Corporate Finance"]}
+      ]
+    },
+    {
+      "id": "eduhk",
+      "region": "hk",
+      "source": "https://www.eduhk.hk/mit/en/staff/yuenmw",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MTH 1025","name":["几何与测量","Geometry and Measurement"]},
+        {"field":"math","code":"MTH 1098","name":["微积分","Calculus"]},
+        {"field":"math","code":"MTH 3139","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MTH 2016","name":["初等数论","Elementary Number Theory"]}
+      ],
+      "policy": "https://www.apply.eduhk.hk/ug/faq_nonjupas"
+    },
+    {
+      "id": "lingnan",
+      "region": "hk",
+      "source": "https://www.ln.edu.hk/econ/programmes/undergraduate/bachelor-of-social-sciences-honours-in-economics/course-outlines",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECO2104","name":["微观经济学导论","Introduction to Microeconomics"]},
+        {"field":"econ","code":"ECO2105","name":["宏观经济学导论","Introduction to Macroeconomics"]},
+        {"field":"econ","code":"ECO3201","name":["中级微观经济学","Intermediate Microeconomics"]}
+      ],
+      "policy": "https://www.ln.edu.hk/admissions/ug/apply-now/overseas-and-mainland-applicants-holding-international-qualifications"
+    },
+    {
+      "id": "edinburgh",
+      "region": "uk",
+      "source": "https://economics.ed.ac.uk/study-with-us/undergraduate/year-one-two",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["经济学 1A","Economics 1A"]},
+        {"field":"econ","name":["经济学 1B","Economics 1B"]}
+      ]
+    },
+    {
+      "id": "kcl",
+      "region": "uk",
+      "source": "https://www.kcl.ac.uk/study/undergraduate/courses/mathematics-with-management-and-finance-bsc/teaching-and-modules",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["微积分 I","Calculus I"]},
+        {"field":"math","name":["微积分 II","Calculus II"]},
+        {"field":"econ","name":["经济学原理","Principles of Economics"]},
+        {"field":"econ","name":["市场营销原理","Principles of Marketing"]}
+      ]
+    },
+    {
+      "id": "manchester",
+      "region": "uk",
+      "source": "https://documents.manchester.ac.uk/display.aspx?DocID=49322#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON10221","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"econ","code":"ECON10252","name":["宏观经济学 1","Macroeconomics 1"]}
+      ]
+    },
+    {
+      "id": "bristol",
+      "region": "uk",
+      "source": "https://www.bristol.ac.uk/study/media/undergraduate/virtual-visits/compsci-2020.pdf#page=38",
+      "scope": ["2020 课程资料", "2020 course information"],
+      "entries": [
+        {"field":"cs","name":["面向对象编程与算法 I","Object-Oriented Programming & Algorithms I"]},
+        {"field":"cs","name":["命令式与函数式编程","Imperative & Functional Programming"]},
+        {"field":"cs","name":["程序设计语言与计算","Programming Languages & Computation"]},
+        {"field":"cs","name":["算法 II","Algorithms II"]}
+      ]
+    },
+    {
+      "id": "lse",
+      "region": "uk",
+      "source": "https://www.lse.ac.uk/resources/calendar2026-2027/programmeRegulations/undergraduate/2026/BScEconomics.htm?formatForPrint=true",
+      "scope": ["2026–27 课程资料", "2026–27 course information"],
+      "entries": [
+        {"field":"cs","code":"ST207","name":["数据库","Databases"]},
+        {"field":"cs","code":"ST310","name":["机器学习","Machine Learning"]},
+        {"field":"cs","code":"ST311","name":["人工智能","Artificial Intelligence"]}
+      ]
+    },
+    {
+      "id": "warwick",
+      "region": "uk",
+      "source": "https://warwick.ac.uk/fac/soc/economics/current/ug/handbook/bsc_economics_l100_regulations_updated_14-10-2025.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"EC108","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"econ","code":"EC109","name":["微观经济学 1","Microeconomics 1"]}
+      ]
+    },
+    {
+      "id": "birmingham",
+      "region": "uk",
+      "source": "https://www.birmingham.ac.uk/study/undergraduate/subjects/economics-courses/economics-bsc?location=USA",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "leeds",
+      "region": "uk",
+      "source": "https://catalogue.leeds.ac.uk/Programme/202526?code=BS-CS",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"cs","code":"COMP1850","name":["程序设计","Programming"]},
+        {"field":"cs","code":"COMP1870","name":["计算机科学理论基础 I","Theoretical Foundations of Computer Science I"]},
+        {"field":"cs","code":"COMP3940","name":["图算法与复杂性理论","Graph Algorithms and Complexity Theory"]}
+      ]
+    },
+    {
+      "id": "glasgow",
+      "region": "uk",
+      "source": "https://www.gla.ac.uk/coursecatalogue/courselist/?code=REG30200000&name=School+of+Computing+ScienceL",
+      "scope": ["2026–27 课程资料", "2026–27 course information"],
+      "entries": [
+        {"field":"cs","code":"COMPSCI1006","name":["计算基础","Computing Fundamentals"]},
+        {"field":"cs","code":"COMPSCI1016","name":["计算思维导论","Introduction to Computational Thinking"]}
+      ]
+    },
+    {
+      "id": "sheffield",
+      "region": "uk",
+      "source": "https://sheffield.ac.uk/economics/undergraduate/global/incoming-exchange-students",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["经济学数学方法 1","Mathematical Methods for Economics 1"]},
+        {"field":"econ","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","name":["中级宏观经济学","Intermediate Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "durham",
+      "region": "uk",
+      "source": "https://www.durham.ac.uk/study/courses/computer-science-g406/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["计算机系统","Computer Systems"]},
+        {"field":"cs","name":["计算机科学数学基础","Mathematics for Computer Science"]},
+        {"field":"cs","name":["编程","Programming"]}
+      ]
+    },
+    {
+      "id": "nottingham",
+      "region": "uk",
+      "source": "https://campus.nottingham.ac.uk/psc/csprd_pub/EMPLOYEE/HRMS/c/UN_PROG_AND_MOD_EXTRACT.UN_PLN_EXTRT_FL_CP.GBL?CAMPUS=U&PAGE=UN_PLN_EXT3_FPG&PLAN=U6UMATHS1&TITLE=UON-Mathe&TYPE=Programme&UCAS=&YEAR=2024",
+      "scope": ["2024 课程资料", "2024 course information"],
+      "entries": [
+        {"field":"math","code":"MATH2101","name":["复分析 1","Complex Analysis 1"]},
+        {"field":"math","code":"MATH2102","name":["实分析","Real Analysis"]},
+        {"field":"math","code":"MATH2108","name":["概率与统计 2","Probability and Statistics 2"]},
+        {"field":"math","code":"MATH2109","name":["概率论 3","Probability 3"]},
+        {"field":"math","code":"MATH2104","name":["微分方程 1","Differential Equations 1"]},
+        {"field":"math","code":"MATH2110","name":["统计学 3","Statistics 3"]}
+      ]
+    },
+    {
+      "id": "qmul",
+      "region": "uk",
+      "source": "https://www.qmul.ac.uk/sbbs/media/sbbs/undergraduate/Biological-Sciences-Handbook.pdf#page=16",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","code":"BIO111","name":["细胞生物学","Cell Biology"]},
+        {"field":"bio","code":"BIO113","name":["进化","Evolution"]},
+        {"field":"bio","code":"BIO125","name":["生理学","Physiology"]},
+        {"field":"bio","name":["生物化学","Biochemistry"]}
+      ]
+    },
+    {
+      "id": "southampton",
+      "region": "uk",
+      "source": "https://cdn.southampton.ac.uk/courses/mathematics-degree-bsc",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["微积分 I","Calculus I"]},
+        {"field":"math","name":["微积分 II","Calculus II"]}
+      ]
+    },
+    {
+      "id": "st-andrews",
+      "region": "uk",
+      "source": "https://e-vision.st-andrews.ac.uk/cview/reqs/2025-26/USHFECNSECN.html",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"econ","code":"EC1001","name":["宏观经济学","Macroeconomics"]},
+        {"field":"econ","code":"EC2001","name":["中级微观经济学","Intermediate Microeconomics"]}
+      ]
+    },
+    {
+      "id": "bath",
+      "region": "uk",
+      "source": "https://www.bath.ac.uk/courses/undergraduate-2027/economics/bsc-economics/",
+      "scope": ["2027 课程资料", "2027 course information"],
+      "entries": [
+        {"field":"econ","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"econ","name":["经济学中的数学","Mathematics for economists"]},
+        {"field":"econ","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"math","name":["概率与统计","Probability and statistics"]},
+        {"field":"econ","name":["计量经济学","Econometrics"]},
+        {"field":"econ","name":["宏观经济学 2","Macroeconomics 2"]}
+      ]
+    },
+    {
+      "id": "exeter",
+      "region": "uk",
+      "source": "https://liberal-arts.exeter.ac.uk/studying/modules/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"BEE2038","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"BEE2039","name":["中级宏观经济学","Intermediate Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "liverpool",
+      "region": "uk",
+      "source": "https://www.liverpool.ac.uk/people/jade-jones/teaching",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"econ","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"econ","name":["微观经济学 2","Microeconomics 2"]},
+        {"field":"econ","name":["宏观经济学原理","Principles Of Macroeconomics"]},
+        {"field":"econ","name":["经济学原理 2","Principles of Economics 2"]}
+      ]
+    },
+    {
+      "id": "newcastle",
+      "region": "uk",
+      "source": "https://teaching.ncl.ac.uk/docs/regsdocs2025/documents/-RGG40_1946U.pdf#page=2",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CSC1033","name":["数据科学基础","Foundations of Data Science"]},
+        {"field":"cs","code":"CSC2032","name":["算法设计与分析","Algorithm Design and Analysis"]},
+        {"field":"cs","code":"CSC2033","name":["软件工程团队项目","Software Engineering Team Project"]}
+      ]
+    },
+    {
+      "id": "york",
+      "region": "uk",
+      "source": "https://webfiles.york.ac.uk/course-changes/undergraduate/programme-change-proposals-stage-1-economics.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECO00013C","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"econ","code":"ECO00014C","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"math","code":"ECO00011C","name":["概率论 1","Probability 1"]},
+        {"field":"math","code":"ECO00012C","name":["统计学 1","Statistics 1"]},
+        {"field":"math","code":"ECO00016C","name":["数学 1","Mathematics 1"]}
+      ]
+    },
+    {
+      "id": "lancaster",
+      "region": "uk",
+      "source": "https://www.lancaster.ac.uk/media/lancaster-university/content-assets/documents/fst/ug-brochures/Computing.pdf#page=13",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["计算机科学小组项目","Computer Science Group Project"]},
+        {"field":"cs","name":["机器学习","Machine Learning"]}
+      ]
+    },
+    {
+      "id": "qub",
+      "region": "uk",
+      "source": "https://www.qub.ac.uk/schools/SchoolofMathematicsandPhysics/Study/StudentHandbook/UGStudentHandbook/MathsDegreeProgrammes/Programmes_2526.pdf#page=3",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["数学方法 1","Mathematical Methods 1"]},
+        {"field":"math","name":["分析","Analysis"]},
+        {"field":"math","name":["线性代数","Linear Algebra"]},
+        {"field":"math","name":["代数","Algebra"]},
+        {"field":"math","name":["数值分析","Numerical Analysis"]}
+      ]
+    },
+    {
+      "id": "cardiff",
+      "region": "uk",
+      "source": "https://www.cardiff.ac.uk/study/undergraduate/courses/course/economics-and-management-bsc",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","name":["宏观经济学原理","Principles of Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "reading",
+      "region": "uk",
+      "source": "https://www.reading.ac.uk/ready-to-study/study/2026/chemistry-ug/bsc-chemistry",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"chem","name":["化学实验 I","Chemistry Practicals 1"]},
+        {"field":"chem","name":["化学核心 I（无机与有机）","Chemistry Core 1 (Inorganic and Organic)"]},
+        {"field":"chem","name":["化学核心 II（物理与分析）","Chemistry Core 2 (Physical and Analytical)"]}
+      ]
+    },
+    {
+      "id": "loughborough",
+      "region": "uk",
+      "source": "https://course-archive.lboro.ac.uk/2025/undergraduate/courses/computer-science-bsc/",
+      "scope": ["2025 课程资料", "2025 course information"],
+      "entries": [
+        {"field":"cs","name":["程序设计入门","Introduction to Programming"]},
+        {"field":"cs","name":["软件工程 1","Software Engineering 1"]},
+        {"field":"cs","name":["计算机系统","Computer Systems"]},
+        {"field":"cs","name":["计算机图形学","Computer Graphics"]},
+        {"field":"cs","name":["软件工程 2","Software Engineering 2"]}
+      ]
+    },
+    {
+      "id": "strathclyde",
+      "region": "uk",
+      "source": "https://local.cis.strath.ac.uk/wp/extras/syllabus/?level=ug",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CS316","name":["函数式编程","Functional Programming"]},
+        {"field":"cs","code":"CS411","name":["计算理论","Theory of Computation"]}
+      ]
+    },
+    {
+      "id": "surrey",
+      "region": "uk",
+      "source": "https://catalogue.surrey.ac.uk/2026-7/programme/UGB10-4",
+      "scope": ["2026–27 课程资料", "2026–27 course information"],
+      "entries": [
+        {"field":"math","code":"MAT1031","name":["代数","ALGEBRA"]},
+        {"field":"math","code":"MAT1030","name":["微积分","CALCULUS"]},
+        {"field":"math","code":"MAT1032","name":["实分析 1","REAL ANALYSIS 1"]},
+        {"field":"math","code":"MAT1033","name":["概率与统计","PROBABILITY AND STATISTICS"]},
+        {"field":"math","code":"MAT1034","name":["线性代数","LINEAR ALGEBRA"]},
+        {"field":"math","code":"MAT1043","name":["多元微积分","MULTIVARIABLE CALCULUS"]}
+      ]
+    },
+    {
+      "id": "sussex",
+      "region": "uk",
+      "source": "https://www.sussex.ac.uk/study/undergraduate/courses/economics-bsc-hons",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"econ","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"econ","name":["微观经济学 2","Microeconomics 2"]},
+        {"field":"econ","name":["经济学导论","Introduction to Economics"]}
+      ]
+    },
+    {
+      "id": "aberdeen",
+      "region": "uk",
+      "source": "https://www.abdn.ac.uk/media/site/study/documents/School_of_Business_UG_Guide_2025.pdf#page=10",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"field":"econ","name":["发展经济学","Development Economics"]},
+        {"field":"econ","name":["国际经济学","International Economics"]},
+        {"field":"econ","name":["计量经济学","Econometrics"]}
+      ]
+    },
+    {
+      "id": "leicester",
+      "region": "uk",
+      "source": "https://le.ac.uk/-/media/uol/docs/course-documentation/documentation/2026-27/ug/cob/economics-bsc.pdf#page=13",
+      "scope": ["2026–27 课程资料", "2026–27 course information"],
+      "entries": [
+        {"field":"econ","code":"EC1000","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"EC1001","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "swansea",
+      "region": "uk",
+      "source": "https://www.physics.swansea.ac.uk/undergraduate/courses/som/economics/bsc-economics/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","name":["宏观经济学原理","Principles of Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "heriot-watt",
+      "region": "uk",
+      "source": "https://www.macs.hw.ac.uk/students/wp-content/uploads/maths_ug_handbook_202324.pdf#page=14",
+      "scope": ["2023–24 课程资料", "2023–24 course information"],
+      "entries": [
+        {"field":"math","code":"F17CA","name":["微积分 A","Calculus A"]},
+        {"field":"math","code":"F17CD","name":["微积分 B","Calculus B"]},
+        {"field":"math","code":"F17SC","name":["离散数学","Discrete Mathematics"]}
+      ]
+    },
+    {
+      "id": "brunel",
+      "region": "uk",
+      "source": "https://www.brunel.ac.uk/study/courses/medical-biosciences-bsc",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","code":"BB1721","name":["解剖学、组织学与生理学","Anatomy, Histology and Physiology"]},
+        {"field":"bio","code":"BB1725","name":["细胞生物学","Biology of the Cell"]},
+        {"field":"bio","code":"BB1601","name":["生物医学训练","Biomedical Sciences Training"]}
+      ]
+    },
+    {
+      "id": "birkbeck",
+      "region": "uk",
+      "source": "https://www.bbk.ac.uk/downloads/registry/programme-specifications-2024-25/business/bsc-economics-incl-with-foundation-year.pdf#page=5",
+      "scope": ["2024–25 课程资料", "2024–25 course information"],
+      "entries": [
+        {"field":"econ","code":"BUEM070S6","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"EMEC011S6","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "city-st-georges",
+      "region": "uk",
+      "source": "https://www.citystgeorges.ac.uk/__data/assets/pdf_file/0010/723781/City-University-of-London_UGP24-25a_Digital_Accessible.pdf#page=58",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["数据库","Databases"]},
+        {"field":"cs","name":["算法导论","Introduction to algorithms"]},
+        {"field":"cs","name":["操作系统","Operating systems"]},
+        {"field":"cs","name":["计算机网络","Computer networks"]},
+        {"field":"cs","name":["数据结构与算法","Data structures and algorithms"]},
+        {"field":"cs","name":["计算理论","Theory of computation"]}
+      ]
+    },
+    {
+      "id": "uea",
+      "region": "uk",
+      "source": "https://libreading.uea.ac.uk/schools/uea-ssf-eco.html",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["中级微观经济学","INTERMEDIATE MICROECONOMICS"]},
+        {"field":"econ","name":["中级宏观经济学","INTERMEDIATE MACROECONOMICS"]},
+        {"field":"econ","name":["计量经济学基础","INTRODUCTORY ECONOMETRICS"]},
+        {"field":"econ","name":["宏观经济学入门","INTRODUCTORY MACROECONOMICS"]},
+        {"field":"econ","name":["微观经济学入门","INTRODUCTORY MICROECONOMICS"]},
+        {"field":"econ","name":["宏观经济学","MACROECONOMICS"]}
+      ]
+    },
+    {
+      "id": "oxford-brookes",
+      "region": "uk",
+      "source": "https://www.brookes.ac.uk/getmedia/e6e7c6a5-453b-4bb3-9092-08f087a35379/accounting-and-economics-2.pdf?ext=.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["宏观经济学 1","Macroeconomics 1"]},
+        {"field":"econ","name":["微观经济学 1","Microeconomics 1"]},
+        {"field":"econ","name":["微观经济学 2","Microeconomics 2"]},
+        {"field":"econ","name":["管理会计","Management Accounting"]}
+      ]
+    },
+    {
+      "id": "kent",
+      "region": "uk",
+      "source": "https://www.kent.ac.uk/courses/undergraduate/2026/2488/applied-bioscience",
+      "scope": ["2026 课程资料", "2026 course information"],
+      "entries": [
+        {"field":"bio","code":"LABS401","name":["细胞生物学","Cell Biology"]},
+        {"field":"bio","code":"LABS402","name":["生物化学","Biochemistry"]},
+        {"field":"bio","code":"LABS403","name":["微生物学","Microbiology"]}
+      ]
+    },
+    {
+      "id": "aston",
+      "region": "uk",
+      "source": "https://www.aston.ac.uk/study/courses/economics-and-politics-bsc/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","name":["宏观经济学原理","Principles of Macroeconomics"]},
+        {"field":"econ","name":["中级宏观经济学","Intermediate Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "essex",
+      "region": "uk",
+      "source": "https://www1.essex.ac.uk/programmespecs/Details.aspx?prog=13014&yr=26",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CE151-4-AU-CO","name":["程序设计导论","Introduction to Programming"]},
+        {"field":"cs","code":"CE104-4-SP-CO","name":["数据结构与算法 I","Data Structures and Algorithms I"]}
+      ]
+    },
+    {
+      "id": "dundee",
+      "region": "uk",
+      "source": "https://www.dundee.ac.uk/undergraduate/economics-bsc/teaching-and-assessment",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"BU21004","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"BU41021","name":["宏观经济理论","Macroeconomic Theory"]}
+      ]
+    },
+    {
+      "id": "soas",
+      "region": "uk",
+      "source": "https://www.soas.ac.uk/study/find-course/bsc-economics",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["宏观经济学原理","Economic Principles (Macro)"]},
+        {"field":"econ","name":["全球经济中的应用经济问题","Applied Economic Issues in the Global Economy"]}
+      ]
+    },
+    {
+      "id": "rhul",
+      "region": "uk",
+      "source": "https://venue.royalholloway.ac.uk/media/oxrdx3bs/economics-and-management-bsc-ln12.pdf#page=3",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"EC2201","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"EC2202","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "bradford",
+      "region": "uk",
+      "source": "https://www.bradford.ac.uk/courses/ug/computer-science-artificial-intelligence/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["编程基础","Fundamentals of Programming"]},
+        {"field":"cs","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"cs","name":["数据库系统","Database Systems"]},
+        {"field":"cs","name":["人工智能","Artificial Intelligence"]},
+        {"field":"cs","name":["机器学习","Machine Learning"]}
+      ]
+    },
+    {
+      "id": "huddersfield",
+      "region": "uk",
+      "source": "https://courses.hud.ac.uk/2027-28/undergraduate/computer-science-bsc-hons/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["过程式编程导论","Introduction to Procedural Programming"]},
+        {"field":"cs","name":["计算机组成与体系结构","Computer Organisation and Architecture"]},
+        {"field":"cs","name":["计算科学与数学","Computing Science and Mathematics"]}
+      ]
+    },
+    {
+      "id": "northumbria",
+      "region": "uk",
+      "source": "https://www.northumbria.ac.uk/study-at-northumbria/courses/economics-bsc-hons-uuseic1/",
+      "scope": ["2027–28 课程资料", "2027–28 course information"],
+      "entries": [
+        {"field":"econ","code":"AF4030","name":["数学与统计导论","Introduction to Mathematics and Statistics"]},
+        {"field":"econ","name":["全球商业环境中的会计、经济与金融","Accounting, Economics and Finance in a Global Business Environment"]}
+      ]
+    },
+    {
+      "id": "anu",
+      "region": "au",
+      "source": "https://maths.anu.edu.au/study/courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH2305","name":["应用数学 1","Applied Mathematics 1"]},
+        {"field":"math","code":"MATH2306","name":["应用数学 II","Applied Mathematics II"]}
+      ]
+    },
+    {
+      "id": "melbourne",
+      "region": "au",
+      "source": "https://ms.unimelb.edu.au/study/undergraduate-studies/course-planning/diploma-in-mathematical-sciences/bachelor-of-commerce-econ",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学入门","Introductory Microeconomics"]},
+        {"field":"econ","name":["宏观经济学入门","Introductory Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "uq",
+      "region": "au",
+      "source": "https://www.uq.edu.au/study/docs/dual-degree-planners-2026/2026-Bachelors-of-Economics-Science-2470.pdf#page=4",
+      "scope": ["2026 课程资料", "2026 course information"],
+      "entries": [
+        {"field":"econ","code":"ECON1020","name":["宏观经济学入门","Introductory Macroeconomics"]},
+        {"field":"econ","code":"ECON2010","name":["中级微观经济学","Intermediate Microeconomics"]}
+      ]
+    },
+    {
+      "id": "monash",
+      "region": "au",
+      "source": "https://www.monash.edu/students/handbooks/maps/2026/map-s2004.pdf#page=1",
+      "scope": ["2026 课程资料", "2026 course information"],
+      "entries": [
+        {"field":"cs","name":["编程","programming"]},
+        {"field":"cs","name":["计算机系统","computer systems"]},
+        {"field":"cs","name":["数据库","Databases"]}
+      ]
+    },
+    {
+      "id": "uwa",
+      "region": "au",
+      "source": "https://www.uwa.edu.au/study/courses/economics-major",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON1101","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON1102","name":["宏观经济学 1","Macroeconomics 1"]}
+      ]
+    },
+    {
+      "id": "adelaide-university",
+      "region": "au",
+      "source": "https://adelaide.edu.au/study/degrees/bachelor-of-computer-science/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"COMP1005","name":["面向对象编程","Object-Oriented Programming"]},
+        {"field":"math","code":"MATH1006","name":["离散数学","Discrete Mathematics"]},
+        {"field":"cs","code":"COMP2000","name":["计算机系统","Computer Systems"]}
+      ]
+    },
+    {
+      "id": "uts",
+      "region": "au",
+      "source": "https://www.uts.edu.au/for-students/current-students/managing-your-course/current-students-information-business/business-subjects",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"field":"econ","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","name":["商业统计","Business Statistics"]},
+        {"field":"econ","name":["计量经济学基础","Introductory Econometrics"]}
+      ]
+    },
+    {
+      "id": "macquarie",
+      "region": "au",
+      "source": "https://unitguides.mq.edu.au/ilearn_unit_status/search?dept=10013",
+      "scope": ["2026 课程资料", "2026 course information"],
+      "entries": [
+        {"field":"econ","code":"ECON1020","name":["经济与商业战略","Economics and Business Strategy"]},
+        {"field":"econ","code":"ECON1021","name":["经济学与全球经济","Economics and the Global Economy"]}
+      ]
+    },
+    {
+      "id": "auckland",
+      "region": "nz",
+      "source": "https://study.auckland.ac.nz/ords/r/uoa/catalogue/plan?p7_code=COMP-BSc",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"COMPSCI 110","name":["计算机系统导论","Introduction to Computer Systems"]},
+        {"field":"cs","code":"COMPSCI 101","name":["程序设计原理","Principles of Programming"]}
+      ]
+    },
+    {
+      "id": "otago",
+      "region": "nz",
+      "source": "https://www.otago.ac.nz/__data/assets/pdf_file/0031/329971/take-a-look-at-some-examples-of-programme-structures-for-a-ba-economics-major-079759.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 112","name":["经济学原理 2","Principles of Economics 2"]},
+        {"field":"econ","code":"BSNS 104","name":["经济学原理 1","Principles of Economics 1"]},
+        {"field":"econ","code":"ECON 201","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECON 202","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "wellington",
+      "region": "nz",
+      "source": "https://www.wgtn.ac.nz/sms/pdf/sms-brochure.pdf#page=4",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 141","name":["微积分 1A","Calculus 1A"]},
+        {"field":"math","code":"MATH 142","name":["微积分 1B","Calculus 1B"]},
+        {"field":"math","code":"MATH 151","name":["代数","Algebra"]}
+      ]
+    },
+    {
+      "id": "canterbury",
+      "region": "nz",
+      "source": "https://www.canterbury.ac.nz/study/academic-study/subjects/economics",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON104","name":["微观经济学导论","Introduction to Microeconomics"]},
+        {"field":"econ","code":"ECON105","name":["宏观经济学导论","Introduction to Macroeconomics"]},
+        {"field":"econ","code":"ECON206","name":["中级宏观经济学","Intermediate Macroeconomics"]},
+        {"field":"math","code":"MATH102","name":["数学 1A","Mathematics 1A"]},
+        {"field":"math","code":"STAT101","name":["统计学 1","Statistics 1"]},
+        {"field":"econ","code":"ECON213","name":["计量经济学导论","Introduction to Econometrics"]}
+      ]
+    },
+    {
+      "id": "lincoln-nz",
+      "region": "nz",
+      "source": "https://www.lincoln.ac.nz/study/courses-2/course-search/?CourseCode=COMM+202",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON 307","name":["计量经济学","Econometrics"]},
+        {"field":"econ","code":"ECON 302","name":["国际经济学","International Economics"]}
+      ]
+    },
+    {
+      "id": "ntu-sg",
+      "region": "sg",
+      "source": "https://www.ntu.edu.sg/docs/librariesprovider118/ug/2025-ccds-ug-brochure-fa.pdf#page=16",
+      "scope": ["2025 课程资料", "2025 course information"],
+      "entries": [
+        {"field":"cs","name":["数字逻辑","Digital Logic"]},
+        {"field":"math","name":["离散数学","Discrete Mathematics"]},
+        {"field":"cs","name":["数据结构与算法","Data Structures & Algorithms"]},
+        {"field":"cs","name":["操作系统","Operating Systems"]},
+        {"field":"cs","name":["软件工程","Software Engineering"]}
+      ]
+    },
+    {
+      "id": "smu",
+      "region": "sg",
+      "source": "https://admissions.smu.edu.sg/sites/admissions.smu.edu.sg/files/brochures/2025/UG%20Prospectus%202025%20%28Spread%29.pdf#page=31",
+      "scope": ["2025 课程资料", "2025 course information"],
+      "entries": [
+        {"field":"cs","name":["编程基础 I","Programming Fundamentals I"]},
+        {"field":"cs","name":["编程基础 II","Programming Fundamentals II"]},
+        {"field":"cs","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"cs","name":["算法设计与分析","Design and Analysis of Algorithms"]},
+        {"field":"cs","name":["操作系统","Operating Systems"]},
+        {"field":"cs","name":["计算机网络","Computer Networks"]}
+      ]
+    },
+    {
+      "id": "sutd",
+      "region": "sg",
+      "source": "https://www.sutd.edu.sg/education/undergraduate/freshmore-subjects/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["程序设计导论","Introduction to Programming"]},
+        {"field":"cs","name":["机器学习导论","Introduction to Machine Learning"]}
+      ]
+    },
+    {
+      "id": "suss",
+      "region": "sg",
+      "source": "https://www.suss.edu.sg/docs/default-source/content-academics/sst-brochure.pdf#page=13",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["面向对象编程","Object Oriented Programming"]},
+        {"field":"cs","name":["操作系统","Operating Systems"]},
+        {"field":"cs","name":["机器学习","Machine Learning"]}
+      ]
+    },
+    {
+      "id": "sit",
+      "region": "sg",
+      "source": "https://www.singaporetech.edu.sg/undergraduate-programmes/information-and-communications-technology-software-engineering",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["编程基础","Programming Fundamentals"]},
+        {"field":"cs","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"math","name":["数学 1","Mathematics 1"]},
+        {"field":"math","name":["数学 2","Mathematics 2"]},
+        {"field":"cs","name":["操作系统","Operating Systems"]},
+        {"field":"cs","name":["面向对象编程","Object-oriented Programming"]}
+      ]
+    },
+    {
+      "id": "utokyo",
+      "region": "jp",
+      "source": "https://www.c.u-tokyo.ac.jp/eng_site/info/academics/zenki/curriculum/index.html",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["计算机编程","Computer Programming"]},
+        {"field":"cs","name":["计算机系统导论","Introduction to Computer Systems"]}
+      ]
+    },
+    {
+      "id": "kyoto",
+      "region": "jp",
+      "source": "https://www.s-im.t.kyoto-u.ac.jp/mat/en/lecture/top/index.html?set_language=en",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["计算机科学导论","Introduction to Computer Science"]},
+        {"field":"cs","name":["程序设计入门","Introduction to Programming"]},
+        {"field":"math","name":["数值分析","Numerical Analysis"]},
+        {"field":"math","name":["概率与统计","Probability and Statistics"]},
+        {"field":"cs","name":["人工智能","Artificial Intelligence"]},
+        {"field":"cs","name":["计算机网络","Computer Networks"]}
+      ]
+    },
+    {
+      "id": "osaka",
+      "region": "jp",
+      "source": "https://www.sci.osaka-u.ac.jp/en/iups/pdf/IUPS-Curriculum-%28for-students-enrolled-in-2024%29.pdf#page=3",
+      "scope": ["2024 课程资料", "2024 course information"],
+      "entries": [
+        {"field":"chem","name":["无机化学 2","Inorganic Chemistry 2"]},
+        {"field":"chem","name":["量子化学 1","Quantum Chemistry 1"]}
+      ]
+    },
+    {
+      "id": "tohoku",
+      "region": "jp",
+      "source": "https://www.insc.tohoku.ac.jp/english/wp-content/uploads/2026/10/bdfbe4059a858cf8f9ccd508da4e9ee7.pdf#page=22",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","name":["线性代数 A","Linear Algebra A"]},
+        {"field":"math","name":["微积分 A","Calculus A"]}
+      ]
+    },
+    {
+      "id": "nagoya",
+      "region": "jp",
+      "source": "https://www.i.nagoya-u.ac.jp/en/si/cs/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["面向对象编程","Object Oriented Programming"]},
+        {"field":"cs","name":["软件开发","Software Development"]},
+        {"field":"cs","name":["机器学习","Machine Learning"]}
+      ]
+    },
+    {
+      "id": "kyushu",
+      "region": "jp",
+      "source": "https://kyoso.kyushu-u.ac.jp/filebox/doc/curriculum_overview_202404_en.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","name":["生物学 A","Biology A"]},
+        {"field":"bio","name":["生物学 B","Biology B"]},
+        {"field":"physics","name":["物理 A","Physics A"]},
+        {"field":"physics","name":["物理 B","Physics B"]},
+        {"field":"math","name":["数学 A","Mathematics A"]},
+        {"field":"math","name":["数学 B","Mathematics B"]}
+      ]
+    },
+    {
+      "id": "hokkaido",
+      "region": "jp",
+      "source": "https://www.hs.hokudai.ac.jp/wp-content/uploads/2026/01/2025EN_UG_studenthandbook20260123.pdf#page=20",
+      "scope": ["2025 课程资料", "2025 course information"],
+      "entries": [
+        {"field":"math","name":["线性代数导论 I","Introductory Linear Algebra I"]},
+        {"field":"math","name":["线性代数导论 II","Introductory Linear Algebra II"]},
+        {"field":"math","name":["微积分 I","Calculus I"]},
+        {"field":"math","name":["微积分 II","Calculus II"]}
+      ]
+    },
+    {
+      "id": "waseda",
+      "region": "jp",
+      "source": "https://www.waseda.jp/fsci/assets/uploads/2022/02/FSE_EB_U_Student-Handbook_2022.pdf#page=38",
+      "scope": ["2022 课程资料", "2022 course information"],
+      "entries": [
+        {"field":"math","name":["微积分 A","Calculus A"]},
+        {"field":"math","name":["线性代数 A","Linear Algebra A"]}
+      ]
+    },
+    {
+      "id": "keio",
+      "region": "jp",
+      "source": "https://www.ic.keio.ac.jp/en/files/2025/3/13/English-taught%20Courses_AY2025.pdf#page=6",
+      "scope": ["2025 课程资料", "2025 course information"],
+      "entries": [
+        {"field":"math","name":["线性代数","LINEAR ALGEBRA"]},
+        {"field":"math","name":["微积分","CALCULUS"]}
+      ]
+    },
+    {
+      "id": "sophia",
+      "region": "jp",
+      "source": "https://fst.sophia.ac.jp/en/department/dgtech/curriculum",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"bio","name":["生物信息学","Bioinformatics"]}
+      ]
+    },
+    {
+      "id": "snu",
+      "region": "kr",
+      "source": "https://ece.snu.ac.kr/en/academics/undergraduate/curriculum",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"engineering","name":["数字集成电路","Digital Integrated Circuits"]},
+        {"field":"engineering","name":["光子学导论","Introduction to Photonics"]},
+        {"field":"engineering","name":["有机电子器件","Organic Electronic Devices"]},
+        {"field":"engineering","name":["模拟集成电路","Analog Integrated Circuits"]}
+      ]
+    },
+    {
+      "id": "yonsei",
+      "region": "kr",
+      "source": "https://ai.yonsei.ac.kr/csai_en/educate/facultyCurri.do",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CAS1100","name":["计算机编程","COMPUTER PROGRAMMING"]},
+        {"field":"cs","code":"CAS1102","name":["面向对象编程","OBJECT-ORIENTED PROGRAMMING"]},
+        {"field":"math","code":"MAT2013","name":["概率与统计","PROBABILITY AND STATISTICS"]},
+        {"field":"math","code":"CAS2101","name":["离散数学","DISCRETE MATHEMATICS"]}
+      ]
+    },
+    {
+      "id": "korea-university",
+      "region": "kr",
+      "source": "https://cs.korea.ac.kr/cs/under/computer_course.do",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"COSE101","name":["计算机编程 I","Computer Programming I"]},
+        {"field":"cs","code":"COSE102","name":["计算机编程 II","Computer Programming II"]},
+        {"field":"cs","code":"COSE213","name":["数据结构","Data Structures"]}
+      ]
+    },
+    {
+      "id": "skku",
+      "region": "kr",
+      "source": "https://ics.skku.edu/eng_ecostat/programs/departments/econ_course.do",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECO2003","name":["微观经济学","Microeconomics"]},
+        {"field":"econ","code":"ECO2004","name":["宏观经济学","Macroeconomics"]}
+      ]
+    },
+    {
+      "id": "hanyang",
+      "region": "kr",
+      "source": "https://electronic.hanyang.ac.kr/eng/education/3_1_1_5.php",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CSE2010","name":["数据结构","Data Structures"]},
+        {"field":"cs","code":"ENE4019","name":["计算机网络","Computer Networks"]}
+      ]
+    },
+    {
+      "id": "kaist",
+      "region": "kr",
+      "source": "https://bulletin.kaist.ac.kr/_prog/filedown.php?file=en%2F2024%2F1220%2F04%2F1220_1724654812.pdf%7C%5BEnglish%5D2024_SchoolofComputing_Table+of+Curriculum.pdf#page=1",
+      "scope": ["2024 课程资料", "2024 course information"],
+      "entries": [
+        {"field":"cs","name":["程序设计入门","Introduction to Programming"]},
+        {"field":"math","name":["离散数学","Discrete Mathematics"]},
+        {"field":"cs","name":["算法导论","Introduction to Algorithms"]},
+        {"field":"cs","name":["计算机组成","Computer Organization"]},
+        {"field":"cs","name":["程序设计语言","Programming Languages"]}
+      ]
+    },
+    {
+      "id": "mcmaster",
+      "region": "ca",
+      "source": "https://future.mcmaster.ca/transfer-credits-highschool/",
+      "scope": ["须经学院评估", "Subject to faculty approval"],
+      "entries": [
+        {"field":"cs","code":"COMPSCI 1DM3","name":["计算机科学离散数学","Discrete Mathematics for Computer Science"]},
+        {"field":"cs","code":"COMPSCI 1JC3","name":["计算思维导论","Introduction to Computational Thinking"]},
+        {"field":"cs","code":"COMPSCI 1MD3","name":["编程导论","Introduction to Programming"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"code":"MATH 1F03"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"code":"MATH 1F03"}
+      ],
+      "catalog": "https://www.eng.mcmaster.ca/current-students/undergraduate-academic-advising/build-your-degree/your-first-year-computer-science/"
+    },
+    {
+      "id": "alberta",
+      "region": "ca",
+      "source": "https://www.ualberta.ca/en/arts/programs/undergraduate-programs/program-guides/ba-mathematics.html",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 125","name":["线性代数 I","Linear Algebra I"]},
+        {"field":"math","code":"MATH 214","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 225","name":["线性代数 II","Linear Algebra II"]},
+        {"field":"math","code":"STAT 265","name":["概率与统计 I","Probability and Statistics I"]},
+        {"field":"math","code":"MATH 315","name":["微积分 IV","Calculus IV"]},
+        {"field":"math","code":"MATH 334","name":["常微分方程","Ordinary Differential Equations"]}
+      ],
+      "policy": "https://www.ualberta.ca/en/admissions/how-to-apply/ap-students/ap-transfer-credit.html"
+    },
+    {
+      "id": "queens-ca",
+      "region": "ca",
+      "source": "https://www.queensu.ca/admission/applying/transfer-credits/high-school-transfer-credits.advanced-placement.science",
+      "scope": ["AP 上限 18 单位，数学不可重复计分", "AP limit of 18 units, no double counting in math"],
+      "entries": [
+        {"field":"math","code":"MATH 110","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 221","name":["向量微积分","Vector Calculus"]},
+        {"field":"math","code":"MATH 280","name":["高等微积分","Advanced Calculus"]},
+        {"field":"econ","code":"MATH 339","name":["博弈论","Game Theory"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":3,"code":"MATH 123"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":6,"code":"MATH 121"}
+      ],
+      "catalog": "https://www.cs.queensu.ca/undergraduate/programs/specializations/computing-mathematics-and-analytics.php",
+      "unit": "units"
+    },
+    {
+      "id": "western",
+      "region": "ca",
+      "source": "https://welcome.uwo.ca/next-steps/requirements/international-high-school/advanced-placement.html",
+      "scope": ["按西安大略大学课程学分计", "Western course weights"],
+      "entries": [
+        {"field":"math","code":"MATH 2700B","name":["线性代数 II","Linear Algebra II"]},
+        {"field":"math","code":"CALC 2502A","name":["高等微积分 I","Advanced Calculus I"]},
+        {"field":"math","code":"CALC 1000B","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"CALC 1301B","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 1600A","name":["线性代数 I","Linear Algebra I"]},
+        {"field":"math","code":"MATH 2500A","name":["微积分 III","Calculus III"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":0.5,"code":"Calculus 1000A/B"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":1,"code":"Calculus 1000A/B, 1501A/B"},
+        {"ap":["bio"],"kind":"credit","scores":[4,5],"credits":1,"code":"Biology 1001A, 1002B"},
+        {"ap":["csa"],"kind":"credit","scores":[4,5],"credits":0.5,"code":"Computer Science 1026A/B"}
+      ],
+      "catalog": "https://www.math.uwo.ca/undergraduate/current_students/course_information/course-outlines-directory/course_outlines.html"
+    },
+    {
+      "id": "tu-delft",
+      "region": "nl",
+      "source": "https://filelist.tudelft.nl/Studentenportal/Faculteitspecifiek/EWI/Studeren/Modulekaarten/BSc%20CSE%2026-27%20Modulekaart.pdf#page=1",
+      "scope": ["2026–27 课程资料", "2026–27 course information"],
+      "entries": [
+        {"field":"cs","code":"CSE2115","name":["软件工程方法","Software Engineering Methods"]},
+        {"field":"cs","code":"CSE2310","name":["算法设计","Algorithm Design"]},
+        {"field":"cs","code":"CSE2510","name":["机器学习","Machine Learning"]},
+        {"field":"cs","code":"CSE2215","name":["计算机图形学","Computer Graphics"]}
+      ]
+    },
+    {
+      "id": "leiden",
+      "region": "nl",
+      "source": "https://www.organisatiegids.universiteitleiden.nl/binaries/content/assets/science/reglementen/onderwijs/2025-2026/bijlagen-bij-onderwijs--en-examenregeling-25-26.pdf#page=20",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"math","name":["微积分 1","Calculus 1"]},
+        {"field":"cs","name":["算法与数据结构","Algorithms and Data Structures"]},
+        {"field":"math","name":["微积分 2","Calculus 2"]},
+        {"field":"cs","name":["数据库","Databases"]}
+      ]
+    },
+    {
+      "id": "groningen",
+      "region": "nl",
+      "source": "https://www.rug.nl/fse/education/ter/ter-2526-bsc/9-ter-bsc-computing-science-25-26.pdf#page=4",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"cs","name":["编程基础","Programming Fundamentals"]},
+        {"field":"cs","name":["计算机体系结构","Computer Architecture"]}
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "region": "nl",
+      "source": "https://www.uva.nl/en/bachelors/bachelorsprogrammes/economics--business-economics/study-programme",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学 I","Microeconomics 1"]},
+        {"field":"econ","name":["经济学数学 I","Mathematics 1 for Economics"]},
+        {"field":"econ","name":["经济与商业原理 I","Principles of Economics and Business 1"]}
+      ]
+    },
+    {
+      "id": "kth",
+      "region": "se",
+      "source": "https://www.kth.se/student/kurser/program/CTFYS/20262/kurslista?l=en",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"SF1672","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"SF1674","name":["多元微积分","Multivariable Calculus"]},
+        {"field":"cs","code":"DD1331","name":["编程基础","Fundamentals of Programming"]},
+        {"field":"physics","code":"SI1121","name":["热力学","Thermodynamics"]},
+        {"field":"physics","code":"SG1112","name":["力学 I","Mechanics I"]}
+      ]
+    },
+    {
+      "id": "lund",
+      "region": "se",
+      "source": "https://www.lunduniversity.lu.se/study/numerical-analysis-basic-course-NUMA41?LU=54421",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATB21","name":["多元分析 I","Analysis in Several Variables 1"]},
+        {"field":"math","code":"MATB32","name":["线性代数 II","Linear Algebra 2"]},
+        {"field":"math","code":"NUMA01","name":["Python 计算编程","Computational Programming with Python"]}
+      ]
+    },
+    {
+      "id": "aalto",
+      "region": "fi",
+      "source": "https://www.aalto.fi/en/programmes/aalto-bachelors-programme-in-science-and-technology/curriculum-2026-2028",
+      "scope": ["2026–28 课程资料", "2026–28 course information"],
+      "entries": [
+        {"field":"cs","code":"CS-A1110","name":["编程 1","Programming 1"]},
+        {"field":"cs","code":"CS-A1120","name":["编程 2","Programming 2"]},
+        {"field":"cs","code":"CS-A1140","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"cs","code":"CS-A1150","name":["数据库","Databases"]},
+        {"field":"cs","code":"CS-C3240","name":["机器学习","Machine Learning"]}
+      ]
+    },
+    {
+      "id": "tum",
+      "region": "de",
+      "source": "https://www.cit.tum.de/fileadmin/w00byx/cit/Studium/Studiengaenge/Bachelor_Information_Engineering_Heilbronn/student_guide_2025_web.pdf#page=9",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["编程基础","Fundamentals of Programming"]},
+        {"field":"cs","name":["算法与数据结构","Algorithms and Data Structures"]},
+        {"field":"math","name":["线性代数","Linear Algebra"]},
+        {"field":"math","name":["概率论","Probability Theory"]}
+      ]
+    },
+    {
+      "id": "rwth",
+      "region": "de",
+      "source": "https://sc.informatik.rwth-aachen.de/en/studium/bachelor/informatik/aufbau-und-ablauf/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["程序设计","Programming"]},
+        {"field":"cs","name":["计算机工程基础","Technical Computer Science"]},
+        {"field":"cs","name":["离散结构","Discrete Structures"]},
+        {"field":"cs","name":["数据结构与算法","Datenstrukturen und Algorithmen"]},
+        {"field":"cs","name":["操作系统与系统软件","Betriebssysteme und Systemsoftware"]}
+      ]
+    },
+    {
+      "id": "heidelberg",
+      "region": "de",
+      "source": "https://backend.uni-heidelberg.de/de/dokumente/modulhandbuch-mathematik-bachelor-100-2026-04-23/download#page=69",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["计算机图形学","Computer Graphics"]},
+        {"field":"cs","name":["人工智能","Artificial Intelligence"]},
+        {"field":"cs","name":["算法与数据结构 2","Algorithms and Data Structures 2"]}
+      ]
+    },
+    {
+      "id": "sorbonne",
+      "region": "fr",
+      "source": "https://sciences.sorbonne-universite.fr/formation-sciences/offre-de-formation/licences/l2-l3/informatique",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"UL2IN006","name":["数据结构","Structures de données"]},
+        {"field":"cs","code":"UL2IN003","name":["算法 I","Algorithmique I"]},
+        {"field":"cs","code":"UL2IN020","name":["Shell 编程与系统导论","Programmation Shell et initiation au système"]}
+      ]
+    },
+    {
+      "id": "psl",
+      "region": "fr",
+      "source": "https://dauphine.psl.eu/formations/licences/dauphine-talents/l1/programme",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["微观经济学：企业行为","Microéconomie - Comportements de la firme"]},
+        {"field":"econ","name":["微观经济学：消费者行为","Microéconomie - Comportement du Consommateur"]},
+        {"field":"econ","name":["管理学导论","Introduction à la gestion"]}
+      ]
+    },
+    {
+      "id": "sciences-po",
+      "region": "fr",
+      "source": "https://www.sciencespo.fr/college/en/academics/bachelor/first-year/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"social","name":["政治制度","Political Institutions"]},
+        {"field":"social","name":["政治学","Political Science"]},
+        {"field":"social","name":["社会学","Sociology"]},
+        {"field":"social","name":["定量方法","Quantitative Methods"]}
+      ]
+    },
+    {
+      "id": "eth",
+      "region": "ch",
+      "source": "https://inf.ethz.ch/studies/bachelor.html",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["程序设计入门","Introduction to programming"]},
+        {"field":"cs","name":["数据结构与算法","Data structures and algorithms"]},
+        {"field":"math","name":["线性代数","Linear algebra"]},
+        {"field":"math","name":["离散数学","Discrete mathematics"]},
+        {"field":"math","name":["分析 I","Analysis I"]},
+        {"field":"math","name":["分析 II","Analysis II"]}
+      ]
+    },
+    {
+      "id": "epfl",
+      "region": "ch",
+      "source": "https://edu.epfl.ch/studyplan/en/bachelor/computer-science/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","name":["算法 I","Algorithms I"]},
+        {"field":"cs","name":["计算机体系结构","Computer architecture"]},
+        {"field":"cs","name":["计算机系统","Computer systems"]},
+        {"field":"math","name":["代数","Algebra"]},
+        {"field":"math","name":["分析 IV","Analysis IV"]}
+      ]
+    },
+    {
+      "id": "mbzuai",
+      "region": "ae",
+      "source": "https://mbzuai.ac.ae/academics/undergraduate-program/bachelor-in-artificial-intelligence-engineering",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"AI1110","name":["微积分","Calculus"]},
+        {"field":"math","code":"AI1115","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"AI2100","name":["多元微积分","Multivariable Calculus"]}
+      ]
+    },
+    {
+      "id": "khalifa",
+      "region": "ae",
+      "source": "https://www.ku.ac.ae/wp-content/uploads/2023/01/UG-2022-23-JAN-24_compressed.pdf#page=177",
+      "scope": ["2022–23 课程资料", "2022–23 course information"],
+      "entries": [
+        {"field":"cs","code":"COSC 310","name":["数据结构","Data Structures"]},
+        {"field":"cs","code":"COSC 312","name":["算法设计与分析","Design and Analysis of Algorithms"]}
+      ]
+    },
+    {
+      "id": "kaust",
+      "region": "sa",
+      "source": "https://ml.kaust.edu.sa/courses.html",
+      "scope": ["研究生课程选录 · 本科 AP 抵学分不适用", "Graduate courses · Undergraduate AP credit does not apply"],
+      "entries": [
+        {"field":"cs","code":"CS 220","name":["数据分析","Data Analytics"]},
+        {"field":"cs","code":"CS 323","name":["视觉计算深度学习","Deep Learning for Visual Computing"]},
+        {"field":"cs","code":"CS 361","name":["组合机器学习","Combinatorial Machine Learning"]}
+      ],
+      "graduate": true
+    },
+    {
+      "id": "technion",
+      "region": "il",
+      "source": "https://www.cs.technion.ac.il/courses/all/by-number/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"02340290","name":["计算机科学项目 I","Project 1 in Computer Science"]},
+        {"field":"cs","code":"02340291","name":["计算机科学项目 II","Project 2 in Computer Science"]}
+      ]
+    },
+    {
+      "id": "tel-aviv",
+      "region": "il",
+      "source": "https://en-engineering.tau.ac.il/School-of-Electrical-Engineering/main/Computer_Science",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"0368.1105","name":["计算机科学导论","Introduction to Computer Science"]},
+        {"field":"cs","code":"0368.3469","name":["多处理器编程","Multiprocessor Programming"]}
+      ]
+    },
+    {
+      "id": "hebrew-university",
+      "region": "il",
+      "source": "https://rector.huji.ac.il/files/self_evaluation_report_computer_science.pdf#page=25",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"67504","name":["算法","Algorithms"]},
+        {"field":"cs","code":"67500","name":["数据库","Databases"]}
+      ]
+    },
+    {
+      "id": "hbku",
+      "region": "qa",
+      "source": "https://catalog.hbku.edu.qa/academic-degrees/cse/ict/computer-engineering-bs/computer-engineering-bs.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"cs","code":"CPEN 213","name":["计算机系统导论","Introduction to Computer Systems"]},
+        {"field":"cs","code":"CPEN 330","name":["数据结构","Data Structures"]}
+      ]
+    },
+    {
+      "id": "notre-dame",
+      "region": "us",
+      "source": "https://catalog.nd.edu/undergraduate/science/mathematics/mathematics-bs/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 10550","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 10560","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 20610","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 20550","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 20750","name":["常微分方程","Ordinary Differential Equations"]},
+        {"field":"math","code":"MATH 30710","name":["代数","Algebra"]}
+      ],
+      "policy": "https://advising.nd.edu/first-year-and-incoming-students/requirements-and-credits/advanced-credit-and-placements/"
+    },
+    {
+      "id": "boston-college",
+      "region": "us",
+      "source": "https://ccc.bc.edu/content/dam/bc1/schools/mcas/biology/PDFs/resources/Biology%20BS%20Checklist.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","code":"BIOL2000","name":["分子与细胞","Molecules & Cells"]},
+        {"field":"bio","code":"BIOL2010","name":["生态与进化","Ecology & Evolution"]},
+        {"field":"bio","code":"BIOL2040","name":["分子细胞生物学实验","Investigations in Molecular Cell Biology Lab"]}
+      ],
+      "policy": "https://www.bc.edu/content/bc-web/admission/sites/advanced-placement"
+    },
+    {
+      "id": "tufts",
+      "region": "us",
+      "source": "https://math.tufts.edu/resources/course-advising-new-students",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 32","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 34","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 42","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 63","name":["数论","Number Theory"]},
+        {"field":"math","code":"MATH 70","name":["线性代数","Linear Algebra"]}
+      ],
+      "policy": "https://admissions.tufts.edu/discover-tufts/academics/pre-matriculation-credits/"
+    },
+    {
+      "id": "wake-forest",
+      "region": "us",
+      "source": "https://prod.wp.cdn.aws.wfu.edu/sites/120/2025/06/Advanced-Placement-Policy-2025-26.pdf#page=2",
+      "scope": ["2025–26 学年", "2025–26 academic year"],
+      "entries": [
+        {"field":"cs","code":"CSC 111","name":["计算机科学导论","Introduction to Computer Science"]},
+        {"field":"cs","code":"CSC 201","name":["数据结构与算法","Data Structures and Algorithms"]},
+        {"field":"cs","code":"CSC 231","name":["程序设计语言","Programming Languages"]},
+        {"field":"cs","code":"CSC 250","name":["计算机系统 I","Computer Systems I"]},
+        {"field":"cs","code":"CSC 251","name":["计算机系统 II","Computer Systems II"]},
+        {"field":"math","code":"MTH 117","name":["离散数学","Discrete Mathematics"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MTH 111"}
+      ],
+      "catalog": "https://bulletin.wfu.edu/undergraduate/departments-programs/computer-science/bs-computer-science/"
+    },
+    {
+      "id": "villanova",
+      "region": "us",
+      "source": "https://clashandbook.villanova.edu/sites/default/files/pdf/academic_page/advanced-placement-and-international-baccalaureate-credit.pdf?1576023447+.=#page=1",
+      "scope": ["2024–25 课程资料 · 文理学院", "2024–25 course information · Liberal Arts and Sciences"],
+      "entries": [
+        {"field":"math","code":"MAT 1500","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MAT 1505","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MAT 3400","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MAT 2500","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MAT 3300","name":["高等微积分","Advanced Calculus"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":4,"code":"MAT 1500"},
+        {"ap":["bc"],"kind":"credit","scores":[4,5],"credits":8,"code":"MAT 1500, 1505"},
+        {"ap":["art"],"kind":"credit","scores":[4,5],"credits":3,"code":"AAH 1101 / 1102"},
+        {"ap":["bio"],"kind":"credit","scores":[4,5],"credits":8,"code":"BIO 2105, 2106"}
+      ],
+      "catalog": "https://www.villanova.edu/content/dam/villanova/provost/Catalogs/undergraduate-catalog-2425.pdf#page=163"
+    },
+    {
+      "id": "rutgers",
+      "region": "us",
+      "source": "https://math.sas.rutgers.edu/academics/undergraduate/courses",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"01:640:151","name":["数理科学微积分 I","Calculus I for Mathematical and Physical Sciences"]},
+        {"field":"math","code":"01:640:152","name":["数理科学微积分 II","Calculus II for Mathematical and Physical Sciences"]}
+      ],
+      "policy": "https://sasundergrad.rutgers.edu/resources/faq/faq-detail/i-took-ap-exams-how-are-my-scores-evaluated"
+    },
+    {
+      "id": "case-western",
+      "region": "us",
+      "source": "https://bulletin.case.edu/undergraduate-academics/ap-ib-credit-equivalencies/",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","code":"MATH 307","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 123","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 124","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 227","name":["微积分 III","Calculus III"]},
+        {"field":"math","code":"MATH 228","name":["微分方程","Differential Equations"]},
+        {"field":"math","code":"MATH 425","name":["复分析 I","Complex Analysis I"]},
+        {"ap":["ab"],"kind":"credit","scores":[5],"credits":4,"code":"MATH 121"},
+        {"ap":["pre"],"kind":"none","scores":[1,2,3,4,5],"credits":0}
+      ],
+      "catalog": "https://bulletin.case.edu/arts-sciences/mams/mathematics-ba/"
+    },
+    {
+      "id": "rockefeller",
+      "region": "us",
+      "source": "https://www.rockefeller.edu/education-and-training/uploads/www.rockefeller.edu/sites/11/2025/09/Graduate-Student-Guide-2025-2026_Revised_8.27.25-1.pdf#page=20",
+      "scope": ["研究生课程选录 · 本科 AP 抵学分不适用", "Graduate courses · Undergraduate AP credit does not apply"],
+      "entries": [
+        {"field":"bio","name":["现代生物学研讨课","Seminars on Modern Biology"]},
+        {"field":"bio","name":["现代生物学实验与理论","Experiment & Theory in Modern Biology"]},
+        {"field":"bio","name":["生物学定量分析","Quantitative Understanding in Biology"]}
+      ],
+      "graduate": true
+    },
+    {
+      "id": "rose-hulman",
+      "region": "us",
+      "source": "https://rose-hulman.edu/academics/academic-departments/mathematics/ap-credit/index.html",
+      "scope": ["本科课程与 AP 规则", "Undergraduate courses and AP"],
+      "entries": [
+        {"field":"math","name":["微积分 II","Calculus II"]},
+        {"field":"math","name":["线性代数 I","Linear Algebra I"]},
+        {"field":"math","name":["抽象代数","Abstract Algebra"]},
+        {"field":"math","name":["数值分析","Numerical Analysis"]},
+        {"field":"math","name":["数学统计","Mathematical Statistics"]},
+        {"field":"math","name":["向量微积分","Vector Calculus"]},
+        {"ap":["ab"],"kind":"credit","scores":[4,5],"credits":5,"code":"MA111"}
+      ],
+      "catalog": "https://catalog.rose-hulman.edu/catalog/undergraduate-programs-study/mathematics-bs/mathematics-bs_requirementstext.pdf#page=1"
+    },
+    {
+      "id": "stevens",
+      "region": "us",
+      "source": "https://web.stevens.edu/catalog/archive/2024-2025/en/catalog/academic-catalog/courses.html",
+      "scope": ["2024–25 课程资料", "2024–25 course information"],
+      "entries": [
+        {"field":"math","code":"MA 126","name":["多元微积分 I","Multivariable Calculus I"]},
+        {"field":"math","code":"MA 226","name":["多元微积分 II","Multivariable Calculus II"]},
+        {"field":"math","code":"MA 232","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MA 121","name":["微分学","Differential Calculus"]},
+        {"field":"math","code":"MA 122","name":["积分学","Integral Calculus"]},
+        {"field":"math","code":"MA 134","name":["离散数学","Discrete Mathematics"]}
+      ],
+      "policy": "https://www.stevens.edu/admission-aid/undergraduate-admissions/accepted-students/ap-ib-and-college-transfer-credit"
+    },
+    {
+      "id": "iowa",
+      "region": "us",
+      "source": "https://catalog.registrar.uiowa.edu/tippie-business/economics/economics-ba/economics-ba.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"ECON:3100","name":["中级微观经济学","Intermediate Microeconomics"]},
+        {"field":"econ","code":"ECON:3150","name":["中级宏观经济学","Intermediate Macroeconomics"]}
+      ],
+      "policy": "https://admissions.uiowa.edu/academics/ap"
+    },
+    {
+      "id": "colorado-college",
+      "region": "us",
+      "source": "https://coursecatalog.coloradocollege.edu/programs/MOBI-BA-Major/requirements-SQ02k",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"bio","code":"CH382","name":["生物化学 I","Biochemistry I"]},
+        {"field":"bio","code":"CH383","name":["生物化学 II","Biochemistry II"]},
+        {"field":"bio","code":"HK321","name":["人体生理学","Human Physiology"]}
+      ],
+      "policy": "https://www.coloradocollege.edu/academics/dept/mathcs/where-to-start.html"
+    },
+    {
+      "id": "kenyon",
+      "region": "us",
+      "source": "https://www2.kenyon.edu/academics/catalog-archive/2025-26/econ2526.pdf#page=3",
+      "scope": ["2025–26 课程资料", "2025–26 course information"],
+      "entries": [
+        {"field":"econ","code":"ECON 101","name":["微观经济学原理","Principles of Microeconomics"]},
+        {"field":"econ","code":"ECON 102","name":["宏观经济学原理","Principles of Macroeconomics"]}
+      ],
+      "policy": "https://www.kenyon.edu/offices-and-services/registrar/kenyon-college-course-catalog/academic-policies-and-procedures/transfer-credits-and-special-programs/"
+    },
+    {
+      "id": "hampshire",
+      "region": "us",
+      "source": "https://www.hampshire.edu/academics/areas-of-study/history",
+      "scope": ["历史课程示例", "Historical course examples"],
+      "entries": [
+        {"field":"human","name":["柏林图像史","An Illustrated History of Berlin"]},
+        {"field":"human","name":["理解过去","Making Sense of the Past"]}
+      ],
+      "policy": "https://www.hampshire.edu/admissions/apply-hampshire/faq-prospective-students"
+    },
+    {
+      "id": "babson",
+      "region": "us",
+      "source": "https://www.babson.edu/media/babson/assets/undergraduate-academics/Babson-Undergraduate-Curriculum-by-Course.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","code":"FIN 2000","name":["金融学原理","Principles of Finance"]},
+        {"field":"econ","code":"AQM 1000","name":["商业分析基础","Foundations of Business Analytics"]}
+      ],
+      "policy": "https://www.babson.edu/undergraduate/how-to-apply/advanced-credits/"
+    },
+    {
+      "id": "risd",
+      "region": "us",
+      "source": "https://registrar.risd.edu/enrollment/transfer-credits",
+      "scope": ["文理选修学分", "Liberal arts electives"],
+      "entries": [
+        {"field":"art","code":"FOUND 1001","name":["工作室：绘画","Studio: Drawing"]},
+        {"field":"art","code":"FOUND 1003","name":["工作室：设计","Studio: Design"]},
+        {"ap":["ab"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["bc"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["bio"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["chem"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["csa"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["csp"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["env"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["music"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"},
+        {"ap":["zh"],"kind":"elective","scores":[4,5],"credits":3,"code":"LAEL 8600"}
+      ],
+      "catalog": "https://www.risd.edu/academics/search-course-listings?page=18"
+    },
+    {
+      "id": "pratt",
+      "region": "us",
+      "source": "https://catalog.pratt.edu/undergraduate/design/communications-design/communications-design-bfa-graphic/communications-design-bfa-graphic.pdf#page=1",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"art","code":"HAD-365","name":["平面设计与插画史","History of Graphic Design & Illustration"]},
+        {"field":"art","code":"COMD-405","name":["专业实践","Professional Practice"]},
+        {"field":"art","code":"COMD-240","name":["研究、分析与流程","Research, Analysis and Process"]},
+        {"field":"art","code":"COMD-242","name":["流程与制作","Process and Production"]}
+      ],
+      "policy": "https://www.pratt.edu/administrative-departments/office-of-the-registrar/guidelines-and-policies/transfer-credit-for-examinations/"
+    },
+    {
+      "id": "saic",
+      "region": "us",
+      "source": "https://www.saic.edu/contemporary-practices/undergraduate/curriculum-courses?field_term_target_id=793",
+      "scope": ["AP 3 至 5 分每门可获 3 学分，详见校方规定", "3 credits per AP score of 3–5. Check the official policy"],
+      "entries": [
+        {"field":"art","name":["研究工作室 I","Research Studio I"]},
+        {"field":"art","name":["核心工作室 I","Core Studio I"]},
+        {"field":"art","name":["核心工作室 II","Core Studio II"]}
+      ],
+      "policy": "https://www.saic.edu/admissions/undergraduate/faq"
+    },
+    {
+      "id": "ceu-cardenal-herrera",
+      "region": "es",
+      "source": "https://www.uchceu.es/grado-direccion-empresas/plan-estudios",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"econ","name":["经济学","Economía"]},
+        {"field":"econ","name":["企业管理","Administración de Empresas"]},
+        {"field":"lang","name":["商务英语","Business English"]}
+      ]
+    },
+    {
+      "id": "stony-brook",
+      "region": "us",
+      "source": "https://www.math.stonybrook.edu/mathematics-courses",
+      "scope": ["AP 3 分起，须按校方对照表认定", "AP scores from 3, subject to the university chart"],
+      "entries": [
+        {"field":"math","code":"MAT 131","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MAT 132","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MAT 125","name":["微积分 A","Calculus A"]},
+        {"field":"math","code":"MAT 126","name":["微积分 B","Calculus B"]}
+      ],
+      "policy": "https://www.stonybrook.edu/undergraduate-admissions/transfer/transfer-credit.html"
+    },
+    {
+      "id": "sewanee",
+      "region": "us",
+      "source": "https://e-catalog.sewanee.edu/arts-sciences/departments-interdisciplinary-programs/mathematics-computer-science/mathematics-major/",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 102","name":["微积分 II","Calculus II"]},
+        {"field":"math","code":"MATH 210","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 303","name":["分析 I","Analysis I"]},
+        {"field":"math","code":"MATH 305","name":["抽象代数 I","Abstract Algebra I"]}
+      ],
+      "policy": "https://e-catalog.sewanee.edu/arts-sciences/academic-policies-procedures/transfer-credit-study-abroad/"
+    },
+    {
+      "id": "texas-tech",
+      "region": "us",
+      "source": "https://www.depts.ttu.edu/math/undergraduate/minors.php",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"math","code":"MATH 1451","name":["微积分 I","Calculus I"]},
+        {"field":"math","code":"MATH 2360","name":["线性代数","Linear Algebra"]},
+        {"field":"math","code":"MATH 4351","name":["高等微积分 II","Advanced Calculus II"]}
+      ],
+      "policy": "https://www.depts.ttu.edu/officialpublications/pdfs/2026-27-catalog-ttu.pdf?v=preview#page=76"
+    },
+    {
+      "id": "berklee",
+      "region": "us",
+      "source": "https://www.berklee.edu/life-berklee/student-services-and-support/academic-support/core-music-tutoring",
+      "scope": ["本科课程选录", "Selected undergraduate courses"],
+      "entries": [
+        {"field":"art","name":["音乐基础","Music Fundamentals"]},
+        {"field":"art","name":["听力训练基础","Fundamentals of Ear Training"]},
+        {"field":"art","name":["和声 II","Harmony 2"]},
+        {"field":"art","name":["对位法艺术","Art of Counterpoint"]}
+      ],
+      "policy": "https://college.berklee.edu/admissions-and-financial-aid/undergraduate-admissions/transferring-berklee-college-music"
+    },
+    {
+      "id": "parsons",
+      "region": "us",
+      "source": "https://www.newschool.edu/parsons/first-year-curriculum/",
+      "scope": ["2025–26 · 艺术学士一年级", "2025–26 · First-year BFA"],
+      "entries": [
+        {"field":"art","code":"PUFY 1000","name":["综合工作室 I","Integrative Studio 1"]},
+        {"field":"art","code":"PUFY 1100","name":["可持续系统","Sustainable Systems"]},
+        {"field":"art","code":"PUFY 1020","name":["空间与材料","Space/Materiality"]},
+        {"field":"art","code":"PUFY 1030","name":["绘画与图像","Drawing/Imaging"]},
+        {"field":"art","code":"PUFY 1040","name":["时间","Time"]}
+      ],
+      "policy": "https://www.newschool.edu/new-students/advising-registration/"
     }
   ]
 }

@@ -7,12 +7,15 @@
   const results = document.querySelector("#course-results");
   const controls = form.elements;
   const kinds = {
+    courses: ["仅看课程目录", "Course listings only"],
+    rules: ["仅看 AP 规则", "AP rules only"],
     credit: ["可抵课程学分", "Course credit"],
     elective: ["仅选修或院系学分", "Elective or departmental credit"],
     placement: ["仅分班", "Placement only"],
     waiver: ["仅免修", "Exemption only"],
     none: ["不给学分", "No credit"],
-    unknown: ["未核实", "Unverified"],
+    unknown: ["AP 对应关系未核实", "AP equivalence unverified"],
+    na: ["不适用", "Not applicable"],
   };
   const labels = {
     region: ["大学地区", "Region"], school: ["大学", "University"], field: ["专业类型", "Field of study"],
@@ -28,17 +31,18 @@
     const directory = new Map(universities.map(u => [u.id, u]));
     return data.schools.map(school => {
       const { names, aliases = [] } = directory.get(school.id);
+      const hasRules = school.entries.some(e => e.ap);
       const terms = [school.id, ...Object.values(names), ...aliases, ...data.regions[school.region]];
       const entries = school.entries.map(entry => {
         const exams = (entry.ap || []).map(key => data.exams[key]);
         const field = entry.field || exams[0].field;
-        const kind = entry.kind || (school.noApCredit ? "none" : "unknown");
+        const kind = entry.kind || (hasRules ? "courses" : school.graduate ? "na" : school.noApCredit ? "none" : "unknown");
         const search = [...terms, ...data.fields[field], entry.code, ...(entry.name || []), ...(entry.note || []),
           ...exams.flatMap(exam => exam.name.map(name => "AP " + name)), ...(entry.ap || [])].filter(Boolean)
           .map(normalize);
         return { ...entry, field, kind, search, exams };
       });
-      return { ...school, entries, name: [names.zh, names.en] };
+      return { ...school, entries, hasRules, name: [names.zh, names.en] };
     });
   }
 
@@ -66,9 +70,10 @@
     }
     const count = schools.length;
     const regions = Object.keys(data.regions).length;
+    const withRules = schools.filter(s => s.hasRules).length;
     document.querySelector("#coverage").textContent = t(
-      `精选 ${regions} 个国家和地区、${count} 所大学的本科课程与 AP 抵学分规则。按成绩查询可抵的课程和学分。`,
-      `Selected undergraduate courses and AP policies at ${count} universities across ${regions} regions. Filter by score to compare credit.`);
+      `浏览 ${regions} 个国家和地区、${count} 所院校的代表课程。已收录 ${withRules} 所院校的分科 AP 规则，可按科目和成绩比较。`,
+      `Browse selected courses at ${count} institutions in ${regions} regions. Compare AP rules at ${withRules} institutions by exam and score.`);
     document.querySelector("#course-help summary").textContent = t("如何解读学分？", "How to interpret credit");
     document.querySelector("#course-help p").textContent = t(
       `核对日期 ${data.checked}。每条为一门课程或一个 AP 成绩档的规则，同一学校可能有多种方案，学分不能直接相加。列出多门 AP 时须各科都达标。分班、免修不计学分。“未核实”表示只收录了课程，不能据此判断是否可抵。请按入学年份和专业核对校方原文，另查子分、学分上限和先修要求。`,
@@ -102,11 +107,21 @@
       const range = [...new Set([entry.scores[0], entry.scores.at(-1)])].join("–");
       exam.append(node("b", "", (entry.ap.length > 1 ? t("各 ", "Each ") : "") + range + t(" 分", range === "1" ? " point" : " points")));
     } else {
-      exam.textContent = t("本科课程", "Undergraduate course");
+      exam.textContent = school.graduate ? t("研究生课程", "Graduate course") : t("本科课程", "Undergraduate course");
     }
     const award = node("div", "course-award");
     const granted = ["credit", "elective"].includes(entry.kind);
-    award.append(node("span", granted ? "awarded" : "", local(kinds[entry.kind])));
+    if (!entry.ap && school.hasRules) {
+      const rules = node("button", "", t("查看本校 AP 规则", "View school AP rules"));
+      rules.onclick = () => {
+        resetFilters(school.id, "rules");
+        form.scrollIntoView({ block: "start" });
+      };
+      award.append(rules);
+    } else {
+      award.append(node("span", granted ? "awarded" : "", local(kinds[entry.kind])));
+    }
+    if (entry.source) award.append(externalLink(entry.source, entry.ap ? t("认定说明 ↗", "Credit details ↗") : t("课程来源 ↗", "Course source ↗")));
     if (granted) {
       const unit = school.unit === "units" ? t("单位", "units") : t("学分", "credits");
       award.append(node("strong", "", entry.credits ? entry.credits + " " + unit : t("学分数见官网", "See policy for amount")));
@@ -123,13 +138,10 @@
     title.append(node("small", "", local(data.regions[school.region])));
     heading.append(title, node("small", "", local(school.scope)));
     const links = node("div", "course-links");
-    const ap = school.entries.some(e => e.ap);
-    links.append(externalLink(school.source, ap ? t("官方 AP 政策 ↗", "AP policy ↗") : t("官方课程目录 ↗", "Course catalog ↗")));
+    links.append(externalLink(school.source, school.hasRules ? t("官方 AP 政策 ↗", "AP policy ↗") : t("校方课程资料 ↗", "Course information ↗")));
+    if (school.courseSource) links.append(externalLink(school.courseSource, t("课程来源 ↗", "Course source ↗")));
     if (school.catalog) links.append(externalLink(school.catalog, t("课程目录 ↗", "Course catalog ↗")));
     if (school.policy) links.append(externalLink(school.policy, t("学分政策 ↗", "Credit policy ↗")));
-    for (const url of new Set(matches.map(e => e.source).filter(Boolean))) {
-      links.append(externalLink(url, t("院系说明 ↗", "Department ↗")));
-    }
     header.append(heading, links);
     const list = node("ul");
     const more = node("button", "course-more");
@@ -157,21 +169,43 @@
     const { region, school, field, ap, kind, score, q } = filters;
     const words = q.split(/\s+/).map(normalize).filter(Boolean);
     const groups = [];
-    let total = 0;
+    let courses = 0, rules = 0;
     for (const s of schools) {
       if (region && region !== s.region || school && school !== s.id) continue;
       const entries = s.entries.filter(e =>
         (!field || field === e.field) && (!ap || e.ap?.includes(ap)) &&
         (!score || e.scores?.includes(Number(score))) &&
-        (!kind || (kind === "eligible" ? ["credit", "elective"].includes(e.kind) : kind === e.kind)) &&
+        matchesKind(e, kind) &&
         words.every(word => e.search.some(term => term.includes(word))));
       if (entries.length) groups.push([s, entries]);
-      total += entries.length;
+      const apCount = entries.filter(e => e.ap).length;
+      rules += apCount;
+      courses += entries.length - apCount;
     }
     const count = groups.length;
-    status.textContent = count ? t(`${count} 所大学 · ${total} 条课程与规则`, `${count} ${count === 1 ? "university" : "universities"} · ${total} ${total === 1 ? "entry" : "entries"}`)
+    status.textContent = count ? t(`${count} 所院校 · ${courses} 条课程记录 · ${rules} 条 AP 规则`,
+      `Institutions: ${count} · Courses: ${courses} · AP rules: ${rules}`)
       : t("没有匹配的记录。请放宽条件或重置筛选。", "No matching entries. Broaden your search or reset the filters.");
-    results.replaceChildren(...groups.map(([s, entries]) => group(s, entries, count === 1)));
+    results.replaceChildren();
+    let shown = 0;
+    const more = node("button", "more-schools");
+    function nextBatch() {
+      const batch = groups.slice(shown, shown + 15);
+      const sections = batch.map(([s, entries]) => group(s, entries, count === 1));
+      more.remove();
+      results.append(...sections);
+      if (shown) {
+        sections[0].tabIndex = -1;
+        sections[0].focus({ preventScroll: true });
+      }
+      shown += batch.length;
+      if (shown < count) {
+        more.textContent = t(`查看更多院校（已显示 ${shown} / ${count}）`, `Show more schools (${shown} of ${count})`);
+        results.append(more);
+      }
+    }
+    more.onclick = nextBatch;
+    nextBatch();
     const url = new URL(location.href);
     for (const [key, value] of Object.entries(filters)) {
       if (value) url.searchParams.set(key, value);
@@ -180,17 +214,36 @@
     history.replaceState(null, "", url);
   }
 
+  function matchesKind(entry, kind) {
+    if (kind === "courses") return !entry.ap;
+    if (kind === "rules") return Boolean(entry.ap);
+    if (kind === "eligible") return ["credit", "elective"].includes(entry.kind);
+    return !kind || kind === entry.kind;
+  }
+
   form.oninput = event => {
     if (event.target === controls.region) schoolOptions(controls.school.value);
+    if (["courses", "unknown", "na"].includes(controls.kind.value)) {
+      if (event.target === controls.kind) {
+        controls.ap.value = "";
+        controls.score.value = "";
+      } else if ([controls.ap, controls.score].includes(event.target) && event.target.value) {
+        controls.kind.value = "";
+      }
+    }
     expanded.clear();
     render();
   };
-  form.onreset = event => {
-    event.preventDefault();
+  function resetFilters(school, kind) {
     for (const input of form.querySelectorAll("select, input")) input.value = "";
-    schoolOptions("");
+    schoolOptions(school);
+    controls.kind.value = kind;
     expanded.clear();
     render();
+  }
+  form.onreset = event => {
+    event.preventDefault();
+    resetFilters("", "");
   };
   form.onsubmit = event => event.preventDefault();
   Promise.all([getMap(), fetch("../data/university-courses.json", { cache: "no-cache" }).then(response => {

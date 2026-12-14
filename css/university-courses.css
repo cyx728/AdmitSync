@@ -58,6 +58,10 @@
 .course-row b, .course-award span { font-size: 14px; font-weight: 500; color: var(--muted); }
 .course-row b, .course-award .awarded { color: var(--blue); }
 .course-award { text-align: right; }
+.course-award button { justify-self: end; padding: 0; white-space: normal; text-align: right; }
+#course-filters { scroll-margin-top: calc(var(--mast) + 14px); }
+.course-award a { color: var(--blue); font-size: 13px; }
+.courses .more-schools { display: block; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); margin: 0 auto; }
 .course-more { width: 100%; padding: 13px; }
 .courses .course-more { border-top: 1px solid var(--line); }
 .courses .course-more:focus-visible { outline-offset: -4px; }
