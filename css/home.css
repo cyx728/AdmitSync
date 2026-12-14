@@ -105,7 +105,16 @@ button:active, .actions a:active { transform: scale(.97); }
   line-height: 1.08;
   letter-spacing: .04em;
   text-align: center;
-  padding-bottom: .2em; /* Leave room for the long descender in Apple Chancery. */
+  height: 1.28em; /* Reserve the same space for the text fallback and the SVG. */
+}
+#home-title img {
+  display: block;
+  width: 2.56em;
+  height: 100%;
+  margin-inline: auto;
+}
+:is([data-time="sunset"], [data-time="night"]) #home-title img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 10px #13234433);
 }
 .copy h2 { font-weight: 700; font-size: clamp(44px, min(5.3vw, 9svh), 94px); line-height: 1.13; letter-spacing: -.045em; }
 .copy h2:lang(en) { letter-spacing: -.035em; }
