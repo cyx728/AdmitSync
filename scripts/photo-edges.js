@@ -1,3 +1,4 @@
+import { loadPhoto } from "./photo-layers.js?v=4811a262872c";
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 // Return the upper boundary of a filled silhouette, including vertical walls.
@@ -13,6 +14,7 @@ export function profile(points) {
 }
 
 export function surface(w,h) {
+  if(typeof document==="undefined") return new OffscreenCanvas(w,h).getContext("2d",{willReadFrequently:true});
   const c=document.createElement("canvas");
   c.width=w; c.height=h;
   return c.getContext("2d");
@@ -23,9 +25,7 @@ export function surface(w,h) {
 let fills;
 export function loadFills() {
   if(!fills) {
-    const image=new Image();
-    image.src=new URL("../assets/images/home/edge-fills.webp?v=58cdb7d046fe",import.meta.url).href;
-    fills=image.decode().then(()=>image,()=>null);
+    fills=loadPhoto(new URL("../assets/images/home/edge-fills.webp?v=58cdb7d046fe",import.meta.url)).catch(()=>null);
   }
   return fills;
 }
@@ -35,7 +35,7 @@ export function loadFills() {
 export function textureRegion(atlas,location,mode,slope=false) {
   const row=["mit","kings","central"].indexOf(location);
   const col=["day","sunset","night"].indexOf(mode);
-  const w=atlas.naturalWidth/3,h=atlas.naturalHeight/3;
+  const w=(atlas.naturalWidth || atlas.width)/3,h=(atlas.naturalHeight || atlas.height)/3;
   const start=slope ? .67 : 0;
   const end=location==="central" && !slope ? .43 : 1;
   return [col*w+4,(row+start)*h+4,w-8,h*(end-start)-8];

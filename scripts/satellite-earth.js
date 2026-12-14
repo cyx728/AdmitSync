@@ -1,3 +1,4 @@
+import { photoTexture } from "./photo-texture.js?v=911293a993b6";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { tilt, bearing, rx } from "./earth-atlas.js?v=c3bc5623ef5b";
 
@@ -52,10 +53,9 @@ const fragmentShader=`
 `;
 
 export async function rotatingEarth() {
-  const loader=new T.TextureLoader();
   const maps=await Promise.all(["day","night","clouds"].map(async name=>{
     const url=new URL("../assets/images/home/earth-"+name+".webp",import.meta.url);
-    const texture=await loader.loadAsync(url.href);
+    const texture=await photoTexture(url.href);
     texture.wrapS=T.RepeatWrapping;
     return {value:texture};
   }));

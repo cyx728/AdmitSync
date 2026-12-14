@@ -204,19 +204,21 @@
   window.addEventListener("scroll", syncChapter, { passive: true });
 
   if ("IntersectionObserver" in window) {
-    // Warm Leaflet before the map enters view without blocking first paint.
+    // Prepare the preview one chapter ahead. Keep tile layout and the
+    // first marker paint out of the middle of a wheel-driven glide.
     const warmMap = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       warmMap.disconnect();
-      import("../assets/vendor/leaflet/leaflet.js").catch(() => {});
-    }, { rootMargin: "100% 0px" });
+      if (document.documentElement.hasAttribute("data-chapter-turn")) {
+        window.addEventListener("admitsync:chapter-settled", loadMap, { once: true });
+      } else loadMap();
+    }, { rootMargin: "125% 0px" });
     warmMap.observe(preview);
     const reveal = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (target.id==="about") target.classList.toggle("floating",isIntersecting);
         if (!isIntersecting) continue;
         target.classList.add("in-view");
-        if (target.id === "map") loadMap();
         if(target.id!=="about") reveal.unobserve(target);
       }
     }, { threshold: .08 });

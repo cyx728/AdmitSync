@@ -1,5 +1,6 @@
-import { mountViews } from "./time-views.js?v=c2de4d363182";
-import { surface, profile, refineContour, loadFills, fillTexture, reveal } from "./photo-edges.js?v=22f4380aa197";
+import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
+import { mountViews } from "./time-views.js?v=efdd61c901af";
+import { surface, profile, refineContour, loadFills, fillTexture, reveal } from "./photo-edges.js?v=a648ed6cde12";
 
 // The six photographs have different lenses and standpoints. Each trace
 // uses the actual plate, normalized to 960 units wide, with no sky swaps.
@@ -70,7 +71,7 @@ function part(parent,cls) {
 // Extend the edges underneath the caption and beyond the screen in portrait.
 // The centre always uses the original plate at native aspect. Only the
 // defocused perimeter is sampled outside it, never the landmark itself.
-function perimeter(parent,low,view) {
+function perimeter(low,view) {
   const {height}=view;
   const pad=960;
   const ctx=surface((960+pad*2)/4,Math.ceil((height+2*pad)/4));
@@ -82,9 +83,9 @@ function perimeter(parent,low,view) {
   // Sample above the highest stonework, excluding any lightning rod.
   ctx.drawImage(ctx.canvas,0,y,w,1,0,0,w,y+1);
   ctx.drawImage(ctx.canvas,0,y+ph-1,w,1,0,y+ph-1,w,h-y-ph+1);
-  ctx.canvas.className="court-bleed";
-  Object.assign(ctx.canvas.style,{left:-pad/9.6+"%",width:(960+2*pad)/9.6+"%",top:-pad/height*100+"%",height:(height+2*pad)/height*100+"%"});
-  parent.append(ctx.canvas);
+  return {canvas:ctx.canvas,name:"court-bleed",style:{
+    left:-pad/9.6+"%",width:(960+2*pad)/9.6+"%",top:-pad/height*100+"%",height:(height+2*pad)/height*100+"%"
+  }};
 }
 
 // Colour limits measured separately on each daylight plate. A value below
@@ -172,33 +173,32 @@ function roofMatte(ctx,cut,pixels,view,texture) {
   return mask.canvas;
 }
 
-function separate(view,image,density,texture) {
+const separate=photoCutter(import.meta.url,(image,atlas,{view,mode,density})=>{
+  density=Math.min(density,(image.naturalWidth || image.width)/960);
+  const texture=fillTexture(atlas,view.bays ? "mit" : "kings",mode,view.height);
   const {height,paving,edge,pivot}=view;
-  const frame=part(null,"court-frame");
   const low=surface(960,height);
   low.drawImage(image,0,0,960,height);
   const pixels=low.getImageData(0,0,960,height);
   const roof=refineContour(edge,pixels);
   const cut=profile(roof);
   const [left,right,hinge,travel]=pivot;
-  perimeter(frame,low.canvas,view);
-  const focus=part(frame,"court-focus");
-  function paint(parent,name,x,y,w,h,draw) {
+  const layers=[perimeter(low.canvas,view)];
+  function paint(name,x,y,w,h,draw) {
     const ctx=surface(Math.ceil(w*density),Math.ceil(h*density));
-    ctx.canvas.className=name;
-    Object.assign(ctx.canvas.style,{left:x/9.6+"%",top:y/height*100+"%",width:w/9.6+"%",height:h/height*100+"%"});
+    layers.push({canvas:ctx.canvas,name,style:{
+      left:x/9.6+"%",top:y/height*100+"%",width:w/9.6+"%",height:h/height*100+"%"
+    }});
     ctx.scale(ctx.canvas.width/w,ctx.canvas.height/h);
     ctx.translate(-x,-y);
     ctx.imageSmoothingQuality="high";
     draw(ctx);
-    parent.append(ctx.canvas);
     return ctx;
   }
   const photo=ctx=>ctx.drawImage(image,0,0,960,height);
   const skyHeight=Math.max(Math.max(...cut)+22,view.bays ? 280 : 0);
-  const apron=paint(focus,"court-sky",0,0,960,skyHeight,photo);
+  const apron=paint("court-sky",0,0,960,skyHeight,photo);
   const mask=roofMatte(apron,cut,pixels,view,texture);
-  const stone=part(focus,"court-stone");
   const architecture=ctx=>{
     photo(ctx);
     ctx.globalCompositeOperation="destination-in";
@@ -211,29 +211,43 @@ function separate(view,image,density,texture) {
     ctx.restore();
     ctx.globalCompositeOperation="source-over";
   };
-  const walls=paint(stone,"court-front",0,0,960,paving+2,architecture);
+  const walls=paint("court-front",0,0,960,paving+2,architecture);
   // Make the spire or dome pivot at the first unbroken course of masonry.
   const top=Math.max(0,view.crown-22);
-  const tower=paint(stone,"court-landmark",left,top,right-left,hinge-top+1,architecture);
+  paint("court-landmark",left,top,right-left,hinge-top+1,architecture);
   // The night light trail crosses the right-hand joint. Keep two units
   // beneath the moving half, covering its travel at the height of the line.
   const overlap=view.asset==="mit-night" ? 2 : 0;
   walls.clearRect(left,top,right-left-overlap,hinge-top);
-  const glass=[];
   for(let i=0;i<(view.bays?.length || 0);i+=2) {
     const l=view.bays[i],w=view.bays[i+1]-l;
     const [y,end]=view.row;
-    const slot=part(stone,"court-opening");
-    Object.assign(slot.style,{left:l/9.6+"%",top:y/height*100+"%",width:w/9.6+"%",height:(end-y)/height*100+"%"});
     // One unit of genuine overscan on each side. Stretching just the
     // visible glass would break the continuity of the horizontal bars.
-    const pane=paint(slot,"court-window",l-1,y-1,w+2,end-y+2,photo);
-    Object.assign(pane.canvas.style,{left:-100/w+"%",width:100+200/w+"%",top:-100/(end-y)+"%",height:100+200/(end-y)+"%"});
-    glass.push(pane.canvas);
+    paint("court-window",l-1,y-1,w+2,end-y+2,photo);
+    const pane=layers.at(-1);
+    pane.opening={left:l/9.6+"%",top:y/height*100+"%",width:w/9.6+"%",height:(end-y)/height*100+"%"};
+    pane.style={left:-100/w+"%",width:100+200/w+"%",top:-100/(end-y)+"%",height:100+200/(end-y)+"%"};
   }
-  const ground=paint(focus,"court-paving",0,paving,960,height-paving,photo);
-  stone.style.transformOrigin="50% "+paving/height*100+"%";
-  return motion(frame,apron.canvas,stone,ground.canvas,tower.canvas,travel/(hinge-top),glass);
+  paint("court-paving",0,paving,960,height-paving,photo);
+  return {layers,relief:travel/(hinge-top)};
+});
+
+function assemble({layers,relief},view) {
+  const frame=part(null,"court-frame");
+  attach(frame,layers[0]);
+  const focus=part(frame,"court-focus");
+  const sky=attach(focus,layers[1]);
+  const stone=part(focus,"court-stone");
+  stone.style.transformOrigin="50% "+view.paving/view.height*100+"%";
+  attach(stone,layers[2]);
+  const tower=attach(stone,layers[3]);
+  const glass=layers.slice(4,-1).map(layer=>{
+    const slot=part(stone,"court-opening");
+    Object.assign(slot.style,layer.opening);
+    return attach(slot,layer);
+  });
+  return motion(frame,sky,stone,attach(focus,layers.at(-1)),tower,relief,glass);
 }
 
 function motion(frame,sky,stone,ground,tower,relief,glass) {
@@ -252,20 +266,18 @@ function motion(frame,sky,stone,ground,tower,relief,glass) {
 }
 
 async function build({view,mode},width,portrait,isCurrent,beforePaint) {
-  const image=new Image();
-  image.fetchPriority=isCurrent() ? "high" : "low";
-  image.src=new URL("../assets/images/home/courts/"+view.asset+".webp",import.meta.url).href;
-  const [atlas]=await Promise.all([loadFills(),image.decode()]);
+  const url=new URL("../assets/images/home/courts/"+view.asset+".webp",import.meta.url);
+  const [atlas,image]=await Promise.all([loadFills(),loadPhoto(url,isCurrent() ? "high" : "low")]);
   await beforePaint();
   try {
-    const texture=fillTexture(atlas,view.bays ? "mit" : "kings",mode,view.height);
-    const density=Math.min(image.naturalWidth/960,portrait ? 2 : 2.6,Math.max(1,width/960));
-    return separate(view,image,density,texture);
+    const density=Math.min(portrait ? 2 : 2.6,Math.max(1,width/960));
+    return assemble(await separate(image,atlas,{view,mode,density}),view);
   } catch(error) {
     // Some file:// previews block pixel readback. Keep the actual photo.
     console.warn("Static campus",error);
-    image.className="court-frame";
-    return {frame:image,move(){}};
+    const frame=await asImage(image);
+    frame.className="court-frame";
+    return {frame,move(){}};
   }
 }
 

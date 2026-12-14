@@ -11,8 +11,8 @@ export function sceneBlend(from,target,progress) {
 }
 
 // Decode ahead, but leave the main thread free while the page turns.
-async function beforePaint(stage,isCurrent) {
-  if(document.documentElement.hasAttribute("data-chapter-turn") && !stage.classList.contains("playing")) {
+async function beforePaint(isCurrent) {
+  if(!isCurrent() && document.documentElement.hasAttribute("data-chapter-turn")) {
     await new Promise(resolve=>window.addEventListener("admitsync:chapter-settled",()=>{
       requestAnimationFrame(()=>setTimeout(resolve,0));
     },{once:true}));
@@ -39,10 +39,17 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   const selected=()=>scenes.find(s=>s.mode===document.documentElement.dataset.time) || scenes[0];
   let near=false,warmed=false,active,animation=0;
   let pose=[0,0,0];
-  // Download and decode all periods, but do not cut hidden photographs
+  // Download all periods, but do not decode hidden photographs
   // into layers while another chapter is on screen. The first available
   // view (including a fallback) and explicit time changes never wait.
   const waiting=new Map();
+  // A brief stop between wheel gestures is not a good time to start
+  // decoding two more large photos. Explicit theme changes bypass this.
+  let warmAt=0;
+  window.addEventListener("admitsync:chapter-settled",()=>{warmAt=performance.now()+650;});
+  const canWarm=()=>stage.classList.contains("playing") &&
+    (reduced.matches || performance.now()>=warmAt) &&
+    !document.documentElement.hasAttribute("data-chapter-turn");
   function resume(scene) {
     const ready=waiting.get(scene);
     if(!ready) return;
@@ -50,10 +57,10 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     ready();
   }
   async function paintWhenNeeded(scene,current) {
-    await beforePaint(stage,current);
-    while(active && !current() && !stage.classList.contains("playing")) {
+    await beforePaint(current);
+    while(active && !current() && !canWarm()) {
       await new Promise(resolve=>waiting.set(scene,resolve));
-      if(!current()) await beforePaint(stage,current);
+      if(!current()) await beforePaint(current);
     }
   }
 
@@ -76,7 +83,7 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
   portrait.addEventListener("change",layout);
   install({move(x,y,t) {
     pose=[x,y,t];
-    if(waiting.size) for(const scene of waiting.keys()) resume(scene);
+    if(waiting.size && canWarm()) for(const scene of waiting.keys()) resume(scene);
     for(const scene of scenes) {
       if(!scene.panel.hidden) scene.move(x,y,t,scene.camera);
     }
@@ -149,5 +156,5 @@ export function mountViews(stage,install,reduced,{views,fit,build,panelClass,onC
     near=entries.at(-1).isIntersecting;
     if(!near) return;
     update();
-  },{rootMargin:"550px 0px"}).observe(stage);
+  },{rootMargin:"100% 0px"}).observe(stage);
 }

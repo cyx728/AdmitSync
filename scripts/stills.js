@@ -1,9 +1,9 @@
-import { startFlight } from "./flight.js?v=ec33ce7dcd86";
+import { startFlight } from "./flight.js?v=568b263d239a";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
-import { startParallax } from "./parallax.js?v=921c67ea7238";
+import { startParallax } from "./parallax.js?v=a4ab0f2cacc4";
 import { tiltControl } from "./tilt.js?v=4734c460a0c7";
-import { mountOrbit } from "./orbit.js?v=7cf3411d6a8b";
+import { mountOrbit } from "./orbit.js?v=233cdb9ead97";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -128,11 +128,22 @@ function liveSky(section,flight) {
 // These fixed views are exported by scripts/bake-home.cjs. Keep the
 // flight overlay live and let each ring drift on its original CSS timeline.
 async function bakedCanvas(name) {
-  const image=new Image();
-  image.src="assets/images/home/baked/"+name+".webp";
-  await image.decode();
+  const url="assets/images/home/baked/"+name+".webp";
   // Canvas and img use different downsampling filters at small sizes.
   const canvas=document.createElement("canvas");
+  if(typeof createImageBitmap==="function" && location.protocol!=="file:") {
+    try {
+      const image=await new T.ImageBitmapLoader().loadAsync(url);
+      canvas.width=image.width;
+      canvas.height=image.height;
+      canvas.getContext("2d").drawImage(image,0,0);
+      image.close();
+      return canvas;
+    } catch { /* Use the native image decoder below. */ }
+  }
+  const image=new Image();
+  image.src=url;
+  await image.decode();
   canvas.width=image.naturalWidth;
   canvas.height=image.naturalHeight;
   canvas.getContext("2d").drawImage(image,0,0);

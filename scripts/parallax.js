@@ -1,6 +1,6 @@
-import { mountPrinceton } from "./princeton.js?v=a45fcac71526";
-import { mountCourt } from "./campus-views.js?v=7d668e1f74e1";
-import { mountCentral } from "./central-parallax.js?v=c36c472cc03b";
+import { mountPrinceton } from "./princeton.js?v=cb001fda445b";
+import { mountCourt } from "./campus-views.js?v=dc31ba5f67d3";
+import { mountCentral } from "./central-parallax.js?v=148c7570ea82";
 
 export function startParallax(reduced,viewport) {
   const visible=new Set();
@@ -8,7 +8,9 @@ export function startParallax(reduced,viewport) {
   let x=0,y=0,tx=0,ty=0,frame=0,last=0,time=0;
   function draw(now) {
     frame=0;
-    if(!visible.size || document.hidden) return;
+    // Hold the last pose while scrolling. In particular, avoid compiling
+    // the water shader and uploading textures mid-flight.
+    if(!visible.size || document.hidden || document.documentElement.hasAttribute("data-chapter-turn")) return;
     const dt=last ? Math.min(80,now-last)/1000 : 1/60;
     const quiet=reduced.matches;
     if(!quiet) frame=requestAnimationFrame(draw);
@@ -43,6 +45,7 @@ export function startParallax(reduced,viewport) {
     const mount=stage.closest("#summer") ? mountPrinceton : stage.closest("#hk") ? mountCentral : mountCourt;
     mount(stage,scene=>{ scenes.set(stage,scene); wake(); },reduced);
   }
+  window.addEventListener("admitsync:chapter-settled",wake);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
   return (a,b)=>{tx=a;ty=b;};

@@ -8,7 +8,7 @@ const mix=(a,b,t)=>a+(b-a)*t;
 
 // Resting points for chapters without an aircraft in the illustration.
 const anchors={
-  flags:[.84,.31,.074], map:[.16,.245,.074], about:[.84,.29,.07],
+  flags:[.87,.39,.074], map:[.125,.19,.074], about:[.88,.52,.07],
 };
 const smallAnchors={
   flags:[.86,.095,.115], map:[.12,.08,.108], about:[.84,.285,.13],
@@ -28,8 +28,9 @@ function landing(section,compact,portrait,top,height,width) {
     if(id==="us" || id==="uk") {
       const stacked=copy.width>width*.6;
       const span=Math.min(102,width*(stacked ? .132 : .058),Math.max(0,art.height-copy.height)*.29);
-      const x=width*(stacked ? .25 : id==="us" ? .466 : .54);
-      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*.175;
+      const us=id==="us";
+      const x=width*(us ? (stacked ? .24 : .8) : (stacked ? .76 : .38));
+      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*(us ? .17 : .31);
       return [x,Math.max(y,top+span*.75),span];
     }
     const wide=copy.right<width*.56;
@@ -164,13 +165,27 @@ export function descentPoint(start,end,progress) {
 // On stacked layouts, bank into the margin before the heading and
 // unfold again in the space between the buttons and the landing point.
 export function passCopy(x,y,width,blocks) {
-  for(const {top,bottom,clearance} of blocks) {
+  for(const {top,bottom,clearance,right} of blocks) {
     const enter=clamp((y-top+width*.46)/(width*.46));
     const leave=clamp((bottom+clearance-y)/clearance);
     const bank=ease(Math.min(enter,leave));
-    if(bank>0) return [mix(x,width*.046,bank),y,bank];
+    if(bank>0) return [mix(x,width*(right ? .954 : .046),bank),y,bank];
   }
   return [x,y,0];
+}
+
+// Cubic horizontal handles and vertical bow in viewport units. Keep the
+// endpoints in document space so the path can be retraced on scroll-up.
+const turns={
+  intro:[.19,.91,.13], hk:[.96,.68,.24],
+  summer:[.52,.92,-.16], flags:[.86,.19,.22], map:[.12,.79,-.1],
+};
+export function chapterPoint(id,a,b,u,width,gap) {
+  const [first,second,bow]=turns[id] || [.32,.68,.12];
+  const v=1-u;
+  const x=a[0]*v*v*v+3*width*u*v*(first*v+second*u)+b[0]*u*u*u;
+  const y=mix(a[1],b[1],u)+4*u*v*gap*bow;
+  return [x,y];
 }
 
 export function startFlight() {
@@ -229,7 +244,7 @@ export function startFlight() {
       const i=scenes.findIndex(section=>section.id===id);
       const [left,right,start,end]=bounds[i];
       if(right-left>width*.64 && path[i][1]>end) {
-        blocks.push({top:start,bottom:end,clearance:Math.min(width*.42,path[i][1]-end)});
+        blocks.push({top:start,bottom:end,right:id==="uk" || id==="other",clearance:Math.min(width*.42,path[i][1]-end)});
       }
     }
     crossing=harbourRoute(path[1],path[2],bounds[1],bounds[2],width,stops[2]+top);
@@ -246,21 +261,16 @@ export function startFlight() {
     if(p>=1 && p<=2) return crossing.at(p-1);
     const i=clamp(Math.floor(p),0,path.length-2),u=clamp(p-i);
     const a=path[i],b=path[i+1];
-    const wave=u*(1-u)*(1-2*u);
-    const dx=Math.min(width*.19,(stops[i+1]-stops[i])*.33);
+    const gap=stops[i+1]-stops[i];
     const blend=approach(p);
     if(orbitPlanes && blend<1) {
       const [cx,cy,span]=path[earthIndex],scale=span/artwork.other[2];
       const pos=orbitPlanes[Number(portrait.matches)].position;
       const from=p<earthIndex ? a : b;
-      const bend=dx*blend*(1-blend);
+      const bend=(p<earthIndex ? -.44 : .38)*width*blend*(1-blend);
       return [mix(cx+pos.x*scale,from[0],blend)+bend,mix(cy-pos.y*scale,from[1],blend)];
     }
-    // Closely aligned docks (especially Hong Kong to the UK) need a
-    // wider bank to make the turn visible after subtracting scroll motion.
-    const short=1-clamp(Math.abs(a[0]-b[0])/(width*.32));
-    const bank=Math.min(dx*(3+4*short),Math.min(a[0],b[0],width-a[0],width-b[0])*9);
-    return [mix(a[0],b[0],ease(u))+bank*wave,mix(a[1],b[1],ease(u))-.83*dx*wave];
+    return chapterPoint(scenes[i].id,a,b,u,width,gap);
   }
 
   function drawTrail(p,y,opacity,sample) {
@@ -372,9 +382,10 @@ export function startFlight() {
 
     span=mix(span,Math.min(span,width*.078),bank);
     const side=span*1.28;
-    // Quantize the buffer size. Large, CSS-downscaled WebGL buffers otherwise
-    // alias badly on the small resting aircraft in the later chapters.
-    const pixels=clamp(Math.ceil(side*devicePixelRatio/64)*64,64,1536);
+    // CSS handles continuous changes in size. Avoid reallocating the
+    // multisampled WebGL buffer on every few frames of the first dive.
+    const resolution=side*devicePixelRatio;
+    const pixels=resolution>768 ? 1536 : resolution>384 ? 768 : resolution>192 ? 384 : 192;
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     if(ready && planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(worldY-y-side/2)+"px,0) scale("+side/pixels+")";

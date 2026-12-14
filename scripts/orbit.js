@@ -1,6 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { rotatingEarth, earthView } from "./satellite-earth.js?v=ea563c95bf88";
+import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
 
 const tau=2*Math.PI;
 export const lapSeconds=3.6;
@@ -226,6 +226,12 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   async function load() {
     view=await compose();
     renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
+    // Upload the atlas and compile the shaders before the first visible
+    // frame. A tiny render warms both pilots without advancing the lap.
+    if(!visible) {
+      renderer.setSize(32,32,false);
+      renderer.render(view.scene,view.camera);
+    }
     const canvas=renderer.domElement;
     slot=document.createElement("div");
     slot.className="art globe-slot";
@@ -268,7 +274,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
       renderer=null;
       fallback(section);
     });
-  },{rootMargin:"450px 0px"});
+  },{rootMargin:"110% 0px"});
   preload.observe(section);
   new IntersectionObserver(entries=>{
     for(const entry of entries) {

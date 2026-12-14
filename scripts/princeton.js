@@ -1,3 +1,4 @@
+import { photoTexture } from "./photo-texture.js?v=911293a993b6";
 import * as T from "../assets/vendor/three/three.module.min.js";
 
 // Keep the canvas fixed for the flight path. Sample the photograph at
@@ -42,16 +43,20 @@ export function mountPrinceton(canvas,install,reduced) {
     poster.loading="eager";
     // A srcset image reports a density-corrected width, which cannot be
     // used to allocate a texture. Decode its chosen URL at native size.
-    const photo=new Image();
-    photo.src=poster.currentSrc || poster.src;
-    photo.decode().then(()=>prepare(photo)).catch(error=>console.warn("Using static campus photo",error));
-  },{rootMargin:"550px 0px"});
+    photoTexture(poster.currentSrc || poster.src).then(async texture=>{
+      // The responsive poster already covers the scene while the page
+      // moves. Allocate the WebGL context after the arriving frame.
+      if(document.documentElement.hasAttribute("data-chapter-turn")) {
+        await new Promise(resolve=>window.addEventListener("admitsync:chapter-settled",resolve,{once:true}));
+      }
+      prepare(texture);
+    }).catch(error=>console.warn("Using static campus photo",error));
+  },{rootMargin:"110% 0px"});
   preload.observe(canvas);
 
-  function prepare(photo) {
+  function prepare(texture) {
     const renderer=new T.WebGLRenderer({canvas,alpha:true,powerPreference:"low-power"});
-    const texture=new T.Texture(photo);
-    texture.needsUpdate=true;
+    const photo=texture.image;
     const scene=new T.Scene(),camera=new T.Camera();
     const look=new T.Vector2(),aspect={value:1};
     const material=new T.ShaderMaterial({
@@ -72,7 +77,7 @@ export function mountPrinceton(canvas,install,reduced) {
       const {clientWidth:w,clientHeight:h}=canvas;
       if(!w || !h) return;
       aspect.value=w/h;
-      const scale=Math.min(devicePixelRatio,photo.naturalWidth/w,2000/h);
+      const scale=Math.min(devicePixelRatio,(photo.naturalWidth || photo.width)/w,2000/h);
       renderer.setSize(Math.round(w*scale),Math.round(h*scale),false);
       render();
     }

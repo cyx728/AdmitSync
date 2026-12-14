@@ -105,3 +105,34 @@ test("load the selected photo first, honour a switch in flight and warm all thre
   assert.equal(stage.dataset.view, "day");
   assert.deepEqual(calls, ["sunset", "night", "day"]);
 });
+
+test("photo workers receive compressed data without decoding on the scrolling page", async t => {
+  const {photoCutter}=await import("../scripts/photo-layers.js");
+  const image=new Blob(["photo"]),atlas=new Blob(["fills"]);
+  const bitmap={width:120,height:70};
+  let installed,terminated=false;
+  const globals={
+    Worker:class {
+      postMessage(message) {
+        assert.equal(message.image,image);
+        assert.equal(message.atlas,atlas);
+        this.onmessage({data:{layers:[{canvas:bitmap}]}});
+      }
+      terminate() {terminated=true;}
+    },
+    OffscreenCanvas:class {},
+    createImageBitmap() {assert.fail("decode must happen in the worker");},
+    document:{createElement:()=>({getContext:()=>({transferFromImageBitmap:b=>installed=b})})},
+  };
+  for(const [key,value] of Object.entries(globals)) {
+    const previous=Object.getOwnPropertyDescriptor(globalThis,key);
+    t.after(()=>previous ? Object.defineProperty(globalThis,key,previous) : delete globalThis[key]);
+    globalThis[key]=value;
+  }
+  const cut=photoCutter("photo-worker.js",()=>assert.fail("unexpected fallback"));
+  const {layers}=await cut(image,atlas,{});
+  assert.equal(installed,bitmap);
+  assert.equal(layers[0].canvas.width,120);
+  assert.equal(layers[0].canvas.height,70);
+  assert.ok(terminated);
+});

@@ -1,5 +1,6 @@
-import { profile, surface, repair, refineContour, loadFills, fillTexture, reveal, trace, outlineMask } from "./photo-edges.js?v=22f4380aa197";
-import { mountViews, sceneBlend as harbourBlend } from "./time-views.js?v=c2de4d363182";
+import { photoCutter, attach, loadPhoto, asImage } from "./photo-layers.js?v=4811a262872c";
+import { profile, surface, repair, refineContour, loadFills, fillTexture, reveal, trace, outlineMask } from "./photo-edges.js?v=a648ed6cde12";
+import { mountViews, sceneBlend as harbourBlend } from "./time-views.js?v=efdd61c901af";
 export { harbourBlend };
 import { harbourWater } from "./harbour-water.js?v=94b77feea911";
 
@@ -144,7 +145,9 @@ function wheelSilhouette(front,[cx,cy,rx,ry]) {
 // Each [left, right, foot, travel] reuses the same roof trace as the city.
 // Pivot the exposed portion about its first contact with adjacent roofs.
 // This keeps the seam at street level still, even at full camera travel.
-function separate(image,{view,mode},density,water,atlas) {
+const separate=photoCutter(import.meta.url,(image,atlas,{mode,density})=>{
+  density=Math.min(density,(image.naturalWidth || image.width)/960);
+  const view=harbourViews[mode];
   const {height,shore,boats=[]}=view;
   const {extent}=projection(view);
   const low=surface(960,height);
@@ -176,16 +179,13 @@ function separate(image,{view,mode},density,water,atlas) {
     low.drawImage(clean.canvas,0,0);
     pixels.data.set(low.getImageData(0,0,960,height).data);
   }
-  const frame=document.createElement("div");
-  frame.className="harbour-frame";
+  const layers=[];
   function layer(name,top,bottom,edge,left=0,right=960) {
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.ceil((right-left)*density);
-    canvas.height=Math.ceil((bottom-top)*density);
-    canvas.className=name;
-    Object.assign(canvas.style,{left:left/9.6+"%",top:top/extent*100+"%",width:(right-left)/9.6+"%",height:(bottom-top)/extent*100+"%"});
-    frame.append(canvas);
-    const ctx=canvas.getContext("2d");
+    const ctx=surface(Math.ceil((right-left)*density),Math.ceil((bottom-top)*density));
+    const {canvas}=ctx;
+    layers.push({canvas,name,style:{
+      left:left/9.6+"%",top:top/extent*100+"%",width:(right-left)/9.6+"%",height:(bottom-top)/extent*100+"%"
+    }});
     ctx.scale(canvas.width/(right-left),canvas.height/(bottom-top));
     ctx.translate(-left,-top);
     ctx.save();
@@ -224,19 +224,13 @@ function separate(image,{view,mode},density,water,atlas) {
   mountain.drawImage(outlineMask(hills,height,margin),0,0);
   mountain.restore();
 
-  const district=document.createElement("div");
-  district.className="harbour-district";
-  district.style.transformOrigin="50% "+shore/extent*100+"%";
-  frame.append(district);
   const buildings=layer("harbour-city",Math.min(...coast)-1,shore+1,city);
-  district.append(buildings.canvas);
-  const towers=view.towers.map(([left,right,foot,travel])=>{
+  const angles=view.towers.map(([left,right,foot,travel])=>{
     const top=Math.min(...coast.subarray(left,right))-2;
-    const tower=layer("harbour-tower",top,foot+1,city,left,right);
-    district.append(tower.canvas);
+    layer("harbour-tower",top,foot+1,city,left,right);
     // Clear to the hinge, keeping one unit of overlap for subpixel sampling.
     buildings.clearRect(left,top,right-left,foot-top);
-    return {canvas:tower.canvas,angle:travel/(foot-top)};
+    return travel/(foot-top);
   });
 
   // Extend the street colours behind the quay, including a narrow margin
@@ -252,46 +246,66 @@ function separate(image,{view,mode},density,water,atlas) {
     pier.restore();
   }
   const sea=layer("harbour-water",shore,height);
-  const waterline=document.createElement("div");
-  waterline.className="harbour-surface";
-  waterline.style.top=sea.canvas.style.top;
-  frame.append(waterline);
-  sea.canvas.removeAttribute("style");
-  waterline.append(sea.canvas);
-  const ferries=masks.map(({path,openings,top,bottom,left,right})=>{
+  masks.forEach(({path,openings,top,bottom,left,right})=>{
     const boat=layer("harbour-boat",top,bottom,null,left,right);
     boat.globalCompositeOperation="destination-in";
     boat.fill(path);
     boat.globalCompositeOperation="destination-out";
     for(const hole of openings) boat.fill(hole);
     // Sample only water below the hull for the moving reflection.
-    const sx=image.naturalWidth/960,sy=image.naturalHeight/height;
+    const sx=(image.naturalWidth || image.width)/960,sy=(image.naturalHeight || image.height)/height;
     coverHull(sea,path,clean.canvas,()=>{
       sea.drawImage(image,left*sx,(bottom+1)*sy,(right-left)*sx,(bottom-shore)*sy,
         left,shore,right-left,bottom-shore);
     });
-    return boat.canvas;
   });
-  const ripple=water(sea.canvas);
+  const lights=[];
   if(!boats.length) {
     // Attach the occasional warm glint to real bright windows on the skyline.
-    const lamps=document.createElement("div");
-    lamps.className="harbour-lamps";
     for(let x=26;x<952;x+=19) {
       const tower=view.towers.find(([l,r])=>l<=x && x<=r);
       const start=Math.max(coast[x],tower?.[2] || 0)+9;
       for(let y=start+(x*13)%52;y<front[x]-3;y++) {
         const n=(960*y+x)*4;
         if(pixels.data[n]<204 || pixels.data[n+1]<144) continue;
-        const light=document.createElement("i");
-        light.style.cssText="left:"+x/9.6+"%;top:"+y/extent*100+"%;animation-delay:-"+x%37*.19+"s";
-        lamps.append(light);
+        lights.push([x,y]);
         break;
       }
     }
+  }
+  return {layers,angles,lights,extent};
+});
+
+function assemble({layers,angles,lights,extent},view,water) {
+  const frame=document.createElement("div");
+  frame.className="harbour-frame";
+  const sky=attach(frame,layers[0]),mountain=attach(frame,layers[1]);
+  const district=document.createElement("div");
+  district.className="harbour-district";
+  district.style.transformOrigin="50% "+view.shore/extent*100+"%";
+  frame.append(district);
+  attach(district,layers[2]);
+  const towers=angles.map((angle,i)=>({canvas:attach(district,layers[3+i]),angle}));
+  if(lights.length) {
+    const lamps=document.createElement("div");
+    lamps.className="harbour-lamps";
+    for(const [x,y] of lights) {
+      const light=document.createElement("i");
+      light.style.cssText="left:"+x/9.6+"%;top:"+y/extent*100+"%;animation-delay:-"+x%37*.19+"s";
+      lamps.append(light);
+    }
     district.append(lamps);
   }
-  return motion(frame,sky.canvas,mountain.canvas,district,towers,pier.canvas,waterline,ripple,ferries,view===harbourViews.night);
+  const [pier,sea,...boats]=layers.slice(3+angles.length);
+  attach(frame,pier);
+  const waterline=document.createElement("div");
+  waterline.className="harbour-surface";
+  waterline.style.top=sea.style.top;
+  frame.append(waterline);
+  sea.style={};
+  const ripple=water(attach(waterline,sea));
+  const ferries=boats.map(layer=>attach(frame,layer));
+  return motion(frame,sky,mountain,district,towers,pier.canvas,waterline,ripple,ferries,view===harbourViews.night);
 }
 
 // Keep the animation independent of the large original and repair buffers.
@@ -329,24 +343,19 @@ export function mountCentral(stage,install,reduced) {
     const fills=loadFills();
     const large=width>1920;
     const url=new URL("../assets/images/home/central-"+mode,import.meta.url).href;
-    const image=new Image();
-    image.fetchPriority=isCurrent() ? "high" : "low";
-    image.src=url+(large ? "" : "-1920")+".webp";
-    try {
-      await image.decode();
-    } catch {
-      image.src=url+(large ? "-1920" : "")+".webp";
-      await image.decode();
-    }
+    const priority=isCurrent() ? "high" : "low";
+    const image=await loadPhoto(url+(large ? "" : "-1920")+".webp",priority)
+      .catch(()=>loadPhoto(url+(large ? "-1920" : "")+".webp",priority));
     const [atlas]=await Promise.all([fills,beforePaint()]);
     try {
-      const density=clamp(width*1.12/960,1,Math.min(image.naturalWidth/960,portrait ? 2.5 : 3.5));
-      return separate(image,scene,density,water,atlas);
+      const density=clamp(width*1.12/960,1,portrait ? 2.5 : 3.5);
+      return assemble(await separate(image,atlas,{mode,density}),view,water);
     } catch(error) {
       // A file:// preview can deny canvas readback. Keep the selected view.
       console.warn("Static harbour",error);
-      image.className="harbour-frame";
-      return {frame:image,move(){}};
+      const frame=await asImage(image);
+      frame.className="harbour-frame";
+      return {frame,move(){}};
     }
   }
   mountViews(stage,install,reduced,{
