@@ -6997,6 +6997,14 @@
             "en-US": "PalmDrive Vol. 105 · Scores, research and essays"
           },
           "url": "https://www.sohu.com/a/1016405262_121124018"
+        },
+        {
+          "label": {
+            "zh-CN": "棕榈大道本科申请 · 波莫纳早申录取与高中信息",
+            "en-US": "Palm · Pomona early admission and high school"
+          },
+          "url": "https://mp.weixin.qq.com/s?__biz=MzIwMDE3ODI4NA==&mid=2651447765&idx=1&sn=309f69ece66efa1266bf69151e6ad5d6&chksm=8c795d5679f94f9b1aacf3e0d1a7398130e023526f915531904a69412945428ad4daf77c9fd7#rd",
+          "sourceType": "agency"
         }
       ],
       "courseworkLabel": {
@@ -8032,7 +8040,6 @@
         "zh-CN": "经济学与数学",
         "en-US": "Economics and mathematics"
       },
-      "academics": "DET 140",
       "summary": {
         "zh-CN": "在高中担任学生会主席、学长团团长并负责同伴辅导。带队参加 NEC，研究女性心理与消费经济，在专题研讨中讨论中西方心理咨询方法的结合。",
         "en-US": "Led the student council, peer mentoring and a tutoring project. Captained an NEC team, explored consumer economics and women’s psychology and studied approaches to integrating counseling traditions."
@@ -8052,7 +8059,26 @@
             "en-US": "Self-reported enrollment"
           }
         }
-      ]
+      ],
+      "tests": "DET 140",
+      "references": [
+        {
+          "label": {
+            "zh-CN": "一零一中 ID · 纽约大学申请回顾",
+            "en-US": "101 ID · NYU application reflections"
+          },
+          "url": "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247503198&idx=1&sn=a651a623b14663b0a5c3bba206339b45&chksm=9a21d0605894f0b015174eff9fb45ae45cda6bb36c9fcd2a3c00590667f8d62fc5ded7486ba8#rd",
+          "sourceType": "school"
+        }
+      ],
+      "research": {
+        "zh-CN": "在 AP Seminar 探索女性消费背后的经济与心理因素。学校访谈和在读自述中的届别、纽约大学去向、NEC 与女性消费研究吻合，合并记录。",
+        "en-US": "Explored the economics and psychology of women’s consumption in AP Seminar. The school interview and alumni account match on cohort, NYU, NEC and this research topic."
+      },
+      "application": {
+        "zh-CN": "早申阶段写了十余篇文书，回顾参与过的活动，从具体经历中选择能回答各校问题的素材。",
+        "en-US": "Wrote more than ten early application essays, drawing on specific experiences to answer different colleges’ prompts."
+      }
     },
     {
       "id": "cor-04",
@@ -8209,6 +8235,1487 @@
             "zh-CN": "在读自述",
             "en-US": "Self-reported enrollment"
           }
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-sound",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "计算机音乐与录音技术",
+        "en-US": "Computer music and recording arts"
+      },
+      "summary": {
+        "zh-CN": "获约翰斯·霍普金斯大学皮博迪音乐学院双专业录取。长笛演奏和电子作曲让学生开始思考，能否用声音向色觉障碍者传递颜色信息。",
+        "en-US": "Admitted to a double major at Johns Hopkins’ Peabody Institute. Playing flute and composing electronic music prompted an exploration of sound as a way to convey color."
+      },
+      "courseworkLabel": {
+        "zh-CN": "AP 选课",
+        "en-US": "AP coursework"
+      },
+      "coursework": {
+        "zh-CN": "先修 ELA Honors I、II，再修 AP 英语语言与写作及 SAT 选修课。暑期在伯克利音乐学院和卡内基梅隆大学接触爵士、流行音乐与电子作曲。",
+        "en-US": "Took ELA Honors I and II, AP English Language and an SAT elective. Summer study at Berklee and Carnegie Mellon covered jazz, popular music and electronic composition."
+      },
+      "research": {
+        "zh-CN": "ChromaSonic 项目先访谈不同颜色带来的情绪联想，再设计相应的音乐表达。邀请指挥和同学试用，记录反馈并制作演示视频。",
+        "en-US": "For ChromaSonic, interviewed people about the emotions they associated with colors and composed sounds to convey them. Tested the system with a conductor and students and made a demo video."
+      },
+      "activities": {
+        "zh-CN": "和化学方向的同学合拍《Molecular Melodies》，用四个乐章的图形谱表现分子变化。录制《Mist》时指挥职业乐手。还在北京音乐厅业务部实习，承担翻译工作。",
+        "en-US": "Collaborated on Molecular Melodies, a chemistry film with a four-movement graphic score. Conducted professional musicians for Mist and translated during an internship at Beijing Concert Hall."
+      },
+      "honors": {
+        "zh-CN": "在金帆交响乐团演奏长笛，随团获北京市第 28 届学生艺术节暨 2025 年海淀区艺术节金奖。",
+        "en-US": "Played flute in the Jinfan orchestra, which earned gold at the 28th Beijing Student Arts Festival and 2025 Haidian Arts Festival."
+      },
+      "offers": [
+        {
+          "school": "hopkins",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247507493&idx=1&sn=1f747223fe4b2e6658d645fc2caa1faf&chksm=9acb86098b0bf489ec303a6e3b9a1915456d5d4436e8c7e4037417f501319e04678821c85a42#rd"
+          ],
+          "subjects": {
+            "zh-CN": "皮博迪音乐学院 · 双专业",
+            "en-US": "Peabody Institute · Double major"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-score",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "数学与音乐分析",
+        "en-US": "Mathematics and music analysis"
+      },
+      "summary": {
+        "zh-CN": "用钢琴谱检验数学模型能否解释演奏难度，把模型的判断和专业人士的评价逐一比较。",
+        "en-US": "Tested whether a mathematical model could capture the difficulty of piano scores by comparing its assessments with expert judgments."
+      },
+      "coursework": {
+        "zh-CN": "在 STEP 课程中练习严谨地写出证明。在悉尼的项目课上，和同伴分析骑行时坡度与挡位选择的关系。",
+        "en-US": "Practiced formal proofs in a STEP class and modeled how cyclists choose gears on different slopes during a project in Sydney."
+      },
+      "research": {
+        "zh-CN": "另发起量化历史研究，用数据分析历史问题并撰写论文。为保存校内展品的资料，参与建设线上博物馆。",
+        "en-US": "Initiated a quantitative history paper and worked on a virtual museum to preserve records of exhibits at school."
+      },
+      "activities": {
+        "zh-CN": "和兄弟共同发起校内数学比赛，参与首届命题与选拔。两人还一起创办乒乓球社，推动室内场地改造。",
+        "en-US": "Co-founded a school math contest with a sibling, helped write the first problems and organize selection, and started a table tennis club that advocated for improved indoor facilities."
+      },
+      "offers": [
+        {
+          "school": "oxford",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247507407&idx=1&sn=8e406a61231b2b157eb3668cacb58375&chksm=9a0e2a28c1852830f13092ef1ef1c8286b256c68a5fa4681b50c6b1dbc36eca7a411e3dd6ced#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-garden",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "数学与艺术经济学",
+        "en-US": "Mathematics and art economics"
+      },
+      "summary": {
+        "zh-CN": "申请哥伦比亚大学与都柏林圣三一大学双学士项目，关注数学如何解释艺术市场和日常选择。联合项目计一次录取。",
+        "en-US": "Admitted to the Dual BA between Trinity College Dublin and Columbia. Explored mathematics in art markets and everyday decisions. The joint program counts as one offer."
+      },
+      "courseworkLabel": {
+        "zh-CN": "IB 高级课程",
+        "en-US": "IB HL coursework"
+      },
+      "coursework": {
+        "zh-CN": "修读 IBDP 高级数学，探究表现主义艺术的经济问题。在悉尼参加自行车坡度和换挡策略的数学建模项目。",
+        "en-US": "Studied IB Mathematics HL, explored the economics of expressionist art and modeled gear selection on hills during a project in Sydney."
+      },
+      "research": {
+        "zh-CN": "用一个学期为校园菜园设计监测系统。把树莓派、摄像头和温湿度传感器接到一起，通过应用查看作物生长环境。",
+        "en-US": "Spent a semester building a garden monitor with a Raspberry Pi, a camera and sensors. An app displayed temperature, humidity and images of the plants."
+      },
+      "activities": {
+        "zh-CN": "和兄弟共同发起校内数学比赛，参与首届命题与选拔。两人还一起创办乒乓球社，推动室内场地改造。",
+        "en-US": "Co-founded a school math contest with a sibling, helped write the first problems and organize selection, and started a table tennis club that advocated for improved indoor facilities."
+      },
+      "application": {
+        "zh-CN": "与升学老师反复模拟面试，练习现场解释自己的思考过程。",
+        "en-US": "Rehearsed explaining the reasoning behind answers in several mock interviews with a school counselor."
+      },
+      "offers": [
+        {
+          "school": "columbia",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247507407&idx=1&sn=8e406a61231b2b157eb3668cacb58375&chksm=9a0e2a28c1852830f13092ef1ef1c8286b256c68a5fa4681b50c6b1dbc36eca7a411e3dd6ced#rd"
+          ],
+          "subjects": {
+            "zh-CN": "都柏林圣三一大学与哥大双学士项目",
+            "en-US": "Trinity College Dublin and Columbia Dual BA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-plants",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "环境科学与传播",
+        "en-US": "Environmental science and communication"
+      },
+      "summary": {
+        "zh-CN": "从花粉过敏问题出发制作校园植物地图，申请康奈尔农业与生命科学学院的传播方向。学校与媒体访谈中的届别、录取、AP 环境科学和互动地图相符，合并为一人。",
+        "en-US": "Built a plant map to help with pollen allergies and applied to study communication at Cornell CALS. The school and media accounts match on cohort, Cornell admission, AP Environmental Science and the interactive map."
+      },
+      "curriculum": "AP",
+      "coursework": {
+        "zh-CN": "高二四门 AP 考试获 5 分，涉及环境科学和经济学。高三继续学习可持续发展跨学科课程与 AP 化学。",
+        "en-US": "Earned four AP scores of 5 in grade 11, including environmental science and economics. Senior courses included interdisciplinary sustainability and AP Chemistry."
+      },
+      "honors": {
+        "zh-CN": "五人团队代表亚洲参加在加拿大卡尔加里举行的 2025 年 NCF Envirothon 全球总决赛。",
+        "en-US": "Represented Asia on a five-person team in the 2025 NCF Envirothon international finals in Calgary."
+      },
+      "research": {
+        "zh-CN": "与两名同学查文献、采集 GPS 点位，把校园植物信息标在可交互的线上地图中。另评估生态旱厕的经济可行性，并拍摄介绍短片。",
+        "en-US": "Worked with two classmates to review literature, collect GPS coordinates and publish an interactive campus plant map. Also studied the economics of dry toilets and filmed an explainer."
+      },
+      "activities": {
+        "zh-CN": "参加校园媒体，从写脚本、采访到拍摄、剪辑和发布都亲自做过。还参与模拟联合国和摄影。",
+        "en-US": "Wrote scripts, conducted interviews, filmed, edited and published stories for school media. Also pursued photography and Model UN."
+      },
+      "application": {
+        "zh-CN": "一次 ED 申请延期审理后，重新梳理环境项目与传播经历，继续修改后续申请材料。",
+        "en-US": "Revisited the environmental and media projects and revised subsequent applications after an ED deferral."
+      },
+      "offers": [
+        {
+          "school": "cornell",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247507532&idx=1&sn=7bb544da13c57c5c7ff5c6d29b402d83&chksm=9acc2231713d3db68683c7230f4e7f812ac6852261265e1ff3e36ff2ce26d90119ca9d805cb2#rd"
+          ],
+          "subjects": {
+            "zh-CN": "农业与生命科学学院 · 传播方向",
+            "en-US": "CALS · Communication"
+          }
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ],
+          "subjects": {
+            "zh-CN": "环境科学",
+            "en-US": "Environmental science"
+          }
+        },
+        {
+          "school": "ut-austin",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ],
+          "subjects": {
+            "zh-CN": "环境科学",
+            "en-US": "Environmental science"
+          }
+        }
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "京城妈妈圈 · 植物地图项目与另外两所大学录取",
+            "en-US": "Beijing parent media · Plant mapping project and two further offers"
+          },
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd",
+          "sourceType": "media"
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-migration",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "media",
+      "publisher": "京城妈妈圈 · 微信公众号",
+      "focus": {
+        "zh-CN": "移民史与口述史",
+        "en-US": "Migration and oral history"
+      },
+      "summary": {
+        "zh-CN": "从云南地方史走向英国移民史，尝试把当事人的记忆和政府档案放在一起阅读。报道列出威廉姆斯学院、牛津大学和约翰斯·霍普金斯大学三项录取。",
+        "en-US": "Moved from local history in Yunnan to British migration history, reading personal accounts alongside government records. The interview reports offers from Williams, Oxford and Johns Hopkins."
+      },
+      "tests": {
+        "zh-CN": "高一入学前托福 110，申请时的送分情况未披露。",
+        "en-US": "TOEFL 110 before grade 10. The application score was not reported."
+      },
+      "research": {
+        "zh-CN": "在云南红河县以地方志和口述访谈研究改土归流，与同伴编成一本收录研究论文、随笔、人物小传与摄影的杂志。后在英国国家档案馆查阅二十世纪中期的政府往来文件，与牙买加移民的自传对读，研究温德拉什一代的经历。",
+        "en-US": "Used gazetteers and interviews to study the replacement of hereditary local rule in Honghe, Yunnan, and co-edited a magazine of papers, essays, biographies and photographs. Compared mid-century government correspondence at the UK National Archives with Jamaican memoirs to study the Windrush generation."
+      },
+      "activities": {
+        "zh-CN": "高二走访多个城市与村落，拍摄人口迁移主题纪录片，参与影展。在校开设历史选修课，还参加蔬菜义卖。",
+        "en-US": "Visited cities and villages for a grade 11 migration documentary, took part in a film festival, taught a school history elective and helped with a vegetable fundraiser."
+      },
+      "offers": [
+        {
+          "school": "williams",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        },
+        {
+          "school": "oxford",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        },
+        {
+          "school": "hopkins",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        }
+      ],
+      "application": {
+        "zh-CN": "媒体访谈将云南田野调查、迁徙纪录片、英国档案研究和校内授课列为申请素材，未披露各篇文书的具体分配。",
+        "en-US": "The interview identifies fieldwork in Yunnan, a migration documentary, archival work in the UK and teaching as application material. It does not assign each experience to a particular essay."
+      }
+    },
+    {
+      "id": "wx-101id-25-sign",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "语言学、手语与聋人文化",
+        "en-US": "Linguistics, sign language and Deaf culture"
+      },
+      "summary": {
+        "zh-CN": "从家庭里的配音工作接触声音表达，又在公益社团中认识手语，逐渐把兴趣转向语言学。",
+        "en-US": "Growing up around voice actors and discovering sign language through a service club led to an interest in linguistics."
+      },
+      "courseworkLabel": {
+        "zh-CN": "AP 选课",
+        "en-US": "AP coursework"
+      },
+      "coursework": {
+        "zh-CN": "AP 心理学引发了对神经科学的兴趣。学习中国手语，又通过线上课程接触美国手语和聋人历史。",
+        "en-US": "AP Psychology sparked an interest in neuroscience. Studied Chinese Sign Language and took online classes in American Sign Language and Deaf history."
+      },
+      "activities": {
+        "zh-CN": "在北京组织面向公众的聋人文化展。平时演奏三种乐器，还办过个人画展，展出十余幅点画作品。",
+        "en-US": "Organized a public exhibition on Deaf culture in Beijing. Played three instruments and held a solo show of more than ten dot paintings."
+      },
+      "application": {
+        "zh-CN": "在材料中并置配音家庭和聋人文化两段经历，请校外老师协助修改文书。ED1 延期审理后，重新考虑课堂规模，转向更重视小班讨论的学校。",
+        "en-US": "Juxtaposed a family background in voice acting with experiences in Deaf culture. An outside teacher helped edit the essays. An ED1 deferral prompted a fresh look at colleges with small seminars."
+      },
+      "offers": [
+        {
+          "school": "swarthmore",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247505429&idx=1&sn=cd3e6321aeada7f8ae56c60045d1cc23&chksm=9ad29622116782b83101ffd232fc7550d44e44cbdf82fbdd4516efd38d5e84498913925007e9#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-25-food",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "环境科学与食物系统",
+        "en-US": "Environmental science and food systems"
+      },
+      "summary": {
+        "zh-CN": "在沙漠科研站了解治沙技术和植被恢复后，选择从食品生产、消费和浪费等身边的问题研究可持续发展。",
+        "en-US": "A visit to a desert research station introduced sand control and revegetation. Food production, consumption and waste became everyday ways to explore sustainability."
+      },
+      "courseworkLabel": {
+        "zh-CN": "AP 选课",
+        "en-US": "AP coursework"
+      },
+      "coursework": {
+        "zh-CN": "通过 AP 英语课练习写作。和两名同学制作含糖饮料专题播客，分别从心理学、生物、化学和数学解释消费行为及其影响。",
+        "en-US": "Practiced writing in AP English. Made a podcast with two peers using psychology, biology, chemistry and mathematics to examine consumption of sugary drinks."
+      },
+      "activities": {
+        "zh-CN": "与两位伙伴从一次传统工艺展示起步，共创传统文化社。每周组织制香牌、缝香囊和品茶等活动。",
+        "en-US": "Co-founded a traditional culture club after a craft demonstration. Weekly meetings featured incense tablets, scented sachets and tea tasting."
+      },
+      "application": {
+        "zh-CN": "申请材料中保留了多项合作经历，用食品相关项目呈现自己怎样在生活中观察可持续发展问题。",
+        "en-US": "Kept collaborative work prominent in the application and used food projects to illustrate everyday questions about sustainability."
+      },
+      "offers": [
+        {
+          "school": "dartmouth",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247504873&idx=1&sn=82fe1fa3e50c194c056852ba88efa923&chksm=9a3a0bbd9111dabbee5b29bb2632a1cd368f0670a23730ca61249348feb8eda2db525d3bbb4a#rd"
+          ],
+          "route": {
+            "zh-CN": "早申",
+            "en-US": "Early admission"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-25-composition",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "media",
+      "publisher": "京城妈妈圈 · 微信公众号",
+      "focus": {
+        "zh-CN": "音乐创作与艺术表达",
+        "en-US": "Composition and artistic expression"
+      },
+      "summary": {
+        "zh-CN": "2026 年 6 月受访时为斯坦福大一学生，据此归入 2025 届。童年开始学琴、写曲，后来把个人创作带进校园演出和课堂。",
+        "en-US": "Reported as a Stanford freshman in June 2026, placing this account in the 2025 cohort. Began piano and composition in childhood and later brought original music to school performances and classes."
+      },
+      "activities": {
+        "zh-CN": "参与校园每周的现场演出。高二教同学作曲，一起写毕业歌。参加巴黎作曲暑期项目，并进录音棚录制作品集。",
+        "en-US": "Participated in weekly live performances, taught composition in grade 11 and co-wrote a graduation song with classmates. Attended a summer composition program in Paris and recorded a portfolio in a studio."
+      },
+      "honors": {
+        "zh-CN": "获钢琴作曲比赛第一名，报道未列赛事全称。",
+        "en-US": "Won first place in a piano composition competition. The report does not name the event."
+      },
+      "application": {
+        "zh-CN": "斯坦福补充文书问最想亲眼见证的历史时刻。学生选择莫奈在妻子临终之际作画的场景，借此讨论人如何用艺术表达悲痛。",
+        "en-US": "For Stanford’s historical moment prompt, chose Monet painting his wife on her deathbed to reflect on how art can express grief."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-24-flora",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "media",
+      "publisher": "京城妈妈圈 · 微信公众号",
+      "focus": {
+        "zh-CN": "历史与生物学",
+        "en-US": "History and biology"
+      },
+      "summary": {
+        "zh-CN": "2026 年 6 月的访谈提到已在耶鲁就读近两年，据此归入 2024 届。高中用植物记录圆明园的历史变迁。",
+        "en-US": "The June 2026 interview describes nearly two years at Yale, placing this account in 2024. Used botanical records to explore the history of the Old Summer Palace."
+      },
+      "courseworkLabel": {
+        "zh-CN": "IB 高级课程",
+        "en-US": "IB HL coursework"
+      },
+      "coursework": {
+        "zh-CN": "修读 IBDP 高级生物。",
+        "en-US": "Studied IB Biology HL."
+      },
+      "research": {
+        "zh-CN": "组织二十多位同学编写《圆明园植物志》，本人主笔历史部分。全书有两万多字的文章、中英文诗歌和一百多幅插画，印制约一千册。",
+        "en-US": "Coordinated more than twenty students and wrote the history section of a flora of the Old Summer Palace. It included over 20,000 Chinese characters of prose, bilingual poetry and more than 100 illustrations. Around 1,000 copies were printed."
+      },
+      "activities": {
+        "zh-CN": "在足球队担任守门员，高三一场点球大战中连续扑出五球。",
+        "en-US": "Played goalkeeper and saved five consecutive penalties in a senior-year shootout."
+      },
+      "application": {
+        "zh-CN": "牛津申请中的一篇文书来自 IBDP 课堂实验。报道只确认耶鲁录取。高中以历史和生物为申请方向，受访时在耶鲁学习数学与哲学。",
+        "en-US": "An IB class experiment inspired an Oxford application essay. Only Yale admission was reported. The student applied with interests in history and biology and later studied mathematics and philosophy at Yale."
+      },
+      "offers": [
+        {
+          "school": "yale",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-24-history",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "历史、文化与社会科学",
+        "en-US": "History, culture and social science"
+      },
+      "summary": {
+        "zh-CN": "从校园学术讨论到老北京庙会，尝试把课堂上读到的地方文化放进同龄人能参与的活动。",
+        "en-US": "Brought local history to peers through academic discussions and a fair celebrating old Beijing."
+      },
+      "courseworkLabel": {
+        "zh-CN": "AP 选课",
+        "en-US": "AP coursework"
+      },
+      "coursework": {
+        "zh-CN": "修读 AP 英语语言与写作，研究期间每周阅读量约 500 页。",
+        "en-US": "Took AP English Language and reported reading about 500 pages a week during research."
+      },
+      "research": {
+        "zh-CN": "在范德堡大学教授指导下完成社会科学论文，通过持续阅读梳理研究问题。",
+        "en-US": "Developed a social science paper through sustained reading with guidance from a Vanderbilt professor."
+      },
+      "activities": {
+        "zh-CN": "推动校内学术研讨，组织以非物质文化遗产为主题的老北京庙会，并负责学术竞赛社团。",
+        "en-US": "Promoted academic seminars, organized a Beijing heritage fair featuring traditional crafts and led an academic competition club."
+      },
+      "offers": [
+        {
+          "school": "hopkins",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247503522&idx=1&sn=5e9e58a63208cb15c0b717fcf152e922&chksm=9a5f29163d91cfff2562b69c290f93c6b76e4175ae75bc91bad1f0ccdfce3896350afd3d7f4b#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-24-braille",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "无障碍设计与教育公益",
+        "en-US": "Accessible design and education"
+      },
+      "summary": {
+        "zh-CN": "从为视障儿童提供英语伴读开始，逐步把志愿服务中遇到的需求做成软件和硬件原型。",
+        "en-US": "Started with English reading support for blind children and developed software and hardware prototypes in response to needs encountered during volunteering."
+      },
+      "activities": {
+        "zh-CN": "发起爱心伴读项目，2023 年进一步开发英语学习小程序。",
+        "en-US": "Started a volunteer reading project and went on to develop an English learning mini program in 2023."
+      },
+      "research": {
+        "zh-CN": "与一名同伴在学校 FabLab 用四个月制作盲文键盘原型，把 C++ 编程和电磁学知识用于装置设计。",
+        "en-US": "Spent four months with a partner building a Braille keyboard prototype in the school FabLab, combining C++ programming with electromagnetism."
+      },
+      "offers": [
+        {
+          "school": "vanderbilt",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247502993&idx=1&sn=c33b70bbd3abc2c0a572355ada2ae768&chksm=9af5f34786a47827b065a36cac9a39b8448a74fde66082abece13bb44fd4f213baf2c2bd6133#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-24-policy",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "school",
+      "publisher": "北京一零一中国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "公共政策与社会学",
+        "en-US": "Public policy and sociology"
+      },
+      "summary": {
+        "zh-CN": "从帮助长辈使用智能手机开始关注数字服务的使用门槛。公共政策与社会学是文书中讨论的方向。",
+        "en-US": "Helping older adults use smartphones raised questions about barriers to digital services. Public policy and sociology were themes in the essays."
+      },
+      "activities": {
+        "zh-CN": "参与 SilverHair 项目，为老年人制作智能手机操作指南，并接受媒体采访。",
+        "en-US": "Worked on SilverHair, creating smartphone guides for older adults and speaking to the media about the initiative."
+      },
+      "application": {
+        "zh-CN": "模拟政协选修课让学生尝试从公共政策角度理解社会问题，后来把这段学习经历与社会学兴趣写进申请文书。",
+        "en-US": "A simulated political consultative conference elective introduced policy analysis. The essays linked that experience with an interest in sociology."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247502901&idx=1&sn=5d4520d56d8b4f58252aa14ef856a555&chksm=9a66804e5e600414499c7799923a92e221203376c08c3541bb7a14022fb94078c83a42ef5d8c#rd"
+          ],
+          "route": {
+            "zh-CN": "早申",
+            "en-US": "Early admission"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-government",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "agency",
+      "publisher": "Crimson 睿深 · 微信公众号",
+      "focus": {
+        "zh-CN": "政府学与政治哲学",
+        "en-US": "Government and political philosophy"
+      },
+      "summary": {
+        "zh-CN": "机构访谈明确标为 2025 秋季申请。学生把高中大部分课外时间投入模拟联合国和政治学阅读，关注社会公平。",
+        "en-US": "The agency identifies the fall 2025 intake. Model UN and political reading centered on questions of fairness occupied much of the student’s time."
+      },
+      "grades": "GPA 99/100",
+      "tests": "SAT 1580",
+      "courseworkLabel": {
+        "zh-CN": "AP 考试",
+        "en-US": "AP exams"
+      },
+      "coursework": {
+        "zh-CN": "9 门 AP 考试中，8 门 5 分、1 门 4 分。参加圣母大学哲学夏校。",
+        "en-US": "Scored 5 on eight AP exams and 4 on one. Attended a philosophy summer program at Notre Dame."
+      },
+      "honors": {
+        "zh-CN": "学生自述没有参加人文类竞赛，曾考虑 John Locke 写作比赛，最终没有提交。",
+        "en-US": "Reported no humanities competitions. Considered the John Locke essay contest and decided against entering."
+      },
+      "research": {
+        "zh-CN": "参与政治学文献研究，把哲学阅读中关于公平和正义的问题带入政治学学习。",
+        "en-US": "Pursued political science literature research, connecting philosophical questions about fairness and justice to politics."
+      },
+      "activities": {
+        "zh-CN": "在北京模拟联合国担任过秘书长、大会主席和外联经理，工作涉及会议组织与对外联络。",
+        "en-US": "Served as secretary-general, conference president and external relations manager at Beijing Model UN."
+      },
+      "application": {
+        "zh-CN": "据顾问复盘，主文书、补充文书和面试都用到了模联实践和政治学阅读，解释为何持续研究公平与正义。",
+        "en-US": "The counselor recalls using Model UN experiences and political reading across the personal statement, supplements and interview to explain a sustained interest in justice."
+      },
+      "offers": [
+        {
+          "school": "dartmouth",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzYzNjIzNzYyOA==&mid=2247484390&idx=1&sn=4073b9a4929cb6d8d40c27eba527006b&chksm=f107d29489b2f1ddee277000958ffd4e5f63f90b9c405fa2d261cbf539e3771d4073d06b008f#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-languages",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "计算机科学、数字人文与语言学",
+        "en-US": "Computer science, digital humanities and linguistics"
+      },
+      "summary": {
+        "zh-CN": "从计算机竞赛转向动手做研究，同时长期学习语言，能用中、英、日、法四种语言交流。",
+        "en-US": "Moved from computing competitions into hands-on research while learning to communicate in Chinese, English, Japanese and French."
+      },
+      "honors": {
+        "zh-CN": "参加计算机相关竞赛，个人自述未列出奖项等级。",
+        "en-US": "Participated in computing contests. The account gives no award level."
+      },
+      "research": {
+        "zh-CN": "通过校内金鹏科技团进入实验室，在导师指导下做出小型研究应用。接触电路和机器人编程，练习把代码用在实体设备上。",
+        "en-US": "Joined a laboratory through the school’s Jinpeng science group and built a small research application under supervision. Also worked with circuits and robot programming."
+      },
+      "application": {
+        "zh-CN": "在早申结果公布前就完成约八成常规轮文书，提前为多个申请方向安排写作时间。",
+        "en-US": "Had roughly 80% of regular decision essays ready before early results arrived."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519022&idx=3&sn=fb15731816926056a0ac49325b5d5c1e&chksm=c221b91e6cd1aa59167f6224347df83ce549e39dacdd2228529e5021459bb22d3fe5930b1e75#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-media",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "媒体、文化与传播",
+        "en-US": "Media, culture and communication"
+      },
+      "summary": {
+        "zh-CN": "从校园电影节和摄影出发，逐渐对影像背后的商业模式、传播技术与文化产生兴趣。",
+        "en-US": "Photography and a school film festival sparked questions about the business, technology and culture behind the images."
+      },
+      "research": {
+        "zh-CN": "研究生成式人工智能对新闻生产的影响，比较《华盛顿邮报》和路透社的案例。",
+        "en-US": "Studied how generative AI affects journalism through cases from The Washington Post and Reuters."
+      },
+      "activities": {
+        "zh-CN": "在新闻夏校练习采访、故事叙述和传播理论，之后通过实习了解数字平台的内容制作和运营。",
+        "en-US": "Practiced interviewing and storytelling and studied communication theory at a journalism summer school. An internship introduced digital content production and operations."
+      },
+      "application": {
+        "zh-CN": "试写过语调积极和偏悲观的版本，修改时重新判断故事能否让读者理解自己，也反思在公益叙述中怎样交代自身拥有的资源。",
+        "en-US": "Tried both upbeat and pessimistic drafts, weighed how each story represented the writer and reflected on acknowledging personal privilege when discussing service."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519291&idx=3&sn=b9924d8c94e8df8baf7f3384e8db76ce&chksm=c2015ad6efd7e710317b45166ff5230d432fd19a1348cc934bcd7721034271bc396851ab5464#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-26-reporting",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "新闻学",
+        "en-US": "Journalism"
+      },
+      "summary": {
+        "zh-CN": "高一暑期在纽约大学学习约一个半月。走出教室寻找报道对象时，最费力的一步是先让陌生人愿意交谈。",
+        "en-US": "Spent about six weeks at NYU after grade 10. The hardest part of reporting in the city was earning enough trust for strangers to talk."
+      },
+      "coursework": {
+        "zh-CN": "从选题策划和采访写作学起，练习现场拍摄、录制与后期制作。",
+        "en-US": "Studied story development, interviewing and news writing, then practiced filming, recording and editing."
+      },
+      "activities": {
+        "zh-CN": "在街心公园等社区场所寻找报道线索。为采访一家俄罗斯茶馆的老板，几封邮件没有回音后仍继续联系，最终约成视频访谈。",
+        "en-US": "Looked for stories in neighborhood parks and other public spaces. After several unanswered emails to a Russian tea shop owner, followed up and secured a video interview."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528417&idx=2&sn=89fcfbf37aea9a5f994c9df6b2fe2464&chksm=c25b34f9eb36cc7b04761a155e6ea7eb6fcd27311f58e1390a669076c44c2d931e72c12b188f#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-stars",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "天文学与脉冲星导航",
+        "en-US": "Astronomy and pulsar navigation"
+      },
+      "summary": {
+        "zh-CN": "起初因为黑洞报名研究项目，最终和组员把问题落在脉冲星发出的 X 射线能否用于导航。",
+        "en-US": "An initial fascination with black holes led to a group project on navigation using X-rays from pulsars."
+      },
+      "research": {
+        "zh-CN": "小组共同阅读并整理文献，写成关于脉冲星 X 射线导航应用前景的综述论文，借此学习恒星演化。",
+        "en-US": "Co-wrote a review of the prospects for X-ray pulsar navigation and explored stellar evolution through the papers the group read."
+      },
+      "activities": {
+        "zh-CN": "学习花样滑冰十年、滑雪七年，高中投入定向越野。一次比赛迷路后学会停下来对照地形和地图，次日用时缩短约 40 分钟。",
+        "en-US": "Pursued figure skating for ten years and skiing for seven before taking up orienteering in high school. After getting lost, learned to pause and compare terrain with the map and finished about 40 minutes faster the next day."
+      },
+      "application": {
+        "zh-CN": "自述回顾了从想写完所有经历到筛选细节的过程，也提到一天写出五篇补充文书。",
+        "en-US": "Described moving from trying to fit every achievement into one essay to choosing specific details. Drafted five supplements in a single day."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519291&idx=2&sn=fc37a570be84b46eb786ef5ad631f093&chksm=c23144a8ff13705be60a5376df6ec79c001bed0c6c692863a2cb42a9387c7c91a9333477c68f#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-sociology",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "社会学",
+        "en-US": "Sociology"
+      },
+      "summary": {
+        "zh-CN": "从阅读和观察身边人的互动开始，逐渐对个体经历背后的社会关系产生兴趣，选择申请社会学。",
+        "en-US": "Reading and observing everyday interactions prompted questions about the social relationships behind individual experiences and led to an application in sociology."
+      },
+      "application": {
+        "zh-CN": "直到 ED 截止前两天才写完主文书第二稿。回看申请，学生认为最后阶段留给细节检查的时间太少。",
+        "en-US": "Finished the second personal statement draft just two days before the ED deadline. In retrospect, the student wanted more time to check details."
+      },
+      "offers": [
+        {
+          "school": "vanderbilt",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519227&idx=2&sn=f961238c8b04bdf418497e59d01557c6&chksm=c20b0c59944ba9062743f615e1a9b6fa73a0898c007ca13eee224d2beda4ede0ac9940455ea2#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-26-anthropology",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "人类学与科学、医学和技术史",
+        "en-US": "Anthropology and the history of science, medicine and technology"
+      },
+      "summary": {
+        "zh-CN": "从历史课上的猎巫事件追问标签怎样影响一个群体，后来又从医疗场景思考观察者应承担的责任。",
+        "en-US": "A history lesson on witch trials raised questions about social labels. Medical ethnography later shifted the focus to the responsibilities of an observer."
+      },
+      "coursework": {
+        "zh-CN": "在人类学暑期课程中讨论田野调查伦理。以医院人手紧缺为例，思考观察者是否应介入，以及怎样记录自己的介入。课程还涉及怀旧。",
+        "en-US": "Discussed fieldwork ethics in a summer anthropology class, including whether to help at an understaffed hospital and how to document any intervention. Also explored nostalgia."
+      },
+      "application": {
+        "zh-CN": "决定 ED 选校时，除了查看专业设置，还试写补充文书。学生回忆，霍普金斯的问题让自己最容易自然地说出真实想法。",
+        "en-US": "Tested possible ED choices by drafting supplements alongside reviewing academic offerings. The Hopkins prompt felt especially natural to answer."
+      },
+      "offers": [
+        {
+          "school": "hopkins",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528492&idx=2&sn=72657e11909aee4543197a7d52bfcc1c&chksm=c2219d5e511138ca02f326f238880c6fef723c8a0fe9e1b7fb3098d574af8365eb4b92b21fd4#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-24-theater",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "agency",
+      "publisher": "有方留学 · 微信公众号",
+      "focus": {
+        "zh-CN": "传媒与音乐剧",
+        "en-US": "Media and musical theater"
+      },
+      "summary": {
+        "zh-CN": "以传媒为申请方向，最重视的高中活动是音乐剧制作。机构访谈以分数区间披露两项标化。",
+        "en-US": "Applied with an interest in media and identified musical theater as the most significant high school activity. The agency reports test scores as lower bounds."
+      },
+      "tests": "TOEFL 105+ · SAT 1500+",
+      "activities": {
+        "zh-CN": "在学校音乐剧社参与两部作品的制作，既要以演员身份排练，也要和其他成员商量怎样呈现一场戏。",
+        "en-US": "Worked on two school musical productions, rehearsing as an actor and collaborating with other members on staging."
+      },
+      "application": {
+        "zh-CN": "写补充文书时，把想表达的价值观、平时做事的方法和能说明这些特点的具体细节分开梳理，再按题意取舍。",
+        "en-US": "Organized supplement material into values, ways of working and concrete experiences, then selected details for each prompt."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzA4ODYwMTEyNA==&mid=2649921173&idx=1&sn=e507fa6459995c2e0f2b4ec403c8ccde&chksm=890491ea546b626f2d6f49d10bb8a666339f83fc4dd3a47f0dbbfab0ec723fe50faa6fc2982b#rd"
+          ],
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "wx-icc-25-physics",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "agency",
+      "publisher": "北京格理特教育 · 微信公众号",
+      "focus": {
+        "zh-CN": "物理与科学传播",
+        "en-US": "Physics and science communication"
+      },
+      "summary": {
+        "zh-CN": "2025 年 4 月的机构访谈回顾当季英美申请，列出杜克、牛津、伊利诺伊大学厄巴纳－香槟分校和北卡教堂山录取。物理是学术方向，访谈未逐校确认专业。",
+        "en-US": "An April 2025 interview on that application cycle lists Duke, Oxford, UIUC and UNC Chapel Hill. Physics was the academic focus. The interview does not specify a major for every offer."
+      },
+      "tests": {
+        "zh-CN": "高二取得 TOEFL 119、ACT 35。",
+        "en-US": "TOEFL 119 and ACT 35 in grade 11."
+      },
+      "honors": {
+        "zh-CN": "首次参加 BPhO 获银奖，次年获超级金奖。PUPC 得分 48。另参加物理碗与 IYPT，回顾 IYPT 经历时提到团队合作的收获及未入选国家队的经历。",
+        "en-US": "Earned BPhO Silver and then Top Gold the following year. Scored 48 on PUPC. Also entered Physics Bowl and IYPT, describing teamwork and an unsuccessful bid for the national team."
+      },
+      "research": {
+        "zh-CN": "通过英才计划在中国人民大学接触超导研究，还参与面向内蒙古植树场景的机器人项目。",
+        "en-US": "Studied superconductivity at Renmin University through the Talent Program and worked on a tree-planting robot project for Inner Mongolia."
+      },
+      "activities": {
+        "zh-CN": "初三制作讲解汽车扭矩的科普视频。和同学把小说改成剧本，拍摄一部反思教育的电影。",
+        "en-US": "Made science videos about automotive torque in grade 9. Adapted a novel with classmates and filmed a critique of education."
+      },
+      "application": {
+        "zh-CN": "改编电影的经历同时出现在主文书和加州大学短文中。先写四篇 UC 短文，再为 ED 和 RD 调整素材。英国申请另准备牛津笔试与面试。",
+        "en-US": "The film project appeared in both the personal statement and UC responses. Drafted four UC responses first, then adapted material for ED and RD. Also prepared for Oxford’s written assessment and interviews."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzg3Mjk4NDczMw==&mid=2247494022&idx=1&sn=165a396b586b852cac33a6cad6fe534d&chksm=cfc9859c0db72ac881173038d8299e9773a542579993ec534448925ff5225a7d308485bb70f4#rd"
+          ]
+        },
+        {
+          "school": "oxford",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzg3Mjk4NDczMw==&mid=2247494022&idx=1&sn=165a396b586b852cac33a6cad6fe534d&chksm=cfc9859c0db72ac881173038d8299e9773a542579993ec534448925ff5225a7d308485bb70f4#rd"
+          ]
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzg3Mjk4NDczMw==&mid=2247494022&idx=1&sn=165a396b586b852cac33a6cad6fe534d&chksm=cfc9859c0db72ac881173038d8299e9773a542579993ec534448925ff5225a7d308485bb70f4#rd"
+          ]
+        },
+        {
+          "school": "unc",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzg3Mjk4NDczMw==&mid=2247494022&idx=1&sn=165a396b586b852cac33a6cad6fe534d&chksm=cfc9859c0db72ac881173038d8299e9773a542579993ec534448925ff5225a7d308485bb70f4#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-25-modeling",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "数学与社会问题建模",
+        "en-US": "Mathematics and social modeling"
+      },
+      "summary": {
+        "zh-CN": "数学建模比赛里的一个失误让学生反思，数学假设和真实人群的行为之间究竟相差多远。这段经历后来成为芝大创意文书素材。",
+        "en-US": "A modeling error raised questions about the gap between mathematical assumptions and human behavior. The competition later informed the UChicago creative essay."
+      },
+      "curriculum": "AP",
+      "coursework": {
+        "zh-CN": "选修数学建模与人工智能相关课程，参加宾大工程暑期项目。",
+        "en-US": "Took mathematical modeling and AI courses and joined an engineering summer program at Penn."
+      },
+      "research": {
+        "zh-CN": "四人团队尝试模拟人口变化，在合作写论文时发现模型存在局限。另与组员汇报演化博弈论文，研究数学与经济学的联系。",
+        "en-US": "Modeled population changes in a team of four and encountered limitations while writing up the model. Also presented a paper on evolutionary game theory linking mathematics and economics."
+      },
+      "honors": {
+        "zh-CN": "两次在数学团体比赛中担任队长，负责协调同伴完成模型和论文。",
+        "en-US": "Captained two math competition teams and coordinated modeling and writing."
+      },
+      "application": {
+        "zh-CN": "同时准备英国个人陈述和美国主文书。国庆假期放弃再考 SAT，专心写芝大费米估算题，把生活观察与建模经历放在一起。老师建议开头直接与读者对话。",
+        "en-US": "Prepared a UK personal statement and US essays. Skipped a further SAT attempt to work on UChicago’s Fermi problem, combining everyday observations with modeling. A teacher suggested addressing the reader directly in the opening."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247502817&idx=1&sn=f44dcef04a265e3a21ac88a9ddf03f10&chksm=c3da4a338202e59d3b41f67627a15b50d3f750e71bb9de9af1014f3b402bbf4285879d8fb5ac#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-25-law",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "法律与人工智能版权",
+        "en-US": "Law and AI copyright"
+      },
+      "summary": {
+        "zh-CN": "从人工智能生成内容的版权归属入手研究法律，参与模拟法庭后，开始关注同一条规则怎样在具体案件中适用。",
+        "en-US": "Explored copyright in AI-generated work and used mock trials to examine how rules apply to individual cases."
+      },
+      "curriculum": "IB",
+      "coursework": {
+        "zh-CN": "通过证据法和刑法课程练习分析案件，在讨论中对照法条和事实。",
+        "en-US": "Studied evidence and criminal law, comparing statutory provisions with the facts of cases."
+      },
+      "honors": {
+        "zh-CN": "参加两次法律论文比赛，准备期间查阅法条，研究技术变化带来的版权问题。",
+        "en-US": "Entered two legal essay contests, consulting statutes and examining copyright questions raised by new technology."
+      },
+      "activities": {
+        "zh-CN": "2023 年 3 月开始参加英文模拟法庭，后来负责社团运营和组织训练。",
+        "en-US": "Started English-language mock trial in March 2023 and later led the club and organized practice."
+      },
+      "application": {
+        "zh-CN": "在面试前一周进行了十次模拟面试，集中练习面对追问时如何组织法律推理。",
+        "en-US": "Completed ten mock interviews in the week before the interview, practicing legal reasoning under follow-up questioning."
+      },
+      "offers": [
+        {
+          "school": "cambridge",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247502993&idx=1&sn=35a099ce9176bc1198c497b4a1f8da8d&chksm=c312bcd9121af4f550d5ecd8d36a6bd4941ab7fc3ec05bafe792fe79cc1f46762452cde6ba48#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-25-natural",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "自然科学与科技考古",
+        "en-US": "Natural sciences and archaeological science"
+      },
+      "summary": {
+        "zh-CN": "从天文观测和物理探究出发，在科技考古实验室接触文物修复问题后，选择自然科学方向。",
+        "en-US": "Astronomy and physics investigations led to an interest in conservation during a visit to an archaeological science laboratory."
+      },
+      "curriculum": "A-Level",
+      "research": {
+        "zh-CN": "在科技考古实验室与研究者讨论文物修复，思考化学和物理知识如何用于理解古代材料。",
+        "en-US": "Discussed artifact conservation with researchers and explored the role of chemistry and physics in understanding ancient materials."
+      },
+      "activities": {
+        "zh-CN": "负责天文社，还在另一个社团参与周边产品设计。",
+        "en-US": "Led the astronomy club and designed merchandise for another student group."
+      },
+      "honors": {
+        "zh-CN": "在 IYPT 团队中担任队长，参与四道开放性物理题的研究和团队协调。",
+        "en-US": "Captained an IYPT team, helping investigate four open-ended physics problems and coordinating the group."
+      },
+      "application": {
+        "zh-CN": "从五月开始准备英国个人陈述，同时也经历了美国主文书的写作和修改。",
+        "en-US": "Began preparing the UK personal statement in May and also drafted and revised a US personal essay."
+      },
+      "offers": [
+        {
+          "school": "ucl",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247503685&idx=1&sn=823635594a97568514e5cfa4578ade0f&chksm=c30bf18e0b149e127976f15b92747a9d1c5e03aa14ed21c3cfede7f3578e65c9e6cf24340ef0#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-serve",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "计算机、人工智能与机器学习",
+        "en-US": "Computing, AI and machine learning"
+      },
+      "summary": {
+        "zh-CN": "从初中开始学习信息学，进入实验室后逐渐缩小选题，把研究目标定在预测乒乓球发球轨迹。",
+        "en-US": "Started studying informatics in middle school and narrowed a laboratory project to predicting the trajectory of a table tennis serve."
+      },
+      "curriculum": "A-Level",
+      "coursework": {
+        "zh-CN": "校方介绍六门选课均进入本部最高分层。",
+        "en-US": "The school reports placement in its highest instructional group for all six subjects."
+      },
+      "research": {
+        "zh-CN": "在实验室持续探索约一年，反复调整问题范围，完善实验设计和论文。项目经历了英才计划年终评议和多轮现场展示。",
+        "en-US": "Spent about a year refining the research question, experimental design and paper. Presented the work through a Talent Program review and multiple rounds of judging."
+      },
+      "honors": {
+        "zh-CN": "有多年信息学竞赛学习经历。研究项目经过北京市赛、选拔和全国阶段，申请季末进入 ISEF 全球决赛。",
+        "en-US": "Trained in competitive informatics for several years. Progressed through Beijing, selection and national rounds to the ISEF international finals late in the application cycle."
+      },
+      "offers": [
+        {
+          "school": "imperial",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504942&idx=1&sn=14ed2004111923d3bca2f7248f67736e&chksm=c384816cb82055fb99a55090b15d72476e6bd60ec64dff837ccb25477b366ffc75ce61a3955d#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-sailing",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "机械工程与应用力学",
+        "en-US": "Mechanical engineering and applied mechanics"
+      },
+      "summary": {
+        "zh-CN": "从帆船运动中发现训练难题，组队制作帆船模拟器，获宾夕法尼亚大学和香港大学录取。",
+        "en-US": "Drew on sailing experience to develop a training simulator with a team. Received offers from Penn and HKU."
+      },
+      "curriculum": "IB",
+      "research": {
+        "zh-CN": "在模拟器项目中研究风、水与帆船运动的关系，使用 Ansys 进行流体建模。之后重新查阅文献，把自己的设计与其他辅助航行研究进行比较。",
+        "en-US": "Used Ansys to model fluid effects in a sailing simulator. Later revisited the literature to compare the design with other work on accessible sailing."
+      },
+      "honors": {
+        "zh-CN": "帆船模拟器获第 43 届北京青少年科技创新大赛创客一等奖。",
+        "en-US": "The simulator won first prize in the maker category of the 43rd Beijing Youth Science and Technology Innovation Competition."
+      },
+      "activities": {
+        "zh-CN": "担任物理社社长。在水下机器人项目中与队友分享 CAD 设计经验。",
+        "en-US": "Led the physics society and shared CAD design skills with teammates on an underwater robotics project."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505296&idx=1&sn=1167bd787e76f986828d58bcda04a298&chksm=c38c8579b40cdd54cf53c86e4cdb08042b2f705eedef23754bf667a3552272e6ccdb7e569517#rd"
+          ],
+          "subjects": {
+            "zh-CN": "机械工程与应用力学",
+            "en-US": "Mechanical engineering and applied mechanics"
+          }
+        },
+        {
+          "school": "hku",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505296&idx=1&sn=1167bd787e76f986828d58bcda04a298&chksm=c38c8579b40cdd54cf53c86e4cdb08042b2f705eedef23754bf667a3552272e6ccdb7e569517#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-chemistry",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "化学与材料应用",
+        "en-US": "Chemistry and materials"
+      },
+      "summary": {
+        "zh-CN": "在经济学和化学之间反复比较后，发现自己更想通过创造新材料解决问题，最终选择化学。",
+        "en-US": "After weighing economics and chemistry, the prospect of creating new materials drew this student to chemistry."
+      },
+      "curriculum": "A-Level",
+      "activities": {
+        "zh-CN": "参与残障儿童支持项目，和同伴用篮球战术、观赛和英语交流陪伴一名孩子。还加入校内跨学科科学社团，在法国参加国际交流。",
+        "en-US": "Worked with a peer in a disability support program, using basketball strategy, games and English conversation to connect with a younger student. Also joined an interdisciplinary science club and attended an international gathering in France."
+      },
+      "application": {
+        "zh-CN": "准备主文书和 Why Major 时，重新梳理自己在选学科和参与社团时如何面对不确定性。",
+        "en-US": "Used the personal statement and Why Major writing process to revisit uncertainty in choosing subjects and joining clubs."
+      },
+      "offers": [
+        {
+          "school": "vanderbilt",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505179&idx=1&sn=b9a0cb38dc60a6440fa2ef5032adbb3e&chksm=c3e09b00eb936362da5f8989ebca59ff9929c68b72fbc7cc1df37dbb398e91fa4477389658ad#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-design",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "设计与食品浪费",
+        "en-US": "Design and food waste"
+      },
+      "summary": {
+        "zh-CN": "从机器人竞赛转向以使用者为中心的设计。团队做出食堂智能秤，希望让厨房能根据剩餐数据调整备餐量。",
+        "en-US": "Moved from competitive robotics to user-centered design. The team built a smart scale so cafeteria staff could use leftover data to adjust meal preparation."
+      },
+      "curriculum": "IB",
+      "research": {
+        "zh-CN": "走访食堂、采访师生后，团队用一个暑假完成方案、模型、实物原型和演示视频。答辩中评委关注同学是否愿意参与，促使团队重新设计收集数据的方式。",
+        "en-US": "Interviewed cafeteria staff, teachers and students and spent a summer planning, modeling, prototyping and filming a demo. Judges’ questions about participation prompted a rethink of data collection."
+      },
+      "honors": {
+        "zh-CN": "参加 FTC 机器人竞赛，校方记录全国 FIRST 机器人比赛冠军。智能秤项目另入围国际决赛，在希腊现场答辩。",
+        "en-US": "Competed in FTC. The school reports a national FIRST robotics championship. The smart scale separately reached an international final in Greece."
+      },
+      "coursework": {
+        "zh-CN": "在学校设计课的年度项目里借鉴卫星折叠结构，设计可折叠骑行头盔。另参加宾大暑期项目。",
+        "en-US": "Adapted origami structures used in satellites to design a folding bicycle helmet for a school project. Also attended a Penn summer program."
+      },
+      "offers": [
+        {
+          "school": "cmu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504930&idx=1&sn=a115b5310844fc7decdb6dadab9d230d&chksm=c3f49a287890a944338538a1ca74ee8ed9948421f4fdf014f7ef1fc41aeea099d4d0eaf312d8#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-sports",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "人体生物学与运动科学",
+        "en-US": "Human biology and sports science"
+      },
+      "summary": {
+        "zh-CN": "长期练习芭蕾，对舞者和运动员的损伤与恢复产生兴趣，高中开始系统学习生物与健康科学。",
+        "en-US": "Years of ballet raised questions about injuries and recovery in dancers and athletes and guided academic choices in high school."
+      },
+      "curriculum": "A-Level",
+      "coursework": {
+        "zh-CN": "高一选修生物技术素养课，高二暑期参加为期两个月的海外大学学术项目。",
+        "en-US": "Took a biotechnology elective in grade 10 and spent two months in a university summer program abroad after grade 11."
+      },
+      "honors": {
+        "zh-CN": "备战生物健康类竞赛时，与社团同学轮流讲解课外的病理生理学知识并互相答疑。",
+        "en-US": "Organized peer teaching and question sessions on pathophysiology beyond the curriculum while preparing for a health science competition."
+      },
+      "research": {
+        "zh-CN": "把个人康复训练过程整理成暑期项目论文的一部分，联系舞蹈训练中的动作和身体感受。",
+        "en-US": "Drew on personal rehabilitation training for part of a summer paper, connecting the experience with movement in dance."
+      },
+      "application": {
+        "zh-CN": "自己跟进常规轮及加州大学选校、主文书和补充文书各版递交进度。",
+        "en-US": "Managed college selection for regular decision and UC applications and tracked drafts of the personal statement and supplements."
+      },
+      "offers": [
+        {
+          "school": "ucla",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505314&idx=1&sn=7b6db871ec32d62b5fd170a02633753c&chksm=c3b49676dd591d42b80003f29735d0a72b01e9abebc33525b494a013c340ab796828434cf474#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-ethics",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "未定专业、生物化学与伦理",
+        "en-US": "Undeclared, biochemistry and ethics"
+      },
+      "summary": {
+        "zh-CN": "以未定专业获录取。生物化学研究之外，学生也关心科技公平，并长期参与创意写作。",
+        "en-US": "Admitted undeclared. Alongside biochemistry, the student explored equity in technology and pursued creative writing."
+      },
+      "curriculum": "IB",
+      "research": {
+        "zh-CN": "读到《Circulation》的一篇社论后，在导师指导下研究不同 HDAC 亚型与心肌细胞的关系。论文用图表呈现实验结果，并讨论不同作用之间的平衡。",
+        "en-US": "An editorial in Circulation prompted a mentored study of HDAC subtypes and heart muscle cells. The paper used charts to compare observations and discussed how different effects might balance."
+      },
+      "activities": {
+        "zh-CN": "参加伦理决策研讨会，讨论科技发展中的公平问题。也参与校内科学社团和 Meme Club 的创作。",
+        "en-US": "Discussed fairness in technology at an ethics workshop and participated in a school science club and creative work for the Meme Club."
+      },
+      "offers": [
+        {
+          "school": "northwestern",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504356&idx=1&sn=b0a47174ab8e3974bfcf96f736ba5c67&chksm=c36641aa3bf97d6cfaa8368b18e808fb892f6b309f34332335ea71adabcf81f7c1a17252f2d3#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-bnds-26-words",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "sourceType": "school",
+      "publisher": "启航远翥 · 十一学校国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "比较文学与社会",
+        "en-US": "Comparative Literature and Society"
+      },
+      "summary": {
+        "zh-CN": "对不同语言如何表达相似感受产生兴趣，把正向心理学阅读、翻译和文学创作结合起来。",
+        "en-US": "Explored how languages express similar feelings through positive psychology, translation and creative writing."
+      },
+      "curriculum": "AP",
+      "research": {
+        "zh-CN": "整理并翻译七十多种语言中近五百个难以直接对译的词。高一暑期又研究儒学与政治如何共同影响性别观念，阅读数十篇材料，写成近二十页论文。",
+        "en-US": "Studied and translated nearly 500 hard-to-translate words across more than 70 languages. After grade 10, read dozens of sources and wrote nearly 20 pages on Confucianism, politics and ideas about gender."
+      },
+      "activities": {
+        "zh-CN": "从每周参加跨学科知识竞答训练到担任 Quizazz 社长，比赛失利后重新思考训练安排。另有英文诗歌、剧本创作、戏剧和支教经历。",
+        "en-US": "Progressed from weekly interdisciplinary quiz practice to leading Quizazz and rethinking training after setbacks. Also wrote English poetry and scripts, worked in theater and volunteered as a teacher."
+      },
+      "offers": [
+        {
+          "school": "columbia",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505210&idx=1&sn=d3041a41ea061beff13eb4f2327fd037&chksm=c3c444b56412cf0e604c6b4430768e896c6515711bc6cae4f7f40865b1a6485d76b07cf9dc95#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-26-classics",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "古典学与比较文学",
+        "en-US": "Classics and comparative literature"
+      },
+      "summary": {
+        "zh-CN": "同一篇自述列出普林斯顿和牛津两所学校的录取。学生在高一的学长分享会上接触古典学，后来从古代文学中反复出现的食物写起。",
+        "en-US": "The student reported offers from Princeton and Oxford. A talk by older students introduced classics in grade 10, leading to a study of recurring food imagery in ancient texts."
+      },
+      "coursework": {
+        "zh-CN": "每天抽时间学习拉丁语，去北京的大学旁听讲座。暑期赴希腊参加夏校。",
+        "en-US": "Studied Latin daily, attended lectures at universities in Beijing and attended summer school in Greece."
+      },
+      "research": {
+        "zh-CN": "阅读《饥饿之眼》后，写了一篇分析普劳图斯喜剧中饮食描写的短论文。为弄清古罗马人吃到的味道，尝试翻译阿皮基乌斯《论烹饪》中的食谱，自己做了几道菜。",
+        "en-US": "A study of literary depictions of food led to a short paper on meals in the comedies of Plautus. To understand Roman tastes, translated recipes attributed to Apicius and cooked several dishes."
+      },
+      "activities": {
+        "zh-CN": "高一加入爱心社，暑期给北京郊区的流动儿童讲文学。用绘画和游戏帮助孩子理解诗歌，再请他们写身边的事物。还改编希腊神话，和同学组织诗歌共读。",
+        "en-US": "Joined a service club in grade 10 and taught literature to migrant children outside central Beijing. Used games and drawing to introduce poetry, invited children to write, adapted Greek myths and read poetry with peers."
+      },
+      "application": {
+        "zh-CN": "在希腊夏校期间已开始写申请文书，但最终选中的主文书故事到十月中旬才写出来。回顾时特别提到日记和读书笔记对积累素材的帮助。",
+        "en-US": "Began drafting during summer school in Greece. The story ultimately used for the personal statement emerged only in mid-October. Diaries and reading notes helped collect material."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528336&idx=2&sn=58daa5eae103fcd9c0ba2bdb1c4b0608&chksm=c2dfcdd6f613405e22792cbd9dc572923a636b8ae26644777575f3cca5926f92d6e71b5cc7c0#rd"
+          ]
+        },
+        {
+          "school": "oxford",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528336&idx=2&sn=58daa5eae103fcd9c0ba2bdb1c4b0608&chksm=c2dfcdd6f613405e22792cbd9dc572923a636b8ae26644777575f3cca5926f92d6e71b5cc7c0#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-26-art",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "艺术史与现当代艺术",
+        "en-US": "Art history and contemporary art"
+      },
+      "summary": {
+        "zh-CN": "看展时先记录面对作品时的直观感受，再去了解背景。一次在北京 798 的观展经历把对表演的兴趣引向了艺术史。",
+        "en-US": "Began by recording first impressions before reading about the work. A visit to Beijing’s 798 art district helped shift an interest in performance toward art history."
+      },
+      "coursework": {
+        "zh-CN": "高一下学期接触中国传统美学，学习现当代艺术创作。曼哈顿两周夏校期间几乎每天参观博物馆。",
+        "en-US": "Studied traditional Chinese aesthetics in grade 10 and explored making contemporary art. Visited museums almost daily during two weeks of summer school in Manhattan."
+      },
+      "activities": {
+        "zh-CN": "从参加博物馆艺术研究社的活动到担任联合社长。与社员观看莫高窟第 57 窟等比例复制壁画，持续写观展反思。另有朗诵与校内戏剧表演经历。",
+        "en-US": "Became a co-leader of the museum art club. Viewed a full-scale reproduction of Mogao Cave 57 with members and kept exhibition reflections. Also pursued recitation and school theater."
+      },
+      "application": {
+        "zh-CN": "九月初写出较完整的主文书初稿，到早申提交前一天还在调整叙事。整理材料时反思已有实践的局限和下一步想继续探索的问题。",
+        "en-US": "Completed a first full draft in early September and revised its narrative until the day before early submission. Reviewing past work clarified its limits and possible next questions."
+      },
+      "offers": [
+        {
+          "school": "wellesley",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528644&idx=2&sn=a8b5a5ac3e4e7f42c3bdcf45b7334a4d&chksm=c295cdd01f76294066905ae7f844179af816878e628bf63d89ec6ca0c7da194ad4592f1e43a5#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-water",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "环境与土木工程",
+        "en-US": "Environmental and civil engineering"
+      },
+      "summary": {
+        "zh-CN": "申请卡内基梅隆大学工程学院。田间种植和河流污染调查使学生开始关注能源材料与水质检测。",
+        "en-US": "Applied to Carnegie Mellon’s College of Engineering. Field cultivation and an investigation of river pollution sparked interest in energy materials and water quality."
+      },
+      "research": {
+        "zh-CN": "研究以果汁作染料的太阳能电池，改进薄膜厚度控制后，第 13 次实验的效率数据与理论值吻合。另一项研究从河水样本出发，探索提高没食子酸检测灵敏度的方法。",
+        "en-US": "Studied fruit-juice dyes in solar cells. After refining film thickness control, measured efficiency matched the prediction on the thirteenth trial. A second project investigated more sensitive detection of gallic acid in river water."
+      },
+      "activities": {
+        "zh-CN": "学习京剧十三年，从水袖表演和角色配合中理解舞台表达与传统文化。",
+        "en-US": "Studied Peking opera for thirteen years, exploring traditional culture through water sleeve movement and ensemble performance."
+      },
+      "honors": {
+        "zh-CN": "参加太空城比赛，经历连续 24 小时的赛程。",
+        "en-US": "Took part in a 24-hour space settlement competition."
+      },
+      "application": {
+        "zh-CN": "回顾第一次实验失败、田间种植和京剧训练，将实验室与舞台上的坚持写进申请材料。",
+        "en-US": "Drew on an early failed experiment, fieldwork and opera rehearsals to write about persistence on stage and in the laboratory."
+      },
+      "offers": [
+        {
+          "school": "cmu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247518912&idx=3&sn=0941a218b5e7a75ad78907338949a72a&chksm=c2ac14db023e0ee8d54a64c0d606d810b4fd50d4fc49cf636fb84781268cb678e5132084bd72#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-community",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "社会学与城市人际关系",
+        "en-US": "Sociology and urban relationships"
+      },
+      "summary": {
+        "zh-CN": "观察菜市场里熟客与临时顾客受到的不同接待，再对照城市里的陌生人交往，从日常生活中找到社会学问题。",
+        "en-US": "Compared the different treatment of regulars and occasional customers at a market with interactions among strangers in the city."
+      },
+      "activities": {
+        "zh-CN": "加入学校志愿者社团，定期看望社区独居老人。结合《社会学的想象力》的阅读，思考老人的陪伴需求、熟人关系与城市生活节奏。",
+        "en-US": "Visited older adults living alone through a school volunteer club. Reading The Sociological Imagination helped connect companionship, familiar social ties and the pace of city life."
+      },
+      "application": {
+        "zh-CN": "反复修改文书，并与推荐人沟通。申请复盘强调用具体事例让读者看见个性。",
+        "en-US": "Revised essays repeatedly and communicated with recommenders. The reflection emphasizes specific examples that reveal personality."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519167&idx=3&sn=fa943f3a01d82bf2853f3478e1f99fb4&chksm=c222c2d1ecf755d152a527cbca7a313d3cf5f346ca7fdc61dce98b6eebdd7e075ef62311a56a#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-sdsz-25-theater",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "school",
+      "publisher": "北师大实验中学国际部 · 微信公众号",
+      "focus": {
+        "zh-CN": "戏剧与剧场研究",
+        "en-US": "Theater and performance studies"
+      },
+      "summary": {
+        "zh-CN": "从《森林报》对自然的观察延伸到如何用剧场呈现日常生活。读雷曼的《后戏剧剧场》后，开始关注观众怎样在文字之外直接感受舞台空间。",
+        "en-US": "Reading nature observations in The Forest Newspaper led to questions about staging everyday life. Lehmann’s Postdramatic Theatre prompted an interest in what an audience can experience beyond a script."
+      },
+      "application": {
+        "zh-CN": "初中就读女校的经历影响了申请史密斯学院的决定。学生在申请回顾中借泰戈尔的诗谈等待与选择，原文未说明这段感想是否用于正式文书。",
+        "en-US": "Attending a girls’ school influenced the choice of Smith. The published reflection uses Tagore’s poetry to discuss waiting and decisions. It does not identify this as a submitted essay."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519484&idx=2&sn=1f75c6947d433272cde5b0ad8011dd88&chksm=c2f911b55f3b7afdc56911f2b30b7691453cc5bfb0b6b213635952ecb74b87feae1a783eec89#rd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wx-101id-26-heritage",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "media",
+      "publisher": "京城妈妈圈 · 微信公众号",
+      "focus": {
+        "zh-CN": "理工与圆明园主题项目",
+        "en-US": "STEM and an Old Summer Palace project"
+      },
+      "summary": {
+        "zh-CN": "2026 年 6 月报道的导语单独提到一位同时获哈佛和普林斯顿录取的一零一中国际部学生。该生不在正文四位受访者中，报道未披露具体申请专业。",
+        "en-US": "The introduction to a June 2026 report describes a 101 ID student admitted to both Harvard and Princeton, separately from the four interviews. The intended major was not given."
+      },
+      "activities": {
+        "zh-CN": "报道提及推广飞镖运动、花样滑冰，以及与圆明园相关的项目。未说明项目方法和成果。",
+        "en-US": "The report mentions promoting darts, figure skating and a project about the Old Summer Palace without describing its methods or results."
+      },
+      "offers": [
+        {
+          "school": "harvard",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
+        },
+        {
+          "school": "princeton",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
+          ]
         }
       ]
     }
