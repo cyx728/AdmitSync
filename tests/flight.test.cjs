@@ -69,16 +69,17 @@ test("a narrow path clears stacked copy and returns to its original dock",async(
 test("chapter curves vary in both axes and preserve each landing in either direction",async()=>{
   const {chapterPoint}=await import("../scripts/flight.js");
   for(const [id,x1,y1,x2,y2,bow] of [
-    ["intro",.5,.68,.8,.17,.13],["hk",.512,.23,.38,.31,.24],
-    ["summer",.3,.6,.87,.39,-.16],["flags",.87,.39,.125,.19,.22],
-    ["map",.125,.19,.88,.52,-.1],
+    ["intro",.5,.68,.515,.18,.05625],["hk",.842,.385,.115,.265,.19875],
+    ["summer",.3,.6,.86,.34,-.10875],["flags",.86,.34,.13,.23,.20625],
+    ["map",.13,.23,.87,.55,-.1725],
   ]) {
     const a=[x1,y1],b=[x2,1+y2];
     assert.deepEqual(chapterPoint(id,a,b,0,1,1),a);
     assert.deepEqual(chapterPoint(id,a,b,1,1,1),b);
     const [x,y]=chapterPoint(id,a,b,.5,1,1);
     assert.ok(Math.abs(y-.5-(y1+y2)/2-bow)<1e-9);
-    if(id==="hk") assert.ok(x>.68);
+    if(id==="intro") assert.ok(x<.33);
+    if(id==="hk") assert.ok(x>.55 && x<.62 && y-.5>.5);
     for(let i=0;i<=100;i++) {
       const u=i/100,[px,py]=chapterPoint(id,a,b,u,1,1);
       assert.ok(px>.05 && px<.95 && py-u>.06 && py-u<.94);
@@ -90,4 +91,57 @@ test("stacked UK copy has a right-hand corridor",async()=>{
   const {passCopy}=await import("../scripts/flight.js");
   const blocks=[{top:100,bottom:350,clearance:42,right:true}];
   assert.ok(passCopy(180,200,400,blocks)[0]>400*.94);
+});
+
+test("both paper folds point along the actual course even while banking",async()=>{
+  const {aimPlane}=await import("../scripts/flight-heading.js");
+  const {flightModel}=await import("../scripts/dioramas.js");
+  for(const portrait of [false,true]) {
+    const plane=flightModel(portrait);
+    const fold=plane.getObjectByName("Keel").geometry.attributes.position;
+    const forward=plane.position.clone().fromBufferAttribute(fold,1)
+      .sub(plane.position.clone().fromBufferAttribute(fold,0));
+    for(let i=-16;i<=16;i++) {
+      const heading=i*Math.PI/16;
+      aimPlane(plane,heading,.26,.19);
+      const nose=forward.clone().applyQuaternion(plane.quaternion);
+      const alignment=(nose.x*Math.cos(heading)+nose.y*Math.sin(heading))/Math.hypot(nose.x,nose.y);
+      assert.ok(alignment>.999999);
+    }
+  }
+});
+
+test("reversal rebuilds the wake behind the plane and turns without a snap",async()=>{
+  const {flightTrack}=await import("../scripts/flight-heading.js");
+  const track=flightTrack();
+  let pose;
+  for(let i=0;i<=30;i++) pose=track(1+i/60,100+6*i,100+2*i,16*i,"us");
+  assert.ok(Math.abs(pose.heading-Math.atan2(-2,6))<1e-6);
+  for(let i=1;i<=20;i++) {
+    const prev=pose.heading;
+    pose=track(1.5-i/60,280-6*i,160-2*i,480+16*i,"us");
+    assert.ok(Math.abs(pose.heading-prev)<.31);
+    assert.equal(pose.points.length,i+1);
+    assert.ok(pose.points[0].x>pose.points.at(-1).x);
+  }
+  assert.ok(Math.cos(pose.heading-Math.atan2(2,-6))>.999999);
+});
+
+test("each non-orbital chapter settles at its own angle, including on return",async()=>{
+  const {flightTrack,dockAngle}=await import("../scripts/flight-heading.js");
+  const ids=["intro","us","hk","uk","summer","flags","map","about"];
+  for(const direction of [-1,1]) {
+    assert.equal(new Set(ids.map(id=>dockAngle(id,direction))).size,ids.length);
+    for(const id of ids) {
+      const track=flightTrack();
+      let pose;
+      for(let i=0;i<=75;i++) {
+        const gap=Math.max(0,60-i);
+        pose=track(4-direction*gap/60,300-gap*direction,200,16*i,id);
+      }
+      assert.ok(Math.cos(pose.heading-dockAngle(id,direction))>.999999);
+      assert.equal(pose.opacity,0);
+      assert.equal(pose.steering,false);
+    }
+  }
 });

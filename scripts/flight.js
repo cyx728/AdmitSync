@@ -1,5 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
+import { flightTrack, aimPlane } from "./flight-heading.js?v=8b2f9d47b2b9";
 import { followScroll } from "./flight-timing.js?v=cfec6cae8535";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
@@ -8,7 +9,7 @@ const mix=(a,b,t)=>a+(b-a)*t;
 
 // Resting points for chapters without an aircraft in the illustration.
 const anchors={
-  flags:[.87,.39,.074], map:[.125,.19,.074], about:[.88,.52,.07],
+  flags:[.86,.34,.074], map:[.13,.23,.074], about:[.87,.55,.07],
 };
 const smallAnchors={
   flags:[.86,.095,.115], map:[.12,.08,.108], about:[.84,.285,.13],
@@ -29,17 +30,16 @@ function landing(section,compact,portrait,top,height,width) {
       const stacked=copy.width>width*.6;
       const span=Math.min(102,width*(stacked ? .132 : .058),Math.max(0,art.height-copy.height)*.29);
       const us=id==="us";
-      const x=width*(us ? (stacked ? .24 : .8) : (stacked ? .76 : .38));
-      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*(us ? .17 : .31);
+      const x=width*(us ? (stacked ? .27 : .515) : (stacked ? .78 : .115));
+      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*(us ? .18 : .265);
       return [x,Math.max(y,top+span*.75),span];
     }
     const wide=copy.right<width*.56;
     const span=Math.min(109,width*(wide ? .068 : .155),Math.max(0,art.bottom-copy.bottom)*.26);
-    // In landscape the sky is open between the copy and Two IFC. In
-    // portrait use the gap below the buttons, left of the tower crown.
-    const gap=document.documentElement.dataset.time==="day" ? .512 : .604;
-    return wide ? [width*gap,top+height*.23,span] :
-      [width*.36,copy.bottom+scrollY+span*.65+17,span];
+    // Clear of Two IFC and the navigation dots, over the eastern skyline.
+    const daylight=document.documentElement.dataset.time==="day";
+    return wide ? [width*(daylight ? .842 : .875),top+height*.385,span] :
+      [width*.54,copy.bottom+scrollY+span*.73+22,span];
   }
   const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
@@ -90,8 +90,8 @@ function landing(section,compact,portrait,top,height,width) {
   return [px,clamp(py,minimum,top+height-size*.23),size];
 }
 
-// An S turn in document space. Descend on the right of the US copy,
-// cross under it, then follow the open side of the HK heading.
+// On wide screens sweep across the dome towards the harbour. Stacked
+// headings need a separate route through the narrow left margin.
 export function harbourRoute(a,b,us,hk,width,seam) {
   const gutter=Math.min(width*.12,(hk[0]+12)*.54);
   const radius=Math.min(width*.066,Math.max(0,(hk[0]-gutter)*.52));
@@ -105,13 +105,10 @@ export function harbourRoute(a,b,us,hk,width,seam) {
     return [0,1].map(i=>v*v*v*p[i]+3*v*v*t*q[i]+3*v*t*t*r[i]+t*t*t*s[i]);
   };
   if(hk[1]<width*.58) {
-    const corridor=[width*.568,seam];
     return {
       span:Math.min(a[2],b[2]),
       at(t) {
-        if(t<.7) return curve(a,[width*.975,crossY],[width*.596,crossY],corridor,t/.7);
-        return curve(corridor,[width*.556,mix(seam,b[1],.54)],
-          [width*.565,b[1]],b,(t-.7)/.3);
+        return curve(a,[width*.85,crossY],[width*.61,seam],b,t);
       },
     };
   }
@@ -138,7 +135,7 @@ export function globeDeparture() {
   const glide=followScroll();
   let armed=false,furthest=0;
   return (offset,gap,enabled,now,turning=false)=>{
-    if(!enabled || offset<=1 || offset>gap+4 || offset<furthest-48) {
+    if(!enabled || offset<=1 || offset>gap+4 || offset<furthest-1) {
       armed=enabled && Math.abs(offset)<=1;
       glide(0,now,true);
       furthest=0;
@@ -174,17 +171,19 @@ export function passCopy(x,y,width,blocks) {
   return [x,y,0];
 }
 
-// Cubic horizontal handles and vertical bow in viewport units. Keep the
-// endpoints in document space so the path can be retraced on scroll-up.
+// Horizontal control points in viewport widths. The other two values
+// offset each vertical handle from the direct course in viewport heights.
+// The intro banks left, the skyline dives, then the last three legs climb,
+// sweep low and finally rise over the crest heading.
 const turns={
-  intro:[.19,.91,.13], hk:[.96,.68,.24],
-  summer:[.52,.92,-.16], flags:[.86,.19,.22], map:[.12,.79,-.1],
+  intro:[.12,.36,.03,.12], hk:[.78,.43,.45,.08],
+  summer:[.33,.78,-.24,-.05], flags:[.73,.18,.12,.43], map:[.29,.86,-.04,-.42],
 };
 export function chapterPoint(id,a,b,u,width,gap) {
-  const [first,second,bow]=turns[id] || [.32,.68,.12];
+  const [first,second,lift,drop]=turns[id] || [.32,.68,.12,.12];
   const v=1-u;
   const x=a[0]*v*v*v+3*width*u*v*(first*v+second*u)+b[0]*u*u*u;
-  const y=mix(a[1],b[1],u)+4*u*v*gap*bow;
+  const y=mix(a[1],b[1],u)+3*u*v*gap*(lift*v+drop*u);
   return [x,y];
 }
 
@@ -202,6 +201,8 @@ export function startFlight() {
   const scenes=[...document.querySelectorAll(".scene")];
   const earthIndex=scenes.findIndex(section=>section.id==="other");
   const departure=globeDeparture(),followPage=followScroll();
+  const track=flightTrack();
+  let direct=false;
   let handOff,orbitPlanes;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
@@ -273,22 +274,24 @@ export function startFlight() {
     return chapterPoint(scenes[i].id,a,b,u,width,gap);
   }
 
-  function drawTrail(p,y,opacity,sample) {
-    const show=p>.035 && opacity>.01;
-    trail.style.opacity=show?String(opacity):"0";
-    if(!show) return;
+  function drawTrail(points,y,opacity) {
+    if(points.length<2 || opacity<.01) {
+      trail.style.opacity="0";
+      return;
+    }
+    trail.style.opacity=String(opacity);
     let d="",pen="M";
-    const length=Math.min(p,compact.matches ? .49 : .6);
-    for(let j=0;j<=56;j++) {
-      const [x,h]=sample(p-length*(1-j/56));
+    for(const {x,h} of points) {
+      // The wake records actual screen positions. Clip against the copy
+      // where it is now, including when the page has overtaken the plane.
       if(bounds.some(([l,r,a,b],i)=>{
         const pad=i===2 || r-l>width*.64 ? 9 : 0;
-        return x>l+pad && x<r-pad && h>a && h<b;
+        return x>l+pad && x<r-pad && h+y>a && h+y<b;
       })) {
         pen="M";
         continue;
       }
-      d+=pen+x.toFixed(1)+" "+(h-y).toFixed(1);
+      d+=pen+x.toFixed(1)+" "+h.toFixed(1);
       pen="L";
     }
     for(const line of trail.children) line.setAttribute("d",d);
@@ -298,6 +301,7 @@ export function startFlight() {
     frame=0;
     clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
+    const resized=dirty && (width!==document.documentElement.clientWidth || height!==innerHeight);
     if(dirty) layout();
     const y=Math.max(0,scrollY);
     const anchor=stops[earthIndex],gap=stops[earthIndex+1]-anchor;
@@ -312,8 +316,7 @@ export function startFlight() {
     if(exit ? exit.moving : p!==target) wake();
     const i=Math.floor(p),next=Math.min(i+1,path.length-1),f=p-i;
     const arc=quiet?0:Math.sin(Math.PI*f);
-    // The last curve shares this endpoint, so its trail follows the glider
-    // across the open sky as the daylight photograph changes.
+    // Reposition the harbour dock when the daylight photograph changes.
     if(harbourGlide) {
       harbourGlide.mix=quiet ? 1 : ease(clamp((now-harbourGlide.start)/950));
       path[2][0]=mix(harbourGlide.x,landingX,harbourGlide.mix);
@@ -323,12 +326,15 @@ export function startFlight() {
         harbourGlide=null;
       }
     }
-    const blend=exit ? ease(f) : approach(quiet?Math.round(p):p);
-    const orbit=!exit && blend===0;
-    handOff?.(orbit,!!exit);
+    // Retrace an interrupted departure from the same live orbit pose
+    // instead of jumping across to the normal summer-to-globe approach.
+    direct=!!exit || (direct && !quiet && i===earthIndex && f>0);
+    const blend=direct ? ease(f) : approach(quiet?Math.round(p):p);
+    const orbit=!direct && blend===0;
+    handOff?.(orbit,direct);
     const shift=p===target ? 0 : y-mix(stops[i],stops[next],f);
     let curve=route;
-    if(exit) {
+    if(direct) {
       const [cx,cy,scale]=launch;
       const pos=orbitPlanes[Number(portrait.matches)].position;
       const start=[cx+pos.x*scale,cy-pos.y*scale];
@@ -351,30 +357,24 @@ export function startFlight() {
       span=mix(span,crossing.span,tuck);
     }
     const plane=currentPlane();
-    const [px,py]=sample(p-.005),[nx,ny]=sample(p+.005);
-    const heading=Math.atan2(ny-py,nx-px);
     const dt=last?Math.min(now-last,80):16;
     last=now;
     const follow=1-Math.exp(-dt/145);
     mx+=follow*(tx-mx);
     my+=follow*(ty-my);
     const aim=quiet?0:1-ease(clamp(p*2.8));
-    const turn=exit ? ease(clamp((1-f)/.28)) : ease(clamp(arc*1.45));
-    // Keep the current steering pose as the centre of three slow oscillations.
-    // Accumulating visible time avoids a sudden change after switching tabs.
+    const dock=Math.round(p),id=scenes[dock].id;
+    const pose=track(p,x,worldY-y,now,id,compact.matches,quiet || orbit || resized);
+    if(pose.steering && !quiet && !orbit) wake();
     if(aim) flightTime+=dt/1000;
     const drift=aim*Math.PI/180;
-    // Bank around the fuselage and gently aim the nose, without translating
-    // the aircraft toward the pointer. Screen y and model y are opposite.
-    const z=-(heading+.36)*turn+aim*(.054*mx-.127*my)+drift*.42*Math.sin(flightTime*1.19);
-    plane.rotation.set(
-      .27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93),
-      .22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76),
-      z,"ZXY"
-    );
+    const pointer=(aim*(.054*mx-.127*my)+drift*.42*Math.sin(flightTime*1.19))*(1-ease(clamp(p/.065)));
+    const roll=.27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93);
+    const pitch=.22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76);
+    aimPlane(plane,pose.heading+pointer,roll,pitch);
     if(orbitPlanes && blend<1) {
       const pilot=orbitPlanes[Number(portrait.matches)];
-      plane.quaternion.slerp(pilot.quaternion,1-(exit ? ease(clamp(f/.25)) : blend));
+      plane.quaternion.slerp(pilot.quaternion,1-ease(clamp(blend/.19)));
       span=mix(pilot.scale.x*launch[2],span,blend);
     }
     const light=lightAircraft(plane,document.documentElement.dataset.time,1-ease(clamp(Math.abs(p-5)*1.75)));
@@ -389,13 +389,13 @@ export function startFlight() {
     const ready=!orbit && (scenes[i].id!=="intro" || !!scenes[i].querySelector("canvas.art"));
     if(ready && planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(worldY-y-side/2)+"px,0) scale("+side/pixels+")";
-    overlay.classList.toggle("cruising",p>.72);
+    overlay.classList.toggle("cruising",!quiet && !orbit && dock>0 && Math.abs(p-dock)<.004);
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    drawTrail(p,y,quiet || orbit ? 0 : Math.min(1,p*4)*(.72+.22*arc)*(exit ? 1 : blend),sample);
-    const pose=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,light.r,light.g,light.b].join("/");
-    if(ready && previousPose!==pose) {
+    drawTrail(pose.points,y,quiet || orbit ? 0 : pose.opacity*(.78+.18*arc));
+    const key=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,light.r,light.g,light.b].join("/");
+    if(ready && previousPose!==key) {
       renderer.render(scene,camera);
-      previousPose=pose;
+      previousPose=key;
     }
     if(aim && ready) {
       if(Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
