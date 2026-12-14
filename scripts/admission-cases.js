@@ -227,6 +227,7 @@
       url.searchParams.set("school", offer.school);
       url.searchParams.set("lang", document.documentElement.lang);
       const link = externalLink(url.href, name(offer.school));
+      markEarlyOffer(link, offer);
       link.title = txt("查看院校时间线", "School timeline");
       row.append(link);
       if (offer.round || offer.route) row.append(node("span", "", offer.round || local(offer.route)));
@@ -244,6 +245,14 @@
     }
     body.append(notes, results);
     return body;
+  }
+
+  function markEarlyOffer(element, offer) {
+    if (!offer.newEarly) return;
+    const badge = node("sup", "case-new", "NEW");
+    badge.title = txt("2027 秋季早申录取", "Fall 2027 early admission");
+    badge.setAttribute("aria-label", badge.title);
+    element.append(badge);
   }
 
   function profileRow(profile, matchedSchools, highlighted) {
@@ -277,7 +286,11 @@
     subject.append(node("small", "", parts.filter(Boolean).join(" · ") || txt("成绩未披露", "Grades not disclosed")));
     const targets = node("span", "case-targets");
     const visible = highlighted.length ? highlighted : offers;
-    for (const offer of visible.slice(0, 2)) targets.append(node("span", "", name(offer.school)));
+    for (const offer of visible.slice(0, 2)) {
+      const target = node("span", "", name(offer.school));
+      markEarlyOffer(target, offer);
+      targets.append(target);
+    }
     if (visible.length > 2) targets.append(node("small", "", "+" + (visible.length - 2)));
     summary.append(place, subject, targets);
     row.append(summary);
@@ -302,12 +315,16 @@
     }
     const { profiles, regionalReports, intakes, checkedOn } = data;
     const full = [...counts.values()].filter(n => n >= 3).length;
-    byId("case-intro").textContent = txt(
-      "2024–2026 年本科入学 · " + profiles.length + " 位申请者，" + counts.size + " 所院校。其中 " + full + " 所院校收录了至少 3 份案例。",
-      "2024–2026 entry · " + profiles.length + " applicants across " + counts.size + " schools. " + full + " schools have at least 3 profiles.");
+    const years = Math.min(...intakes) + "–" + Math.max(...intakes);
+    byId("case-intro").textContent = years + txt(
+      " 年本科入学 · " + profiles.length + " 位申请者，" + counts.size + " 所院校。其中 " + full + " 所院校收录了至少 3 份案例。",
+      " entry · " + profiles.length + " applicants across " + counts.size + " schools. " + full + " schools have at least 3 profiles.");
     const method = document.querySelector(".case-method");
     method.querySelector("summary").textContent = txt("筛选口径与来源说明", "How to read these profiles");
     method.querySelector("p").textContent = txt(
+      "NEW 标记 2027 秋季提前录取。展开可查看 ED I、芝大 SSEN 或 QuestBridge 匹配等具体渠道。",
+      "NEW marks early offers for fall 2027. Expand a row for the admission route, such as ED I, UChicago SSEN or QuestBridge Match. "
+    ) + txt(
       "按申请时就读地归类，缺少学校信息时采用原文明确的申请所在地。年份按本科入学届别，含提前批、附条件录取及学校公布的升学去向。专业筛选优先采用逐校专业。未列逐校专业时按案例中的申请或学习方向归类，文书主题不作专业。课程体系只按明确披露的信息归类，单科选课或考试不能确定体系。两个筛选项的数字为其余条件下的申请人数。每人每校只计一次。同一人的多份录取合并展示。跨来源合并时注明判断依据，学校与机构的材料可在详情中分别查阅。成绩沿用原量表，未披露的项目不推算。本站未独立核验录取信。公开样本有选择偏差，不能据此推算录取率。",
       "Region follows the school attended, or the stated application location when necessary. Entry years include early and conditional offers and school-reported destinations. The major filter uses school-specific subjects when available, otherwise the reported field of interest or study. Essay topics do not count. Individual courses or exams do not establish a curriculum. Both menus count applicants matching the other filters. Each applicant is counted once per school. Where records from different publishers are grouped, the profile explains the match and links to the sources. Scores retain the original scales. Missing details are not estimated. Offer letters have not been independently verified. These selected reports cannot establish admission rates.");
     method.querySelector("a").textContent = txt("下载案例数据", "Download profiles") + " · JSON · " + checkedOn;

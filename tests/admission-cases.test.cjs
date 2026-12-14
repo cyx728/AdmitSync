@@ -15,7 +15,7 @@ function translated(text) {
 }
 
 test("case records have traceable school offers and bilingual summaries", () => {
-  assert.deepEqual(intakes, [2026, 2025, 2024]);
+  assert.deepEqual(intakes, [2027, 2026, 2025, 2024]);
   assert.equal(new Set(profiles.map(p => p.id)).size, profiles.length);
   const records = new Set();
   const sources = new Set();
@@ -66,6 +66,22 @@ test("case records have traceable school offers and bilingual summaries", () => 
           sources.add(href);
         }
       }
+    }
+  }
+});
+
+test("Shanghai schools are searchable and NEW identifies only sourced Fall 2027 early offers", () => {
+  for (const id of ["shsid", "pinghe"]) {
+    for (const year of [2025, 2026]) {
+      assert.ok(profiles.some(p => p.origin === "SH" && p.highSchool === id && p.year === year));
+    }
+  }
+  assert.ok(profiles.some(p => p.offers.some(o => o.newEarly)));
+  for (const p of profiles) {
+    for (const offer of p.offers.filter(o => o.newEarly)) {
+      assert.equal(p.year, 2027);
+      assert.ok(offer.round || offer.route, p.id);
+      assert.ok(offer.sources.length);
     }
   }
 });

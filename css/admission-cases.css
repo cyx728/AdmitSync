@@ -103,6 +103,17 @@
 .case-targets small { margin: 0; }
 .case-focus .case-match { color: var(--blue); }
 .case-offer.is-match small { color: var(--blue); }
+.case-new {
+  display: inline-block;
+  vertical-align: super;
+  margin-inline-start: 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #c52433;
+  color: #fff;
+  font: 700 9px/1.1 system-ui, sans-serif;
+  letter-spacing: .035em;
+}
 .case-body {
   display: grid;
   grid-template-columns: 1.3fr 1fr;

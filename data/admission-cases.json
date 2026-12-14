@@ -1,6 +1,7 @@
 {
   "checkedOn": "2026-12-14",
   "intakes": [
+    2027,
     2026,
     2025,
     2024
@@ -48,6 +49,28 @@
         "en-US": "For 2026 early admission, the 101 ID WashU example lists TOEFL 105+ and SAT 1500+. The Carnegie Mellon example lists TOEFL 110+ and SAT 1500+. Score bands alone cannot distinguish these applicants from other profiles, so neither increases the count."
       },
       "highSchool": "101id"
+    },
+    {
+      "origin": "SH",
+      "highSchool": "shsid",
+      "year": 2027,
+      "publisher": "上海新航道 · 芝大首批统计",
+      "url": "https://sh.xhd.cn/m/cz/bangdan/968955.html",
+      "summary": {
+        "zh-CN": "截至 2026 年 9 月 19 日，机构统计上中国际收到芝加哥大学 2027 秋季首批 ED0 录取 1 份。仅为校级统计，不计入个人案例。",
+        "en-US": "As of September 19, 2026, the first UChicago ED0 release for fall 2027 included 1 offer for SHSID. These school totals are excluded from individual counts."
+      }
+    },
+    {
+      "origin": "SH",
+      "highSchool": "pinghe",
+      "year": 2027,
+      "publisher": "上海新航道 · 芝大首批统计",
+      "url": "https://sh.xhd.cn/m/cz/bangdan/968955.html",
+      "summary": {
+        "zh-CN": "截至 2026 年 9 月 19 日，机构统计上海平和收到芝加哥大学 2027 秋季首批 ED0 录取 2 份。仅为校级统计，不计入个人案例。",
+        "en-US": "As of September 19, 2026, the first UChicago ED0 release for fall 2027 included 2 offers for Pinghe. These school totals are excluded from individual counts."
+      }
     }
   ],
   "profiles": [
@@ -138,7 +161,6 @@
         "zh-CN": "计算机、AI 与数据科学",
         "en-US": "Computing, AI & data science"
       },
-      "academics": "SAT 1510 · TOEFL 112",
       "summary": {
         "zh-CN": "在交通 AI 暑研中带队编程和撰写论文，研究注意力机制。另做计算机视觉及界面自动化项目，交通论文处于准备投稿阶段。还发起 AI 艺术交流社群，带领社团开发学校聊天机器人页面。",
         "en-US": "Led coding and writing in a transport AI summer project on attention mechanisms. Also researched computer vision and interface automation. The transport paper was being prepared for submission. Started an AI art community and led the development of a school chatbot page."
@@ -231,7 +253,17 @@
       "application": {
         "zh-CN": "机构记录显示，申请者在阿里云实习中负责游戏框架项目并取得企业推荐信。原文未说明具体投递给哪些院校。",
         "en-US": "The agency reports that the applicant led a game framework project at Alibaba Cloud and obtained a company recommendation. Recipient schools were not specified."
-      }
+      },
+      "research": {
+        "zh-CN": "在交通 AI 暑研组负责主要编程、论文写作及导师沟通，研究注意力机制和数据维度，论文准备投往 WCTRS 2026。另以第一作者开展视觉与界面自动化研究，机构称部分指标最高提升 3.1%。",
+        "en-US": "Led programming, writing and mentor communication on a transport AI study of attention and dimensionality. Prepared a WCTRS 2026 submission. An agency reports improvements of up to 3.1% on some metrics in separate first-author work on vision and interface automation."
+      },
+      "highSchool": "shsid",
+      "activities": {
+        "zh-CN": "创办 AI 艺术交流社群和 StandardCAS 技术社团，带队做出校园聊天机器人页面。担任学校 STEM 部门助教，审阅研究提案并辅导论文写作。为校刊 Peer Advisor 搭建采访转录系统。",
+        "en-US": "Founded an AI art community and StandardCAS, whose team built a school chatbot page. Reviewed proposals and mentored writers for the STEM department. Built an interview transcription system for Peer Advisor."
+      },
+      "tests": "SAT 1510 · TOEFL 112"
     },
     {
       "id": "md-23801",
@@ -1432,7 +1464,8 @@
       ],
       "majorIds": [
         "economics"
-      ]
+      ],
+      "highSchool": "wlsa"
     },
     {
       "id": "md-24027",
@@ -1701,7 +1734,8 @@
             "health"
           ]
         }
-      ]
+      ],
+      "highSchool": "wlsa"
     },
     {
       "id": "md-24158",
@@ -2054,7 +2088,8 @@
             "stats"
           ]
         }
-      ]
+      ],
+      "highSchool": "jianping"
     },
     {
       "id": "md-24252",
@@ -2250,7 +2285,8 @@
       ],
       "majorIds": [
         "economics"
-      ]
+      ],
+      "highSchool": "wenqi"
     },
     {
       "id": "md-24042",
@@ -3900,7 +3936,6 @@
         "zh-CN": "化学",
         "en-US": "Chemistry"
       },
-      "academics": "IB 42/42 · SAT 1570 · TOEFL 111",
       "summary": {
         "zh-CN": "在英才计划中做计算化学，参加 Garcia 暑研和交大材料项目。带领化学社、Girls in STEM 和合唱团。",
         "en-US": "Studied computational chemistry, attended Garcia and a materials program at Shanghai Jiao Tong, and led chemistry, Girls in STEM and choir groups."
@@ -3925,7 +3960,18 @@
       ],
       "majorIds": [
         "chemistry"
-      ]
+      ],
+      "research": {
+        "zh-CN": "在英才计划中研究计算化学，参加 Garcia 暑期研究项目及上海交大钱学森计划的材料项目。",
+        "en-US": "Pursued computational chemistry through the Talent Program, attended Garcia summer research and studied materials through Shanghai Jiao Tong’s Qian Xuesen program."
+      },
+      "grades": "IB 42/42",
+      "highSchool": "pinghe",
+      "activities": {
+        "zh-CN": "担任化学社社长、合唱团团长和 Girls in STEM 负责人，后者在全国发展到一千多名成员。",
+        "en-US": "Led the chemistry club, choir and Girls in STEM, which grew to over a thousand members across China."
+      },
+      "tests": "SAT 1570 · TOEFL 111"
     },
     {
       "id": "md-23461",
@@ -4196,7 +4242,8 @@
       ],
       "majorIds": [
         "earth"
-      ]
+      ],
+      "highSchool": "ulink"
     },
     {
       "id": "md-23499",
@@ -4290,7 +4337,8 @@
       "majorIds": [
         "biology",
         "health"
-      ]
+      ],
+      "highSchool": "wlsa"
     },
     {
       "id": "md-23519",
@@ -4748,7 +4796,8 @@
       "majorIds": [
         "physics",
         "math"
-      ]
+      ],
+      "highSchool": "qibao"
     },
     {
       "id": "md-23639",
@@ -4812,7 +4861,8 @@
       "majorIds": [
         "economics",
         "business"
-      ]
+      ],
+      "highSchool": "efz"
     },
     {
       "id": "md-23630",
@@ -5325,7 +5375,20 @@
         "chemistry",
         "physics",
         "math"
-      ]
+      ],
+      "research": {
+        "zh-CN": "发表水系锌电池论文，研究回收方案及可调透明度的太阳能窗板。另有适老手表和仿生驱蚊项目。",
+        "en-US": "Published on aqueous zinc batteries, investigated recycling and adjustable solar windows, and worked on a smartwatch for seniors and a biomimetic mosquito repellent."
+      },
+      "highSchool": "shsid",
+      "activities": {
+        "zh-CN": "参加 STEM Doge、特殊儿童帮扶社和理工学习小组。",
+        "en-US": "Participated in STEM Doge, a club supporting children with special needs and a STEM study group."
+      },
+      "honors": {
+        "zh-CN": "物理碗铜奖。上海市青少年科技创新大赛十年级一等奖、十一年级二等奖。",
+        "en-US": "Physics Bowl bronze and first and second prizes in grades 10 and 11 respectively at the Shanghai youth science and technology fair."
+      }
     },
     {
       "id": "md-23710",
@@ -5514,8 +5577,8 @@
         "en-US": "Studied flexible self-healing zinc-ion batteries and presented particle physics research at workshops. Pursued birding, amateur radio and wildlife photography."
       },
       "honors": {
-        "zh-CN": "ISEF 材料科学二等奖及两项专项奖",
-        "en-US": "ISEF second grand award in materials science and two special awards"
+        "zh-CN": "ISEF 材料科学二等奖及两项专项奖，BPhO、UKChO、BBO 金奖，物理碗全球前百，加拿大物理竞赛前二十。校方还列出丘成桐化学奖决赛和全国一等奖。",
+        "en-US": "ISEF second place in materials science and two special awards, BPhO, UKChO and BBO gold, Physics Bowl global top 100 and Canadian Physics Prize Exam top 20. The school also lists a Yau chemistry final and a national first prize."
       },
       "offers": [
         {
@@ -5528,6 +5591,25 @@
       "majorIds": [
         "materials",
         "physics"
+      ],
+      "research": {
+        "zh-CN": "参与上海交通大学中微子研究，在研讨会上报告粒子物理项目。另研究柔性自修复锌离子电池。",
+        "en-US": "Worked on neutrino research at Shanghai Jiao Tong University and presented particle physics work at a symposium. Also studied flexible, self-healing zinc-ion batteries."
+      },
+      "highSchool": "shsid",
+      "activities": {
+        "zh-CN": "负责观鸟、电子和物理竞赛社团，另有业余无线电和自然摄影经历。两校发布的姓名、录取年度、ISEF 获奖与观鸟经历吻合，合并收录。",
+        "en-US": "Led birding, electronics and physics competition clubs and pursued amateur radio and nature photography. Both schools identify the same student, year, ISEF recognition and birding interest."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "上中国际 2025 届荣誉学生 · 第 1 位",
+            "en-US": "SHSID 2025 honors student 1"
+          },
+          "url": "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm",
+          "sourceType": "school"
+        }
       ]
     },
     {
@@ -10773,6 +10855,2573 @@
           ]
         }
       ]
+    },
+    {
+      "id": "early27-ph-emory",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "IB 课程与美国本科早申",
+        "en-US": "IB and early admission"
+      },
+      "summary": {
+        "zh-CN": "上海平和 IB 学生在完成校内课程的同时准备 SAT。2026 年 12 月 11 日的录取报道分别列出平和与领科两名学生的标化成绩，未披露具体申请专业。",
+        "en-US": "An IB student at Pinghe prepared for the SAT alongside schoolwork. The December 11 announcement lists separate scores for two Shanghai admits and gives no intended major."
+      },
+      "highSchool": "pinghe",
+      "curriculum": "IB",
+      "tests": "SAT 1520 · TOEFL 5.5",
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.landwave.cn/zx_news/8105"
+          ],
+          "round": "ED I",
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-ulink-emory",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "IB 课程与美国本科早申",
+        "en-US": "IB and early admission"
+      },
+      "summary": {
+        "zh-CN": "领科 IB 学生在 2026 年 12 月获埃默里大学早申录取。学生在录取后回顾了 SAT 备考经历，认为最终成绩对申请很重要。公开材料没有说明专业和校内分数。",
+        "en-US": "An IB student at Ulink received an early offer in December 2026 and described the importance of SAT preparation in a note to the teaching team. The announcement gives no major or school grades."
+      },
+      "highSchool": "ulink",
+      "curriculum": "IB",
+      "tests": "SAT 1560 · IELTS 8.0",
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.landwave.cn/zx_news/8105"
+          ],
+          "round": "ED I",
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-anthropology-emory",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "新东方 · 美本精英计划",
+      "focus": {
+        "zh-CN": "人类学与家庭文化",
+        "en-US": "Anthropology and family culture"
+      },
+      "summary": {
+        "zh-CN": "2026 年 12 月的北京地区早申报道介绍了一位通过 ED I 获录的学生。文章没有把这位学生明确对应到某一所高中，分数来自文中个人录取海报。",
+        "en-US": "A December 2026 roundup of early decisions in Beijing profiles an ED I admit. The report does not identify the individual’s school. Scores appear in the student’s offer announcement."
+      },
+      "tests": "SAT 1540 · TOEFL 5.5",
+      "courseworkLabel": {
+        "zh-CN": "AP 考试",
+        "en-US": "AP exams"
+      },
+      "coursework": {
+        "zh-CN": "三门 AP 考试获 5 分，未列出科目。",
+        "en-US": "Earned 5s on three AP exams. Subjects were not reported."
+      },
+      "research": {
+        "zh-CN": "从自己的家庭文化背景出发，运用田野调查探索人类学问题。报道没有给出研究地点、样本或论文发表情况。",
+        "en-US": "Drew on family cultural traditions to investigate anthropological questions through fieldwork. The account does not specify the site, sample or publication status."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://mtoutiao.xdf.cn/toefl/202612/15559824.html"
+          ],
+          "round": "ED I",
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "anthropology"
+      ]
+    },
+    {
+      "id": "early27-math-uchicago",
+      "year": 2027,
+      "origin": "CN",
+      "sourceType": "agency",
+      "publisher": "启德留学",
+      "focus": {
+        "zh-CN": "数理问题与复杂系统",
+        "en-US": "Quantitative reasoning and complex systems"
+      },
+      "summary": {
+        "zh-CN": "广州学生通过芝加哥大学 2027 秋季首轮 SSEN 获得录取。顾问回顾中描述了数理探索兴趣，未确认正式专业。",
+        "en-US": "A Guangzhou student was admitted in the first SSEN round for fall 2027. The counselor describes mathematical interests without specifying a major."
+      },
+      "coursework": {
+        "zh-CN": "先通过阅读和项目探索学术兴趣，之后参加芝大夏校，体验课堂讨论与教学方式。",
+        "en-US": "Explored academic interests through reading and projects, then attended UChicago’s summer program to experience its classes and discussions."
+      },
+      "application": {
+        "zh-CN": "文书围绕如何分析复杂问题展开。顾问介绍，学生会提出判断，再通过质疑和讨论检查推理过程，必要时修正原来的观点。",
+        "en-US": "The writing highlighted how the student approaches complex problems, tests initial judgments through debate and revises conclusions when challenged."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://eic.org.cn/news/detail/10ba4d3036b74c9e90a52430fd26c348"
+          ],
+          "route": {
+            "zh-CN": "ED0 · 芝大夏校提前录取（SSEN）",
+            "en-US": "ED0 · Summer Student Early Notification (SSEN)"
+          },
+          "newEarly": true
+        }
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "广州案例转载 · 地区及申请过程",
+            "en-US": "Guangzhou case report · Location and application process"
+          },
+          "sourceType": "media",
+          "url": "https://www.sohu.com/a/1079096627_121124020"
+        }
+      ],
+      "majorIds": [
+        "math"
+      ]
+    },
+    {
+      "id": "early27-art-uchicago",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "比邻 · 国际教育联盟转载",
+      "focus": {
+        "zh-CN": "视觉艺术、心理学与比较人类发展",
+        "en-US": "Visual arts, psychology and comparative human development"
+      },
+      "summary": {
+        "zh-CN": "在芝大申请表中同时填报艺术和社会科学方向。机构回顾中明确区分了两位学生的专业兴趣，未说明就读地区。",
+        "en-US": "Listed interests across art and the social sciences. The agency distinguished two applicants by subject choices but did not identify their school locations."
+      },
+      "application": {
+        "zh-CN": "通过暑期项目渠道申请，两位学生都于 2026 年 10 月 2 日获录。文章只给出两份材料分别于 9 月 13 日和 19 日提交，未指明个人对应日期。",
+        "en-US": "Both applicants received decisions on October 2, 2026. The account gives September 13 and 19 as the two filing dates without tying either date to a specific student."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://www.jingsailian.com/liuxue/1655351.html"
+          ],
+          "route": {
+            "zh-CN": "ED0 · 芝大夏校提前录取（SSEN）",
+            "en-US": "ED0 · Summer Student Early Notification (SSEN)"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "art",
+        "psychology"
+      ]
+    },
+    {
+      "id": "early27-bio-uchicago",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "比邻 · 国际教育联盟转载",
+      "focus": {
+        "zh-CN": "未定专业、人类学与生物学",
+        "en-US": "Undecided, anthropology and biology"
+      },
+      "summary": {
+        "zh-CN": "学生在芝大申请中保留未定专业选项，同时列出人类学和生物学作为意向领域。",
+        "en-US": "Kept the undecided option on the application while identifying anthropology and biology as possible areas of study."
+      },
+      "application": {
+        "zh-CN": "参加芝大夏校后通过 SSEN 提交申请，2026 年 10 月 2 日收到录取。机构没有公布个人标化、校内成绩或文书原文。",
+        "en-US": "Applied through SSEN after UChicago summer study and received an offer on October 2, 2026. Individual grades, scores and essay text were not published."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://www.jingsailian.com/liuxue/1655351.html"
+          ],
+          "route": {
+            "zh-CN": "ED0 · 芝大夏校提前录取（SSEN）",
+            "en-US": "ED0 · Summer Student Early Notification (SSEN)"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "undecided",
+        "anthropology",
+        "biology"
+      ]
+    },
+    {
+      "id": "early27-overseas-uchicago",
+      "year": 2027,
+      "origin": "UN",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "海外高中与芝大早申",
+        "en-US": "UChicago early admission from an overseas high school"
+      },
+      "summary": {
+        "zh-CN": "2026 年 10 月的机构报道引述家长反馈，确认一位就读海外高中的学生取得 SAT 1540 并获芝大 ED0 录取。报道没有说明高中所在国家及专业。",
+        "en-US": "In October 2026 a parent reported an SAT score of 1540 and an ED0 offer from UChicago. The student attended high school overseas. The country and field of study were not specified."
+      },
+      "tests": "SAT 1540",
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://m.landwave.cn/toefl_news/7612"
+          ],
+          "route": {
+            "zh-CN": "ED0 · 芝大夏校提前录取（SSEN）",
+            "en-US": "ED0 · Summer Student Early Notification (SSEN)"
+          },
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-aerospace-princeton",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Newark Board of Education",
+      "focus": {
+        "zh-CN": "机械与航空航天工程",
+        "en-US": "Mechanical and aerospace engineering"
+      },
+      "summary": {
+        "zh-CN": "希望把数学兴趣用到工程设计中，长期目标是到美国航天局工作。学区录取公告与普林斯顿校报记者对同一名学生的采访相互印证。",
+        "en-US": "Aiming for a career at NASA, the student hopes to apply mathematics to engineering. The district announcement and the Princeton student newspaper interview describe the same admit."
+      },
+      "highSchool": "bard-newark",
+      "honors": {
+        "zh-CN": "获 QuestBridge 四年全额奖学金。",
+        "en-US": "Received a four-year full scholarship through QuestBridge."
+      },
+      "coursework": {
+        "zh-CN": "在高中阶段修读大学层次的课程。",
+        "en-US": "Completed college-level coursework while in high school."
+      },
+      "activities": {
+        "zh-CN": "担任排球队副攻。在球队中体验到协助他人的乐趣，进一步明确了学习工程的动机。",
+        "en-US": "Played middle blocker in volleyball. Enjoying the chance to help teammates reinforced an interest in engineering."
+      },
+      "application": {
+        "zh-CN": "学生在校报采访中说，普林斯顿一直是自己的第一选择，重视申请中可以同时呈现个人经历与学术成果。",
+        "en-US": "Told the campus newspaper that Princeton was a longtime first choice and valued presenting personal experiences alongside academic accomplishments."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://www.nps.k12.nj.us/press-releases/three-newark-public-schools-seniors-earn-full-four-year-questbridge-scholarships/"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "references": [
+        {
+          "label": {
+            "zh-CN": "普林斯顿校报 · 2031 届录取生采访",
+            "en-US": "The Daily Princetonian · Class of 2031 interviews"
+          },
+          "url": "https://www.dailyprincetonian.com/article/2026/12/princeton-news-class-of-2031-questbridge-scholarship-recipients",
+          "sourceType": "media"
+        }
+      ],
+      "majorIds": [
+        "mechanical",
+        "engineering"
+      ]
+    },
+    {
+      "id": "early27-economics-wlu",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Newark Board of Education",
+      "focus": {
+        "zh-CN": "工商管理与经济学",
+        "en-US": "Business management and economics"
+      },
+      "summary": {
+        "zh-CN": "计划在本科阶段探索管理与经济学，再考虑进入法学院。与同校另外两位学生分别获不同大学提前录取。",
+        "en-US": "Plans to explore management and economics before considering law school. Three classmates received early offers from three different institutions."
+      },
+      "highSchool": "bard-newark",
+      "honors": {
+        "zh-CN": "美国国家荣誉学会成员，获 QuestBridge 四年全额奖学金。",
+        "en-US": "National Honor Society member and recipient of a full four-year QuestBridge scholarship."
+      },
+      "coursework": {
+        "zh-CN": "在高中阶段修读大学层次的课程。",
+        "en-US": "Completed college-level coursework while in high school."
+      },
+      "activities": {
+        "zh-CN": "与其他高中学生合作，开展面向青少年的投票意识宣传。",
+        "en-US": "Worked with students at other high schools on youth voter awareness."
+      },
+      "offers": [
+        {
+          "school": "washington-lee",
+          "sources": [
+            "https://www.nps.k12.nj.us/press-releases/three-newark-public-schools-seniors-earn-full-four-year-questbridge-scholarships/"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "business",
+        "economics"
+      ]
+    },
+    {
+      "id": "early27-journalism-denison",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Newark Board of Education",
+      "focus": {
+        "zh-CN": "新闻与英语",
+        "en-US": "Journalism and English"
+      },
+      "summary": {
+        "zh-CN": "希望从事新闻报道，计划在丹尼森大学学习新闻学，也在考虑搭配英语专业。",
+        "en-US": "A prospective reporter intends to study journalism at Denison and is considering adding English."
+      },
+      "highSchool": "bard-newark",
+      "honors": {
+        "zh-CN": "获 QuestBridge 四年全额奖学金。",
+        "en-US": "Received a four-year full scholarship through QuestBridge."
+      },
+      "coursework": {
+        "zh-CN": "在高中阶段修读大学层次的课程。",
+        "en-US": "Completed college-level coursework while in high school."
+      },
+      "activities": {
+        "zh-CN": "担任学生会秘书，参与年鉴编写，同时参加网球和垒球运动。",
+        "en-US": "Served as student government secretary, contributed to the yearbook and played tennis and softball."
+      },
+      "offers": [
+        {
+          "school": "denison",
+          "sources": [
+            "https://www.nps.k12.nj.us/press-releases/three-newark-public-schools-seniors-earn-full-four-year-questbridge-scholarships/"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "journalism",
+        "languages"
+      ]
+    },
+    {
+      "id": "early27-law-columbia",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Cuyahoga Heights Schools",
+      "focus": {
+        "zh-CN": "政治学与哲学",
+        "en-US": "Political science and philosophy"
+      },
+      "summary": {
+        "zh-CN": "计划在政治学与哲学之间选择本科方向，长期目标是从事法律工作。",
+        "en-US": "Considering political science or philosophy at Columbia with a longer-term goal of working in law."
+      },
+      "highSchool": "cuyahoga-heights",
+      "honors": {
+        "zh-CN": "获 AP Scholar with Distinction，入围美国国家优秀奖学金半决赛。曾多次入选校内荣誉榜，另获 QuestBridge 四年全额奖学金。",
+        "en-US": "AP Scholar with Distinction, National Merit Semifinalist and school honor roll recognition. Awarded a four-year QuestBridge scholarship."
+      },
+      "activities": {
+        "zh-CN": "十一、十二年级连续担任模拟法庭队长，十二年级兼任越野跑队联合队长。另有模拟联合国、国家荣誉学会、田径与国际象棋经历。",
+        "en-US": "Captained mock trial in grades 11 and 12 and co-captained cross country as a senior. Also pursued Model UN, National Honor Society, track and chess."
+      },
+      "offers": [
+        {
+          "school": "columbia",
+          "sources": [
+            "https://www.cuyhts.org/article/3643432"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "politics",
+        "philosophy"
+      ]
+    },
+    {
+      "id": "early27-politics-smith",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Marshall County Schools",
+      "focus": {
+        "zh-CN": "政治学与法律",
+        "en-US": "Political science and law"
+      },
+      "summary": {
+        "zh-CN": "计划在史密斯学院学习政治学，之后申请法学院。学区在 2026 年 12 月公布录取和奖学金。",
+        "en-US": "Plans to study political science at Smith before applying to law school. The district announced the offer and scholarship in December 2026."
+      },
+      "highSchool": "marshall-ky",
+      "honors": {
+        "zh-CN": "获 QuestBridge 四年全额奖学金。",
+        "en-US": "Received a four-year full scholarship through QuestBridge."
+      },
+      "activities": {
+        "zh-CN": "在行进乐队、管乐团和爵士乐队演出，参加射箭队比赛，并担任校内青年社团主席。",
+        "en-US": "Performed in marching, concert and jazz bands, competed on the archery team and led a student club."
+      },
+      "application": {
+        "zh-CN": "十一年级二月开始准备材料。十二年级十月入围后，只有九天时间完成所选院校的补充申请。",
+        "en-US": "Started preparing in February of grade 11. After reaching the finalist stage in October of senior year, had nine days to complete supplements for the ranked colleges."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://www.marshall.kyschools.us/article/3655041"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "politics"
+      ]
+    },
+    {
+      "id": "early27-politics-emory",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "school",
+      "publisher": "Emory University",
+      "focus": {
+        "zh-CN": "政治学",
+        "en-US": "Political science"
+      },
+      "summary": {
+        "zh-CN": "来自佐治亚州，计划在亚特兰大校区学习政治学。埃默里大学在 2031 届首批录取报道中单独采访了这位学生。",
+        "en-US": "A student from Georgia intends to study political science on the Atlanta campus. Emory interviewed the student for its first report on the Class of 2031."
+      },
+      "honors": {
+        "zh-CN": "获 QuestBridge 四年全额奖学金。",
+        "en-US": "Received a four-year full scholarship through QuestBridge."
+      },
+      "application": {
+        "zh-CN": "选校时参考了家人在埃默里参加校园活动和组织乐团的经历，认为自己也能找到合适的社群，把埃默里列为首选。",
+        "en-US": "A family member’s experiences with campus life and starting a music ensemble informed the student’s decision to rank Emory first."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://news.emory.edu/stories/2026/12/emory-admits-first-students-class-2031"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ],
+      "majorIds": [
+        "politics"
+      ]
+    },
+    {
+      "id": "early27-essays-princeton",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "The Daily Princetonian",
+      "focus": {
+        "zh-CN": "申请文书与选校",
+        "en-US": "Essays and college selection"
+      },
+      "summary": {
+        "zh-CN": "阿拉巴马州学生在十一年级入选 QuestBridge College Prep Scholars 后，开始考虑申请资源更丰富的大学，后来与普林斯顿匹配。",
+        "en-US": "Selection for QuestBridge College Prep Scholars in grade 11 encouraged an Alabama student to consider a wider range of colleges before matching with Princeton."
+      },
+      "application": {
+        "zh-CN": "用数周时间撰写和修改申请文书，每篇都请三人校对，反复检查是否同时呈现个性与个人成果。",
+        "en-US": "Spent weeks revising, asking three readers to proofread each essay and checking whether the writing conveyed both personality and accomplishments."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://www.dailyprincetonian.com/article/2026/12/princeton-news-class-of-2031-questbridge-scholarship-recipients"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-graded-paper-princeton",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "The Daily Princetonian",
+      "focus": {
+        "zh-CN": "课堂写作样本与申请",
+        "en-US": "Graded writing sample"
+      },
+      "summary": {
+        "zh-CN": "佛罗里达州学生在获普林斯顿提前录取后，接受校报采访，回顾准备课堂写作样本时遇到的困难。",
+        "en-US": "A Florida admit discussed the challenge of assembling Princeton’s graded writing sample in a campus newspaper interview."
+      },
+      "application": {
+        "zh-CN": "最初手头没有附教师书面评语的作业。学生在递交前联系老师，请老师补上分数与具体评语，按时完成这项材料。",
+        "en-US": "Had no paper with written feedback available. A teacher supplied a grade and comment in time to include the assignment in the application."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://www.dailyprincetonian.com/article/2026/12/princeton-news-class-of-2031-questbridge-scholarship-recipients"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-statement-princeton",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "The Daily Princetonian",
+      "focus": {
+        "zh-CN": "个人陈述写作",
+        "en-US": "Personal statement"
+      },
+      "summary": {
+        "zh-CN": "华盛顿特区学生通过 QuestBridge 获普林斯顿录取，在采访中具体提到了工程课老师对申请的帮助。",
+        "en-US": "A Washington, DC student matched with Princeton and credited an engineering teacher with helping during the application."
+      },
+      "application": {
+        "zh-CN": "起草个人陈述时一度无法决定写什么。学生尝试了多种头脑风暴练习，在工程课老师帮助下整理素材，最终按时递交。",
+        "en-US": "Tried several brainstorming exercises to overcome writer’s block on the personal statement and submitted on time with an engineering teacher’s help."
+      },
+      "offers": [
+        {
+          "school": "princeton",
+          "sources": [
+            "https://www.dailyprincetonian.com/article/2026/12/princeton-news-class-of-2031-questbridge-scholarship-recipients"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "early27-prep-harvard",
+      "year": 2027,
+      "origin": "US",
+      "sourceType": "media",
+      "publisher": "The Harvard Crimson",
+      "focus": {
+        "zh-CN": "大学预备项目与申请",
+        "en-US": "College preparation and application"
+      },
+      "summary": {
+        "zh-CN": "得克萨斯州学生在听到学长毕业演讲中提及大学匹配经历后，开始了解 QuestBridge，并在 2026 年 12 月与哈佛大学匹配。",
+        "en-US": "A graduation speech by a former student introduced this Texas applicant to QuestBridge. The student matched with Harvard in December 2026."
+      },
+      "activities": {
+        "zh-CN": "参加面向十一年级学生的 QuestBridge 暑期升学准备项目，为后续申请做准备。",
+        "en-US": "Joined a QuestBridge summer preparatory program for high school juniors ahead of the application cycle."
+      },
+      "offers": [
+        {
+          "school": "harvard",
+          "sources": [
+            "https://www.thecrimson.com/article/2026/12/4/harvard-questbridge-scholars-2031/"
+          ],
+          "route": {
+            "zh-CN": "QuestBridge 提前录取",
+            "en-US": "QuestBridge National College Match"
+          },
+          "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "shsid-26-01",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #1",
+      "focus": {
+        "zh-CN": "数学、物理与公益",
+        "en-US": "Math, physics and service"
+      },
+      "summary": {
+        "zh-CN": "连续两个暑假参加斯坦福数学营，同时担任校篮球队队长。",
+        "en-US": "Attended Stanford’s math camp two summers in a row while captaining the school basketball team."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2024 年 11 月 HMMT 团队冠军，同年物理碗全国第一、联合国教科文组织公益挑战赛第一。",
+        "en-US": "Team champion at the November 2024 HMMT. Also placed first nationally in Physics Bowl and first in a UNESCO public benefit challenge in 2024."
+      },
+      "activities": {
+        "zh-CN": "创办 HydroHope 公益项目和校内扑克社。",
+        "en-US": "Started HydroHope and a school poker club."
+      },
+      "research": {
+        "zh-CN": "在 Yuanpei Young Scholars 发表化学研究。",
+        "en-US": "Published chemistry research in Yuanpei Young Scholars."
+      },
+      "coursework": {
+        "zh-CN": "2024、2025 年参加 Stanford University Mathematics Camp。",
+        "en-US": "Stanford University Mathematics Camp in 2024 and 2025."
+      },
+      "majorIds": [
+        "math",
+        "chemistry"
+      ]
+    },
+    {
+      "id": "shsid-26-02",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #2",
+      "focus": {
+        "zh-CN": "环境传播与设计",
+        "en-US": "Environmental communication and design"
+      },
+      "summary": {
+        "zh-CN": "以校报编辑、活动主持和视觉设计等方式参与校园环境议题。",
+        "en-US": "Combined editing, event hosting and visual design with environmental work."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "联合国教科文组织 SEA BEYOND 全球团队第一，另获 Infinite Visionary Award。",
+        "en-US": "Global team winner in UNESCO’s SEA BEYOND and recipient of an Infinite Visionary Award."
+      },
+      "activities": {
+        "zh-CN": "任校报主编、游泳队副队长，联合创办 Cyano 环境社，发起并主持青年可持续发展峰会和上海 MCOP，组建海报设计服务团队。",
+        "en-US": "Edited the school paper, co-founded Cyano, launched and hosted a youth sustainability summit and Shanghai MCOP, led a poster design group and served as a swim team vice captain."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "上中国际 · 上海青年模拟气候变化大会",
+            "en-US": "SHSID · Youth Model COP"
+          },
+          "url": "https://cn.shsid.org/info/1661/64741.htm",
+          "sourceType": "school"
+        },
+        {
+          "label": {
+            "zh-CN": "上中国际 · 海洋教育短片项目",
+            "en-US": "SHSID · Ocean education films"
+          },
+          "url": "https://www.shsid.org/info/1661/123731.htm",
+          "sourceType": "school"
+        }
+      ],
+      "research": {
+        "zh-CN": "担任首届上海青年模拟气候变化大会开幕式主持。所在社团负责准备学习材料和组织青年代表讨论。另参与以海洋塑料污染与气候变化为主题的团队短片项目。",
+        "en-US": "Hosted the inaugural Shanghai youth climate conference opening. The club prepared study material and facilitated discussions. Also worked on a team video project about ocean plastics and climate change."
+      },
+      "majorIds": [
+        "environment"
+      ]
+    },
+    {
+      "id": "shsid-26-03",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #3",
+      "focus": {
+        "zh-CN": "生命科学与海洋教育",
+        "en-US": "Life sciences and ocean education"
+      },
+      "summary": {
+        "zh-CN": "在生物学竞赛和上海青少年科技创新大赛均获奖，另有海洋教育团队项目经历。",
+        "en-US": "Combined biology contests and the Shanghai youth science fair with a team project in ocean education."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "上海市青少年科技创新大赛一等奖和三项专项奖，SEA BEYOND 全球团队第一，iGEM 银奖、BBO 金奖、美国生物奥赛荣誉提名。",
+        "en-US": "First prize and three special awards at the Shanghai science fair, SEA BEYOND global team winner, iGEM silver, BBO gold and a US Biology Olympiad honorable mention."
+      },
+      "majorIds": [
+        "biology"
+      ]
+    },
+    {
+      "id": "shsid-26-04",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #4",
+      "focus": {
+        "zh-CN": "生命科学与数学戏剧",
+        "en-US": "Life science and mathematical theater"
+      },
+      "summary": {
+        "zh-CN": "参加暑期科学项目，在科学竞赛之外长期投入舞蹈和原创数学剧。",
+        "en-US": "Attended the Summer Science Program and pursued dance and original mathematical theater alongside science competitions."
+      },
+      "offers": [
+        {
+          "school": "mit",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2024 丘成桐中学科学奖荣誉提名，2025 ISEF 四等奖，2026 Regeneron STS 前 300。另入围 Infinite Visionaries 个人奖决赛。",
+        "en-US": "Yau honorable mention in 2024, ISEF fourth award in 2025, Regeneron STS top 300 in 2026 and an Infinite Visionaries individual finalist."
+      },
+      "activities": {
+        "zh-CN": "参与创办校内原创数学剧，进入 2025 KDO 世界杯舞蹈公开赛 U18 半决赛。",
+        "en-US": "Co-founded an original school math drama and reached the U18 semifinals at the 2025 KDO World Cup dance competition."
+      },
+      "coursework": {
+        "zh-CN": "参加 SSP 细菌基因组学方向暑期项目。",
+        "en-US": "Completed the bacterial genomics track of the Summer Science Program."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "Regeneron STS 2026 官方学者名单",
+            "en-US": "Regeneron STS 2026 scholars"
+          },
+          "url": "https://www.societyforscience.org/regeneron-sts/2026-scholars/",
+          "sourceType": "school"
+        }
+      ],
+      "research": {
+        "zh-CN": "STS 主办方列出的研究方向是基因编辑效率。获奖名单与高中档案中的姓名、学校、年份吻合。",
+        "en-US": "The STS directory lists a project on gene editing efficiency. The name, school and year match the high school profile."
+      },
+      "majorIds": [
+        "biology"
+      ]
+    },
+    {
+      "id": "shsid-26-05",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #5",
+      "focus": {
+        "zh-CN": "经济、辩论和数学建模",
+        "en-US": "Economics, debate and modeling"
+      },
+      "summary": {
+        "zh-CN": "负责辩论社和经济社，在辩论公开赛同时取得团队与个人奖项。",
+        "en-US": "Led debate and economics clubs and earned both team and individual debate honors."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "国际经济学奥赛金牌，世界高中辩论公开赛冠军及全场最佳辩手。IMMC 获 Outstanding，ACSL 高级组全球轮获最高分，学校将两项均列为前 1%。",
+        "en-US": "Economics Olympiad gold, World High School Debate Open champion and overall best speaker. The school places both the IMMC Outstanding distinction and the ACSL senior global top score in the top 1%."
+      },
+      "activities": {
+        "zh-CN": "另为校足球队队员。",
+        "en-US": "Played varsity football."
+      },
+      "majorIds": [
+        "economics",
+        "math"
+      ]
+    },
+    {
+      "id": "shsid-26-06",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #6",
+      "focus": {
+        "zh-CN": "冰球、数学与融合体育",
+        "en-US": "Ice hockey, mathematics and inclusive sport"
+      },
+      "summary": {
+        "zh-CN": "曾任中国香港 U18 冰球队队长，参加 2025 亚冬会。学校同时列有数学研究经历。",
+        "en-US": "Captained Hong Kong’s U18 ice hockey team and played at the 2025 Asian Winter Games. The school also reports mathematics research."
+      },
+      "offers": [
+        {
+          "school": "berkeley",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "冰球世锦赛第三级别金牌。",
+        "en-US": "Division III world championship gold in ice hockey."
+      },
+      "activities": {
+        "zh-CN": "为神经多样性青少年创办滑冰营。担任校管乐团负责人、TEDxSHSID 演讲者和财务总监。",
+        "en-US": "Founded skating camps for neurodivergent youth, led the wind ensemble and served as a TEDxSHSID speaker and finance director."
+      },
+      "majorIds": [
+        "math"
+      ]
+    },
+    {
+      "id": "shsid-26-07",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #7",
+      "focus": {
+        "zh-CN": "公共卫生与生物学",
+        "en-US": "Public health and biology"
+      },
+      "summary": {
+        "zh-CN": "在第三届 ISOHRP 公共卫生会议做学生报告，同时参加医院志愿服务。",
+        "en-US": "Presented at the third ISOHRP public health conference and volunteered in a hospital."
+      },
+      "offers": [
+        {
+          "school": "ucla",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "iHOSA 全国第二，带队获 iGEM 银奖，BBO 银奖，获 Pioneer 最高等级奖学金（前 5%）。",
+        "en-US": "National runner-up in iHOSA, iGEM silver as team leader, BBO silver and a top Pioneer merit scholarship (top 5%)."
+      },
+      "activities": {
+        "zh-CN": "负责嘉会国际医院志愿服务、YAO 社团和校排球队，参与海报设计并主持十余场校内外活动。",
+        "en-US": "Led volunteers at Jiahui International Hospital, headed YAO, captained varsity volleyball, worked on poster design and hosted over ten events."
+      },
+      "majorIds": [
+        "health",
+        "biology"
+      ]
+    },
+    {
+      "id": "shsid-26-08",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #8",
+      "focus": {
+        "zh-CN": "国际事务与编辑",
+        "en-US": "International affairs and editing"
+      },
+      "summary": {
+        "zh-CN": "将模拟联合国的训练延伸到社团管理和刊物编辑，参加耶鲁青年全球学者项目。",
+        "en-US": "Combined Model UN training with student leadership and editorial work and attended Yale Young Global Scholars."
+      },
+      "offers": [
+        {
+          "school": "oxford",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "哈佛模联波士顿会议最佳代表，入选美国国家荣誉协会。",
+        "en-US": "Best Delegate at Harvard Model UN in Boston and a National Honor Society member."
+      },
+      "activities": {
+        "zh-CN": "任学生会主席、Future Youth Leader 主编、校报执行编辑。负责国际事务协会培训，创办阅读公益社并领导心理健康公益组织。",
+        "en-US": "Served as student body president, edited Future Youth Leader and the school paper, coordinated international affairs training, founded a literacy charity and led a mental health nonprofit."
+      },
+      "majorIds": [
+        "politics"
+      ]
+    },
+    {
+      "id": "shsid-26-09",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #9",
+      "focus": {
+        "zh-CN": "纪实影像与校园媒体",
+        "en-US": "Documentary and student media"
+      },
+      "summary": {
+        "zh-CN": "创办播客、执导纪录片，担任校刊副主编。学校也列出研究发表经历，未说明研究主题。",
+        "en-US": "Founded a podcast, directed a documentary and served as deputy editor of the school paper. The school reports published research without specifying its subject."
+      },
+      "offers": [
+        {
+          "school": "yale",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "activities": {
+        "zh-CN": "担任校内荣誉协会、国际事务协会与 2025 年 TEDxYouth 活动负责人，另参加徐汇区青少年冰壶运动。",
+        "en-US": "Led the school honor society, international affairs association and 2025 TEDxYouth event and competed in youth curling in Xuhui."
+      }
+    },
+    {
+      "id": "shsid-26-10",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #10",
+      "focus": {
+        "zh-CN": "化学奥林匹克竞赛",
+        "en-US": "Chemistry Olympiads"
+      },
+      "summary": {
+        "zh-CN": "2025 年参加美国化学奥赛集训，次年在国际化学奥赛获得金牌。档案包含申请季结束后的成绩。",
+        "en-US": "Attended the US chemistry training camp in 2025 and won international gold the following year. The school profile includes results after the application season."
+      },
+      "offers": [
+        {
+          "school": "mit",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2025 USNCO 前 20，CCO 在 700 人中排名第二。2025、2026 年 UKChO 前 0.1%，2026 IChO 金牌。",
+        "en-US": "USNCO top 20 and second of 700 in CCO in 2025, UKChO top 0.1% in 2025 and 2026, and IChO gold in 2026."
+      },
+      "majorIds": [
+        "chemistry"
+      ]
+    },
+    {
+      "id": "shsid-26-11",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #11",
+      "focus": {
+        "zh-CN": "诗歌、历史与议论文写作",
+        "en-US": "Poetry, history and essay writing"
+      },
+      "summary": {
+        "zh-CN": "参加英语诗歌、历史论文和模拟联合国活动，在校获英语语言与文学学科奖。",
+        "en-US": "Pursued English poetry, history essays and Model UN and earned a school English language and literature award."
+      },
+      "offers": [
+        {
+          "school": "swarthmore",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "Foyle 青年诗人奖获表彰，John Locke 历史组 Very High Commendation，达特茅斯图书奖，两次芝大模联荣誉提名，CTB 全国决赛并获全球轮资格。",
+        "en-US": "Recognized by Foyle Young Poets and John Locke history judges, received the Dartmouth Book Award and two Chicago Model UN mentions and qualified for the CTB global round."
+      },
+      "majorIds": [
+        "literature",
+        "history"
+      ]
+    },
+    {
+      "id": "shsid-26-12",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #12",
+      "focus": {
+        "zh-CN": "科学创新与社区服务",
+        "en-US": "Science innovation and service"
+      },
+      "summary": {
+        "zh-CN": "参加国际科学与工程大奖赛，同时发起文化和环保项目。",
+        "en-US": "Combined international science fair research with cultural and environmental initiatives."
+      },
+      "offers": [
+        {
+          "school": "mit",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2025 ISEF 获顶级奖、学科奖及专项奖。带队获 USAP 冠军，并获英国化学、生物奥赛金奖。",
+        "en-US": "Received top, grand and special awards at ISEF 2025. Led a championship USAP team and earned UK chemistry and biology olympiad golds."
+      },
+      "activities": {
+        "zh-CN": "创办 CultureMoments 和 Ecobank，领导 Clover 志愿服务团队。",
+        "en-US": "Founded CultureMoments and Ecobank and led the Clover service group."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "ISEF 2025 官方获奖名单 · ENEV001",
+            "en-US": "ISEF 2025 awards · ENEV001"
+          },
+          "url": "https://www.societyforscience.org/press-release/regeneron-isef-2025-full-awards/",
+          "sourceType": "school"
+        }
+      ],
+      "research": {
+        "zh-CN": "ISEF 环境工程项目把低浓度甲醛监测和处理整合进便携式仪器，获 Craig R. Barrett 创新奖。",
+        "en-US": "The environmental engineering project combined monitoring and removal of trace formaldehyde in a portable instrument and earned the Craig R. Barrett Award for Innovation."
+      },
+      "majorIds": [
+        "environment",
+        "engineering"
+      ]
+    },
+    {
+      "id": "shsid-26-13",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2026 · #13",
+      "focus": {
+        "zh-CN": "生命科学与科普",
+        "en-US": "Biology and science outreach"
+      },
+      "summary": {
+        "zh-CN": "入选英才计划开展研究，同时负责校内 STEM 社团。",
+        "en-US": "Participated in the Yingcai research program and led a school STEM group."
+      },
+      "offers": [
+        {
+          "school": "rice",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2026.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2026 美国生物奥赛前 125 名，学校列为前 1%。",
+        "en-US": "Top 125 in the 2026 US Biology Olympiad, listed by the school as the top 1%."
+      },
+      "activities": {
+        "zh-CN": "组织 2025 年校内 TEDx 活动，协调心理健康公益项目志愿者，并学习中国传统舞。",
+        "en-US": "Co-organized the 2025 school TEDx, coordinated mental health volunteers and practiced traditional Chinese dance."
+      },
+      "majorIds": [
+        "biology"
+      ]
+    },
+    {
+      "id": "shsid-25-02",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #2",
+      "focus": {
+        "zh-CN": "节能工程与创业",
+        "en-US": "Energy efficiency and entrepreneurship"
+      },
+      "summary": {
+        "zh-CN": "把节能装置从个人发明带到校园，并创办能源企业。",
+        "en-US": "Turned an energy-saving invention into a campus project and started an energy company."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "ISEF 获奖，校方档案未列具体奖项。",
+        "en-US": "ISEF prize recipient. The school profile omits the award level."
+      },
+      "activities": {
+        "zh-CN": "创办 Green Earth 环保社，在 TEDxSHSID 演讲，并在电视节目中担任团队负责人。",
+        "en-US": "Founded the Green Earth club, spoke at TEDxSHSID and captained a team on a television show."
+      },
+      "research": {
+        "zh-CN": "从空调冷凝水滴落的现象出发，设计利用冷凝水雾化的节能装置，向校园捐赠一百多件。",
+        "en-US": "Observing drips from air conditioners led to a device that uses condensate mist to save energy. Donated over a hundred units to campus."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "上中国际 · 空调节能发明访谈",
+            "en-US": "SHSID · Air conditioning invention"
+          },
+          "url": "https://www.shsid.org/info/1661/13561.htm",
+          "sourceType": "school"
+        }
+      ],
+      "majorIds": [
+        "energy"
+      ]
+    },
+    {
+      "id": "shsid-25-03",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #3",
+      "focus": {
+        "zh-CN": "海洋生态与健康科学",
+        "en-US": "Marine ecology and health science"
+      },
+      "summary": {
+        "zh-CN": "参与马来西亚登嘉楼大学海龟研究，也参加上海两家医院的健康学者项目。",
+        "en-US": "Studied sea turtles at Universiti Malaysia Terengganu and joined health scholar programs at two Shanghai hospitals."
+      },
+      "offers": [
+        {
+          "school": "hku",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "BBO、UKChO、HOSA、WEC、NAQT 和 DoE 金奖。",
+        "en-US": "Gold recognition in biology, chemistry, HOSA, WEC, NAQT and DoE."
+      },
+      "activities": {
+        "zh-CN": "校篮球队队长，负责 TEDxSHSID 财务。",
+        "en-US": "Captained varsity basketball and managed TEDxSHSID finances."
+      },
+      "research": {
+        "zh-CN": "参与科研人才培养项目，有 2024 年 ICBioMed 会议发表记录。",
+        "en-US": "Participated in a science training program and published at ICBioMed 2024."
+      },
+      "majorIds": [
+        "biology",
+        "health"
+      ]
+    },
+    {
+      "id": "shsid-25-04",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #4",
+      "focus": {
+        "zh-CN": "医学研究与科普写作",
+        "en-US": "Medical research and science writing"
+      },
+      "summary": {
+        "zh-CN": "把科普写作拓展到儿童故事书，另有黑色素瘤研究发表经历。",
+        "en-US": "Published a science storybook as well as research on melanoma."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "获《纽约时报》年度 STEM 写作比赛奖项，所带 SciAcademy 获公益社团表彰。",
+        "en-US": "Won the annual New York Times STEM writing contest. SciAcademy received a service award under the student’s leadership."
+      },
+      "activities": {
+        "zh-CN": "在上海医院注册做志愿者，植物辨识志愿服务获最高荣誉。",
+        "en-US": "Volunteered at a Shanghai hospital and earned top recognition for plant identification volunteering."
+      },
+      "majorIds": [
+        "biomedicine"
+      ]
+    },
+    {
+      "id": "shsid-25-05",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #5",
+      "focus": {
+        "zh-CN": "农业、政治与新闻写作",
+        "en-US": "Agriculture, politics and journalism"
+      },
+      "summary": {
+        "zh-CN": "关注农业和政治议题，同时参与校园媒体、电影和模拟联合国。",
+        "en-US": "Explored agriculture and politics alongside journalism, film and Model UN."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "2024 年洛杉矶学生电影奖入围决赛，HIR 写作银奖，John Locke 论文表彰及模联奖项。",
+        "en-US": "Finalist in a Los Angeles student film competition in 2024, HIR writing silver, John Locke commendation and Model UN awards."
+      },
+      "activities": {
+        "zh-CN": "担任校报主编、学生会活动负责人和 TEDx 公关负责人，领导 Blue Frontier 社团。",
+        "en-US": "Edited the school paper, directed student council activities, handled TEDx publicity and led Blue Frontier."
+      },
+      "majorIds": [
+        "agriculture",
+        "politics"
+      ]
+    },
+    {
+      "id": "shsid-25-06",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #6",
+      "focus": {
+        "zh-CN": "经济、化学与民族舞",
+        "en-US": "Economics, chemistry and dance"
+      },
+      "summary": {
+        "zh-CN": "同时参与经济、化学竞赛和舞蹈演出，担任两个社团的负责人。",
+        "en-US": "Combined economics and chemistry competitions with dance performances and leadership of two clubs."
+      },
+      "offers": [
+        {
+          "school": "berkeley",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "IEO 金奖、FBLA 最高等级荣誉、SEA BEYOND 第一、GENIUS Olympiad 铜奖、UKChO 银奖和桃李杯舞蹈金奖。",
+        "en-US": "IEO gold, FBLA Highest Distinction, first in SEA BEYOND, GENIUS bronze, UKChO silver and Taoli Cup dance gold."
+      },
+      "activities": {
+        "zh-CN": "负责龙吟社和化学社，带领 TEDx 媒体部门，参加民族舞演出。",
+        "en-US": "Led LongYin, the chemistry club and TEDx media and performed traditional dance."
+      },
+      "majorIds": [
+        "chemistry",
+        "economics"
+      ]
+    },
+    {
+      "id": "shsid-25-07",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #7",
+      "focus": {
+        "zh-CN": "生物信息学与数学建模",
+        "en-US": "Bioinformatics and modeling"
+      },
+      "summary": {
+        "zh-CN": "独立开展生物信息学研究，列为第一作者。",
+        "en-US": "Conducted independent bioinformatics research as first author."
+      },
+      "offers": [
+        {
+          "school": "hku",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "iGEM 金奖、BBO 银奖、上海青少年科技创新大赛一等奖、HiMCM 决赛，连续三年取得 AIME 资格。",
+        "en-US": "iGEM gold, BBO silver, first prize at the Shanghai youth science fair, HiMCM finalist and three years of AIME qualification."
+      },
+      "activities": {
+        "zh-CN": "参加学生会四年，负责技术与财务。管理 STEM Doge 视频部门，联合领导动漫音乐社。",
+        "en-US": "Served on student council for four years, overseeing technology and treasury. Led STEM Doge video production and co-led an anime music club."
+      },
+      "majorIds": [
+        "biology",
+        "math"
+      ]
+    },
+    {
+      "id": "shsid-25-08",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2025 · #8",
+      "focus": {
+        "zh-CN": "青年科研与公共表达",
+        "en-US": "Youth research and public speaking"
+      },
+      "summary": {
+        "zh-CN": "通过英才计划和国际研究展开展学术交流，曾在世界顶尖科学家论坛相关会议发言。",
+        "en-US": "Participated in the Yingcai program and an international research fair and spoke at a World Laureates Forum event."
+      },
+      "offers": [
+        {
+          "school": "berkeley",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2025.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "西班牙国际青年研究展第三，John Locke 论文获 Very High Commendation，获英才计划年度优秀学员和社区服务奖。",
+        "en-US": "Third place at a youth research fair in Spain, John Locke Very High Commendation, Yingcai student of the year and community service recognition."
+      }
+    },
+    {
+      "id": "shsid-24-01",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #1",
+      "focus": {
+        "zh-CN": "计算机与竞速魔方",
+        "en-US": "Computing and speedcubing"
+      },
+      "summary": {
+        "zh-CN": "把竞速经验整理成超过 130 页的在线魔方教程，也参与校园鸟类观察。",
+        "en-US": "Turned speedcubing experience into an online guide of over 130 pages and documented birds on campus."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "女子魔方世界前十，USACO 白金组，上海青少年科技创新大赛一等奖，获实用新型专利。",
+        "en-US": "Top ten worldwide in women’s cubing, USACO Platinum, first prize at the Shanghai youth science fair and a utility patent."
+      },
+      "activities": {
+        "zh-CN": "为校园鸟类记录新增第 100 至 102 个物种。",
+        "en-US": "Added the 100th through 102nd species to the campus bird list."
+      },
+      "coursework": {
+        "zh-CN": "校方称 AP 计算机科学 A 和微积分 BC 均获满分。",
+        "en-US": "The school reports perfect scores in AP Computer Science A and Calculus BC."
+      },
+      "majorIds": [
+        "cs"
+      ]
+    },
+    {
+      "id": "shsid-24-02",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #2",
+      "focus": {
+        "zh-CN": "算法竞赛与数学研究",
+        "en-US": "Algorithms and mathematics"
+      },
+      "summary": {
+        "zh-CN": "入选 2024 年国际信息学奥赛加拿大队，同时参与数学研究。",
+        "en-US": "Selected for Canada’s 2024 IOI team while pursuing mathematics research."
+      },
+      "offers": [
+        {
+          "school": "waterloo",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "USACO 金组满分并参加白金组，Codeforces Master，COMC 十一年级加拿大前 50，晋级 CMO，HiMCM 决赛。",
+        "en-US": "Perfect USACO Gold score and Platinum participation, Codeforces Master, Canadian grade 11 COMC top 50, CMO qualification and HiMCM finalist."
+      },
+      "research": {
+        "zh-CN": "在 AXiS 科学苗子项目中合写关于 Arnold 1987-7 问题推广的论文。",
+        "en-US": "Co-authored a mathematics paper extending Arnold’s problem 1987-7 in the AXiS program."
+      },
+      "majorIds": [
+        "cs",
+        "math"
+      ]
+    },
+    {
+      "id": "shsid-24-03",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #3",
+      "focus": {
+        "zh-CN": "计算机、数据与教育",
+        "en-US": "Computing, data and teaching"
+      },
+      "summary": {
+        "zh-CN": "在计算机与数据科学方向参加元培青年学者项目，同时为其他学生设计魔方课程。",
+        "en-US": "Pursued computer and data science as a Yuanpei scholar and designed a Rubik’s Cube course."
+      },
+      "offers": [
+        {
+          "school": "wellesley",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "USACO 金组，铜组和银组满分。两年参与 IMMC 并获 Meritorious 和决赛资格，另获 CCO 资格。",
+        "en-US": "USACO Gold with perfect Bronze and Silver scores, IMMC merit and finalist recognition across two years and CCO qualification."
+      },
+      "activities": {
+        "zh-CN": "连续四年负责 Peer Advisor，建立资源部门，并亲自教授魔方课。",
+        "en-US": "Led Peer Advisor for four years, launched its resources division and taught cubing."
+      },
+      "majorIds": [
+        "cs",
+        "data"
+      ]
+    },
+    {
+      "id": "shsid-24-05",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #5",
+      "focus": {
+        "zh-CN": "材料化学与篮球",
+        "en-US": "Materials chemistry and basketball"
+      },
+      "summary": {
+        "zh-CN": "参加材料与界面化学实验室暑期实习，同时担任 U19 篮球队队长。",
+        "en-US": "Completed a materials and interface chemistry internship and captained the U19 basketball team."
+      },
+      "offers": [
+        {
+          "school": "georgia-tech",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "UKChO 全球银奖，元培优秀青年学者，2024 SSSBL 决赛最有价值球员。",
+        "en-US": "UKChO silver, outstanding Yuanpei scholar and 2024 SSSBL finals MVP."
+      },
+      "research": {
+        "zh-CN": "2023 年在 NCU 材料与界面化学实验室开展暑期研究。",
+        "en-US": "Spent summer 2023 at NCU’s materials and interface chemistry laboratory."
+      },
+      "coursework": {
+        "zh-CN": "2023 年 AP 微观经济学满分。",
+        "en-US": "Perfect score on the 2023 AP Microeconomics exam."
+      },
+      "majorIds": [
+        "chemistry",
+        "materials"
+      ]
+    },
+    {
+      "id": "shsid-24-06",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #6",
+      "focus": {
+        "zh-CN": "音乐技术与戏剧",
+        "en-US": "Music technology and theater"
+      },
+      "summary": {
+        "zh-CN": "在音乐生成项目中负责开发，另有合唱团和戏剧制作经验。",
+        "en-US": "Developed a music generation project alongside choir and theater work."
+      },
+      "offers": [
+        {
+          "school": "cambridge",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "activities": {
+        "zh-CN": "任数学剧管理团队成员、Live2Drama 主演与表演指导、混声合唱团联合负责人，参与学生会三年。",
+        "en-US": "Served on the math drama board, acted and directed for Live2Drama, co-led the mixed choir and served three years on student council."
+      },
+      "research": {
+        "zh-CN": "为四川科学展的 MusicGen 项目承担开发工作。",
+        "en-US": "Developed MusicGen for a science fair in Sichuan."
+      },
+      "majorIds": [
+        "music",
+        "cs"
+      ]
+    },
+    {
+      "id": "shsid-24-07",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #7",
+      "focus": {
+        "zh-CN": "生物学、脑科学与音乐剧",
+        "en-US": "Biology, neuroscience and musicals"
+      },
+      "summary": {
+        "zh-CN": "在脑科学竞赛和音乐剧演出中投入大量时间，组织数学剧并饰演欧几里得。",
+        "en-US": "Combined neuroscience competitions with musical theater, organizing a math drama and playing Euclid."
+      },
+      "offers": [
+        {
+          "school": "cambridge",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "上海 Brain Bee 地区赛第一，BBO、USABO、UKChO、CCC、HOSA 生物和 SMC 金奖。",
+        "en-US": "First in the Shanghai Brain Bee round and gold in BBO, USABO, UKChO, CCC, HOSA biology and SMC."
+      },
+      "activities": {
+        "zh-CN": "负责混声合唱团男高音声部，担任国际青年神经科学协会中国区秘书，参演三部音乐剧。",
+        "en-US": "Led the choir tenor section, served as secretary of IYNA China and performed in three musicals."
+      },
+      "majorIds": [
+        "biology",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "shsid-24-08",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #8",
+      "focus": {
+        "zh-CN": "数理竞赛与音乐",
+        "en-US": "Math, physics and music"
+      },
+      "summary": {
+        "zh-CN": "长期参加数学和物理竞赛，并担任校园音乐剧音乐总监。",
+        "en-US": "Combined sustained math and physics competition work with directing music for student theater."
+      },
+      "offers": [
+        {
+          "school": "caltech",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "晋级 USAPhO，五次取得 AIME 资格、三次取得 MPFG 资格。上海青少年科技创新大赛一等奖及复旦、交大、同济三项专项奖，另获四项市区级声乐金奖。",
+        "en-US": "Qualified for USAPhO, AIME five times and MPFG three times. Won a Shanghai science fair first prize, three university awards and four singing golds."
+      },
+      "activities": {
+        "zh-CN": "负责数学剧、数学社和物理社，也参与同伴辅导项目。",
+        "en-US": "Led math drama and the math and physics clubs and worked in peer advising."
+      },
+      "majorIds": [
+        "math",
+        "physics"
+      ]
+    },
+    {
+      "id": "shsid-24-09",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #9",
+      "focus": {
+        "zh-CN": "编程与创业",
+        "en-US": "Programming and entrepreneurship"
+      },
+      "summary": {
+        "zh-CN": "创办 CompCo 和游戏开发社，另发起校园水果配送服务。",
+        "en-US": "Launched CompCo, a game development club and a school fruit delivery service."
+      },
+      "offers": [
+        {
+          "school": "purdue",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "USACO 金组。",
+        "en-US": "USACO Gold division."
+      },
+      "activities": {
+        "zh-CN": "校网球队队长。",
+        "en-US": "Captained varsity tennis."
+      },
+      "research": {
+        "zh-CN": "参与腾讯 AXIS 学生科研项目及腾讯星火挑战。",
+        "en-US": "Participated in Tencent AXIS student research and the Sparks challenge."
+      },
+      "majorIds": [
+        "cs"
+      ]
+    },
+    {
+      "id": "shsid-24-10",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "shsid",
+      "sourceType": "school",
+      "publisher": "上海中学国际部 · Honors Students 2024 · #10",
+      "focus": {
+        "zh-CN": "戏剧与国际事务",
+        "en-US": "Theater and international affairs"
+      },
+      "summary": {
+        "zh-CN": "连续三年参加戏剧演出和模联活动，在社团中负责导演与培训。",
+        "en-US": "Spent three years in theater and Model UN, taking on directing and training roles."
+      },
+      "offers": [
+        {
+          "school": "duke",
+          "sources": [
+            "https://www.shsid.org/ALUMNI/Honors_Students/Class_of_2024.htm"
+          ],
+          "route": {
+            "zh-CN": "学校公布去向",
+            "en-US": "School-reported destination"
+          }
+        }
+      ],
+      "honors": {
+        "zh-CN": "哈佛模联中国会议最佳代表，HOSA 行为健康全国银奖（前 10%），Envirothon 团队全国第五。",
+        "en-US": "Harvard Model UN China Best Delegate, national HOSA behavioral health silver (top 10%) and fifth nationally as a team in Envirothon."
+      },
+      "activities": {
+        "zh-CN": "任 Live2Drama 社长和学生导演，负责学生会公关、国际事务协会培训，并担任 SHASMUN 委员会主席。",
+        "en-US": "Led and directed Live2Drama, managed student council publicity and international affairs training, and chaired a SHASMUN committee."
+      }
+    },
+    {
+      "id": "md-24075",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "pinghe",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "机械工程与航空",
+        "en-US": "Mechanical engineering and aviation"
+      },
+      "summary": {
+        "zh-CN": "用数学和编程研究电路噪声，也在暑期团队中做步行机器人。三份录取页的学校、考试成绩、专业与项目一致，合并为一人。",
+        "en-US": "Applied mathematics and programming to circuit noise and built a walking robot. Three reports match on school, tests, field and projects and are grouped here."
+      },
+      "offers": [
+        {
+          "school": "utoronto",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24075.html"
+          ]
+        },
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24074.html"
+          ]
+        },
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24072.html"
+          ]
+        }
+      ],
+      "grades": {
+        "zh-CN": "原文分别列 37/45、37/44、37/42，分母不一致，未换算。",
+        "en-US": "Reported as 37/45, 37/44 and 37/42. The scales conflict and have been left unconverted."
+      },
+      "tests": "SAT 1550 · TOEFL 109",
+      "curriculum": "IB",
+      "coursework": {
+        "zh-CN": "IB 数学拓展论文讨论傅里叶分析的实际应用。",
+        "en-US": "The IB math extended essay explored applications of Fourier analysis."
+      },
+      "research": {
+        "zh-CN": "编写 C++ 工具分析超导电路的非高斯噪声。在哥大 SHAPE 带队制作双自由度仿生步行机器人，又在纽约科学院项目中负责环保杯与沙漠抗灾房屋设计。",
+        "en-US": "Built a C++ tool for non-Gaussian noise in superconducting circuits. Led a Columbia SHAPE team building a two-degree-of-freedom walking robot and worked on reusable cups and desert housing through the New York Academy of Sciences."
+      },
+      "activities": {
+        "zh-CN": "管理百余人的航空社，搭建小型风洞，制作飞行模拟视频。担任数学社社长，用动画与代码授课，搭建网站。为校内写作比赛评阅 22 篇论文，在复旦做物理科普志愿者。",
+        "en-US": "Ran an aviation club of over 100, built a small wind tunnel and made flight simulation videos. Led math sessions with animation and code, built a club site, reviewed 22 student papers and volunteered in physics outreach at Fudan."
+      },
+      "honors": {
+        "zh-CN": "AMC 10 晋级 AIME，机构还列有融合 GPS 和雷达的视障辅助眼镜实用新型专利。",
+        "en-US": "Qualified for AIME through AMC 10. The agency also lists a utility patent for assistive glasses combining GPS and radar."
+      },
+      "majorIds": [
+        "mechanical"
+      ]
+    },
+    {
+      "id": "pinghe-26-ecology",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "pinghe",
+      "sourceType": "agency",
+      "publisher": "澜大教育 · 校友专访",
+      "focus": {
+        "zh-CN": "环境与艺术疗愈",
+        "en-US": "Environment and art for well-being"
+      },
+      "summary": {
+        "zh-CN": "从国内普高升学路线转入平和 IB，后来同时负责环境社和艺术疗愈社。访谈未披露伯克利录取专业。",
+        "en-US": "Entered Pinghe’s IB program from the domestic track and later led two clubs. The interview does not specify a Berkeley major."
+      },
+      "offers": [
+        {
+          "school": "berkeley",
+          "sources": [
+            "https://m.landwave.cn/zx_news/7421"
+          ]
+        }
+      ],
+      "curriculum": "IB",
+      "grades": {
+        "zh-CN": "校内成绩 43/45（原文称 GPA）。",
+        "en-US": "School score 43/45, labeled GPA in the interview."
+      },
+      "tests": "TOEFL 112 · SAT 1540",
+      "coursework": {
+        "zh-CN": "IB 四门 7 分、两门 6 分，另考两门 AP 均为 5 分。TOK 和 EE 写作中根据老师意见多次改稿。",
+        "en-US": "Four IB 7s and two 6s, plus two AP 5s. Revised TOK and extended essay work through repeated teacher feedback."
+      },
+      "research": {
+        "zh-CN": "高一参加公园生态调查，借用学校实验设备研究植被覆盖和水质。",
+        "en-US": "Used school laboratory equipment to study vegetation cover and park water quality in grade 10."
+      },
+      "activities": {
+        "zh-CN": "高二担任两个社团的社长。环境社开展户外调查和知识分享，艺术疗愈社在教室和草地组织创作交流。",
+        "en-US": "Led both clubs in grade 11, organizing field activities and environmental discussions as well as art sessions indoors and outside."
+      },
+      "honors": {
+        "zh-CN": "参加康莱德挑战赛，赛后与研究海洋环境的导师评委保持交流。",
+        "en-US": "Participated in the Conrad Challenge and kept in touch with a judge specializing in marine environments."
+      }
+    },
+    {
+      "id": "md-24148",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "sas",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "统计与数学经济学",
+        "en-US": "Statistics and mathematical economics"
+      },
+      "summary": {
+        "zh-CN": "按院校分别申请统计、金融数学、概率和数学经济方向。曾赴耶鲁参加暑期课程。",
+        "en-US": "Applied across statistics, financial mathematics, probability and mathematical economics. Attended a Yale summer program."
+      },
+      "offers": [
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24148.html"
+          ],
+          "subjects": {
+            "zh-CN": "统计",
+            "en-US": "Statistics"
+          },
+          "majorIds": [
+            "stats"
+          ]
+        },
+        {
+          "school": "wisconsin",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24147.html"
+          ],
+          "subjects": {
+            "zh-CN": "统计",
+            "en-US": "Statistics"
+          },
+          "majorIds": [
+            "stats"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24146.html"
+          ],
+          "subjects": {
+            "zh-CN": "预备金融数学与统计",
+            "en-US": "Pre-financial mathematics and statistics"
+          },
+          "majorIds": [
+            "finance",
+            "math",
+            "stats"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24145.html"
+          ],
+          "subjects": {
+            "zh-CN": "统计",
+            "en-US": "Statistics"
+          },
+          "majorIds": [
+            "stats"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24144.html"
+          ],
+          "subjects": {
+            "zh-CN": "数学",
+            "en-US": "Mathematics"
+          },
+          "majorIds": [
+            "math"
+          ]
+        },
+        {
+          "school": "ucsd",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24143.html"
+          ],
+          "subjects": {
+            "zh-CN": "数学、概率与统计",
+            "en-US": "Mathematics, probability and statistics"
+          },
+          "majorIds": [
+            "math",
+            "stats"
+          ]
+        },
+        {
+          "school": "ucla",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24142.html"
+          ],
+          "subjects": {
+            "zh-CN": "预备数学与经济",
+            "en-US": "Pre-mathematics and economics"
+          },
+          "majorIds": [
+            "math",
+            "economics"
+          ]
+        }
+      ],
+      "grades": "GPA 3.9+",
+      "tests": {
+        "zh-CN": "SAT 1500 · 免托福",
+        "en-US": "SAT 1500 · TOEFL waived"
+      },
+      "activities": {
+        "zh-CN": "创办 GreenWorks 环保社，担任一季女排校队队长，参加数学荣誉社、园艺社和壁画社，整理个人绘画作品集。",
+        "en-US": "Founded GreenWorks, captained varsity volleyball for one season, joined math, gardening and mural groups and compiled an art portfolio."
+      },
+      "research": {
+        "zh-CN": "来源列出三段研究，未具体说明主题或成果。",
+        "en-US": "The source lists three research experiences without topics or findings."
+      }
+    },
+    {
+      "id": "md-23961",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "ykpao",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "人口健康科学",
+        "en-US": "Population health sciences"
+      },
+      "summary": {
+        "zh-CN": "研究兴趣从食物过敏延伸到东南亚公共卫生，UCL 录取方向为人口健康科学。",
+        "en-US": "Interests spanned food allergies and Southeast Asian public health. The UCL offer lists population health sciences."
+      },
+      "offers": [
+        {
+          "school": "ucl",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23961.html"
+          ],
+          "subjects": {
+            "zh-CN": "人口健康科学",
+            "en-US": "Population health sciences"
+          },
+          "majorIds": [
+            "health"
+          ]
+        },
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23960.html"
+          ],
+          "subjects": {
+            "zh-CN": "健康科学",
+            "en-US": "Health science"
+          },
+          "majorIds": [
+            "health"
+          ]
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23958.html"
+          ],
+          "subjects": {
+            "zh-CN": "生物学",
+            "en-US": "Biology"
+          },
+          "majorIds": [
+            "biology"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23957.html"
+          ],
+          "subjects": {
+            "zh-CN": "生物学",
+            "en-US": "Biology"
+          },
+          "majorIds": [
+            "biology"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23956.html"
+          ],
+          "subjects": {
+            "zh-CN": "生物学",
+            "en-US": "Biology"
+          },
+          "majorIds": [
+            "biology"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23955.html"
+          ],
+          "subjects": {
+            "zh-CN": "生物学",
+            "en-US": "Biology"
+          },
+          "majorIds": [
+            "biology"
+          ]
+        }
+      ],
+      "grades": {
+        "zh-CN": "IB 预估 39/42",
+        "en-US": "IB predicted 39/42"
+      },
+      "tests": "TOEFL 112 · SAT 1550",
+      "curriculum": "IB",
+      "research": {
+        "zh-CN": "在 IB 论文中讨论食物过敏研究，另研究以老挝为重点的东南亚公共卫生问题。",
+        "en-US": "Explored food allergy research in an IB paper and studied public health issues in Southeast Asia, particularly Laos."
+      },
+      "activities": {
+        "zh-CN": "参与老挝妇女儿童发展基金会的志愿项目，开展社区健康教育，同时担任校高尔夫球队队长。",
+        "en-US": "Volunteered in community health education with a women’s and children’s foundation in Laos and captained varsity golf."
+      }
+    },
+    {
+      "id": "md-24124",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "ykpao",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "心理学与游泳",
+        "en-US": "Psychology and swimming"
+      },
+      "summary": {
+        "zh-CN": "以游泳运动员的训练经历为背景研究情绪与竞技表现。同届同校八篇录取记录的学生代号、专业和标化一致，按一人合并，活动取自埃默里录取页。",
+        "en-US": "A competitive swimmer studied emotion and performance. Eight entries match by school, year, initial, field and tests. The Emory entry provides the activities."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24124.html"
+          ]
+        },
+        {
+          "school": "ucsd",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24125.html"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24126.html"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24127.html"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24128.html"
+          ]
+        },
+        {
+          "school": "uw",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24129.html"
+          ]
+        },
+        {
+          "school": "wisconsin",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24130.html"
+          ]
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24131.html"
+          ]
+        }
+      ],
+      "grades": {
+        "zh-CN": "各页列 40 分，满分从 42 到 49 不等，量表待核实。",
+        "en-US": "The reports give 40 points with conflicting denominators from 42 to 49."
+      },
+      "tests": "SAT 1540 · TOEFL 110+",
+      "research": {
+        "zh-CN": "机构列出两项发表，一项研究情绪与运动表现，另一项为游泳与心理健康的系统综述。",
+        "en-US": "The agency lists publications on emotion and athletic performance and a systematic review on swimming and mental health."
+      },
+      "activities": {
+        "zh-CN": "负责 Swim For Love 公益游泳教学和财务，创办爵士乐队并担任首席萨克斯，参加哈佛和约翰斯·霍普金斯暑期项目。",
+        "en-US": "Managed Swim For Love lessons and finances, founded a jazz band, played lead saxophone and joined summer programs at Harvard and Johns Hopkins."
+      },
+      "majorIds": [
+        "psychology"
+      ]
+    },
+    {
+      "id": "md-23997",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "star",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "交互媒体与设计",
+        "en-US": "Interactive media and design"
+      },
+      "summary": {
+        "zh-CN": "六所大学的录取方向涵盖电影、数字媒体和设计。其中纽约大学为交互媒体艺术。同届同校代号、GPA 与两项考试成绩相符，合并展示。",
+        "en-US": "Six offers span film, media and design, including NYU Interactive Media Arts. Grouped by matching school, year, initial, GPA and test scores."
+      },
+      "offers": [
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23997.html"
+          ],
+          "subjects": {
+            "zh-CN": "艺术",
+            "en-US": "Art"
+          },
+          "majorIds": [
+            "art"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23996.html"
+          ],
+          "subjects": {
+            "zh-CN": "影视传媒",
+            "en-US": "Film and media"
+          },
+          "majorIds": [
+            "film",
+            "media"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23995.html"
+          ],
+          "subjects": {
+            "zh-CN": "电影与数字媒体",
+            "en-US": "Film and digital media"
+          },
+          "majorIds": [
+            "film",
+            "media"
+          ]
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23994.html"
+          ],
+          "subjects": {
+            "zh-CN": "美术设计",
+            "en-US": "Art and design"
+          },
+          "majorIds": [
+            "art",
+            "design"
+          ]
+        },
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23991.html"
+          ],
+          "subjects": {
+            "zh-CN": "交互媒体艺术",
+            "en-US": "Interactive media arts"
+          },
+          "majorIds": [
+            "media",
+            "art"
+          ]
+        },
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23989.html"
+          ],
+          "subjects": {
+            "zh-CN": "设计",
+            "en-US": "Design"
+          },
+          "majorIds": [
+            "design"
+          ]
+        }
+      ],
+      "grades": "GPA 4.3338",
+      "tests": "SAT 1530 · TOEFL 115"
+    },
+    {
+      "id": "md-24216",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "liteng",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "心理学与生物学",
+        "en-US": "Psychology and biology"
+      },
+      "summary": {
+        "zh-CN": "在压力管理研究之外，也尝试用冥想和喜剧组织校园活动。",
+        "en-US": "Explored stress management and organized student activities around meditation and comedy."
+      },
+      "offers": [
+        {
+          "school": "minnesota",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24216.html"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24214.html"
+          ]
+        }
+      ],
+      "grades": "GPA 3.7",
+      "tests": "SAT 1310 · TOEFL 90",
+      "research": {
+        "zh-CN": "参加味觉调节与压力管理研究，另撰写美国快餐行业评论。",
+        "en-US": "Worked on a project about taste and stress management and wrote about American fast food."
+      },
+      "activities": {
+        "zh-CN": "十一年级担任学生代表，管理冥想和脱口秀社团，参加校园迎新和上海音乐节演出。",
+        "en-US": "Represented grade 11, ran meditation and stand-up comedy clubs, welcomed new students and performed at a Shanghai music festival."
+      },
+      "majorIds": [
+        "psychology",
+        "biology"
+      ]
+    },
+    {
+      "id": "md-23397",
+      "year": 2024,
+      "origin": "SH",
+      "highSchool": "xiwai",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "体育经济学",
+        "en-US": "Sports economics"
+      },
+      "summary": {
+        "zh-CN": "普通课程学生，从篮球联赛商业模式和饮料价格差异研究经济问题。",
+        "en-US": "A domestic curriculum student explored economics through basketball leagues and beverage prices."
+      },
+      "offers": [
+        {
+          "school": "msu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23397.html"
+          ]
+        },
+        {
+          "school": "minnesota",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23391.html"
+          ]
+        },
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23390.html"
+          ]
+        }
+      ],
+      "grades": "GPA 3.6+/4.0",
+      "tests": "IELTS 6.5 · DET 140",
+      "research": {
+        "zh-CN": "发表论文讨论 NBA 商业模式在 CBA 的适用性，另以冰红茶价格差异为题开展实验经济学项目。",
+        "en-US": "Published a paper on applying the NBA business model to the CBA and examined iced tea pricing in an experimental economics project."
+      },
+      "activities": {
+        "zh-CN": "担任篮球俱乐部部长、参加学生会宣传工作，学习书法十余年。",
+        "en-US": "Led the basketball club, worked in student council publicity and practiced calligraphy for over ten years."
+      },
+      "honors": {
+        "zh-CN": "陶行知书法比赛第三名。",
+        "en-US": "Third place in the Tao Xingzhi calligraphy contest."
+      },
+      "majorIds": [
+        "economics"
+      ]
+    },
+    {
+      "id": "wfl-26-ssen",
+      "year": 2026,
+      "origin": "SH",
+      "highSchool": "wfl",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "芝加哥大学夏校早申",
+        "en-US": "UChicago summer early admission"
+      },
+      "summary": {
+        "zh-CN": "2025 年 10 月公布的 2026 秋季早申结果。学生首次正式参加 SAT 获 1530 分。",
+        "en-US": "Reported in October 2025 for fall 2026 entry. Scored 1530 on the first official SAT."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "route": {
+            "zh-CN": "夏校提前批 SSEN（ED0）",
+            "en-US": "Summer Student Early Notification (ED0)"
+          },
+          "sources": [
+            "https://www.landwave.cn/zx_news/4314"
+          ]
+        }
+      ],
+      "tests": {
+        "zh-CN": "SAT 1530（数学 780、阅读与写作 750）。TOEFL 114（阅读 30、听力 28、口语 27、写作 29）。",
+        "en-US": "SAT 1530 (Math 780, Reading and Writing 750). TOEFL 114 (Reading 30, Listening 28, Speaking 27, Writing 29)."
+      }
+    },
+    {
+      "id": "wlsa-25-ssen",
+      "year": 2025,
+      "origin": "SH",
+      "highSchool": "wlsa",
+      "sourceType": "agency",
+      "publisher": "澜大教育",
+      "focus": {
+        "zh-CN": "经济学与艺术",
+        "en-US": "Economics and the arts"
+      },
+      "summary": {
+        "zh-CN": "2025 年 9 月报道时为芝加哥大学大一新生。九年级起准备托福，十一年级寒假取得 115 分。",
+        "en-US": "A UChicago freshman at the September 2025 interview, the student began TOEFL preparation in grade 9 and reached 115 in grade 11."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "route": {
+            "zh-CN": "夏校提前批 SSEN（ED0）",
+            "en-US": "Summer Student Early Notification (ED0)"
+          },
+          "sources": [
+            "https://www.landwave.cn/ap_news/4047"
+          ]
+        }
+      ],
+      "tests": "TOEFL 115 · SAT 1540",
+      "curriculum": "AP",
+      "coursework": {
+        "zh-CN": "七门 AP 5 分，英语语言与写作 4 分。选课包括统计、宏微观经济和微积分 BC。",
+        "en-US": "Seven AP 5s and a 4 in English Language. Subjects included Statistics, both economics courses and Calculus BC."
+      },
+      "honors": {
+        "zh-CN": "NEC AS 组全国团队金奖（第 11 名），高中数学建模 Meritorious。",
+        "en-US": "NEC AS national team gold (11th place) and a Meritorious distinction for mathematical modeling."
+      },
+      "research": {
+        "zh-CN": "在 Journal of Student Research 高中版发表论文，未披露题目。",
+        "en-US": "Published in the high school edition of the Journal of Student Research. The title was not supplied."
+      },
+      "activities": {
+        "zh-CN": "书法和古典吉他均达到十级。举办乐队音乐会，参加社区送福字活动。",
+        "en-US": "Reached grade 10 in calligraphy and classical guitar, organized band concerts and shared calligraphy with neighbors."
+      },
+      "application": {
+        "zh-CN": "用学术材料展现经济学积累，也在申请中保留书法与音乐经历。",
+        "en-US": "Presented a background in economics alongside personal interests in calligraphy and music."
+      },
+      "majorIds": [
+        "economics"
+      ]
     }
   ],
   "prioritySchools": {
@@ -10909,6 +13558,242 @@
       "name": {
         "zh-CN": "浙江大学国际教育部 OSSD 培训班",
         "en-US": "Zhejiang University OSSD training program"
+      },
+      "aliases": []
+    },
+    "shsid": {
+      "label": {
+        "zh-CN": "上中国际",
+        "en-US": "SHSID"
+      },
+      "name": {
+        "zh-CN": "上海中学国际部",
+        "en-US": "Shanghai High School International Division"
+      },
+      "aliases": [
+        "上中国际部",
+        "上中",
+        "上海市上海中学国际部"
+      ]
+    },
+    "pinghe": {
+      "label": {
+        "zh-CN": "上海平和",
+        "en-US": "Pinghe"
+      },
+      "name": {
+        "zh-CN": "上海市民办平和学校",
+        "en-US": "Shanghai Pinghe School"
+      },
+      "aliases": [
+        "平和双语",
+        "上海平和双语学校",
+        "平和学校",
+        "上海平和双语",
+        "平和",
+        "SHPS"
+      ]
+    },
+    "ulink": {
+      "label": {
+        "zh-CN": "上海领科",
+        "en-US": "Ulink Shanghai"
+      },
+      "name": {
+        "zh-CN": "上海领科教育",
+        "en-US": "Ulink College of Shanghai"
+      },
+      "aliases": [
+        "领科上海",
+        "领科"
+      ]
+    },
+    "wlsa": {
+      "label": {
+        "zh-CN": "上海 WLSA",
+        "en-US": "WLSA Shanghai"
+      },
+      "name": {
+        "zh-CN": "WLSA 上海学校",
+        "en-US": "WLSA Shanghai Academy"
+      },
+      "aliases": [
+        "上海WLSA",
+        "WLSA上海"
+      ]
+    },
+    "jianping": {
+      "label": {
+        "zh-CN": "建平国际部",
+        "en-US": "Jianping"
+      },
+      "name": {
+        "zh-CN": "上海市建平中学国际部",
+        "en-US": "Shanghai Jianping High School International Division"
+      },
+      "aliases": [
+        "上海建平中学国际部",
+        "建平中学"
+      ]
+    },
+    "qibao": {
+      "label": {
+        "zh-CN": "七宝德怀特",
+        "en-US": "Qibao Dwight"
+      },
+      "name": {
+        "zh-CN": "上海七宝德怀特高级中学",
+        "en-US": "Shanghai Qibao Dwight High School"
+      },
+      "aliases": [
+        "七德",
+        "Qibao"
+      ]
+    },
+    "efz": {
+      "label": {
+        "zh-CN": "华师大二附中",
+        "en-US": "EFZ"
+      },
+      "name": {
+        "zh-CN": "华东师范大学第二附属中学",
+        "en-US": "No. 2 High School of East China Normal University"
+      },
+      "aliases": [
+        "上海华师附二中",
+        "华师大二附中",
+        "华二"
+      ]
+    },
+    "wenqi": {
+      "label": {
+        "zh-CN": "文绮汇点",
+        "en-US": "Wenqi"
+      },
+      "name": {
+        "zh-CN": "上海文绮汇点美高",
+        "en-US": "Shanghai Wenqi Huadian American High School Program"
+      },
+      "aliases": [
+        "上海文琦汇点美高",
+        "汇点美高"
+      ]
+    },
+    "sas": {
+      "label": {
+        "zh-CN": "上海美国学校",
+        "en-US": "Shanghai American"
+      },
+      "name": {
+        "zh-CN": "上海美国学校",
+        "en-US": "Shanghai American School"
+      },
+      "aliases": [
+        "SAS"
+      ]
+    },
+    "ykpao": {
+      "label": {
+        "zh-CN": "包玉刚",
+        "en-US": "YK Pao"
+      },
+      "name": {
+        "zh-CN": "上海民办包玉刚实验学校",
+        "en-US": "YK Pao School"
+      },
+      "aliases": [
+        "上海包玉刚",
+        "包校",
+        "YK Pao"
+      ]
+    },
+    "star": {
+      "label": {
+        "zh-CN": "上海星河湾",
+        "en-US": "Star River"
+      },
+      "name": {
+        "zh-CN": "上海星河湾双语学校",
+        "en-US": "Shanghai Star River Bilingual School"
+      },
+      "aliases": [
+        "星河湾",
+        "SSBS"
+      ]
+    },
+    "xiwai": {
+      "label": {
+        "zh-CN": "上海西外",
+        "en-US": "Xiwai"
+      },
+      "name": {
+        "zh-CN": "上海外国语大学西外外国语学校",
+        "en-US": "Shanghai International Studies University Xiwai International School"
+      },
+      "aliases": [
+        "西外"
+      ]
+    },
+    "liteng": {
+      "label": {
+        "zh-CN": "上海励滕伯克曼",
+        "en-US": "Liteng"
+      },
+      "name": {
+        "zh-CN": "上海励滕伯克曼",
+        "en-US": "Shanghai Liteng Berkman"
+      },
+      "aliases": [
+        "励滕"
+      ]
+    },
+    "wfl": {
+      "label": {
+        "zh-CN": "上海世外",
+        "en-US": "WFLA"
+      },
+      "name": {
+        "zh-CN": "上海市世界外国语中学",
+        "en-US": "Shanghai World Foreign Language Academy"
+      },
+      "aliases": [
+        "世外中学",
+        "上海世外中学",
+        "世外"
+      ]
+    },
+    "bard-newark": {
+      "label": {
+        "zh-CN": "巴德纽瓦克",
+        "en-US": "Bard Newark"
+      },
+      "name": {
+        "zh-CN": "巴德纽瓦克早期大学高中",
+        "en-US": "Bard High School Early College Newark"
+      },
+      "aliases": [
+        "BHSEC Newark"
+      ]
+    },
+    "cuyahoga-heights": {
+      "label": {
+        "zh-CN": "凯霍加高地高中",
+        "en-US": "Cuyahoga Heights"
+      },
+      "name": {
+        "zh-CN": "凯霍加高地高中",
+        "en-US": "Cuyahoga Heights High School"
+      },
+      "aliases": []
+    },
+    "marshall-ky": {
+      "label": {
+        "zh-CN": "马歇尔县高中",
+        "en-US": "Marshall County"
+      },
+      "name": {
+        "zh-CN": "马歇尔县高中（肯塔基州）",
+        "en-US": "Marshall County High School, Kentucky"
       },
       "aliases": []
     }
