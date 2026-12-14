@@ -1,7 +1,8 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
+import { rotatingEarth, earthView } from "./satellite-earth.js?v=5003dacf9c32";
 
+import { rx } from "./earth-atlas.js?v=c3bc5623ef5b";
 import { flightSpeed } from "./flight-timing.js?v=1a20d00a5045";
 import { upperHeading } from "./flight-heading.js?v=f449cf347158";
 
@@ -164,6 +165,7 @@ export function orbitMotion() {
 async function compose() {
   const earth=await rotatingEarth();
   const globe=earthView(earth,rotationSeconds);
+  const gaze=new T.Vector2();
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-originX,frameWidth-originX,originY,originY-frameWidth,1,1200);
   camera.position.z=650;
@@ -178,7 +180,7 @@ async function compose() {
   let pitch=0,yaw=0,rest=0;
   function animate(dt,active,shared,mobile,quiet,tx,ty) {
     const {seconds,progress}=motion(dt,active,quiet,!shared);
-    globe.update(dt,quiet,tx,ty,document.documentElement.dataset.time);
+    globe.update(dt,quiet,gaze.x,gaze.y,document.documentElement.dataset.time);
     planes[0].visible=shared && !mobile;
     planes[1].visible=shared && mobile;
     wake.ribbon.visible=shared;
@@ -203,7 +205,7 @@ async function compose() {
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
     if(shared) wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,pose,globe,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,pose,globe,gaze,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
@@ -216,7 +218,8 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(!renderer || !visible || document.hidden || renderer.getContext().isContextLost()) return;
     const quiet=reduced.matches;
     if(!quiet) frame=requestAnimationFrame(draw);
-    if(last && now-last<1000/30-1) return;
+    const fps=view.globe.interactive ? 60 : 30;
+    if(last && now-last<1000/fps-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
     view.animate(dt,true,shared,mobile.matches,quiet,tx,ty);
@@ -248,13 +251,18 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     canvas.tabIndex=0;
     function label() {
       canvas.title=document.documentElement.lang==="en-US"
-        ? "Drag or use arrow keys to rotate Earth. Double-click or press Home to reset."
-        : "拖动地球或用方向键旋转，双击或按 Home 键复位";
+        ? "Drag along the equator or use arrow keys to rotate. Double-click or press Home to reset."
+        : "沿赤道拖动或按方向键绕地轴旋转，双击或按 Home 键复位";
       canvas.setAttribute("aria-label",canvas.title);
     }
     label();
     window.addEventListener("admitsync:language",label);
-    view.globe.bind(canvas,()=>{ if(reduced.matches) resume(); });
+    view.globe.bind(canvas,()=>{
+      if(reduced.matches && !frame) {
+        last=0;
+        frame=requestAnimationFrame(draw);
+      }
+    },{width:frameWidth,x:originX,y:originY});
     canvas.className="orbit-globe";
     slot.append(canvas);
     section.querySelector("template").after(slot);
@@ -290,9 +298,21 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       visible=entry.isIntersecting;
-      if(!visible) view?.resetLap();
+      if(!visible) { view?.resetLap(); view?.gaze.set(0,0); }
     }
     resume();
   },viewport).observe(section);
-  return (x,y)=>{tx=x;ty=y;};
+  return (x,y,pointer)=>{
+    tx=x; ty=y;
+    if(!view) return;
+    // The plane follows the viewport. For Earth, centre the pointer on
+    // the projected sphere instead. Device tilt is already normalized.
+    if(!pointer) return view.gaze.set(x,y);
+    if(!visible || !slot || view.globe.dragging) return;
+    const box=slot.getBoundingClientRect();
+    if(!box.width) return;
+    const unit=box.width/frameWidth;
+    view.gaze.set(((pointer.clientX-box.left)/unit-originX)/rx,
+      ((pointer.clientY-box.top)/unit-originY)/rx);
+  };
 }

@@ -206,31 +206,100 @@ test("satellite lighting follows the site clock without rotating in reduced moti
   assert.ok(Math.abs(sphere.rotation.y-start.y-.1*2*Math.PI/48)<1e-8);
 });
 
-test("manual globe inspection works with motion disabled and leaves the flight dock fixed", async () => {
+async function globeFixture(quiet=false) {
   const {earthView}=await import("../scripts/satellite-earth.js");
-  const {orbitPath}=await orbit;
   const T=await three;
   const sphere=await spinningEarth();
   sphere.material={uniforms:{light:{value:new T.Vector2()},drift:{value:0}}};
-  const start=sphere.rotation.clone(),curve=orbitPath(sphere);
-  const dock=curve.getPointAt(0),side=curve.getPointAt(.25);
+  const start=sphere.rotation.clone();
+  const pole=()=>new T.Vector3(0,1,0).applyQuaternion(sphere.quaternion);
+  const original=pole();
   const globe=earthView(sphere,48);
   const canvas=new EventTarget();
-  canvas.clientWidth=480;
+  canvas.getBoundingClientRect=()=>({left:10,top:20,width:720});
   canvas.setPointerCapture=()=>{};
-  globe.bind(canvas,()=>globe.update(0,true,0,0,"day"));
-  const send=(event,props={})=>canvas.dispatchEvent(Object.assign(new Event(event),props));
-  send("pointerdown",{pointerId:4,isPrimary:true,button:0,clientX:50,clientY:50});
-  send("pointermove",{pointerId:4,clientX:160,clientY:310});
-  send("lostpointercapture",{pointerId:4});
-  assert.ok(sphere.rotation.y>start.y);
-  assert.equal(sphere.rotation.x,Math.PI/2);
-  assert.ok(curve.getPointAt(0).equals(dock));
-  assert.ok(curve.getPointAt(.25).equals(side));
+  const update=(dt=0,x=0,y=0)=>globe.update(dt,quiet,x,y,"day");
+  globe.bind(canvas,()=>update(),{width:360,x:176,y:174});
+  const send=(type,props={},time=0)=>{
+    const event=Object.assign(new Event(type),props);
+    Object.defineProperty(event,"timeStamp",{value:time});
+    canvas.dispatchEvent(event);
+  };
+  // Coordinates in the equatorial and polar directions, in globe radii.
+  const point=(type,east,north,time=0,id=4)=>{
+    const c=Math.cos(start.z),s=Math.sin(start.z);
+    send(type,{pointerId:id,isPrimary:true,button:0,
+      clientX:362+257*(c*east-s*north),clientY:368+257*(-s*east-c*north)},time);
+  };
+  return {sphere,start,globe,send,point,update,checkPole(){
+    assert.ok(pole().distanceTo(original)<1e-12);
+  }};
+}
+
+test("manual inspection rotates about the same pole and keeps the flight dock fixed", async () => {
+  const {orbitPath}=await orbit;
+  const {sphere,start,point,send,checkPole,update}=await globeFixture(true);
+  const curve=orbitPath(sphere),dock=curve.getPointAt(0),side=curve.getPointAt(.25);
+  point("pointerdown",0,0);
+  point("pointermove",0,.6,30);
+  assert.ok(Math.abs(sphere.rotation.y-start.y)<1e-12);
+  point("pointermove",.4,.6,60);
+  point("pointerup",.4,.6,70);
+  const moved=sphere.rotation.y;
+  assert.ok(moved>start.y);
+  update(2,1,1);
+  assert.equal(sphere.rotation.y,moved);
+  checkPole();
+  assert.ok(orbitPath(sphere).getPointAt(0).distanceTo(dock)<1e-10);
+  assert.ok(orbitPath(sphere).getPointAt(.25).distanceTo(side)<1e-10);
   send("dblclick");
   assert.ok(sphere.rotation.equals(start));
   send("keydown",{key:"ArrowLeft"});
   assert.ok(sphere.rotation.y<start.y);
+  send("keydown",{key:"ArrowUp"});
+  checkPole();
   send("keydown",{key:"Home"});
   assert.ok(sphere.rotation.equals(start));
+});
+
+test("equatorial hover, continuous drag and damped release preserve axial tilt",async()=>{
+  const {sphere,start,point,update,checkPole,globe}=await globeFixture();
+  update(.1,.9,.4);
+  const hovered=sphere.rotation.y;
+  assert.ok(hovered>start.y+.1*2*Math.PI/48);
+  point("pointerdown",0,0);
+  update(.1,-1,-1);
+  assert.equal(sphere.rotation.y,hovered);
+  point("pointermove",.5,0,40,7);
+  assert.equal(sphere.rotation.y,hovered);
+  point("pointermove",.5,0,50);
+  assert.ok(Math.abs(sphere.rotation.y-hovered-Math.asin(.5/Math.cos(start.x)))<1e-10);
+  point("pointermove",4,0,90);
+  assert.ok(sphere.rotation.y-hovered>Math.PI*2);
+  point("pointerup",4,0,100);
+  assert.equal(globe.dragging,false);
+  const last=sphere.rotation.y;
+  update(.1);
+  const coast=sphere.rotation.y-last;
+  update(.1);
+  assert.ok(coast>0 && sphere.rotation.y-last<2*coast);
+  update(4);
+  const held=sphere.rotation.y;
+  update(.1);
+  assert.ok(Math.abs(sphere.rotation.y-held)<1e-6);
+  update(1);
+  assert.ok(sphere.rotation.y>held);
+  checkPole();
+});
+
+test("a cancelled touch scroll restores the grabbed longitude and stops inertia",async()=>{
+  const {sphere,start,point,globe,update,checkPole}=await globeFixture();
+  point("pointerdown",1.2,0);
+  assert.equal(globe.dragging,false);
+  point("pointerdown",.05,.97);
+  point("pointermove",.2,.9,30);
+  point("pointercancel",.2,.9,40);
+  update(.25);
+  assert.ok(sphere.rotation.equals(start));
+  checkPole();
 });
