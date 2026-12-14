@@ -38,6 +38,8 @@ updateAccountEntry();
 | --- | --- | --- |
 | GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test"}` |
 | GET me | 无 | 200，`{"user":null}` 或 `{"user":{…}}` |
+| GET friends | 无 | 当前账号的好友、收到及发出的请求 |
+| POST friends | userId、action 和 username 或 requestId | 更新后的完整关系列表 |
 | GET me/cover | 无 | 200，当前账号的 WebP 封面，无自定义封面返回 404 |
 | POST auth/profile | userId 以及修改的字段 | 200，返回更新后的 user |
 | GET sync | 可选查询参数 since | 200，当前账号的版本与快照，版本相同时省略 data 和 counts |
@@ -94,7 +96,7 @@ await flynAuth.submit("logout", {});
 
 user 还包含自述 `bio` 和封面版本 `coverVersion`。无自述时返回空字符串，无自定义封面时版本为 null。用 `flynAuth.coverUrl` 读取带版本参数的图片，值为 null 时显示本站默认封面。封面接口只允许登录用户读取自己的图片。
 
-资料弹窗只传修改过的字段。自述最多 160 个 UTF-16 单元。封面格式和像素上限与头像相同，原图最多 5 MiB，保存为 1600 × 540 的 WebP。传 `avatar: null` 或 `cover: null` 恢复默认图。
+资料弹窗只传修改过的字段。个人介绍最多 150 字，用 Intl.Segmenter 按字素簇计数。组合表情按一个字计算。封面格式和像素上限与头像相同，原图最多 5 MiB，保存为 1600 × 540 的 WebP。传 `avatar: null` 或 `cover: null` 恢复默认图。
 
 ```js
 const userId = flynAuth.user.id;
@@ -108,6 +110,21 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 ```
 
 更改联系方式、切换主要联系方式和修改密码均要求当前密码。绑定时也可同时提交 primaryChannel。主要联系方式须已绑定。上述敏感修改会注销其他设备的会话，并作废相关的未使用验证码。
+
+## 好友
+
+登录后，`user.invitations` 返回待处理的好友申请数。`GET friends` 返回 `{ userId, items }`，每项仅含关系的 `id`、对方的 `username` 和 `state`（incoming、outgoing 或 friends）。好友关系不共享个人介绍、联系方式、背景图或申请记录。
+
+`POST friends` 传当前账号的 `userId`、操作 `action` 以及下列参数。成功后返回和查询相同的结构。
+
+| action | 参数 | 操作方 |
+| --- | --- | --- |
+| request | username，完整用户名，忽略大小写 | 申请人 |
+| accept、decline | requestId，即关系 id | 收件人 |
+| cancel | requestId | 申请人 |
+| remove | requestId | 已成为好友的任一方 |
+
+同一对账号只能有一条关系。状态已改变时刷新列表。每个账号每 5 分钟最多发送 15 次申请，所有好友写操作合计不超过 60 次。
 
 ## 申请数据同步
 

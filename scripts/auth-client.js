@@ -124,6 +124,7 @@ const flynAuth = (() => {
     return request(revision === null ? "sync" : "sync?since=" + revision, payload);
   }
   return { available, probe, submit, syncRequest,
+    friends: payload => request("friends", payload),
     get coverUrl() { return user?.coverVersion ? new URL("me/cover?v=" + encodeURIComponent(user.coverVersion), base).href : null; },
     get user() { return user; }, get environment() { return environment; } };
 })();

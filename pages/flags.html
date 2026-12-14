@@ -15,7 +15,7 @@
     <script src="../scripts/sync.js?v=ddde3ad85621" defer></script>
     <script src="../scripts/main.js?v=b965b7282aaa" defer></script>
     <link rel="stylesheet" href="../css/site-search.css?v=be57379c4e8c" />
-    <script src="../scripts/auth-client.js?v=a25843b16405" defer></script>
+    <script src="../scripts/auth-client.js?v=da6104b31d40" defer></script>
     <script src="../scripts/site-search.js?v=e77715ef1455" defer></script>
     <script src="../scripts/countdowns.js?v=87289cc57f13" defer></script>
     <script src="../scripts/us-simulation.js?v=0fd70324defa" defer></script>
@@ -23,8 +23,8 @@
     <script src="../scripts/university-outcomes.js?v=df24f2cb64a1" defer></script>
     <script src="../scripts/summer.js?v=898f607c6319" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
-    <link rel="stylesheet" href="../css/applications.css?v=2e6e37e1bbd0" />
-    <script src="../scripts/applications.js?v=f35d3375eef5" defer></script>
+    <link rel="stylesheet" href="../css/applications.css?v=992931799769" />
+    <script src="../scripts/applications.js?v=87a879b1ed6b" defer></script>
   </head>
   <body class="summer-page" data-catalog="flags">
     <header class="mast site-header">
@@ -58,12 +58,28 @@
         <p class="summer-context" data-i18n="flagIntro">同一条时间轴显示你在各申请表标记的本科院校和夏校项目。点按实心旗标可以取消标记。</p>
       </header>
       <section id="my-applications" aria-labelledby="applications-heading" hidden>
-        <div class="profile-cover"><img alt="" hidden /></div>
+        <div class="profile-cover">
+          <img alt="" hidden />
+          <button id="edit-background" type="button" data-action="edit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span data-app="cover">更换背景图</span>
+          </button>
+        </div>
         <div class="account-profile">
           <img alt="" width="118" height="118" />
           <div class="profile-name">
             <h1 id="applications-heading"></h1>
             <p class="profile-bio" hidden></p>
+            <div class="profile-actions">
+              <button type="button" data-action="edit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+                <span data-app="editShort">编辑资料</span>
+              </button>
+              <button id="open-friends" type="button" data-action="friends">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>
+                <span data-app="friends">好友</span><span id="invite-count" hidden></span>
+              </button>
+            </div>
           </div>
           <div class="sync-line">
             <span role="status" id="sync-status"></span>
@@ -138,7 +154,7 @@
         <h2 id="settings-title" data-app="settings">账号设置</h2>
         <p id="account-feedback" role="status" hidden></p>
         <div class="settings-grid">
-          <button type="button" id="edit-account" data-action="edit"><span data-app="edit">编辑个人资料</span><small data-app="editHint">头像、封面、用户名与自述</small></button>
+          <button type="button" id="edit-account" data-action="edit"><span data-app="edit">编辑个人资料</span><small data-app="editHint">头像、背景图、用户名和个人介绍</small></button>
           <button type="button" id="edit-email" data-action="email"><span data-app="email">邮箱</span><small></small></button>
           <button type="button" id="edit-phone" data-action="phone"><span data-app="phone">手机号</span><small></small></button>
           <button type="button" id="edit-primary" data-action="primary"><span data-app="primary">主要联系方式</span><small></small></button>
@@ -157,11 +173,20 @@
         <div class="dialog-body"></div>
       </dialog>
     </template>
+    <template id="friends-template">
+      <form id="friends-form" method="post">
+        <input name="username" autocomplete="off" required maxlength="64" />
+        <button type="submit" data-app="invite">发送申请</button>
+      </form>
+      <p class="friends-note" data-app="privacy">好友之间仅显示用户名，联系方式和申请记录仅自己可见。</p>
+      <p class="friends-status" role="status"></p>
+      <div class="friends-list"></div>
+    </template>
     <template id="edit-template">
       <div class="edit-cover"><img alt="" hidden /></div>
       <div class="edit-row">
-        <button type="button" data-image="cover" data-app="cover">更换封面</button>
-        <button type="button" data-clear="cover" data-app="defaultCover">恢复默认封面</button>
+        <button type="button" data-image="cover" data-app="uploadCover">上传背景图</button>
+        <button type="button" data-clear="cover" data-app="defaultCover">恢复默认背景</button>
         <input type="file" name="cover" accept="image/png,image/jpeg,image/webp" hidden />
       </div>
       <div class="edit-row">
@@ -173,9 +198,9 @@
       <label><span data-app="username">用户名</span>
         <input name="username" autocomplete="username" required minlength="2" maxlength="32" />
       </label>
-      <label><span data-app="bio">自述（选填）</span>
-        <textarea name="bio" maxlength="160" rows="3"></textarea>
-        <small class="bio-length"></small>
+      <label><span data-app="bio">个人介绍（选填）</span>
+        <textarea name="bio" rows="3" aria-describedby="bio-count"></textarea>
+        <small class="bio-length" id="bio-count"></small>
       </label>
     </template>
     <template id="contact-template">

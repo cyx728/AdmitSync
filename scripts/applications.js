@@ -14,10 +14,25 @@
   const cooldowns = new Map();
   const labels = {
     applications: ["我的申请", "My applications"], edit: ["编辑个人资料", "Edit profile"], logout: ["退出登录", "Log out"],
-    settings: ["账号设置", "Account settings"], editHint: ["头像、封面、用户名和自述", "Photo, cover, name and bio"],
-    bio: ["自述（选填）", "Bio (optional)"], cover: ["更换封面", "Change cover"], defaultCover: ["恢复默认封面", "Default cover"],
+    settings: ["账号设置", "Account settings"], editHint: ["头像、背景图、用户名和个人介绍", "Photo, background, name and bio"],
+    editShort: ["编辑资料", "Edit profile"], bio: ["个人介绍（选填）", "Bio (optional)"],
+    bioHint: ["介绍一下自己和感兴趣的方向吧", "Share a little about yourself and your interests"],
+    addBio: ["添加个人介绍", "Add a bio"], cover: ["更换背景图", "Change background"],
+    uploadCover: ["上传背景图", "Upload background"], defaultCover: ["恢复默认背景", "Reset background"],
+    friends: ["好友", "Friends"], incoming: ["收到的申请", "Incoming requests"], outgoing: ["已发送", "Sent requests"],
+    invite: ["发送申请", "Send request"], inviteHint: ["输入对方的完整用户名", "Enter their exact username"],
+    privacy: ["好友之间仅显示用户名，联系方式和申请记录仅自己可见。", "Friends only see your username. Contacts and applications stay private."],
+    accept: ["同意", "Accept"], decline: ["拒绝", "Decline"], cancel: ["撤回", "Withdraw"],
+    unfriend: ["删除好友", "Remove"], confirmRemove: ["确认删除", "Confirm removal"], keep: ["取消", "Cancel"],
+    noFriends: ["还没有好友，输入用户名发送第一条申请吧。", "No friends yet. Enter a username to send a request."],
+    loading: ["正在加载…", "Loading…"], retry: ["刷新", "Refresh"], requested: ["好友申请已发送。", "Request sent."],
+    unknown_username: ["未找到该用户名，请核对后重试。", "Username not found. Check the spelling."],
+    self_request: ["不能添加自己为好友。", "You can’t add yourself."],
+    already_connected: ["已是好友或已有待处理的申请。", "Already friends or a request is pending."],
+    friend_changed: ["好友状态已变化，请刷新列表。", "Friend status changed. Refresh the list."],
+    account_changed: ["账号已切换，请刷新页面。", "Account changed. Reload this page."],
     invalid_cover: ["请选择 5 MB 以内的 JPG、PNG 或 WebP 静态图片。", "Use a still JPG, PNG or WebP up to 5 MB."],
-    invalid_bio: ["自述最多 160 个字符。", "Keep your bio within 160 characters."],
+    invalid_bio: ["个人介绍最多 150 字。", "Keep your bio within 150 characters."],
     passwordHint: ["使用当前密码验证", "Verify with your current password"],
     logoutHint: ["仅退出此浏览器", "On this browser only"],
     logoutConfirm: ["退出后显示本机的访客数据。未同步的修改会保留，重新登录此账号后继续同步。", "This browser will return to the guest view. Pending changes stay on this device until you sign back in."],
@@ -236,6 +251,16 @@
     image.onerror = () => { image.hidden = true; };
   }
 
+  const segmenter = typeof Intl.Segmenter === "function" && new Intl.Segmenter("zh", { granularity: "grapheme" });
+  const characters = value => segmenter ? Array.from(segmenter.segment(value), part => part.segment) : Array.from(value);
+  const bioLimit = 150;
+
+  function invitationCount(count) {
+    const badge = $("#invite-count");
+    badge.hidden = !count;
+    badge.textContent = count ? String(count) : "";
+  }
+
   function render() {
     const user = flynAuth.user;
     dashboard.hidden = $("#account-settings").hidden = !user;
@@ -244,8 +269,9 @@
     if (opened && opened.userId !== user?.id) opened.panel.close();
     setCover($(".profile-cover img"), flynAuth.coverUrl);
     $("#applications-heading").textContent = user?.username ?? "";
-    $(".profile-bio").textContent = user?.bio ?? "";
+    $(".profile-bio").textContent = characters(user?.bio ?? "").slice(0, bioLimit).join("");
     $(".profile-bio").hidden = !user?.bio;
+    invitationCount(user?.invitations);
     for (const key of ["email", "phone"]) $("#edit-" + key + " small").textContent = user ? user[key] || text("unbound") : "";
     $("#edit-primary small").textContent = user ? text(user.primaryChannel) : "";
     if (!user) {
@@ -255,6 +281,7 @@
       return;
     }
     translate(dashboard);
+    $('.profile-actions [data-app="editShort"]').textContent = text(user.bio ? "editShort" : "addBio");
     translate(timeline);
     translate($("#account-settings"));
     profile.querySelector("img").src = user.avatar;
@@ -286,7 +313,9 @@
       opened = null;
     });
     $("#account-feedback").hidden = true;
-    if (details.includes(key)) {
+    if (key === "friends") {
+      friendsPanel(body, user);
+    } else if (details.includes(key)) {
       body.id = "stored-content";
       body.append(document.createElement("ul"));
       showContents(flynSync.data);
@@ -297,6 +326,90 @@
     }
     document.body.append(panel);
     panel.showModal();
+    return panel;
+  }
+
+  function friendsPanel(body, user) {
+    body.append(template("friends"));
+    translate(body);
+    const form = body.querySelector("form");
+    const input = form.elements.username;
+    input.placeholder = text("inviteHint");
+    input.setAttribute("aria-label", input.placeholder);
+    const message = body.querySelector(".friends-status");
+    const list = body.querySelector(".friends-list");
+    const refresh = node("button", text("retry"));
+    refresh.className = "refresh-friends";
+    refresh.onclick = () => load();
+    body.append(refresh);
+    let busy = false;
+
+    function options(row, item, confirm = false) {
+      const actions = item.state === "incoming" ? ["accept", "decline"] :
+        item.state === "outgoing" ? ["cancel"] : confirm ? ["confirmRemove", "keep"] : ["remove"];
+      row.replaceChildren();
+      for (const action of actions) {
+        const button = node("button", text(action === "remove" ? "unfriend" : action));
+        button.dataset.friend = action;
+        button.onclick = () => {
+          if (action === "remove" || action === "keep") return options(row, item, action === "remove");
+          load({ action: action === "confirmRemove" ? "remove" : action, requestId: item.id });
+        };
+        row.append(button);
+      }
+    }
+
+    function draw(items) {
+      list.replaceChildren();
+      if (!items.length) {
+        const empty = node("p", text("noFriends"));
+        empty.className = "friends-empty";
+        list.append(empty);
+      }
+      for (const state of ["incoming", "friends", "outgoing"]) {
+        const group = items.filter(item => item.state === state);
+        if (!group.length) continue;
+        const ul = document.createElement("ul");
+        list.append(node("h3", text(state) + " · " + group.length), ul);
+        for (const item of group) {
+          const row = document.createElement("li");
+          const initial = node("span", characters(item.username)[0].toUpperCase());
+          initial.setAttribute("aria-hidden", "true");
+          const controls = document.createElement("div");
+          options(controls, item);
+          row.append(initial, node("strong", item.username), controls);
+          ul.append(row);
+        }
+      }
+    }
+
+    async function load(change) {
+      if (busy || flynAuth.user?.id !== user.id) return;
+      busy = true;
+      message.classList.remove("panel-error");
+      message.textContent = text("loading");
+      body.querySelectorAll("button").forEach(button => button.disabled = true);
+      try {
+        const result = await flynAuth.friends(change && { ...change, userId: user.id });
+        if (result.userId !== user.id || flynAuth.user?.id !== user.id) throw new Error("account_changed");
+        invitationCount(result.items.filter(item => item.state === "incoming").length);
+        draw(result.items);
+        if (change?.action === "request") form.reset();
+        message.textContent = change?.action === "request" ? text("requested") : "";
+        if (change) flynAuth.probe();
+      } catch (error) {
+        message.classList.add("panel-error");
+        message.textContent = text(error.message);
+      } finally {
+        body.querySelectorAll("button").forEach(button => button.disabled = false);
+        busy = false;
+      }
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      load({ action: "request", username: input.value.trim() });
+    };
+    load();
   }
 
   function editor(form, user, error) {
@@ -306,8 +419,19 @@
     const reading = new Set();
     fields.username.value = user.username;
     fields.bio.value = user.bio || "";
-    fields.bio.oninput = () => { form.querySelector(".bio-length").textContent = fields.bio.value.length + " / 160"; };
-    fields.bio.oninput();
+    fields.bio.placeholder = text("bioHint");
+    function updateBio(event) {
+      if (event?.isComposing) return;
+      let parts = characters(fields.bio.value);
+      // Preserve a legacy bio until the owner edits it.
+      if (event && parts.length > bioLimit) {
+        parts = parts.slice(0, bioLimit);
+        fields.bio.value = parts.join("");
+      }
+      form.querySelector(".bio-length").textContent = parts.length + " / " + bioLimit;
+    }
+    fields.bio.oninput = fields.bio.oncompositionend = updateBio;
+    updateBio();
     const previews = { avatar: form.querySelector(".edit-avatar"), cover: form.querySelector(".edit-cover img") };
     previews.avatar.src = user.avatar;
     setCover(previews.cover, flynAuth.coverUrl);
@@ -457,7 +581,11 @@
 
   for (const button of document.querySelectorAll("[data-action]")) {
     button.setAttribute("aria-haspopup", "dialog");
-    button.onclick = () => openPanel(button.dataset.action);
+    button.onclick = () => {
+      const panel = openPanel(button.dataset.action);
+      if (button.id === "edit-background") panel?.querySelector('[name="cover"]').click();
+      else if (button.closest(".profile-actions") && button.dataset.action === "edit") panel?.querySelector("textarea").focus();
+    };
   }
   $("#sync-now").onclick = () => flynSync.sync();
   window.addEventListener("flyn:auth", render);

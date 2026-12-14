@@ -61,6 +61,23 @@
 }
 #my-applications button:hover, .profile-dialog button:hover { text-decoration: underline; }
 #my-applications button:disabled, .profile-dialog button:disabled { opacity: .55; cursor: default; }
+#my-applications :is(#edit-background, .profile-actions button) {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 99px;
+  padding: 8px 14px; font-size: 14px; line-height: 1.4; text-decoration: none;
+}
+#my-applications button svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#my-applications #edit-background {
+  position: absolute; right: 18px; bottom: 16px; background: #10213bb8;
+  color: white; backdrop-filter: blur(12px); border: 1px solid #ffffff45;
+}
+#my-applications #edit-background:hover { background: #10213bed; }
+.profile-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+#my-applications .profile-actions button { background: var(--control); color: var(--ink); }
+#my-applications .profile-actions button:hover { color: var(--blue); }
+#invite-count { background: var(--action); color: white; font-size: 12px; padding: 1px 6px; border-radius: 10px; }
 #stored-totals {
   display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line);
   margin: 0 clamp(20px, 3vw, 48px); gap: 6px;
@@ -147,6 +164,27 @@
 .dialog-body .bind-hint:empty { display: none; }
 .send-bind { white-space: nowrap; }
 .profile-dialog button[type="submit"] { background: var(--action); color: white; border-radius: 99px; padding: 12px 18px; font-size: 16px; }
+#friends-form { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#friends-form button { font-size: 14px; padding: 10px 14px; }
+#friends-dialog .friends-note { margin: 10px 0 16px; font-size: 13px; }
+#friends-dialog .friends-status:not(.panel-error) { color: var(--blue); }
+.friends-list h3 { font-size: 15px; margin: 20px 0 4px; }
+.friends-list ul { margin: 0; padding: 0; }
+.friends-list li {
+  display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.friends-list li > span {
+  display: grid; place-items: center; background: var(--control); color: var(--blue); font-weight: 600;
+  width: 36px; height: 36px; flex: none; border-radius: 50%;
+}
+.friends-list strong { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.friends-list li div { display: flex; margin-left: auto; align-items: center; gap: 12px; flex: none; }
+.friends-list [data-friend] { padding: 9px 0; }
+.friends-list [data-friend="accept"] { padding: 8px 14px; border-radius: 30px; color: white; background: var(--action); }
+.friends-list [data-friend="confirmRemove"] { color: var(--danger); }
+.friends-list [data-friend="remove"], .friends-list [data-friend="decline"] { color: var(--muted); }
+.friends-empty { border-radius: 14px; background: var(--stripe); padding: 20px; text-align: center; }
+.profile-dialog .refresh-friends { margin-top: 16px; }
 #logout-dialog button[type="submit"] { background: #bd2a23; }
 #stored-content ul { margin: 0; padding: 0; }
 #stored-content li { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 0; font-size: 14px; }
@@ -166,6 +204,9 @@
   #pin-timeline li { flex-basis: min(255px, 85%); }
   #my-applications { border-radius: 20px; }
   .profile-cover { height: clamp(140px, 41vw, 208px); }
+  #my-applications #edit-background { bottom: 12px; right: 12px; padding: 7px 11px; font-size: 13px; }
+  .friends-list li { flex-wrap: wrap; }
+  .friends-list strong { max-width: calc(100% - 46px); }
   .account-profile { padding: 0 18px 16px; display: grid; grid-template-columns: auto 1fr; gap: 12px; }
   .account-profile > img { width: 86px; border-width: 4px; margin-top: -36px; }
   .profile-name { grid-row: 2; grid-column: 1 / -1; padding: 0; }
