@@ -59,6 +59,18 @@ async function bakeCampuses() {
   }
 }
 
+// The fallback sheet has an opaque paper background. Reveal the same
+// circular faces as the four animated layers without duplicating the artwork.
+function bakeCrestMask() {
+  const layout = JSON.parse(fs.readFileSync(path.join(output, "../crest-layout.json"), "utf8"));
+  const circles = Object.values(layout).map(([x, y, r]) =>
+    `  <circle cx="${x}" cy="${y}" r="${r}"/>`);
+  fs.writeFileSync(path.join(output, "crest-mask.svg"), [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" fill="white">',
+    ...circles, "</svg>", "",
+  ].join("\n"));
+}
+
 async function bake() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -74,6 +86,7 @@ async function bake() {
     });
     await page.goto("http://localhost/");
     fs.mkdirSync(output, { recursive: true });
+    bakeCrestMask();
     await page.exposeFunction("saveLayer", async (name, png) => {
       const file = path.join(output, name + ".webp");
       const data = Buffer.from(png.split(",")[1], "base64");

@@ -669,7 +669,22 @@ button:active, .actions a:active { transform: scale(.97); }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .marker { display: none; }
 }
-.crests { border-radius: 5%; mask-image: radial-gradient(ellipse 63% 65%, black 68%, transparent); }
+.crests {
+  --crest-fade: radial-gradient(ellipse 63% 65%, black 68%, transparent);
+  border-radius: 5%; mask-image: var(--crest-fade);
+}
+:is([data-time="sunset"], [data-time="night"]) #about img.crests {
+  mask-image: url("../assets/images/home/baked/crest-mask.svg"), var(--crest-fade);
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+}
+/* Keep the four floating rings and the static fallback under the same light. */
+[data-time="sunset"] #about .crest-frame {
+  filter: brightness(.97) sepia(.18) saturate(1.12) drop-shadow(0 3px 4px #9b421e40);
+}
+[data-time="night"] #about .crest-frame {
+  filter: brightness(.72) sepia(0) saturate(1.08) drop-shadow(0 0 5px #829eff4d);
+}
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-snap-type: y mandatory; }
   .scene { scroll-snap-stop: always; }
@@ -714,6 +729,7 @@ button:active, .actions a:active { transform: scale(.97); }
     50% { translate: 0 -10px; }
     75% { translate: -1px -5px; }
   }
+  #about .crest-frame { transition: filter .45s var(--ease); }
   #about.in-view .crests { animation: crest-rise 1.1s var(--ease) backwards; }
   #about.in-view .crests canvas, #about.in-view img.crests {
     animation: crest-drift 6.4s ease-in-out infinite;
