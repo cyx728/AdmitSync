@@ -3,7 +3,8 @@ import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=5003dacf9c32";
 
 import { rx } from "./earth-atlas.js?v=c3bc5623ef5b";
-import { aimPlane } from "./flight-heading.js?v=c7bea76d2909";
+import { vapourRibbon } from "./flight-wake.js?v=74a87b762993";
+import { aimPlane } from "./flight-heading.js?v=46eb5de4c5e9";
 import { orbitWindow } from "./flight-timing.js?v=fc7a7928e41d";
 
 const tau=2*Math.PI;
@@ -72,74 +73,16 @@ function softShadow() {
   return shadow;
 }
 
-// A camera-facing ribbon follows half of the actual flight curve. Every
-// sample has its own depth, so the planet occludes the receding vapour.
+// Follow the actual orbit in 3D, so that Earth occludes the receding mist.
 function vapour(curve) {
-  const segments=160;
-  const geometry=new T.PlaneGeometry(1,1,segments,1);
-  const positions=geometry.attributes.position;
-  positions.setUsage(T.DynamicDrawUsage);
-  const time={value:0};
-  const material=new T.ShaderMaterial({
-    uniforms:{time},transparent:true,depthWrite:false,side:T.DoubleSide,
-    vertexShader:`
-      varying vec2 st;
-      void main(){
-        st=uv;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`,
-    fragmentShader:`
-      varying vec2 st;
-      uniform float time;
-      void main(){
-        float age=st.x;
-        float phase=age*26.-time*2.05;
-        float swell=smoothstep(.0,.8,age);
-        float eddy=sin(1.73*phase+.82*sin(.61*phase));
-        float y=2.*st.y-1.-swell*(.165*sin(phase)+.081*eddy);
-        float core=exp(-y*y*68.)*(1.-.7*swell);
-        float mist=(.16+.09*cos(phase*.85))*exp(-y*y*6.);
-        float threads=0.;
-        for(int i=0;i<8;i++){
-          float seed=float(i)*2.4;
-          float offset=.39*sin(seed)+.15*cos(phase*1.43+seed)+.045*sin(phase*4.+seed);
-          float dy=y-(.16+swell)*offset;
-          threads+=(.10+.067*sin(phase+seed))*exp(-dy*dy*360.);
-        }
-        float fade=(1.-smoothstep(.66,1.,age))*(1.-.12*swell*eddy);
-        float glow=min(1.,core+mist+threads);
-        float shade=.44*exp(-pow(abs(y+.23),2.)*12.)*(1.-glow)*(.85+.15*eddy);
-        vec3 tint=mix(vec3(.26,.42,.72),vec3(1.),glow/(glow+shade+.001));
-        gl_FragColor=vec4(tint,fade*(glow+shade));
-      }`
-  });
-  material.forceSinglePass=true;
-  const ribbon=new T.Mesh(geometry,material);
-  ribbon.frustumCulled=false;
-  ribbon.name="Evolving half-orbit wake";
-  const centres=Array.from({length:segments+1},()=>new T.Vector3());
-  const tail=new T.Vector3();
+  const wake=vapourRibbon();
   function update(progress,seconds,plane,direction) {
-    time.value=seconds;
-    tail.set(-.405,-.048,0).applyQuaternion(plane.quaternion)
-      .multiplyScalar(plane.scale.x).add(plane.position);
     const start=progress-direction*.405*plane.scale.x/curve.length;
-    for(let i=0;i<=segments;i++) {
-      const age=i/segments,u=start-direction*age*.59;
-      curve.getPointAt(u,centres[i]).lerp(tail,1-T.MathUtils.smoothstep(age,0,.12));
-    }
-    // Derive the width after attaching the wake to the moving tail so its
-    // first few segments stay perpendicular through a bank or tilt.
-    for(let i=0;i<=segments;i++) {
-      const centre=centres[i],ahead=centres[Math.max(0,i-1)],behind=centres[Math.min(i+1,segments)];
-      const dx=ahead.x-behind.x,dy=ahead.y-behind.y;
-      const radius=(4.8+i/segments*14)/Math.max(.001,Math.hypot(dx,dy));
-      positions.setXYZ(i,centre.x-dy*radius,centre.y+dx*radius,centre.z);
-      positions.setXYZ(i+segments+1,centre.x+dy*radius,centre.y-dx*radius,centre.z);
-    }
-    positions.needsUpdate=true;
+    wake.update(plane,seconds,(point,age)=>{
+      curve.getPointAt(start-direction*age*.59,point);
+    });
   }
-  return {ribbon,update};
+  return {ribbon:wake.ribbon,update};
 }
 
 // The left limb (3/4) is both the entry and exit gate. The same circle

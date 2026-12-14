@@ -151,17 +151,70 @@ test("both wing panels stay uppermost through dives, turns, steering and the 3D 
   }
 });
 
-test("reversals rebuild the wake immediately and stops clear it",async()=>{
-  const {flightTrack}=await import("../scripts/flight-heading.js");
-  const track=flightTrack();
-  for(let i=0;i<=30;i++) track(1+i/60,100+6*i,100+2*i,16*i);
-  for(let i=1;i<=20;i++) {
-    const points=track(1.5-i/60,280-6*i,160-2*i,480+16*i);
-    assert.equal(points.length,i+1);
-    assert.ok(points[0].x>points.at(-1).x && points[0].h>points.at(-1).h);
+test("the live wake samples the travelled curve, attaches at the fold and clears on reversal",async()=>{
+  const {makeRoute}=await import("../scripts/flight-route.js");
+  const {aimPlane}=await import("../scripts/flight-heading.js");
+  const {flightModel}=await import("../scripts/dioramas.js");
+  const {flightWake}=await import("../scripts/flight-wake.js");
+  const T=await import("../assets/vendor/three/three.module.min.js");
+  const route=makeRoute("us","hk",[980,130,85],[1002,700,85],1200,56,744);
+  const plane=flightModel(false),wake=flightWake();
+  const {ribbon}=wake,{position,visibility}=ribbon.geometry.attributes;
+  const row=position.count/2;
+  const centre=i=>new T.Vector3().fromBufferAttribute(position,i)
+    .lerp(new T.Vector3().fromBufferAttribute(position,i+row),.5);
+  function draw(now,u,sign) {
+    const {x,h,dx,dh,span}=route(u);
+    plane.position.set(x,-h,0);
+    plane.scale.setScalar(span);
+    aimPlane(plane,Math.atan2(-sign*dh,sign*dx),.18,0);
+    wake.draw(plane,now,route,u,sign,0,point=>point.y<-300 ? 1 : 0);
   }
-  assert.deepEqual(track(1,100,100,900,true),[]);
-  assert.deepEqual(track(5,180,210,920),[]);
+  draw(0,0,1);
+  assert.equal(ribbon.visible,false);
+  draw(400,.66,1);
+  assert.equal(ribbon.visible,true);
+  const tail=new T.Vector3(-.34,-.03,-.04).applyQuaternion(plane.quaternion)
+    .multiplyScalar(plane.scale.x).add(plane.position);
+  assert.ok(centre(0).distanceTo(tail)<.001);
+  const start=route(0);
+  assert.ok(Math.hypot(centre(row-1).x-start.x,centre(row-1).y+start.h)<.001);
+  assert.equal(visibility.getX(0),1);
+  assert.equal(visibility.getX(row-1),0);
+  const time=ribbon.material.uniforms.time.value;
+  draw(470,.66,1);
+  assert.ok(ribbon.material.uniforms.time.value>time);
+  draw(480,.65,-1);
+  assert.equal(ribbon.visible,false);
+  draw(610,.4,-1);
+  assert.equal(ribbon.visible,true);
+  const turn=route(.66);
+  assert.ok(Math.hypot(centre(row-1).x-turn.x,centre(row-1).y+turn.h)<.001);
+  draw(1240,.4,-1);
+  assert.equal(ribbon.visible,false);
+  draw(1270,.22,-1);
+  assert.equal(ribbon.visible,true);
+  wake.clear();
+  assert.equal(ribbon.visible,false);
+});
+
+test("the orbital and screen wakes share the evolving shader and retain depth along the orbit",async()=>{
+  const {vapourRibbon,flightWake}=await import("../scripts/flight-wake.js");
+  const {orbitPath,orbitPilot}=await import("../scripts/orbit.js");
+  const T=await import("../assets/vendor/three/three.module.min.js");
+  const {plane}=orbitPilot(false),curve=orbitPath(new T.Group());
+  const wake=vapourRibbon(),globalWake=flightWake();
+  const material=wake.ribbon.material;
+  assert.equal(material.fragmentShader,globalWake.ribbon.material.fragmentShader);
+  assert.equal(material.vertexShader,globalWake.ribbon.material.vertexShader);
+  assert.ok(material.depthTest && !material.depthWrite);
+  curve.getPointAt(0,plane.position);
+  plane.scale.setScalar(57);
+  wake.update(plane,2,(point,age)=>curve.getPointAt(-.59*age,point));
+  const positions=wake.ribbon.geometry.attributes.position;
+  const depth=Array.from({length:positions.count},(_,i)=>positions.getZ(i));
+  assert.ok(depth.every(Number.isFinite));
+  assert.ok(Math.min(...depth)<-150 && Math.max(...depth)>150);
 });
 
 test("wheel turns accelerate, brake and always progress in the requested direction",async()=>{

@@ -28,7 +28,7 @@ function byDistance(parts) {
       previous=point;
     }
   }
-  return fraction=>{
+  const at=fraction=>{
     const distance=total*clamp(fraction,0,1);
     let lo=0,hi=lengths.length-1;
     while(hi-lo>1) {
@@ -40,6 +40,7 @@ function byDistance(parts) {
     const part=Math.floor(lo/steps);
     return sample(parts[part],(lo%steps+t)/steps);
   };
+  return {at,length:total};
 }
 
 // The home leg uses the original fold angle. The gate at the left limb
@@ -121,11 +122,13 @@ export function makeRoute(from,to,a,b,width,top,height,hero,gate) {
     const chord=Math.hypot(end[0]-start[0],end[1]-start[1]);
     parts.push([start,handle(start,1,chord),handle(end,-1,chord),end]);
   }
-  const at=byDistance(parts);
-  return u=>{
+  const {at,length}=byDistance(parts);
+  function route(u) {
     const point=at(u);
     const growth=clamp(from==="intro" ? u*2.6 : to==="intro" ? 1-(1-u)*2.6 : u,0,1);
     point.span=mix(a[2],b[2],growth*growth*(3-2*growth))*(1-.1*Math.sin(Math.PI*u));
     return point;
-  };
+  }
+  route.arcLength=length;
+  return route;
 }

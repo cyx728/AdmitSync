@@ -29,26 +29,3 @@ export function aimPlane(plane,heading,bank,pitch) {
   plane.rotation.set(roll,pitch,heading,"ZYX");
   plane.rotateZ(-foldAngle(plane));
 }
-
-// In screen coordinates Y increases downwards. Keep its sign, including
-// on descents and when the user reverses a partially completed glide.
-export function flightTrack() {
-  const points=[];
-  let previous,direction=0;
-  return (p,x,h,now,reset=false)=>{
-    const here={p,x,h,now};
-    const sign=previous && Math.sign(p-previous.p);
-    if(reset || !previous || Math.abs(p-previous.p)>.5) {
-      points.length=0;
-      direction=0;
-    } else if(sign) {
-      if(direction && sign!==direction) points.length=0;
-      direction=sign;
-      if(!points.length) points.push(previous);
-      points.push(here);
-    }
-    while(points.length>64 || (points.length && now-points[0].now>620)) points.shift();
-    previous=here;
-    return points;
-  };
-}

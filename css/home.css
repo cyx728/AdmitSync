@@ -673,11 +673,6 @@ button:active, .actions a:active { transform: scale(.97); }
   transform-origin: 0 0;
   will-change: transform;
 }
-#flight-path { position: absolute; inset: 0; }
-#flight-path path { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 7 8; }
-#flight-path path:first-child { stroke: #284c80a6; stroke-width: 4.5; }
-[data-time="sunset"] #flight-path path:last-child { stroke: #ffdec0; }
-[data-time="night"] #flight-path path:last-child { stroke: #bdd7ff; }
 
 #about div.crests { position: relative; aspect-ratio: 16 / 9; }
 #about .crests canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

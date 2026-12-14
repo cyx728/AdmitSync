@@ -1,8 +1,9 @@
-import { makeRoute, restAngle } from "./flight-route.js?v=a0eebfefc278";
+import { makeRoute, restAngle } from "./flight-route.js?v=4ec350b0027c";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { flightTrack, aimPlane, foldAngle, glidePitch } from "./flight-heading.js?v=c7bea76d2909";
-import { orbitGate, orbitPhase } from "./orbit.js?v=56c6534dea56";
+import { flightWake } from "./flight-wake.js?v=74a87b762993";
+import { aimPlane, foldAngle, glidePitch } from "./flight-heading.js?v=46eb5de4c5e9";
+import { orbitGate, orbitPhase } from "./orbit.js?v=aefb3bb135dc";
 import { followScroll, orbitWindow } from "./flight-timing.js?v=fc7a7928e41d";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
@@ -69,22 +70,23 @@ export function startFlight() {
   const overlay=document.createElement("div");
   overlay.className="journey";
   overlay.setAttribute("aria-hidden","true");
-  overlay.innerHTML='<svg id="flight-path" width="100%" height="100%"><path/><path/></svg>';
   overlay.append(planeCanvas);
   document.body.append(overlay);
-  const trail=overlay.querySelector("svg");
   const scenes=[...document.querySelectorAll(".scene")];
   const earth=scenes.findIndex(s=>s.id==="other");
   let globe,globeBox,gate;
   let previous=0,direction=1,leg=-1,travel=1;
   const followPage=followScroll();
-  const track=flightTrack();
+  const mist=flightWake();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
   const portrait=matchMedia("(max-aspect-ratio:4/5)");
   const camera=new T.OrthographicCamera(-.64,.64,.64,-.64,.1,10);
   camera.position.z=3;
   const scene=new T.Scene();
+  scene.add(mist.ribbon);
+  const crossing=new T.OrthographicCamera(0,1,0,-1,1,4096);
+  crossing.position.z=1024;
   const models=[];
   const routes=new Map();
   function currentPlane() {
@@ -107,6 +109,9 @@ export function startFlight() {
     dirty=false;
     width=document.documentElement.clientWidth;
     height=innerHeight;
+    crossing.right=width;
+    crossing.bottom=-height;
+    crossing.updateProjectionMatrix();
     top=document.querySelector(".mast").offsetHeight;
     const rects=scenes.map(s=>s.getBoundingClientRect());
     stops=rects.map(b=>b.top+scrollY-top);
@@ -115,10 +120,18 @@ export function startFlight() {
       globeBox={left:box.left,top:box.top+scrollY-stops[earth],width:box.width};
     }
     path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
-    bounds=scenes.map(s=>{
-      const b=s.querySelector(".copy").getBoundingClientRect();
-      return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
-    });
+    // Measure individual lines once per layout. Empty space in a wide
+    // copy column should not cut a gap between the mist and the aircraft.
+    bounds=[];
+    const range=document.createRange();
+    for(const s of scenes) {
+      for(const element of s.querySelectorAll(".copy h1,.copy h2,.copy p,.actions a,.actions button")) {
+        range.selectNodeContents(element);
+        for(const b of range.getClientRects()) {
+          if(b.width && b.height) bounds.push([b.left-5,b.right+5,b.top+scrollY-4,b.bottom+scrollY+4]);
+        }
+      }
+    }
     const hero=foldAngle(currentPlane());
     gate=globe && orbitGate(globeBox,globe.curve);
     routes.clear();
@@ -140,34 +153,23 @@ export function startFlight() {
     }
   }
 
-  function drawTrail(points,y,opacity) {
-    if(points.length<2 || opacity<.01) {
-      trail.style.opacity="0";
-      return;
+  // Fade the whole plume before it reaches the moving copy, including
+  // when scrolling faster than the aircraft. The wing stays unobscured.
+  function clearance(point,scroll) {
+    const x=point.x,y=scroll-point.y;
+    let distance=18;
+    for(const [left,right,start,end] of bounds) {
+      if(y<start-distance || y>end+distance) continue;
+      distance=Math.min(distance,Math.max(left-x,x-right,start-y,y-end));
+      if(distance<=0) return 0;
     }
-    trail.style.opacity=String(opacity);
-    let d="",pen="M";
-    for(const {x,h} of points) {
-      // The wake records actual screen positions. Clip against the copy
-      // where it is now, including when the page has overtaken the plane.
-      if(bounds.some(([l,r,a,b],i)=>{
-        const pad=i===2 || r-l>width*.64 ? 9 : 0;
-        return x>l+pad && x<r-pad && h+y>a && h+y<b;
-      })) {
-        pen="M";
-        continue;
-      }
-      d+=pen+x.toFixed(1)+" "+h.toFixed(1);
-      pen="L";
-    }
-    for(const line of trail.children) line.setAttribute("d",d);
+    return T.MathUtils.smoothstep(distance,0,18);
   }
 
   function render(now,position) {
     frame=0;
     clearTimeout(idleTimer);
     if(document.hidden || renderer.getContext().isContextLost()) return;
-    const resized=dirty && (width!==document.documentElement.clientWidth || height!==innerHeight);
     if(dirty) layout();
     const y=Math.max(0,position ?? scrollY);
     const quiet=reduced.matches,turning=document.documentElement.hasAttribute("data-chapter-turn");
@@ -196,16 +198,17 @@ export function startFlight() {
     const phase=orbiting ? orbitPhase(distance,leaving) : null;
     globe?.shareDepth(phase,reverse && !atRest);
     const plane=currentPlane();
-    let x,h,span,heading,pitch=0,roll=0;
+    let x,h,span,heading,pitch=0,roll=0,route,progress;
     if(atRest) {
       [x,h,span]=path[dock];
       h-=stops[dock];
       heading=dock===0 ? foldAngle(plane) : restAngle(scenes[dock].id);
     } else {
-      let progress=travel>0 ? t : 1-t;
+      progress=travel>0 ? t : 1-t;
       const joins=gate && (leaving || to===earth);
       if(joins) progress=clamp((progress-(leaving ? orbitWindow : 0))/(1-orbitWindow));
-      const sample=routes.get(travel*(i+1))(progress);
+      route=routes.get(travel*(i+1));
+      const sample=route(progress);
       ({x,h,span}=sample);
       const sign=reverse ? -1 : 1;
       heading=Math.atan2(-sign*sample.dh,sign*sample.dx);
@@ -219,7 +222,6 @@ export function startFlight() {
         roll=mix(roll,-.19,fade);
       }
     }
-    const points=track(p,x,h,now,quiet || orbiting || resized || atRest);
     const dt=last ? clamp(now-last,0,80) : 16;
     last=now;
     const follow=1-Math.exp(-dt/145);
@@ -242,23 +244,43 @@ export function startFlight() {
     const period=document.documentElement.dataset.time;
     const tint=id=>period!=="night" && (id==="map" || id==="about") ? .67 : 0;
     const light=lightAircraft(plane,period,mix(tint(scenes[i].id),tint(scenes[i+1].id),ease(t)));
-    const side=span*1.28;
-    // CSS handles continuous changes in size. Avoid reallocating the
-    // multisampled WebGL buffer on every few frames of the first dive.
-    const resolution=side*devicePixelRatio;
-    const pixels=resolution>768 ? 1536 : resolution>384 ? 768 : resolution>192 ? 384 : 192;
     const ready=!orbiting && (p!==0 || !!scenes[0].querySelector("canvas.art"));
-    if(ready && planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
-    planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(h-side/2)+"px,0) scale("+side/pixels+")";
     overlay.classList.toggle("cruising",!quiet && dock>0 && atRest);
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    drawTrail(points,y,quiet || orbiting ? 0 : .9*clamp(Math.abs(p-dock)/.06));
+    if(!ready) {
+      mist.clear();
+      return;
+    }
+    if(!atRest && !quiet) {
+      // Share the aircraft's WebGL context. Keep one bounded viewport
+      // buffer throughout a glide, even as the model changes size.
+      const ratio=Math.min(2,Math.max(1.25,devicePixelRatio),Math.sqrt(2000000/(width*height)));
+      const w=Math.round(width*ratio),hpx=Math.round(height*ratio);
+      if(planeCanvas.width!==w || planeCanvas.height!==hpx) renderer.setSize(w,hpx,false);
+      planeCanvas.style.transform="scale("+width/w+","+height/hpx+")";
+      plane.position.set(x,-h,0);
+      plane.scale.setScalar(span);
+      mist.draw(plane,now,route,progress,reverse ? -1 : 1,pitch,point=>clearance(point,y));
+      renderer.render(scene,crossing);
+      previousPose="";
+      if(mist.ribbon.visible) wake();
+      return;
+    }
+    // Docked aircraft only need a small transparent surface.
+    mist.clear();
+    plane.position.set(0,0,0);
+    plane.scale.setScalar(1);
+    const side=span*1.28;
+    const resolution=side*devicePixelRatio;
+    const pixels=resolution>768 ? 1536 : resolution>384 ? 768 : resolution>192 ? 384 : 192;
+    if(planeCanvas.width!==pixels || planeCanvas.height!==pixels) renderer.setSize(pixels,pixels,false);
+    planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(h-side/2)+"px,0) scale("+side/pixels+")";
     const key=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,light.r,light.g,light.b].join("/");
-    if(ready && previousPose!==key) {
+    if(previousPose!==key) {
       renderer.render(scene,camera);
       previousPose=key;
     }
-    if(!quiet && atRest && ready) {
+    if(!quiet) {
       if(Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
       else idleTimer=setTimeout(wake,dock ? 60 : 32);
     }
