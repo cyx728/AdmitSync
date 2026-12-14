@@ -1,6 +1,6 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { rotatingEarth } from "./globe.js?v=dc2dc1db78a5";
+import { rotatingEarth, earthView } from "./satellite-earth.js?v=ea563c95bf88";
 
 const tau=2*Math.PI;
 export const lapSeconds=3.6;
@@ -152,7 +152,7 @@ export function orbitMotion() {
 
 async function compose() {
   const earth=await rotatingEarth();
-  const initialSpin=earth.rotation.y;
+  const globe=earthView(earth,rotationSeconds);
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
@@ -165,7 +165,7 @@ async function compose() {
   let pitch=0,yaw=0,rest=0;
   function animate(dt,active,shared,mobile,quiet,tx,ty,departing) {
     const {seconds,progress}=motion(dt,active,quiet,departing);
-    earth.rotation.y=initialSpin+seconds*tau/rotationSeconds;
+    globe.update(dt,quiet,tx,ty,document.documentElement.dataset.time);
     planes[0].visible=shared && !mobile;
     planes[1].visible=shared && mobile;
     wake.ribbon.visible=shared;
@@ -190,7 +190,7 @@ async function compose() {
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
     if(shared) wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,planes,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,planes,globe,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
@@ -229,7 +229,16 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     const canvas=renderer.domElement;
     slot=document.createElement("div");
     slot.className="art globe-slot";
-    slot.setAttribute("aria-hidden","true");
+    canvas.tabIndex=0;
+    function label() {
+      canvas.title=document.documentElement.lang==="en-US"
+        ? "Drag or use arrow keys to rotate Earth. Double-click or press Home to reset."
+        : "拖动地球或用方向键旋转，双击或按 Home 键复位";
+      canvas.setAttribute("aria-label",canvas.title);
+    }
+    label();
+    window.addEventListener("admitsync:language",label);
+    view.globe.bind(canvas,()=>{ if(reduced.matches) resume(); });
     canvas.className="orbit-globe";
     slot.append(canvas);
     section.querySelector("template").after(slot);
@@ -242,7 +251,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     canvas.addEventListener("webglcontextlost",resume);
     canvas.addEventListener("webglcontextrestored",resume);
     document.addEventListener("visibilitychange",resume);
-    window.addEventListener("admitsync:time",resume);
+    window.addEventListener("admitsync:time",()=>{ if(reduced.matches) resume(); });
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
     notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);

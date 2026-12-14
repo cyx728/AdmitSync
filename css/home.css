@@ -187,8 +187,21 @@ button:active, .actions a:active { transform: scale(.97); }
   padding-block: 4svh 100px;
 }
 #intro .copy { flex: none; }
-#summer { --paper: #ffb185; --tone: #36180d; --button: #371b13; }
-#summer .art { object-position: center 35%; }
+#summer { --paper: #164978; --tone: white; --button: white; --label: #102f50; }
+#summer .art { object-position: center 35%; transition: filter .65s; }
+#summer img.campus-photo { object-position: 91% top; object-fit: cover; }
+#summer::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(#0317358c, #06193455 34%, transparent 69%, transparent 87%, #00112c99),
+              radial-gradient(ellipse 46% 44% at 50% 22%, #03214375, transparent);
+}
+#summer .copy { text-shadow: 0 2px 14px #06204452; }
+#summer .copy h2 + p { opacity: 1; }
+#summer .primary { text-shadow: none; }
+#summer .harbour-credit { color: #fff; text-shadow: 0 1px 3px #000; }
+[data-time="sunset"] #summer { --paper: #6a5264; }
+[data-time="sunset"] #summer .art { filter: sepia(.46) saturate(1.2) hue-rotate(-19deg); }
+[data-time="night"] #summer .art { filter: saturate(.68) brightness(.57); }
 
 .split { padding: clamp(12px, 5svh, 80px) var(--gutter); }
 .scene-visual, .map-preview { display: contents; }
@@ -204,7 +217,11 @@ button:active, .actions a:active { transform: scale(.97); }
   mask-image: radial-gradient(ellipse closest-side, black 79%, transparent 100%);
 }
 #other .globe-slot { mask-image: none; }
-.globe-slot canvas { display: block; width: 100%; height: 100%; }
+.globe-slot canvas {
+  display: block; width: 100%; height: 100%; border-radius: 20%;
+  pointer-events: auto; cursor: grab; touch-action: pan-y pinch-zoom;
+}
+.globe-slot canvas:active { cursor: grabbing; }
 #other .copy { width: 49%; }
 #other .copy h2 { font-size: clamp(42px, 5vw, 80px); }
 
@@ -264,9 +281,6 @@ button:active, .actions a:active { transform: scale(.97); }
 [data-time="night"] .home-page { background: #050506; }
 [data-time="night"] :is(#other,#summer,#flags,#map,#about) {
   --paper: #050506; --tone: #f4f4f5; --button: #f4f4f5; --label: #101011;
-}
-[data-time="night"] #summer .art {
-  mask-image: linear-gradient(transparent, #0001 28%, #000b 62%, black);
 }
 [data-time="night"] #flags { background: radial-gradient(ellipse at 50% 100%, #15151c, var(--paper) 64%); }
 [data-time="night"] .schedule { background: #101011; border-color: #2b2b2e; }

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/style.css?v=68601c907a28" />
     <link rel="stylesheet" href="css/countdowns.css?v=e76123521b02" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=d44ec1a08791" />
+    <link rel="stylesheet" href="css/home.css?v=6b8be58d8aff" />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane-mobile.webp" media="(max-aspect-ratio: 4/5)" crossorigin />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane.webp" media="not all and (max-aspect-ratio: 4/5)" crossorigin />
     <script type="module" async src="scripts/sky-texture.js?v=848ff9756a18"></script>
@@ -23,7 +23,7 @@
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
     <script src="scripts/home.js?v=1ccf129586dd" defer></script>
     <script type="module" src="scripts/home-scroll.js?v=1f3a02cfbb21"></script>
-    <script type="module" src="scripts/stills.js?v=d1e3e8c776a8"></script>
+    <script type="module" src="scripts/stills.js?v=8883f60aeb0a"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -135,9 +135,9 @@
         </div>
       </section>
       <section id="other" class="scene split" aria-labelledby="other-title">
-        <div class="scene-visual" aria-hidden="true">
+        <div class="scene-visual">
           <template class="fallback">
-            <img class="art" src="assets/images/home/earth.webp" loading="lazy" alt="" />
+            <img class="art" loading="lazy" alt="" />
           </template>
         </div>
         <div class="copy">
@@ -150,10 +150,15 @@
           </div>
         </div>
       </section>
-      <section id="summer" class="scene panorama" aria-labelledby="summer-title">
-        <template class="fallback">
-          <img class="art" src="assets/images/home/summer.webp" loading="lazy" alt="" />
-        </template>
+      <section id="summer" class="scene panorama night" aria-labelledby="summer-title">
+        <img class="art campus-photo" src="assets/images/home/princeton-1440.webp"
+          srcset="assets/images/home/princeton-1440.webp 1440w, assets/images/home/princeton-3000.webp 3000w"
+          sizes="(max-width: 800px) 1100px, 100vw" loading="lazy" alt="" />
+        <canvas class="art depth-scene" aria-hidden="true"></canvas>
+        <div class="harbour-credit">
+          <a href="https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg" target="_blank" rel="noopener">Princeton · Zeete</a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+        </div>
         <div class="copy">
           <p class="eyebrow" data-home="summerNote">185 个项目</p>
           <h2 id="summer-title" data-i18n="summer">美国夏校</h2>

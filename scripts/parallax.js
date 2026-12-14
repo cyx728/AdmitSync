@@ -1,3 +1,4 @@
+import { mountPrinceton } from "./princeton.js?v=a45fcac71526";
 import { mountCourt } from "./campus-views.js?v=7d668e1f74e1";
 import { mountCentral } from "./central-parallax.js?v=c36c472cc03b";
 
@@ -39,7 +40,7 @@ export function startParallax(reduced,viewport) {
   },viewport);
   for(const stage of document.querySelectorAll(".scene .depth-scene")) {
     exposure.observe(stage);
-    const mount=stage.closest("#hk") ? mountCentral : mountCourt;
+    const mount=stage.closest("#summer") ? mountPrinceton : stage.closest("#hk") ? mountCentral : mountCourt;
     mount(stage,scene=>{ scenes.set(stage,scene); wake(); },reduced);
   }
   reduced.addEventListener("change",wake);

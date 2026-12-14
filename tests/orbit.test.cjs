@@ -202,3 +202,51 @@ test("reduced motion skips the lap and leaving mid-orbit releases the glider", a
   assert.equal(interrupted(0,true,false).progress,0);
   assert.ok(interrupted(1,true,false).progress>0);
 });
+
+test("satellite lighting follows the site clock without rotating in reduced motion", async () => {
+  const {earthView}=await import("../scripts/satellite-earth.js");
+  const T=await three;
+  const sphere=await spinningEarth();
+  const light=new T.Vector2(),drift={value:0};
+  sphere.material={uniforms:{light:{value:light},drift}};
+  const globe=earthView(sphere,48);
+  const start=sphere.rotation.clone();
+  for(const [mode,weights] of [["day",[0,0]],["sunset",[1,0]],["night",[0,1]]]) {
+    globe.update(1,true,1,1,mode);
+    assert.deepEqual(light.toArray(),weights);
+    assert.ok(sphere.rotation.equals(start));
+    assert.equal(drift.value,0);
+  }
+  globe.update(.1,false,0,0,"sunset");
+  assert.ok(light.x>0 && light.y>0 && Math.abs(light.x+light.y-1)<1e-8);
+  assert.ok(Math.abs(sphere.rotation.y-start.y-.1*2*Math.PI/48)<1e-8);
+});
+
+test("manual globe inspection works with motion disabled and leaves the flight dock fixed", async () => {
+  const {earthView}=await import("../scripts/satellite-earth.js");
+  const {orbitPath}=await orbit;
+  const T=await three;
+  const sphere=await spinningEarth();
+  sphere.material={uniforms:{light:{value:new T.Vector2()},drift:{value:0}}};
+  const start=sphere.rotation.clone(),curve=orbitPath(sphere);
+  const dock=curve.getPointAt(0),side=curve.getPointAt(.25);
+  const globe=earthView(sphere,48);
+  const canvas=new EventTarget();
+  canvas.clientWidth=480;
+  canvas.setPointerCapture=()=>{};
+  globe.bind(canvas,()=>globe.update(0,true,0,0,"day"));
+  const send=(event,props={})=>canvas.dispatchEvent(Object.assign(new Event(event),props));
+  send("pointerdown",{pointerId:4,isPrimary:true,button:0,clientX:50,clientY:50});
+  send("pointermove",{pointerId:4,clientX:160,clientY:310});
+  send("lostpointercapture",{pointerId:4});
+  assert.ok(sphere.rotation.y>start.y);
+  assert.equal(sphere.rotation.x,Math.PI/2);
+  assert.ok(curve.getPointAt(0).equals(dock));
+  assert.ok(curve.getPointAt(.25).equals(side));
+  send("dblclick");
+  assert.ok(sphere.rotation.equals(start));
+  send("keydown",{key:"ArrowLeft"});
+  assert.ok(sphere.rotation.y<start.y);
+  send("keydown",{key:"Home"});
+  assert.ok(sphere.rotation.equals(start));
+});

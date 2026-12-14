@@ -1,9 +1,9 @@
 import { startFlight } from "./flight.js?v=8e491defda84";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
-import { startParallax } from "./parallax.js?v=82e4c17da4e8";
-import { tiltControl } from "./tilt.js?v=3d56a511288b";
-import { mountOrbit } from "./orbit.js?v=91a3828f94e8";
+import { startParallax } from "./parallax.js?v=921c67ea7238";
+import { tiltControl } from "./tilt.js?v=4734c460a0c7";
+import { mountOrbit } from "./orbit.js?v=7cf3411d6a8b";
 
 const portrait=matchMedia("(max-aspect-ratio: 4/5)");
 const skyKey=()=>portrait.matches ? "plane-mobile" : "plane";
@@ -12,7 +12,14 @@ const viewport={rootMargin:"-"+(document.querySelector(".mast").offsetHeight+2)+
 
 function fallback(section) {
   const template=section.querySelector("template.fallback");
-  if(template && !section.querySelector(".art,.crests")) template.after(template.content.cloneNode(true));
+  if(!template || section.querySelector(".art,.crests")) return;
+  template.after(template.content.cloneNode(true));
+  if(section.id==="other") {
+    const poster=section.querySelector("img.art");
+    const relight=()=>{ poster.src="assets/images/home/globe-"+(document.documentElement.dataset.time || "day")+".webp"; };
+    relight();
+    window.addEventListener("admitsync:time",relight);
+  }
 }
 
 function liveSky(section,flight) {
@@ -136,7 +143,6 @@ function mountStills(flight) {
   const compact=matchMedia("(max-width:800px), (max-aspect-ratio:1/1)");
   async function show(section) {
     const id=section.id;
-    if(id==="summer" && !flight) return fallback(section);
     if(id==="about") {
       const rings=document.createElement("div");
       rings.className="crests";
@@ -145,10 +151,9 @@ function mountStills(flight) {
       return;
     }
     const canvas=await bakedCanvas(id);
-    canvas.className=id==="summer" ? "art" : "marker";
+    canvas.className="marker";
     canvas.setAttribute("aria-hidden","true");
     section.prepend(canvas);
-    if(id==="summer") flight.observe(canvas);
   }
   const observer=new IntersectionObserver(entries=>{
     for(const {target:section,isIntersecting} of entries) {
@@ -160,7 +165,8 @@ function mountStills(flight) {
       });
     }
   },{rootMargin:"550px 0px"});
-  for(const id of ["summer","about"]) observer.observe(document.getElementById(id));
+  flight?.observe(document.querySelector("#summer canvas.art"));
+  observer.observe(document.getElementById("about"));
   function watchMarkers() {
     if(compact.matches) return;
     compact.removeEventListener("change",watchMarkers);
