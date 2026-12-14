@@ -70,7 +70,8 @@ const undergraduate = (() => {
       choices(school, t("大学", "University"), options, value);
     }
     function programName(name) {
-      return name.replace(/^Subject · /, t("学科目录 · ", "Subject · "));
+      return name.replace(/^Subject · /, t("学科目录 · ", "Subject · "))
+        .replace(/ · Partial list$/, t(" · 部分课表", " · Partial list"));
     }
     function inScope([, tags, , count]) {
       return detail.value !== "samples" && (!field.value || tags.includes(field.value)) &&
