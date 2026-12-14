@@ -51,8 +51,20 @@ The site's local time preset drives simulated illumination, cloud drift and the
 sunset transition. These are historical composites. The `home/globe-*.webp`
 fallbacks are still frames of this same shader at the initial angle.
 
-The summer section uses Zeete's photograph
-[Princeton University Graduate College, NJ – looking north](https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg)
-from Wikimedia Commons. The 1440 and 3000 pixel WebP versions and the
-displayed adaptations (crop, sky extension, color grading and parallax) are
-licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The summer section shows three separate photographs of Nassau Hall at
+Princeton University. The dates and times below follow the source metadata.
+Each photo and its displayed adaptation (responsive crop and pointer
+parallax) retain the licence linked in its row. The page links to the
+matching photographer's original and licence. There is no time-based color
+grading or artificial sky.
+
+| Site time | Original and photographer | Taken | Licence | Local files |
+| --- | --- | --- | --- | --- |
+| Day | [Nassau Hall – Princeton University](https://commons.wikimedia.org/wiki/File:Nassau_Hall_-_Princeton_University_(55144981395).jpg) by Ajay Suresh (ajay_suresh) | 2026-03-10 11:47 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `home/nassau-day-{1600,3200}.webp`, resized and compressed |
+| Sunset | [dusk falls over Nassau Hall](https://www.flickr.com/photos/klg19/6378484405/) by Karen Green (KLGreenNYC) | 2011-11-19 16:30 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | `home/nassau-sunset.jpg`, 1024 × 768 JPEG as served |
+| Night | [Princeton University – Nassau Hall](https://commons.wikimedia.org/wiki/File:Princeton_University_-_Nassau_Hall_(28319503622).jpg) by Anthony Cuffari | 2016-05-11 21:33 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | `home/nassau-night-{1600,3200}.webp`, resized and compressed |
+
+The retired `home/princeton-{1440,3000}.webp` files are resized copies of
+Zeete's [Princeton University Graduate College, NJ – looking north](https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg),
+distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The current page does not request them.

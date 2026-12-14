@@ -1,4 +1,4 @@
-import { chapterMs } from "./flight-timing.js?v=cfec6cae8535";
+import { chapterMs } from "./flight-timing.js?v=1a20d00a5045";
 
 // Only wheel-driven chapter changes need custom timing. Leave touch, keyboard,
 // hash navigation and scrolling within taller chapters to the browser.

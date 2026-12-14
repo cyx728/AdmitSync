@@ -1,7 +1,7 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { flightTrack, aimPlane } from "./flight-heading.js?v=8b2f9d47b2b9";
-import { followScroll } from "./flight-timing.js?v=cfec6cae8535";
+import { flightTrack, aimPlane, rightBearing } from "./flight-heading.js?v=378617d3c179";
+import { followScroll } from "./flight-timing.js?v=1a20d00a5045";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
@@ -9,10 +9,10 @@ const mix=(a,b,t)=>a+(b-a)*t;
 
 // Resting points for chapters without an aircraft in the illustration.
 const anchors={
-  flags:[.86,.34,.074], map:[.13,.23,.074], about:[.87,.55,.07],
+  flags:[.067,.455,.067], map:[.17,.23,.074], about:[.115,.55,.07],
 };
 const smallAnchors={
-  flags:[.86,.095,.115], map:[.12,.08,.108], about:[.84,.285,.13],
+  flags:[.12,.095,.115], map:[.12,.08,.108], about:[.16,.285,.13],
 };
 // Model-space aircraft centres and spans. Convert through the actual CSS
 // object-fit crop so the glider arrives at the orbit and the vapour trail.
@@ -20,6 +20,23 @@ const artwork={
   intro:[321.5,241.5,257,640,360.19], portrait:[107,224,166,202,358.93],
   other:[176,174,57,360,360], summer:[202.5,204,85,660,371.45],
 };
+
+// Measure the letters, not the full-width heading block. Use layout Y so
+// the short entrance translation never changes the final bearing.
+function titlePoint(section) {
+  const title=section.querySelector(".copy h1, .copy h2");
+  const range=document.createRange();
+  range.selectNodeContents(title);
+  const line=[...range.getClientRects()].reduce((a,b)=>a && a.width>b.width ? a : b,null);
+  const box=title.getBoundingClientRect();
+  const target=line || box;
+  const copy=section.querySelector(".copy").getBoundingClientRect();
+  const stacked=copy.width>innerWidth*.6;
+  const fraction=section.id==="other" && stacked ? .9 :
+    section.id==="intro" && innerWidth<innerHeight ? .69 : .5;
+  return [target.left+target.width*fraction,
+    copy.top+scrollY+title.offsetTop+(target.top-box.top)+target.height/2];
+}
 
 function landing(section,compact,portrait,top,height,width) {
   const {id}=section;
@@ -30,16 +47,18 @@ function landing(section,compact,portrait,top,height,width) {
       const stacked=copy.width>width*.6;
       const span=Math.min(102,width*(stacked ? .132 : .058),Math.max(0,art.height-copy.height)*.29);
       const us=id==="us";
-      const x=width*(us ? (stacked ? .27 : .515) : (stacked ? .78 : .115));
-      const y=stacked ? copy.bottom+scrollY+span*.61+9 : top+height*(us ? .18 : .265);
+      if(us && !stacked && copy.top+scrollY-top<span*1.4+12) {
+        return [copy.left*.5,top+height*.20,Math.min(span,copy.left*.75)];
+      }
+      const x=width*(us ? (stacked ? .27 : .105) : (stacked ? .34 : .115));
+      const y=stacked ? copy.bottom+scrollY+span*.61+9 :
+        us ? Math.min(top+height*.15,copy.top+scrollY-span*.62-10) : top+height*.265;
       return [x,Math.max(y,top+span*.75),span];
     }
     const wide=copy.right<width*.56;
-    const span=Math.min(109,width*(wide ? .068 : .155),Math.max(0,art.bottom-copy.bottom)*.26);
-    // Clear of Two IFC and the navigation dots, over the eastern skyline.
-    const daylight=document.documentElement.dataset.time==="day";
-    return wide ? [width*(daylight ? .842 : .875),top+height*.385,span] :
-      [width*.54,copy.bottom+scrollY+span*.73+22,span];
+    const span=Math.min(109,width*(wide ? .062 : .155),Math.max(0,art.bottom-copy.bottom)*.26);
+    const y=copy.bottom+scrollY+span*.73+22;
+    return [width*(wide ? .072 : .155),Math.min(top+height-span*.6,y+(wide ? height*.1 : 0)),span];
   }
   const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
@@ -53,12 +72,17 @@ function landing(section,compact,portrait,top,height,width) {
       const eyebrow=section.querySelector(".eyebrow");
       if(eyebrow) {
         const line=eyebrow.getBoundingClientRect();
-        const px=id==="map" ? copy.left+size*.72 : copy.right-size*.72;
+        const px=copy.left+size*(id==="map" ? .72 : .52);
         return [px,copy.top+scrollY+line.height*.5,size];
       }
       const crest=section.querySelector(".crest-frame").getBoundingClientRect();
       const py=Math.min(crest.top,copy.top)+scrollY-size*.32-6;
-      return [width*.88,Math.max(top+size*.4,py),size];
+      return [copy.left+size*.65,Math.max(top+size*.4,py),size];
+    }
+    if(id==="flags") {
+      const schedule=section.querySelector(".schedule").getBoundingClientRect();
+      const size=Math.min(width*span,schedule.left*.74);
+      return [Math.min(width*x,schedule.left*.5),top+height*y,size];
     }
     const size=span*width;
     let py=top+height*y;
@@ -77,21 +101,23 @@ function landing(section,compact,portrait,top,height,width) {
   let sx=box.width/w,sy=box.height/h;
   if(css.objectFit==="cover") sx=sy=Math.max(sx,sy);
   if(css.objectFit==="contain") sx=sy=Math.min(sx,sy);
-  const pinned=section.querySelector(".pinned-countdowns:not([hidden])");
-  const size=pinned ? Math.min(115,width*.24) : Math.min(Math.max(span*sx,id==="intro"?0:width*.057),width*.87,height*.78);
-  const left=box.left+(box.width-w*sx)*u;
-  const rightMargin=id==="intro"?0:26;
-  const px=clamp(left+x*sx,size*.53,width-size*.53-rightMargin);
-  const py=box.top+scrollY+(box.height-h*sy)*v+y*sy;
   const text=section.querySelector(".copy").getBoundingClientRect();
-  if(pinned) return [width*.74,top+height-44,size];
+  const pinned=section.querySelector(".pinned-countdowns:not([hidden])");
+  const size=pinned ? Math.min(94,width*.21) : id==="intro" ?
+    Math.min(span*sx,width*.62,height*.47,Math.max(40,(top+height-text.bottom-scrollY-32)*.86)) :
+    Math.min(Math.max(span*sx,width*.057),width*.4,height*.45);
+  const left=box.left+(box.width-w*sx)*u;
+  const px=clamp(left+x*sx,size*.53,width*(id==="intro" ? .345 : .185));
+  const py=box.top+scrollY+(box.height-h*sy)*v+y*sy;
+  if(pinned) return [width*.16,top+height-size*.56-5,size];
   const aboveCopy=px+size*.5>text.left && px-size*.5<text.right;
-  const minimum=aboveCopy ? text.bottom+scrollY+size*.21+9 : top+size*.23;
-  return [px,clamp(py,minimum,top+height-size*.23),size];
+  const clearance=id==="summer" ? 30 : 10;
+  const minimum=aboveCopy ? text.bottom+scrollY+size*.52+clearance : top+size*.5;
+  return [px,clamp(py,minimum,top+height-size*.53-8),size];
 }
 
-// On wide screens sweep across the dome towards the harbour. Stacked
-// headings need a separate route through the narrow left margin.
+// Both desktop titles sit on the left. Bank around them and sweep
+// across the clear band between the two blocks of text.
 export function harbourRoute(a,b,us,hk,width,seam) {
   const gutter=Math.min(width*.12,(hk[0]+12)*.54);
   const radius=Math.min(width*.066,Math.max(0,(hk[0]-gutter)*.52));
@@ -105,10 +131,25 @@ export function harbourRoute(a,b,us,hk,width,seam) {
     return [0,1].map(i=>v*v*v*p[i]+3*v*v*t*q[i]+3*v*t*t*r[i]+t*t*t*s[i]);
   };
   if(hk[1]<width*.58) {
+    const lane=a[1]>=us[2] ? a[0] : Math.max(width*.021,Math.min(us[0],hk[0])*.54);
+    const from=us[3],to=hk[2],bow=.12;
+    const rate=(to-from)*(1+2*Math.PI*bow)/.42;
+    // Reserve 42% of the leg for the sweep, even with tall translated
+    // copy. Match the vertical velocity at both ends of the clear band.
+    const out=[lane,from],into=[lane,to];
     return {
-      span:Math.min(a[2],b[2]),
+      span:Math.min(a[2],b[2],lane*1.55),
       at(t) {
-        return curve(a,[width*.85,crossY],[width*.61,seam],b,t);
+        if(t<.29) {
+          const y=curve(a,[lane,mix(a[1],from,.4)],[lane,from-rate*.29/3],out,t/.29)[1];
+          return [mix(a[0],lane,ease(clamp((y-a[1])/Math.max(1,us[2]-a[1])))),y];
+        }
+        if(t>.71) {
+          const y=curve(into,[lane,to+rate*.29/3],[lane,mix(to,b[1],.6)],b,(t-.71)/.29)[1];
+          return [mix(lane,b[0],ease(clamp((y-hk[3])/Math.max(1,b[1]-hk[3])))),y];
+        }
+        const u=(t-.29)/.42;
+        return [lane+width*.30*Math.sin(Math.PI*u)**2,mix(from,to,u+bow*Math.sin(2*Math.PI*u))];
       },
     };
   }
@@ -226,7 +267,7 @@ export function startFlight() {
   if(renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compile(scene,camera);
   let stops=[],path=[],bounds=[],blocks=[],width,height,top,crossing,launch;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
-  let previousPose="",idleTimer,flightTime=0,harbourGlide,landingX;
+  let previousPose="",idleTimer,flightTime=0,bearings=[];
   function layout() {
     dirty=false;
     width=document.documentElement.clientWidth;
@@ -235,7 +276,15 @@ export function startFlight() {
     const rects=scenes.map(s=>s.getBoundingClientRect());
     stops=rects.map(b=>b.top+scrollY-top);
     path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
-    landingX=path[2][0];
+    bearings=scenes.map((section,i)=>{
+      const [x,y]=titlePoint(section);
+      const dock=path[i];
+      if(i!==earthIndex) {
+        const margin=Math.max(width*.065,Math.abs(y-dock[1])*.24);
+        dock[0]=Math.min(dock[0],Math.max(dock[2]*.55,x-margin));
+      }
+      return rightBearing(x-dock[0],y-dock[1]);
+    });
     bounds=scenes.map(s=>{
       const b=s.querySelector(".copy").getBoundingClientRect();
       return [b.left-12,b.right+12,b.top+scrollY-8,b.bottom+scrollY+8];
@@ -316,22 +365,12 @@ export function startFlight() {
     if(exit ? exit.moving : p!==target) wake();
     const i=Math.floor(p),next=Math.min(i+1,path.length-1),f=p-i;
     const arc=quiet?0:Math.sin(Math.PI*f);
-    // Reposition the harbour dock when the daylight photograph changes.
-    if(harbourGlide) {
-      harbourGlide.mix=quiet ? 1 : ease(clamp((now-harbourGlide.start)/950));
-      path[2][0]=mix(harbourGlide.x,landingX,harbourGlide.mix);
-      if(harbourGlide.mix<1 && Math.abs(p-2)<1) wake();
-      else {
-        path[2][0]=landingX;
-        harbourGlide=null;
-      }
-    }
     // Retrace an interrupted departure from the same live orbit pose
     // instead of jumping across to the normal summer-to-globe approach.
     direct=!!exit || (direct && !quiet && i===earthIndex && f>0);
     const blend=direct ? ease(f) : approach(quiet?Math.round(p):p);
     const orbit=!direct && blend===0;
-    handOff?.(orbit,direct);
+    handOff?.(orbit,direct,bearings[earthIndex]);
     const shift=p===target ? 0 : y-mix(stops[i],stops[next],f);
     let curve=route;
     if(direct) {
@@ -353,7 +392,7 @@ export function startFlight() {
     const size=ease(clamp(quiet?Math.round(f):i===0?f*1.8:f));
     let span=mix(path[i][2],path[next][2],size)*(1-.12*arc);
     if(i===1 && !quiet) {
-      const tuck=ease(clamp((f-.38)/.21))*ease(clamp((.99-f)/.15));
+      const tuck=ease(clamp(f/.08))*ease(clamp((1-f)/.085));
       span=mix(span,crossing.span,tuck);
     }
     const plane=currentPlane();
@@ -363,22 +402,29 @@ export function startFlight() {
     mx+=follow*(tx-mx);
     my+=follow*(ty-my);
     const aim=quiet?0:1-ease(clamp(p*2.8));
-    const dock=Math.round(p),id=scenes[dock].id;
-    const pose=track(p,x,worldY-y,now,id,compact.matches,quiet || orbit || resized);
+    const dock=Math.round(p);
+    const pose=track(p,x,worldY-y,now,bearings[dock],quiet || orbit || resized);
     if(pose.steering && !quiet && !orbit) wake();
     if(aim) flightTime+=dt/1000;
     const drift=aim*Math.PI/180;
-    const pointer=(aim*(.054*mx-.127*my)+drift*.42*Math.sin(flightTime*1.19))*(1-ease(clamp(p/.065)));
-    const roll=.27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93);
-    const pitch=.22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76);
-    aimPlane(plane,pose.heading+pointer,roll,pitch);
+    let roll=.27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93);
+    let pitch=.22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76);
+    let heading=pose.heading;
     if(orbitPlanes && blend<1) {
       const pilot=orbitPlanes[Number(portrait.matches)];
-      plane.quaternion.slerp(pilot.quaternion,1-ease(clamp(blend/.19)));
+      // Blend each axis separately. Quaternion interpolation can swing
+      // the projected nose left when a steep orbit meets a shallow glide.
+      const t=ease(clamp(blend/.19));
+      if(pilot.userData.pose) {
+        const pose=pilot.userData.pose;
+        heading=mix(pose.heading,heading,t);
+        roll=mix(pose.roll,roll,t);
+        pitch=mix(pose.pitch,pitch,t);
+      }
       span=mix(pilot.scale.x*launch[2],span,blend);
     }
+    aimPlane(plane,heading,roll,pitch);
     const light=lightAircraft(plane,document.documentElement.dataset.time,1-ease(clamp(Math.abs(p-5)*1.75)));
-    if(harbourGlide) light.lerp(harbourGlide.color,1-harbourGlide.mix);
 
     span=mix(span,Math.min(span,width*.078),bank);
     const side=span*1.28;
@@ -415,18 +461,16 @@ export function startFlight() {
   }
   addEventListener("scroll",wake,{passive:true});
   addEventListener("resize",resize);
-  addEventListener("admitsync:time",()=>{
-    if(path[2] && !reduced.matches && Math.abs(scrollY-stops[2])<height) {
-      harbourGlide={start:performance.now(),x:path[2][0],color:currentPlane().children[0].material.color.clone()};
-    }
-    resize();
-  });
+  addEventListener("admitsync:time",wake);
+  addEventListener("admitsync:language",resize);
+  document.fonts.ready.then(resize);
   reduced.addEventListener("change",wake);
   document.addEventListener("visibilitychange",wake);
   const observer=new ResizeObserver(resize);
   for(const section of scenes) {
     observer.observe(section);
     observer.observe(section.querySelector(".copy"));
+    observer.observe(section.querySelector(".copy h1, .copy h2"));
   }
   const countdowns=document.querySelector(".pinned-countdowns");
   if(countdowns) observer.observe(countdowns);

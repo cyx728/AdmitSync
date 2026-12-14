@@ -2,8 +2,11 @@ import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
 
+import { aimPlane, rightBearing } from "./flight-heading.js?v=378617d3c179";
+import { flightSpeed } from "./flight-timing.js?v=1a20d00a5045";
+
 const tau=2*Math.PI;
-export const lapSeconds=3.6;
+export const lapSeconds=3.6/flightSpeed;
 export const rotationSeconds=48;
 
 // Project the front-centre dock onto the spin axis. The resulting circle
@@ -31,18 +34,17 @@ export function orbitPath(earth) {
   };
 }
 
-// The desktop and portrait models have different fold angles. Rotate their
-// actual keel-to-nose vectors onto local +X before yaw, pitch and roll.
+// Retain depth through the far side of the orbit while keeping the
+// projected nose visible and right-facing, even at the two limbs.
 export function orbitPilot(mobile) {
   const plane=flightModel(mobile);
-  const keel=plane.getObjectByName("Keel").geometry.attributes.position;
-  const forward=new T.Vector3().fromBufferAttribute(keel,1)
-    .sub(new T.Vector3().fromBufferAttribute(keel,0)).normalize();
-  const trim=new T.Quaternion().setFromUnitVectors(forward,new T.Vector3(1,0,0));
-  function aim(tangent,roll=0) {
-    plane.rotation.set(roll,-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y)),
-      Math.atan2(tangent.y,tangent.x),"ZYX");
-    plane.quaternion.multiply(trim);
+  const pose=plane.userData.pose={heading:0,roll:0,pitch:0};
+  function aim(tangent,roll=0,bearing=0,settle=0,tilt=0) {
+    const slope=rightBearing(tangent.x,-tangent.y);
+    pose.heading=T.MathUtils.lerp(slope,bearing,settle);
+    pose.roll=roll;
+    pose.pitch=T.MathUtils.clamp(-Math.asin(T.MathUtils.clamp(tangent.z,-1,1))+tilt,-1.18,1.18);
+    aimPlane(plane,pose.heading,roll,pose.pitch);
   }
   return {plane,aim};
 }
@@ -163,7 +165,7 @@ async function compose() {
   const motion=orbitMotion();
   const tangent=new T.Vector3();
   let pitch=0,yaw=0,rest=0;
-  function animate(dt,active,shared,mobile,quiet,tx,ty,departing) {
+  function animate(dt,active,shared,mobile,quiet,tx,ty,departing,bearing) {
     const {seconds,progress}=motion(dt,active,quiet,departing);
     globe.update(dt,quiet,tx,ty,document.documentElement.dataset.time);
     planes[0].visible=shared && !mobile;
@@ -175,17 +177,15 @@ async function compose() {
     const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
     curve.getTangentAt(progress,tangent);
-    // Keep the nose on the tangent through touchdown. Only then blend
-    // in the small pointer-controlled turns and vertical drift.
+    // Ease onto the title before touchdown, then allow gentle banking.
     rest=progress===1 ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
     yaw+=follow*((quiet?0:tx)-yaw);
     const t=quiet?0:seconds;
-    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21));
-    plane.rotateY(idle*(.17*yaw+.013*Math.sin(t*.73)));
-    plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
+    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21),
+      bearing,T.MathUtils.smoothstep(progress,.87,1),idle*(.17*yaw+.013*Math.sin(t*.73)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
     if(shared) wake.update(progress,t,plane);
@@ -196,7 +196,7 @@ async function compose() {
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departing=false,tx=0,ty=0;
+  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departing=false,tx=0,ty=0,bearing=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -206,7 +206,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departing);
+    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departing,bearing);
     lightAircraft(view.planes[Number(mobile.matches)],document.documentElement.dataset.time);
     renderer.render(view.scene,view.camera);
     if(!shared && !departing) notifyFlight?.();
@@ -216,8 +216,9 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     last=0;
     draw(performance.now());
   }
-  function shareDepth(value,leaving) {
-    if(shared===value && departing===leaving) return;
+  function shareDepth(value,leaving,angle) {
+    if(shared===value && departing===leaving && bearing===angle) return;
+    bearing=angle;
     departing=leaving;
     shared=value;
     if(!visible && !departing) view.resetLap();

@@ -179,3 +179,35 @@ test("boat openings and rigging stay on their hull, with the wheel above the qua
     assert.ok(x-rx > 0 && x+rx < 960);
   }
 });
+
+test("Nassau Hall uses three separate licensed exposures without a time filter", async () => {
+  const { nassauPhoto, nassauViews } = await import("../scripts/princeton.js");
+  const { createHash } = require("node:crypto");
+  const sources = new Set(), images = new Set();
+  const credits = read("assets/images/README.md").toString();
+  const html = read("index.html").toString().split('<section id="summer"')[1].split("</section>")[0];
+  assert.match(html, /<canvas class="art depth-scene"/);
+  assert.match(html, /class="photo-source"/);
+  assert.match(html, /class="photo-license"/);
+  assert.doesNotMatch(read("css/home.css").toString(), /#summer[^{}]*\{[^}]*\bfilter:/);
+  assert.deepEqual(Object.keys(nassauViews), ["day","sunset","night"]);
+  for (const [mode,view] of Object.entries(nassauViews)) {
+    assert.match(view.license, /^by(-sa)?\/[24]\.0$/);
+    assert.ok(credits.includes(view.author) && credits.includes(view.source));
+    assert.ok(credits.includes("https://creativecommons.org/licenses/" + view.license + "/"));
+    sources.add(view.source);
+    for (const width of [390, 1440, 2880]) {
+      const path = nassauPhoto(mode,width);
+      const image = read(path);
+      if (mode === "sunset") {
+        assert.equal(image.readUInt16BE(0), 0xffd8);
+      } else {
+        assert.equal(image.toString("ascii",8,12), "WEBP");
+        assert.equal(image.readUInt16LE(image.indexOf("VP8 ") + 14), width > 1600 ? 3200 : 1600);
+      }
+      if (width === 1440) images.add(createHash("sha256").update(image).digest("hex"));
+    }
+  }
+  assert.equal(sources.size,3);
+  assert.equal(images.size,3);
+});

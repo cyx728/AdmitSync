@@ -105,7 +105,16 @@ button:active, .actions a:active { transform: scale(.97); }
   line-height: 1.08;
   letter-spacing: .04em;
   text-align: center;
-  padding-bottom: .2em; /* Leave room for the long descender in Apple Chancery. */
+  height: 1.28em; /* Reserve the same space for the text fallback and the SVG. */
+}
+#home-title img {
+  display: block;
+  width: 2.56em;
+  height: 100%;
+  margin-inline: auto;
+}
+:is([data-time="sunset"], [data-time="night"]) #home-title img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 10px #13234433);
 }
 .copy h2 { font-weight: 700; font-size: clamp(44px, min(5.3vw, 9svh), 94px); line-height: 1.13; letter-spacing: -.045em; }
 .copy h2:lang(en) { letter-spacing: -.035em; }
@@ -193,21 +202,36 @@ button:active, .actions a:active { transform: scale(.97); }
   padding-block: 4svh 100px;
 }
 #intro .copy { flex: none; }
-#summer { --paper: #164978; --tone: white; --button: white; --label: #102f50; }
-#summer .art { object-position: center 35%; transition: filter .65s; }
-#summer img.campus-photo { object-position: 91% top; object-fit: cover; }
-#summer::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(#0317358c, #06193455 34%, transparent 69%, transparent 87%, #00112c99),
-              radial-gradient(ellipse 46% 44% at 50% 22%, #03214375, transparent);
-}
+#summer { --paper: #193751; --tone: white; --button: white; --label: #102f50; }
+#summer .art { object-position: center 35%; }
+#summer img.campus-photo { object-fit: cover; }
 #summer .copy { text-shadow: 0 2px 14px #06204452; }
 #summer .copy h2 + p { opacity: 1; }
 #summer .primary { text-shadow: none; }
-#summer .harbour-credit { color: #fff; text-shadow: 0 1px 3px #000; }
-[data-time="sunset"] #summer { --paper: #6a5264; }
-[data-time="sunset"] #summer .art { filter: sepia(.46) saturate(1.2) hue-rotate(-19deg); }
-[data-time="night"] #summer .art { filter: saturate(.68) brightness(.57); }
+#summer .harbour-credit {
+  color: #fff; text-shadow: 0 1px 3px #000; max-width: calc(100% - 32px);
+  flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 0;
+}
+#summer .harbour-credit[hidden] { display: none; }
+#summer::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+/* Keep the cupola clear of the text. Identical contrast behind the copy
+   for every exposure, with no time-specific treatment of the photographs. */
+@media (min-aspect-ratio: 101/100) {
+  #summer { align-items: flex-start; text-align: left; }
+  #summer .copy { width: min(35vw, 560px); text-wrap: balance; }
+  #summer .copy h2 + p { margin-inline: 0; max-width: 18em; }
+  #summer .copy h2:lang(en) { font-size: clamp(34px, 4.4vw, 76px); }
+  #summer .actions { justify-content: flex-start; }
+  #summer::after {
+    background: linear-gradient(97deg,#041527bf, #04152791 35%, transparent 53%),
+                linear-gradient(transparent 89%, #0009);
+  }
+}
+@media (max-aspect-ratio: 101/100) {
+  #summer::after { background: linear-gradient(#07182c80, #07182c45 35%,transparent 55% 88%,#0009); }
+}
 
 .split { padding: clamp(12px, 5svh, 80px) var(--gutter); }
 .scene-visual, .map-preview { display: contents; }
@@ -217,8 +241,9 @@ button:active, .actions a:active { transform: scale(.97); }
 .reverse { justify-content: flex-end; }
 .reverse .art { left: 0; }
 .night { --tone: white; --button: white; --label: #101636; }
-#other { --paper: #e5f1ff; --tone: #0e234b; }
+#other { justify-content: flex-end; --paper: #e5f1ff; --tone: #0e234b; }
 #other .art {
+  left: 0; right: auto;
   width: min(52vw, var(--screen)); height: auto; aspect-ratio: 1; top: 50%; translate: 0 -50%;
   mask-image: radial-gradient(ellipse closest-side, black 79%, transparent 100%);
 }
@@ -569,6 +594,7 @@ button:active, .actions a:active { transform: scale(.97); }
    Loading the canvas must not change the position of the next chapter. */
 @media (max-width:800px) and (min-height:541px), (max-aspect-ratio:1/1) {
   .split { flex-direction: column; text-align: center; padding: min(8svh, 94px) var(--gutter) 0; }
+  #other { justify-content: flex-start; }
   .split .copy, #other .copy { width: 100%; }
   .scene-visual {
     display: block; order: 2; width: 100vw; flex: 1 0 120px; margin-top: 12px;

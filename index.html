@@ -10,20 +10,21 @@
     <link rel="stylesheet" href="css/style.css?v=68601c907a28" />
     <link rel="stylesheet" href="css/countdowns.css?v=e76123521b02" />
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="css/home.css?v=71bd55844935" />
+    <link rel="stylesheet" href="css/home.css?v=19a2c37abae3" />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane-mobile.webp" media="(max-aspect-ratio: 4/5)" crossorigin />
     <link rel="preload" as="fetch" data-sky href="assets/images/home/plane.webp" media="not all and (max-aspect-ratio: 4/5)" crossorigin />
     <script type="module" async src="scripts/sky-texture.js?v=848ff9756a18"></script>
     <link rel="modulepreload" href="assets/vendor/three/three.module.min.js" />
     <link rel="modulepreload" href="assets/vendor/three/three.core.min.js" />
     <link rel="modulepreload" href="scripts/dioramas.js?v=486e21045b61" />
+    <script src="scripts/wordmark.js?v=9959ce87e898" defer></script>
     <script src="scripts/main.js?v=2e0a9f0ba368" defer></script>
     <link rel="stylesheet" href="css/site-search.css?v=be57379c4e8c" />
     <script src="scripts/site-search.js?v=23559a0e96f1" defer></script>
     <script src="scripts/countdowns.js?v=c95b5fac4692" defer></script>
-    <script src="scripts/home.js?v=0dae543941e7" defer></script>
-    <script type="module" src="scripts/home-scroll.js?v=77ae66205cc7"></script>
-    <script type="module" src="scripts/stills.js?v=2e4f397d1c4e"></script>
+    <script src="scripts/home.js?v=eaef21cfbb6d" defer></script>
+    <script type="module" src="scripts/home-scroll.js?v=fddee9021c20"></script>
+    <script type="module" src="scripts/stills.js?v=39011085f705"></script>
   </head>
   <body class="home-page">
     <header class="mast site-header">
@@ -152,13 +153,12 @@
         </div>
       </section>
       <section id="summer" class="scene panorama night" aria-labelledby="summer-title">
-        <img class="art campus-photo" src="assets/images/home/princeton-1440.webp"
-          srcset="assets/images/home/princeton-1440.webp 1440w, assets/images/home/princeton-3000.webp 3000w"
-          sizes="(max-width: 800px) 1100px, 100vw" loading="lazy" alt="" />
+        <img class="art campus-photo" alt="" />
         <canvas class="art depth-scene" aria-hidden="true"></canvas>
-        <div class="harbour-credit">
-          <a href="https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg" target="_blank" rel="noopener">Princeton · Zeete</a>
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+        <div class="harbour-credit" hidden>
+          <a class="photo-source" target="_blank" rel="noopener"><span data-home="nassau">普林斯顿大学拿骚楼</span> · <span class="photographer"></span></a>
+          <a class="photo-license" target="_blank" rel="noopener"></a>
+          <span data-home="photoParallax">裁切与视差</span>
         </div>
         <div class="copy">
           <p class="eyebrow" data-home="summerNote">185 个项目</p>
