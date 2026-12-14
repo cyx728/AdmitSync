@@ -1,8 +1,8 @@
 import { makeRoute, restAngle } from "./flight-route.js?v=a0eebfefc278";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { flightTrack, aimPlane, foldAngle } from "./flight-heading.js?v=f272ea5b17f7";
-import { orbitGate, orbitPhase } from "./orbit.js?v=80dfa262a076";
+import { flightTrack, aimPlane, foldAngle, glidePitch } from "./flight-heading.js?v=c7bea76d2909";
+import { orbitGate, orbitPhase } from "./orbit.js?v=56c6534dea56";
 import { followScroll, orbitWindow } from "./flight-timing.js?v=fc7a7928e41d";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
@@ -211,7 +211,7 @@ export function startFlight() {
       heading=Math.atan2(-sign*sample.dh,sign*sample.dx);
       const arc=Math.sin(Math.PI*progress);
       roll=.24*arc*direction;
-      pitch=.16*arc;
+      pitch=glidePitch(heading,arc);
       if(joins) {
         const fade=1-ease(clamp((distance-orbitWindow)/.11));
         const {tangent}=gate;

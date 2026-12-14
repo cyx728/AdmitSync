@@ -3,6 +3,7 @@ import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=5003dacf9c32";
 
 import { rx } from "./earth-atlas.js?v=c3bc5623ef5b";
+import { aimPlane } from "./flight-heading.js?v=c7bea76d2909";
 import { orbitWindow } from "./flight-timing.js?v=fc7a7928e41d";
 
 const tau=2*Math.PI;
@@ -40,19 +41,13 @@ export function orbitPath(earth) {
   };
 }
 
-// The desktop and portrait models have different fold angles. Rotate their
-// actual keel-to-nose vectors onto local +X before yaw, pitch and roll.
+// Share the exact same upright attitude at both ends of the orbit.
 export function orbitPilot(mobile) {
   const plane=flightModel(mobile);
-  const keel=plane.getObjectByName("Keel").geometry.attributes.position;
-  const forward=new T.Vector3().fromBufferAttribute(keel,1)
-    .sub(new T.Vector3().fromBufferAttribute(keel,0)).normalize();
-  const trim=new T.Quaternion().setFromUnitVectors(forward,new T.Vector3(1,0,0));
   function aim(tangent,roll=0,tilt=0,steer=0) {
     const heading=Math.atan2(tangent.y,tangent.x)+steer;
     const pitch=-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y));
-    plane.rotation.set(roll,pitch+tilt,heading,"ZYX");
-    plane.quaternion.multiply(trim);
+    aimPlane(plane,heading,roll,pitch+tilt);
   }
   return {plane,aim};
 }

@@ -102,6 +102,55 @@ test("both paper folds point along the actual course even while banking",async()
   }
 });
 
+test("both wing panels stay uppermost through dives, turns, steering and the 3D orbit",async()=>{
+  const {aimPlane,glidePitch}=await import("../scripts/flight-heading.js");
+  const {flightModel}=await import("../scripts/dioramas.js");
+  const {orbitPath,orbitPilot}=await import("../scripts/orbit.js");
+  const T=await import("../assets/vendor/three/three.module.min.js");
+  const earth=new T.Group();
+  earth.rotation.set(12*Math.PI/180,0,-23.44*Math.PI/180,"ZXY");
+  const orbit=orbitPath(earth);
+  for(const mobile of [false,true]) {
+    const plane=flightModel(mobile),pilot=orbitPilot(mobile);
+    // Use the actual double-sided triangles, choosing the upper side at rest.
+    const normals=[];
+    for(const name of ["Far wing","Near wing"]) {
+      const {attributes,index}=plane.getObjectByName(name).geometry;
+      const vertex=i=>new T.Vector3().fromBufferAttribute(attributes.position,index.getX(i));
+      for(let i=0;i<index.count;i+=3) {
+        const a=vertex(i);
+        const n=vertex(i+1).sub(a).cross(vertex(i+2).sub(a)).normalize();
+        normals.push(n.y<0 ? n.negate() : n);
+      }
+    }
+    const check=model=>{
+      for(const n of normals) assert.ok(n.clone().applyQuaternion(model.quaternion).y>0);
+    };
+    for(let i=0;i<=360;i++) {
+      const angle=i*Math.PI/180;
+      for(const sign of [-1,1]) {
+        for(const arc of [0,.5,1]) {
+          aimPlane(plane,angle,sign*.24*arc,glidePitch(angle,arc));
+          check(plane);
+        }
+        pilot.aim(orbit.getTangentAt(i/360).multiplyScalar(sign),.19*Math.sin(angle*2));
+        check(pilot.plane);
+      }
+    }
+    for(const x of [-1,1]) for(const y of [-1,1]) {
+      const steer=.054*x-.127*y;
+      plane.rotation.set(.10*y,.17*x,steer,"ZXY");
+      check(plane);
+      for(const heading of [.14,Math.PI-.14]) {
+        aimPlane(plane,heading+steer*.54,.10*y,.17*x);
+        check(plane);
+      }
+      pilot.aim(orbit.getTangentAt(0),.10*y,.17*x,steer);
+      check(pilot.plane);
+    }
+  }
+});
+
 test("reversals rebuild the wake immediately and stops clear it",async()=>{
   const {flightTrack}=await import("../scripts/flight-heading.js");
   const track=flightTrack();
