@@ -68,6 +68,10 @@
 #case-reset { padding: 8px 0 8px 8px; border: 0; background: none; flex: none; }
 #regional-note { margin-top: 20px; }
 #regional-note p { max-width: 92ch; margin-bottom: 4px; }
+#regional-note details { padding: 9px 0; line-height: 1.55; border-bottom: 1px solid var(--line); }
+#regional-note summary { cursor: pointer; color: var(--ink); }
+#regional-note summary span { display: block; color: var(--muted); }
+#regional-note details p { margin-top: 6px; }
 #case-list { overflow: clip; }
 .case-grid {
   display: grid;

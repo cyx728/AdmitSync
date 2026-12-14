@@ -51,26 +51,137 @@
       "highSchool": "101id"
     },
     {
-      "origin": "SH",
-      "highSchool": "shsid",
+      "origin": "BJ",
       "year": 2027,
-      "publisher": "上海新航道 · 芝大首批统计",
-      "url": "https://sh.xhd.cn/m/cz/bangdan/968955.html",
+      "school": "uchicago",
+      "round": "ED0 / SSEN",
+      "countsByHighSchool": {
+        "101id": 2,
+        "sdsz": 3,
+        "icc": 1,
+        "bnds": 2
+      },
+      "publisher": "国际教育联盟",
+      "url": "https://www.jingsailian.com/news/1660810.html",
       "summary": {
-        "zh-CN": "截至 2026 年 9 月 19 日，机构统计上中国际收到芝加哥大学 2027 秋季首批 ED0 录取 1 份。仅为校级统计，不计入个人案例。",
-        "en-US": "As of September 19, 2026, the first UChicago ED0 release for fall 2027 included 1 offer for SHSID. These school totals are excluded from individual counts."
+        "zh-CN": "11 月 7 日报道。新东方公布的一零一中 ID 和北师大实验国际部录取数与此一致。",
+        "en-US": "Nov 7 report. New Oriental also lists two offers at 101 ID and three at SDSZ."
+      },
+      "references": [
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8096610.shtml",
+          "label": {
+            "zh-CN": "新东方 · 10 月 30 日",
+            "en-US": "New Oriental · Oct 30"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "SH",
+      "year": 2027,
+      "school": "uchicago",
+      "round": "ED0 / SSEN",
+      "countsByHighSchool": {
+        "pinghe": 3,
+        "shsid": 2,
+        "wlsa": 2,
+        "wfl": 1,
+        "ykpao": 1,
+        "star": 1
+      },
+      "publisher": "国际教育联盟",
+      "url": "https://www.jingsailian.com/news/1660810.html",
+      "summary": {
+        "zh-CN": "9 月 19 日首批 ED0 中，平和 2 份、上中国际 1 份。10 月 30 日与 11 月 7 日两篇报道均列平和 3 份，12 月 11 日澜大列 2 份，统计有出入。",
+        "en-US": "The Sep 19 release listed two offers at Pinghe and one at SHSID. The Oct 30 and Nov 7 reports both list three at Pinghe, while Landwave lists two on Dec 11."
+      },
+      "references": [
+        {
+          "url": "https://sh.xhd.cn/m/cz/bangdan/968955.html",
+          "label": {
+            "zh-CN": "新航道 · 首批",
+            "en-US": "New Channel · First release"
+          }
+        },
+        {
+          "url": "https://liuxue.xdf.cn/blog/blog_8096610.shtml",
+          "label": {
+            "zh-CN": "新东方 · 10 月 30 日",
+            "en-US": "New Oriental · Oct 30"
+          }
+        },
+        {
+          "url": "https://www.landwave.cn/zx_news/8103",
+          "label": {
+            "zh-CN": "澜大 · 12 月 11 日",
+            "en-US": "Landwave · Dec 11"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "pinghe": 2
+      }
+    },
+    {
+      "origin": "BJ",
+      "year": 2027,
+      "school": "emory",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "icc": 4,
+        "bnds": 2
+      },
+      "publisher": "优弗留学",
+      "url": "https://www.youfuliuxue.com/mbsy/38399.html",
+      "summary": {
+        "zh-CN": "12 月 11 日优弗与翰林的统计有差异。翰林列出人大附 ICC 3 份、十一国际部 1 份。",
+        "en-US": "Counts follow Youfu on Dec 11. Hanlin’s snapshot that day lists three at RDFZ ICC and one at Beijing National Day School."
+      },
+      "references": [
+        {
+          "url": "https://www.hanlin.com/archives/1300202",
+          "label": {
+            "zh-CN": "翰林 · 12 月 11 日",
+            "en-US": "Hanlin · Dec 11"
+          }
+        }
+      ],
+      "alternateCounts": {
+        "icc": 3,
+        "bnds": 1
       }
     },
     {
       "origin": "SH",
-      "highSchool": "pinghe",
       "year": 2027,
-      "publisher": "上海新航道 · 芝大首批统计",
-      "url": "https://sh.xhd.cn/m/cz/bangdan/968955.html",
+      "school": "emory",
+      "round": "ED I",
+      "countsByHighSchool": {
+        "pinghe": 1,
+        "shsid": 2,
+        "star": 2,
+        "wfl": 1,
+        "ykpao": 1,
+        "qibao": 1,
+        "wenqi": 1,
+        "ulink": 1
+      },
+      "publisher": "澜大教育",
+      "url": "https://www.landwave.cn/zx_news/8103",
       "summary": {
-        "zh-CN": "截至 2026 年 9 月 19 日，机构统计上海平和收到芝加哥大学 2027 秋季首批 ED0 录取 2 份。仅为校级统计，不计入个人案例。",
-        "en-US": "As of September 19, 2026, the first UChicago ED0 release for fall 2027 included 2 offers for Pinghe. These school totals are excluded from individual counts."
-      }
+        "zh-CN": "12 月 11 日机构统计。平和与领科的个人录取另有报道，可能与汇总重合。",
+        "en-US": "Dec 11 snapshot. The Pinghe and Ulink profiles may overlap with these school counts."
+      },
+      "references": [
+        {
+          "url": "https://www.hanlin.com/archives/1300202",
+          "label": {
+            "zh-CN": "翰林 · 12 月 11 日",
+            "en-US": "Hanlin · Dec 11"
+          }
+        }
+      ]
     }
   ],
   "profiles": [
@@ -10857,6 +10968,37 @@
       ]
     },
     {
+      "id": "early27-bj-ib-emory",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "优弗留学",
+      "focus": {
+        "zh-CN": "IB 预估分与埃默里早申",
+        "en-US": "IB prediction and Emory ED I"
+      },
+      "summary": {
+        "zh-CN": "北京一位 IB 学生通过埃默里大学 ED I 获录。报道按 42 分制列出预估分，未披露就读高中、申请方向或录取校区。",
+        "en-US": "A Beijing student received an Emory ED I offer. The agency reported an IB prediction out of 42 without identifying the school, intended major or campus."
+      },
+      "curriculum": "IB",
+      "grades": {
+        "zh-CN": "IB 预估 36/42",
+        "en-US": "Predicted IB 36/42"
+      },
+      "tests": "SAT 1460",
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.youfuliuxue.com/mbsy/38399.html"
+          ],
+          "round": "ED I",
+          "newEarly": true
+        }
+      ]
+    },
+    {
       "id": "early27-ph-emory",
       "year": 2027,
       "origin": "SH",
@@ -10972,8 +11114,8 @@
         "en-US": "Explored academic interests through reading and projects, then attended UChicago’s summer program to experience its classes and discussions."
       },
       "application": {
-        "zh-CN": "文书围绕如何分析复杂问题展开。顾问介绍，学生会提出判断，再通过质疑和讨论检查推理过程，必要时修正原来的观点。",
-        "en-US": "The writing highlighted how the student approaches complex problems, tests initial judgments through debate and revises conclusions when challenged."
+        "zh-CN": "文书围绕如何分析复杂问题展开。顾问介绍，学生会提出判断，再通过质疑和讨论检查推理过程，必要时修正原来的观点。在解释择校原因时，学生可以结合芝大夏校的课堂体验。顾问未公开文书全文。",
+        "en-US": "The writing highlighted how the student approaches complex problems, tests initial judgments through debate and revises conclusions when challenged. Summer classes gave the student firsthand experience to draw on when explaining the choice of UChicago. The full essay was not published."
       },
       "offers": [
         {
@@ -11000,7 +11142,11 @@
       ],
       "majorIds": [
         "math"
-      ]
+      ],
+      "activities": {
+        "zh-CN": "顾问提到学生持续参与社群事务，承担具体责任，并围绕个人兴趣做了独立项目。原文未说明项目名称、本人职务或成果。",
+        "en-US": "The counselor describes sustained community involvement, taking responsibility in the group and developing a personal project. The project name, formal role and outcomes were not disclosed."
+      }
     },
     {
       "id": "early27-art-uchicago",
@@ -11502,6 +11648,260 @@
             "en-US": "QuestBridge National College Match"
           },
           "newEarly": true
+        }
+      ]
+    },
+    {
+      "id": "md27-28213-engineering",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "通用工程",
+        "en-US": "General engineering"
+      },
+      "summary": {
+        "zh-CN": "北京高中生获德州农工大学通用工程方向录取。12 月 8 日的报道按 42 分制列出 IB 成绩，未说明是预估分还是最终成绩。",
+        "en-US": "A Beijing student received a general engineering offer from Texas A&M. The Dec 8 report gives an IB score out of 42 without specifying whether it was predicted or final."
+      },
+      "offers": [
+        {
+          "school": "tamu",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28213.html"
+          ],
+          "subjects": {
+            "zh-CN": "通用工程",
+            "en-US": "General engineering"
+          },
+          "majorIds": [
+            "engineering"
+          ],
+          "route": {
+            "zh-CN": "12 月公布，轮次未注明",
+            "en-US": "Reported in December, round unspecified"
+          },
+          "sourceEntry": 2
+        }
+      ],
+      "tests": "SAT 1550+ · TOEFL 115+",
+      "curriculum": "IB",
+      "grades": "IB 34+/42"
+    },
+    {
+      "id": "md27-28181-geography",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "可持续性、社会与环境地理学",
+        "en-US": "Sustainability, society and environmental geography"
+      },
+      "summary": {
+        "zh-CN": "11 月 23 日公布的宾州州立大学录取，上海高中生选择可持续性、社会与环境地理学方向。标化仅公布分数下限。",
+        "en-US": "A Shanghai student received a Penn State offer in sustainability, society and environmental geography. The Nov 23 announcement reports lower bounds for both tests."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28181.html"
+          ],
+          "subjects": {
+            "zh-CN": "可持续性、社会与环境地理学",
+            "en-US": "Sustainability, society and environmental geography"
+          },
+          "majorIds": [
+            "environment",
+            "earth"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 1
+        }
+      ],
+      "tests": "SAT 1450+ · TOEFL 100+"
+    },
+    {
+      "id": "md27-28184-mechanical",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "机械工程",
+        "en-US": "Mechanical engineering"
+      },
+      "summary": {
+        "zh-CN": "11 月 24 日公布的五份宾州州立大学录取中，这位北京高中生获机械工程方向录取。仅列出托福成绩，未列 SAT 或 ACT。",
+        "en-US": "The Nov 24 announcement lists a Beijing student admitted to Penn State for mechanical engineering. Only a TOEFL score was disclosed."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28184.html"
+          ],
+          "subjects": {
+            "zh-CN": "机械工程",
+            "en-US": "Mechanical engineering"
+          },
+          "majorIds": [
+            "mechanical"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 1
+        }
+      ],
+      "tests": "TOEFL 4.5"
+    },
+    {
+      "id": "md27-28184-physics",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "物理",
+        "en-US": "Physics"
+      },
+      "summary": {
+        "zh-CN": "11 月 24 日公布的五份宾州州立大学录取中，这位北京高中生获物理方向录取。报道按托福 120 分制列出分数下限。",
+        "en-US": "The Nov 24 announcement lists a Beijing student admitted to Penn State for physics. The report gives a TOEFL lower bound on the 120-point scale."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28184.html"
+          ],
+          "subjects": {
+            "zh-CN": "物理",
+            "en-US": "Physics"
+          },
+          "majorIds": [
+            "physics"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 2
+        }
+      ],
+      "tests": "SAT 1400+ · TOEFL 105+"
+    },
+    {
+      "id": "md27-28184-psychology",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "心理学",
+        "en-US": "Psychology"
+      },
+      "summary": {
+        "zh-CN": "11 月 24 日公布的五份宾州州立大学录取中，这位北京高中生获心理学方向录取。SAT 和托福均按区间披露，未列单项分。",
+        "en-US": "The Nov 24 announcement lists a Beijing student admitted to Penn State for psychology. The announcement gives lower bounds for both tests without section scores."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28184.html"
+          ],
+          "subjects": {
+            "zh-CN": "心理学",
+            "en-US": "Psychology"
+          },
+          "majorIds": [
+            "psychology"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 3
+        }
+      ],
+      "tests": "SAT 1500+ · TOEFL 5.0+"
+    },
+    {
+      "id": "md27-28184-economics",
+      "year": 2027,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "summary": {
+        "zh-CN": "11 月 24 日公布的五份宾州州立大学录取中，这位北京高中生获经济学方向录取。报道给出 SAT 与托福的下限，未披露校内成绩。",
+        "en-US": "The Nov 24 announcement lists a Beijing student admitted to Penn State for economics. The report lists lower bounds for SAT and TOEFL scores without a school transcript."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28184.html"
+          ],
+          "subjects": {
+            "zh-CN": "经济学",
+            "en-US": "Economics"
+          },
+          "majorIds": [
+            "economics"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 4
+        }
+      ],
+      "tests": "SAT 1400+ · TOEFL 5.0+"
+    },
+    {
+      "id": "md27-28184-math",
+      "year": 2027,
+      "origin": "SH",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "数学",
+        "en-US": "Mathematics"
+      },
+      "summary": {
+        "zh-CN": "11 月 24 日公布的五份宾州州立大学录取中，这位上海高中生获数学方向录取。报道确认了就读城市和录取方向，未列标化或校内成绩。",
+        "en-US": "The Nov 24 announcement lists a Shanghai student admitted to Penn State for mathematics. The report identifies the city and subject but omits grades and test results."
+      },
+      "offers": [
+        {
+          "school": "penn-state",
+          "sources": [
+            "https://www.middlebury.cn/luqujiebao/28184.html"
+          ],
+          "subjects": {
+            "zh-CN": "数学",
+            "en-US": "Mathematics"
+          },
+          "majorIds": [
+            "math"
+          ],
+          "route": {
+            "zh-CN": "11 月公布，轮次未注明",
+            "en-US": "Reported in November, round unspecified"
+          },
+          "sourceEntry": 5
         }
       ]
     },
@@ -13487,7 +13887,10 @@
         "一零一中ID",
         "北京101",
         "一零一中国际部",
-        "ID"
+        "ID",
+        "北京一零一中ID",
+        "北京市第一零一中学国际部",
+        "北京101国际部"
       ]
     },
     "101": {
@@ -13532,7 +13935,9 @@
         "实验国际部",
         "北师大附属实验国际部",
         "北师大实验中学国际部",
-        "SDSZ"
+        "SDSZ",
+        "北师大实验",
+        "北师大附属实验中学国际部"
       ]
     },
     "bnds": {
