@@ -131,7 +131,7 @@
   .case-grid { grid-template-columns: 1fr 12px; gap: 9px; padding: 16px; }
   .case-grid > span { grid-column: 1; }
   .case-row summary::after { grid-column: 2; grid-row: 1; }
-  .case-place { display: flex; gap: 8px; font-size: 13px; color: var(--muted); }
+  .case-place { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: var(--muted); }
   .case-place small { margin: 0; }
   .case-focus { font-size: 17px; }
   .case-body { grid-template-columns: 1fr; padding: 16px; gap: 20px; }

@@ -14,6 +14,7 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 - [北京申请者](pages/admission-cases.html?region=mainland&area=BJ)、[斯坦福大学案例](pages/admission-cases.html?school=stanford)和[校方公开文书](pages/admission-cases.html?essay=1)均可通过网址直接分享。文书保留校方原文链接，站内仅提供双语概述。文书类案例的方向指写作主题。
 - [独立 JSON 数据](data/admission-cases.json)中的 `profiles` 按申请者组织，`offers[].school` 复用本科目录与院校地图的 ID。同一申请者获同校多个项目录取时合并保留来源。各校公开内容详略不一，成绩沿用原量表。学校未逐人披露的地区统计放在 `regionalReports`，不计入个人案例数。
+- 案例中的 `highSchool` 对应 `highSchools` 里的高中或项目，`curriculum` 单独记录 AP、IB、OSSD 或 A-Level。只公布分数、单科考试或学校名称时，不推断课程体系。搜索框支持学校简称与体系组合，例如 [101ID IB](pages/admission-cases.html?q=101ID+IB)。仅有美国本科毕业届次的在读自述保留 `classYear`，详情中注明按四年学制估算入学年。
 - `prioritySchools` 使用站内 2027 QS 世界大学排名和 U.S. News 美国综合大学排名前 20（含并列）。运行 `node --test tests/admission-cases.test.cjs` 可复核榜单、院校关联、每校至少三份案例的覆盖情况及双语字段。
 - 来源包括学校公告、机构案例、媒体采访和申请者自述。不同来源无法保证完全去重，未独立核验录取信。案例仅供阅读申请经历，不能用来估算录取概率。
 

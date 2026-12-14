@@ -252,6 +252,7 @@
       "id": "md-23842",
       "year": 2026,
       "origin": "BJ",
+      "highSchool": "icc",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -777,6 +778,7 @@
       "id": "md-23945",
       "year": 2026,
       "origin": "BJ",
+      "highSchool": "icc",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -1152,6 +1154,7 @@
       "id": "md-24036",
       "year": 2026,
       "origin": "BJ",
+      "highSchool": "101",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -1204,6 +1207,7 @@
       "id": "md-24048",
       "year": 2026,
       "origin": "BJ",
+      "highSchool": "101",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -1672,6 +1676,7 @@
       "id": "md-24213",
       "year": 2026,
       "origin": "BJ",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -2229,6 +2234,7 @@
       "id": "hk20-1",
       "year": 2026,
       "origin": "HK",
+      "curriculum": "IB",
       "sourceType": "media",
       "publisher": "香港經濟日報",
       "focus": {
@@ -2253,6 +2259,7 @@
       "id": "hk20-2",
       "year": 2026,
       "origin": "HK",
+      "curriculum": "IB",
       "sourceType": "media",
       "publisher": "香港經濟日報",
       "focus": {
@@ -2277,6 +2284,7 @@
       "id": "hk20-3",
       "year": 2026,
       "origin": "HK",
+      "curriculum": "IB",
       "sourceType": "media",
       "publisher": "香港經濟日報",
       "focus": {
@@ -2427,6 +2435,7 @@
       "id": "sg25-1",
       "year": 2026,
       "origin": "UN",
+      "curriculum": "IB",
       "sourceType": "self",
       "publisher": "Reddit · r/SGExams",
       "focus": {
@@ -2451,6 +2460,7 @@
       "id": "sg31-1",
       "year": 2026,
       "origin": "SG",
+      "curriculum": "A-Level",
       "sourceType": "self",
       "publisher": "Reddit · r/SGExams",
       "focus": {
@@ -2619,6 +2629,7 @@
       "id": "lac20-1",
       "year": 2026,
       "origin": "US",
+      "curriculum": "IB",
       "sourceType": "school",
       "publisher": "Rowland Unified School District",
       "focus": {
@@ -2679,6 +2690,7 @@
       "id": "lac20-3",
       "year": 2026,
       "origin": "US",
+      "curriculum": "IB",
       "sourceType": "school",
       "publisher": "Rowland Unified School District",
       "focus": {
@@ -3038,6 +3050,7 @@
       "id": "md-23454",
       "year": 2025,
       "origin": "HK",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3170,6 +3183,7 @@
       "id": "md-23455",
       "year": 2025,
       "origin": "US",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3202,6 +3216,7 @@
       "id": "md-23451",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3273,6 +3288,7 @@
       "id": "md-23457",
       "year": 2025,
       "origin": "SH",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3307,6 +3323,7 @@
       "id": "md-23461",
       "year": 2025,
       "origin": "CA",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3477,6 +3494,7 @@
       "id": "md-23487",
       "year": 2025,
       "origin": "SH",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3562,6 +3580,7 @@
       "id": "md-23499",
       "year": 2025,
       "origin": "CN",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3604,6 +3623,7 @@
       "id": "md-23514",
       "year": 2025,
       "origin": "SH",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3647,6 +3667,7 @@
       "id": "md-23519",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3693,6 +3714,7 @@
       "id": "md-23529",
       "year": 2025,
       "origin": "SG",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3735,6 +3757,8 @@
       "id": "md-23603",
       "year": 2025,
       "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3787,6 +3811,7 @@
       "id": "md-23727",
       "year": 2025,
       "origin": "SG",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3860,6 +3885,7 @@
       "id": "md-23755",
       "year": 2025,
       "origin": "CN",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3906,6 +3932,7 @@
       "id": "md-23740",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -3969,6 +3996,7 @@
       "id": "md-23657",
       "year": 2025,
       "origin": "SG",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4012,6 +4040,7 @@
       "id": "md-23649",
       "year": 2025,
       "origin": "SH",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4271,6 +4300,7 @@
       "id": "md-23530",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4296,6 +4326,7 @@
       "id": "md-23524",
       "year": 2025,
       "origin": "CN",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4329,6 +4360,8 @@
       "id": "md-23503",
       "year": 2025,
       "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4414,6 +4447,7 @@
       "id": "md-23470",
       "year": 2025,
       "origin": "CN",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4438,6 +4472,7 @@
       "id": "md-23469",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4467,6 +4502,7 @@
       "id": "md-23511",
       "year": 2025,
       "origin": "US",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4578,6 +4614,7 @@
       "id": "md-23710",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4614,6 +4651,7 @@
       "id": "md-23592",
       "year": 2025,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -4920,6 +4958,7 @@
       "id": "uk-1",
       "year": 2025,
       "origin": "UN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "优越留学",
       "focus": {
@@ -4952,6 +4991,7 @@
       "id": "uk-2",
       "year": 2025,
       "origin": "UN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "优越留学",
       "focus": {
@@ -4976,6 +5016,7 @@
       "id": "uk-3",
       "year": 2025,
       "origin": "UN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "优越留学",
       "focus": {
@@ -5004,6 +5045,7 @@
       "id": "uk-4",
       "year": 2025,
       "origin": "UN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "优越留学",
       "focus": {
@@ -5028,6 +5070,7 @@
       "id": "uk-5",
       "year": 2025,
       "origin": "UN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "优越留学",
       "focus": {
@@ -5354,6 +5397,7 @@
       "id": "md-23420",
       "year": 2024,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5435,6 +5479,7 @@
       "id": "md-23439",
       "year": 2024,
       "origin": "CN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5471,6 +5516,7 @@
       "id": "md-23428",
       "year": 2024,
       "origin": "BJ",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5559,6 +5605,7 @@
       "id": "md-23264",
       "year": 2024,
       "origin": "CN",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5673,6 +5720,8 @@
       "id": "md-23208",
       "year": 2024,
       "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "IB",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5902,6 +5951,8 @@
       "id": "md-23332",
       "year": 2024,
       "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "A-Level",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -5959,6 +6010,7 @@
       "id": "md-23274",
       "year": 2024,
       "origin": "CN",
+      "curriculum": "AP",
       "sourceType": "agency",
       "publisher": "明德立人",
       "focus": {
@@ -6458,6 +6510,1317 @@
           ]
         }
       ]
+    },
+    {
+      "id": "md-24086",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "心理学",
+        "en-US": "Psychology"
+      },
+      "academics": {
+        "zh-CN": "全 A，不排名 · TOEFL 115 · SAT 1530",
+        "en-US": "All A grades, unranked · TOEFL 115 · SAT 1530"
+      },
+      "summary": {
+        "zh-CN": "在 Pioneer 研究临床心理学，将自传式喜剧、电影制作与心理学结合。担任心理健康社团负责人和学生会主席，编辑年鉴与校刊，还在支教项目中开设心理课。",
+        "en-US": "Studied clinical psychology through Pioneer and combined autobiographical comedy with filmmaking. Led a mental health club and the student council, edited the yearbook and school journal and taught psychology in an outreach program."
+      },
+      "offers": [
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24086.html"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24085.html"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24084.html"
+          ]
+        },
+        {
+          "school": "uw",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24083.html"
+          ]
+        },
+        {
+          "school": "usc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24082.html"
+          ]
+        },
+        {
+          "school": "unc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24081.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-24079",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "生物医学与公共卫生",
+        "en-US": "Biomedicine and public health"
+      },
+      "academics": "GPA 4 · TOEFL 113 · SAT 1580",
+      "summary": {
+        "zh-CN": "在 CCIR 撰写免疫调节综述，参加英才计划和公共政策夏校。发起校园急救社，绘制 AED 分布图并组织培训，向有关部门提交普及建议。还制作体操分析视频并组织 TEDx 活动。",
+        "en-US": "Wrote a review on immune regulation at CCIR and attended a public policy summer school. Founded a first aid club, mapped campus AEDs, ran training and submitted a proposal for wider access. Also produced gymnastics analysis videos and organized TEDx events."
+      },
+      "honors": {
+        "zh-CN": "英国生物奥赛金奖、HOSA 化学金奖、ICC Star 前 10%。",
+        "en-US": "British Biology Olympiad gold, HOSA chemistry gold and ICC Star top 10%."
+      },
+      "offers": [
+        {
+          "school": "ucl",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24079.html",
+            "https://www.middlebury.cn/benkeliuxueluquanli/24078.html"
+          ],
+          "subjects": {
+            "zh-CN": "生物医学、生物化学",
+            "en-US": "Biomedicine and biochemistry"
+          }
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24077.html"
+          ],
+          "subjects": {
+            "zh-CN": "公共卫生",
+            "en-US": "Public health"
+          }
+        },
+        {
+          "school": "wisconsin",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/24076.html"
+          ],
+          "subjects": {
+            "zh-CN": "公共卫生",
+            "en-US": "Public health"
+          }
+        }
+      ]
+    },
+    {
+      "id": "md-23954",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "心理学",
+        "en-US": "Psychology"
+      },
+      "academics": {
+        "zh-CN": "A、A+ · TOEFL 109 · SAT 单次 1540，拼分 1580",
+        "en-US": "A and A+ grades · TOEFL 109 · SAT 1540 single sitting, 1580 superscore"
+      },
+      "summary": {
+        "zh-CN": "研究家庭教养方式与儿童注意力、情绪的关系，发表有关偷窃癖干预的研究。参加小学心理支持项目，负责中医药社团事务并创办古典舞社。",
+        "en-US": "Studied parenting, attention and mood in children and published research on interventions for kleptomania. Supported primary school pupils, helped lead a traditional medicine club and founded a classical dance group."
+      },
+      "offers": [
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23954.html"
+          ]
+        },
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23953.html"
+          ]
+        },
+        {
+          "school": "wisconsin",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23952.html"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23950.html"
+          ]
+        },
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23949.html"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23948.html"
+          ]
+        },
+        {
+          "school": "unc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23947.html"
+          ]
+        },
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23946.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-23821",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "应用数学与数据科学",
+        "en-US": "Applied mathematics and data science"
+      },
+      "academics": {
+        "zh-CN": "校内成绩均为 A 或 A+ · TOEFL 108 · SAT 1490",
+        "en-US": "A and A+ grades · TOEFL 108 · SAT 1490"
+      },
+      "summary": {
+        "zh-CN": "把北京市花粉传播预测研究做成小程序，另模拟花样滑冰评分系统，分析孤独症儿童社交策略。担任校内 AI 社社长，参加拉丁舞比赛。",
+        "en-US": "Built a mini app for forecasting pollen dispersal in Beijing, simulated figure skating scores and analyzed social strategies for autistic children. Led the school AI club and competed in Latin dance."
+      },
+      "offers": [
+        {
+          "school": "ucsb",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23821.html"
+          ],
+          "subjects": {
+            "zh-CN": "应用数学",
+            "en-US": "Applied mathematics"
+          }
+        },
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23820.html"
+          ],
+          "subjects": {
+            "zh-CN": "数学",
+            "en-US": "Mathematics"
+          }
+        },
+        {
+          "school": "wisconsin",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23819.html"
+          ],
+          "subjects": {
+            "zh-CN": "数据科学",
+            "en-US": "Data science"
+          }
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23818.html"
+          ],
+          "subjects": {
+            "zh-CN": "应用数学",
+            "en-US": "Applied mathematics"
+          }
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23817.html"
+          ],
+          "subjects": {
+            "zh-CN": "数学",
+            "en-US": "Mathematics"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-09",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "classYear": 2030,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "academics": "TOEFL 108",
+      "summary": {
+        "zh-CN": "高中参加多项经济学竞赛。担任学生会副主席期间，联合北京八个国际部组建学生会联盟，举办超过 120 人参与的跨校学术展，并参与制定校内特殊教育需求政策。",
+        "en-US": "Competed in economics and served as student council vice president. Helped form a network of eight Beijing international divisions, organized an academic exhibition for more than 120 participants and worked on a special educational needs policy."
+      },
+      "offers": [
+        {
+          "school": "bu",
+          "sources": [
+            "https://corseniorfriend.com/mentor/6175fc14-925d-4efc-ba54-e1e3409aa8ae"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "palm-101-2026",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "agency",
+      "publisher": "棕榈 · 搜狐转载",
+      "focus": {
+        "zh-CN": "声音艺术与性别议题",
+        "en-US": "Sound art and gender"
+      },
+      "summary": {
+        "zh-CN": "九年级开始写歌，参与班歌和部歌创作，高二暑假在音乐公司实习。通过 CTB 关注女性消费品溢价，之后录制家务劳动的声音，用 Max/MSP 制作互动声音装置。",
+        "en-US": "Began songwriting in grade 9, wrote school music and interned at a music company. Studied gender-based pricing through CTB, then recorded household tasks and built an interactive sound installation with Max/MSP."
+      },
+      "offers": [
+        {
+          "school": "pomona",
+          "sources": [
+            "https://m.sohu.com/a/1028008236_121124018",
+            "https://www.sohu.com/a/978170281_121124018"
+          ],
+          "route": {
+            "zh-CN": "早申",
+            "en-US": "Early admission"
+          }
+        }
+      ]
+    },
+    {
+      "id": "offer-e21",
+      "year": 2026,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "curriculum": "AP",
+      "sourceType": "media",
+      "publisher": "Offer 背后 · 第 21 期",
+      "focus": {
+        "zh-CN": "自然科学（生物方向）",
+        "en-US": "Natural sciences (biological)"
+      },
+      "academics": {
+        "zh-CN": "普高课程与 AP 并修",
+        "en-US": "National curriculum with AP"
+      },
+      "summary": {
+        "zh-CN": "在英才计划中开展心脏瓣膜课题，研究从三月持续到九月。2026 年 10 月的访谈将受访者介绍为剑桥大学圣凯瑟琳学院自然科学一年级学生。",
+        "en-US": "Worked on a heart valve project from March to September through a research mentorship. The October 2026 interview identifies a first-year natural sciences student at St Catharine’s College, Cambridge."
+      },
+      "honors": {
+        "zh-CN": "丘成桐中学科学奖生物金奖、科学金奖。",
+        "en-US": "Yau Science Award gold in biology and overall science gold."
+      },
+      "application": {
+        "zh-CN": "访谈 41 分起回顾英美双申与早申决策，50 分起讨论剑桥录取条件和英国个人陈述。",
+        "en-US": "The interview covers US and UK applications from minute 41 and Cambridge offer conditions and the UK personal statement from minute 50."
+      },
+      "offers": [
+        {
+          "school": "cambridge",
+          "sources": [
+            "https://www.xiaoyuzhoufm.com/episode/6ae589b097726cd4675a8323"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zju-ossd-26",
+      "year": 2026,
+      "origin": "CN",
+      "highSchool": "zju-ossd",
+      "curriculum": "OSSD",
+      "sourceType": "school",
+      "publisher": "浙江大学国际教育部",
+      "focus": {
+        "zh-CN": "数学与统计学",
+        "en-US": "Mathematics and statistics"
+      },
+      "academics": {
+        "zh-CN": "均分 97",
+        "en-US": "Average 97"
+      },
+      "summary": {
+        "zh-CN": "参加上海高考后选择一年制 OSSD 学习路径，目标是到英国读本科。针对雅思口语和写作练习自主组织观点，与数学老师逐项比较专业选择。",
+        "en-US": "After taking the gaokao in Shanghai, completed a year of OSSD study with a UK undergraduate goal. Practiced independent responses for IELTS speaking and writing and compared degree options with a mathematics teacher."
+      },
+      "honors": {
+        "zh-CN": "项目结业优秀奖学金。",
+        "en-US": "Merit scholarship from the OSSD program."
+      },
+      "offers": [
+        {
+          "school": "kcl",
+          "sources": [
+            "https://lx.zju.edu.cn/news_1.aspx?id=527"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-23584",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "统计学",
+        "en-US": "Statistics"
+      },
+      "academics": {
+        "zh-CN": "GPA 92+ · TOEFL 101 · 无 SAT",
+        "en-US": "GPA 92+ · TOEFL 101 · No SAT"
+      },
+      "summary": {
+        "zh-CN": "用票房数据做回归分析，研究国产电影保护政策。与同伴调查 80 人、访谈 10 人，探讨短视频推荐算法对青少年的影响。用 200 张表情图像开发车内灯光调节模型，连续三年为视障老人提供跑步陪伴。",
+        "en-US": "Used box office data to evaluate film policy by regression. Surveyed 80 people and interviewed 10 about short video recommendations, trained an adaptive car lighting model on 200 facial images and guided runners with visual impairments for three years."
+      },
+      "offers": [
+        {
+          "school": "ohio-state",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23584.html"
+          ]
+        },
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23583.html"
+          ]
+        },
+        {
+          "school": "uci",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23582.html"
+          ]
+        },
+        {
+          "school": "bu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23581.html"
+          ],
+          "round": "RD"
+        },
+        {
+          "school": "minnesota",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23580.html"
+          ]
+        },
+        {
+          "school": "uiuc",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23578.html"
+          ],
+          "round": "EA"
+        }
+      ]
+    },
+    {
+      "id": "md-23561",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "数学",
+        "en-US": "Mathematics"
+      },
+      "academics": "TOEFL 108 · SAT 1480",
+      "summary": {
+        "zh-CN": "在数学社、物理社之外，把口述史与地理信息系统（GIS）结合，整理家族迁徙路线。完成两项数学研究并发表成果。",
+        "en-US": "Combined oral history with geographic information systems to map family migration, joined math and physics clubs and published work from two math projects."
+      },
+      "honors": {
+        "zh-CN": "丘赛华北区二等奖，参加 AIME，入选国际标准大赛中国代表队。",
+        "en-US": "Second prize in the North China round of the Yau competition, AIME participation and selection for the Chinese team in an international standards competition."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23561.html"
+          ]
+        },
+        {
+          "school": "ucsd",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23560.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-23525",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "应用数学与统计",
+        "en-US": "Applied mathematics and statistics"
+      },
+      "academics": {
+        "zh-CN": "成绩单含 2 门 C、4 门 B · TOEFL 116 · SAT 1490",
+        "en-US": "Two Cs and four Bs · TOEFL 116 · SAT 1490"
+      },
+      "summary": {
+        "zh-CN": "发表绝缘机器人研究，开发信息平台小程序，把孤独症儿童的绘画用于自创服装品牌。带领羽毛球队，辅导 Java 社成员，连续多年参与书信公益项目。",
+        "en-US": "Published work on an insulating robot, built an information app and started a clothing brand featuring art by autistic children. Led badminton, mentored Java club members and sustained a letter exchange project."
+      },
+      "honors": {
+        "zh-CN": "AMC 10 前 1%，晋级 AIME，2022 年 HACKJ 亚洲第一、FRC 北部赛区第一。",
+        "en-US": "Top 1% in AMC 10, AIME qualifier, first in Asia at HACKJ and first in the FRC northern regional event in 2022."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23525.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md-23521",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "公共卫生与社会",
+        "en-US": "Public health and society"
+      },
+      "academics": {
+        "zh-CN": "A、A+ · TOEFL 109 · SAT 单次 1520，拼分 1530",
+        "en-US": "A and A+ grades · TOEFL 109 · SAT 1520 single sitting, 1530 superscore"
+      },
+      "summary": {
+        "zh-CN": "参与经期卫生用品项目，研究原发性痛经与慢性疼痛。负责脑科学社与神经科学社媒体工作，同时参与音乐剧、中文音乐社和家庭茶叶店日常运营。",
+        "en-US": "Worked on menstrual product access and research on dysmenorrhea and chronic pain. Led a brain science club, managed neuroscience outreach, joined music groups and helped run a family tea business."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23521.html"
+          ],
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "md-23520",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "academics": {
+        "zh-CN": "成绩单含 2 门 B · TOEFL 108 · ACT 35",
+        "en-US": "Two Bs · TOEFL 108 · ACT 35"
+      },
+      "summary": {
+        "zh-CN": "赴埃及研学，评估中国光伏产业经验在当地的适用性。发表八篇经济评论，担任经济社副社长，创办数独社，并参与无障碍阅读眼镜的开发。",
+        "en-US": "Studied whether lessons from Chinese solar power development could apply in Egypt. Published eight economics commentaries, helped run the economics club, founded a sudoku club and worked on accessible reading glasses."
+      },
+      "application": {
+        "zh-CN": "ED 递交后托福由 108 提升到 110。",
+        "en-US": "The TOEFL score rose from 108 to 110 after the ED application was submitted."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23520.html"
+          ],
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "palm-101-2025",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "sourceType": "agency",
+      "publisher": "棕榈 · 搜狐转载",
+      "focus": {
+        "zh-CN": "鱼类生态与野外调查",
+        "en-US": "Fish ecology and fieldwork"
+      },
+      "summary": {
+        "zh-CN": "从钓鱼爱好出发，逐渐转向野外调查，研究川陕哲罗鲑和湖泊水环境与鱼类之间的关系。原文没有公布具体录取专业。",
+        "en-US": "An interest in fishing led to fieldwork on Sichuan taimen and studies of lake water and fish. The source does not name an admitted major."
+      },
+      "application": {
+        "zh-CN": "十年级借活动确定兴趣方向，十一年级深化研究并准备标化考试，十二年级集中整理主文书和补充文书。",
+        "en-US": "Explored interests in grade 10, deepened the research and prepared for tests in grade 11 and assembled the main and supplemental essays in grade 12."
+      },
+      "offers": [
+        {
+          "school": "cornell",
+          "sources": [
+            "https://m.sohu.com/a/1028008236_121124018",
+            "https://www.sohu.com/a/978170281_121124018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palm-vol100",
+      "year": 2025,
+      "origin": "BJ",
+      "sourceType": "agency",
+      "publisher": "棕榈 · 微信公众号（自由微信存档）",
+      "focus": {
+        "zh-CN": "古典学与古地中海研究",
+        "en-US": "Classics and ancient Mediterranean studies"
+      },
+      "academics": "TOEFL 115",
+      "summary": {
+        "zh-CN": "高中位于北京，校名未披露。围绕古罗马史撰写拓展论文及历史研究文章，参加古埃及主题历史展览，翻译古希腊史课程。在校园有机花园项目之外，还通过 TEDx 分享相关思考。",
+        "en-US": "The Beijing high school is unnamed. Wrote on Roman history, exhibited work on ancient Egypt and translated Greek history course material. Also gave a TEDx talk reflecting on the school’s organic garden."
+      },
+      "offers": [
+        {
+          "school": "emory",
+          "sources": [
+            "https://freewechat.com/a/MzIwMDE3ODI4NA==/2651434065/1"
+          ],
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "md-23369",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "curriculum": "AP",
+      "sourceType": "agency",
+      "publisher": "明德立人",
+      "focus": {
+        "zh-CN": "生物学",
+        "en-US": "Biology"
+      },
+      "academics": "GPA 96/100 · TOEFL 100",
+      "summary": {
+        "zh-CN": "在清华大学参与英才计划，研究肠道微生物群。另开展景观水体浊度研究，发起校园和社区健身房空气质量监测，并参加儿童成长公益项目与秦岭自然保护区研学。",
+        "en-US": "Studied the gut microbiome through a Tsinghua mentorship, investigated urban water turbidity and initiated air monitoring in school and community gyms. Also joined a child development initiative and field studies in the Qinling Mountains."
+      },
+      "honors": {
+        "zh-CN": "2023 丘成桐中学科学奖全球总决赛入围，全国中学生水科技发明比赛第一名，英国生物奥赛银奖。",
+        "en-US": "2023 Yau Science Award global finalist, first place at a national student water technology competition and British Biology Olympiad silver."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://www.middlebury.cn/benkeliuxueluquanli/23369.html"
+          ],
+          "round": "ED1"
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-01",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "IB",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "生物学",
+        "en-US": "Biology"
+      },
+      "academics": {
+        "zh-CN": "生物连续三年 7 分（据任课教师）",
+        "en-US": "Biology grade of 7 for three years, per teacher"
+      },
+      "summary": {
+        "zh-CN": "从生物读书会和脑科学竞赛延伸到神经退行性疾病研究。第二年担任生物竞赛团队联合队长，协调研究、网页与答辩。在爱荷华大学青年写作营完成一篇以实验室为背景的悬疑小说。",
+        "en-US": "A biology reading group and neuroscience competitions led to research on neurodegenerative disease. Co-led a biology team, coordinating research, web design and presentations. Wrote a laboratory mystery at the Iowa Young Writers’ Studio."
+      },
+      "application": {
+        "zh-CN": "未获剑桥面试后集中准备美本常规申请。斯坦福早申延期后递交进展更新，后获录取。建议给推荐人提供具体事例，并为主文书修改预留时间。",
+        "en-US": "Focused on regular US applications after missing a Cambridge interview invitation. Submitted an update following a Stanford deferral and was later admitted. Recommends giving referees specific examples and allowing time for essay revisions."
+      },
+      "offers": [
+        {
+          "school": "stanford",
+          "sources": [
+            "https://mp.weixin.qq.com/s/ss6dWQmUEST2Cax60L0w-A"
+          ],
+          "route": {
+            "zh-CN": "早申延期后录取",
+            "en-US": "Admitted after deferral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-02",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "媒体、文化与传播",
+        "en-US": "Media, culture and communication"
+      },
+      "summary": {
+        "zh-CN": "选择心理学后，通过延伸阅读研究媒体与心理学的交叉问题。连续三年参加舞社排练和演出，反复调整动作细节，让个人表达与团队编排相配合。",
+        "en-US": "Explored the intersection of psychology and media through independent reading. Spent three years rehearsing and performing with a dance group, adapting individual movements to the ensemble."
+      },
+      "application": {
+        "zh-CN": "主文书对比独舞和群舞，写自己如何从突出个人风格转向配合同伴、呈现集体效果。",
+        "en-US": "The main essay contrasted solo and group dance to show how the writer learned to adapt a personal style to support the ensemble."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://mp.weixin.qq.com/s/yGmgOq2ajqHVkx5oGar8Cw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-03",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "人文方向，未定专业",
+        "en-US": "Undecided, humanities"
+      },
+      "summary": {
+        "zh-CN": "从经济学竞赛和经济社出发，通过学术十项全能接触艺术和文学。高二担任经济社社长和十项全能学生教练，把古典与现代诗歌评论中的意象和韵律运用于创作。",
+        "en-US": "Moved from economics competitions into art and literature through Academic Decathlon. Led the economics club, coached younger students and experimented with imagery and rhythm in original poetry."
+      },
+      "application": {
+        "zh-CN": "与升学老师多次讨论草稿，逐步减少晦涩的诗化表达，在字数限制内讲清过去经历和未来计划。选校时比较班级规模与具体课程。",
+        "en-US": "Used repeated counselor feedback to replace obscure poetic language with clear reflection and future plans. Compared class sizes and specific courses when choosing colleges."
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://mp.weixin.qq.com/s/GYi-2uPFfUJPXpFeVRyHXg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-04",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "建筑学",
+        "en-US": "Architecture"
+      },
+      "summary": {
+        "zh-CN": "把日常观察转化为校内建筑项目，通过 AP 三维设计课程探索空间和光影。与同伴共同规划校园服装品牌，尝试把时装设计与其他艺术实践联系起来。",
+        "en-US": "Turned everyday observations into a school architecture project and explored space and light in AP 3-D Art and Design. Helped plan a student clothing brand and worked across art forms."
+      },
+      "application": {
+        "zh-CN": "每周与升学老师讨论文书，提前处理主文书和补充文书，把早申前最后一周半留给作品集模型与排版。",
+        "en-US": "Met weekly with a counselor and drafted essays early to reserve the last week and a half before the early deadline for models and portfolio layout."
+      },
+      "offers": [
+        {
+          "school": "cornell",
+          "sources": [
+            "https://mp.weixin.qq.com/s/lP1BlLhS3er66xaa89Fz6w"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-05",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "A-Level",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "化学",
+        "en-US": "Chemistry"
+      },
+      "summary": {
+        "zh-CN": "从食品配料表上的添加剂产生兴趣，旁听化学竞赛课，自学大学食品科学课程，尝试组建食品科学社团。制作科普网站，带着这个项目参加 Rise for the World。",
+        "en-US": "Interest in food labels led to chemistry competition classes and independent study of university food science. Explored starting a club and entered Rise for the World with an educational website."
+      },
+      "application": {
+        "zh-CN": "回顾不同修改意见相互冲突时的取舍，讨论如何在反复改稿后保留自己对食品科学的好奇心。",
+        "en-US": "Describes weighing conflicting feedback and keeping a genuine interest in food science visible through repeated essay revisions."
+      },
+      "offers": [
+        {
+          "school": "oxford",
+          "sources": [
+            "https://mp.weixin.qq.com/s/DzgkvEVe-2uo505Dwlf0rg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-06",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "天体物理与哲学",
+        "en-US": "Astrophysics and philosophy"
+      },
+      "summary": {
+        "zh-CN": "参加哥伦比亚大学天体物理暑期课程，之后入选英才计划，在清华大学导师指导下开展研究。担任年级学生会体育部长，组织冬奥主题活动和球赛。",
+        "en-US": "Studied astrophysics in a Columbia pre-college program and pursued research with a Tsinghua mentor. Organized Winter Olympics activities and tournaments as the student council sports lead."
+      },
+      "application": {
+        "zh-CN": "主文书和两篇芝加哥大学补充文书围绕时间、死亡与意识展开，用不同学科的视角呈现认知变化。",
+        "en-US": "The main essay and two Chicago supplements traced how views on time, mortality and consciousness evolved through science and philosophy."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://mp.weixin.qq.com/s/blxkqKA4Vh6CEgJz0oJIYQ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-07",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "A-Level",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "经济学",
+        "en-US": "Economics"
+      },
+      "summary": {
+        "zh-CN": "受音乐剧《汉密尔顿》启发开始学习经济学，参加 NEC，并通过 Pioneer 研究清洁能源转型对经济体的影响。也在学校年度音乐剧中担任主要演员。",
+        "en-US": "The musical Hamilton sparked an interest in economics. Entered NEC, studied the economic impact of clean energy transitions through Pioneer and played a lead role in the school musical."
+      },
+      "application": {
+        "zh-CN": "笔试结束便开始准备面试，重读书目、论文与研究记录，并参加校内牛剑模拟面试。校方发文时为预录取。",
+        "en-US": "Began interview preparation immediately after the written test, revisited readings and research and attended a school mock interview. The school reported a conditional offer."
+      },
+      "offers": [
+        {
+          "school": "cambridge",
+          "sources": [
+            "https://mp.weixin.qq.com/s/WBFJ7lOBTRd9uYRyx8zInw"
+          ],
+          "route": {
+            "zh-CN": "预录取",
+            "en-US": "Conditional offer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-08",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 方圆十一（微信公众号）",
+      "focus": {
+        "zh-CN": "计算机科学",
+        "en-US": "Computer science"
+      },
+      "summary": {
+        "zh-CN": "探索操作系统和计算框架，选修数学建模课程并参加 IMMC。平时做音乐制作和混音，高二暑假参加腾讯 MTX 青少年音乐科技项目，与队友开发多种开源工具。",
+        "en-US": "Studied operating systems and computing frameworks, took mathematical modeling and competed in IMMC. Combined music production and mixing with software development in Tencent’s MTX program, creating open-source tools with teammates."
+      },
+      "application": {
+        "zh-CN": "同时整理 Common App 和 UCAS 材料，先筛选大学、梳理文书思路，开学后才完成主文书初稿。",
+        "en-US": "Prepared both Common App and UCAS materials. Shortlisted universities and explored topics before completing the first personal essay draft after the school term began."
+      },
+      "offers": [
+        {
+          "school": "cmu",
+          "sources": [
+            "https://mp.weixin.qq.com/s/I18F1EpPGpKUki1Xvbo2RQ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-09",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "心理学与生物学",
+        "en-US": "Psychology and biology"
+      },
+      "summary": {
+        "zh-CN": "入选校内英才计划，在北航教授指导下设计便携式净水系统并撰写论文。参加 iGEM 社团，在学校食堂开展采访，逐步把心理学和社会学视角引入科学问题。",
+        "en-US": "Designed a portable water purification system with a Beihang mentor and wrote a paper. Conducted interviews in the school cafeteria through iGEM and began bringing psychology and sociology into science projects."
+      },
+      "application": {
+        "zh-CN": "曾与大学学长一起修改文书，在分享中强调每个人的选题都有自己的背景，提醒同学减少与他人的比较。",
+        "en-US": "Worked on essays with an older university student. The interview emphasizes personal context and avoiding unhelpful comparisons."
+      },
+      "offers": [
+        {
+          "school": "hamilton",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500306&idx=1&sn=13040f8409abe59bd7f910471580bbc2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-10",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "社会研究",
+        "en-US": "Social studies"
+      },
+      "summary": {
+        "zh-CN": "从城市热岛效应出发，与同伴调查行道树对街道环境、健康与道路的影响，参加校内研学挑战赛和环境马拉松。",
+        "en-US": "Studied urban heat islands and investigated how street trees affect local climate, health and roads. Entered a school research challenge and an environmental competition."
+      },
+      "application": {
+        "zh-CN": "缺少单一重大转折事件时，通过重看家庭照片和录像梳理成长经历，从日常生活中找到主文书线索。",
+        "en-US": "Revisited home videos and photographs to find an essay theme in everyday experiences when no single dramatic event stood out."
+      },
+      "offers": [
+        {
+          "school": "wesleyan",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500200&idx=1&sn=fce186f7a5ad5db3f8ddd6357b537b89"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-11",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "体育管理、经济与政治学",
+        "en-US": "Sport management, economics and political science"
+      },
+      "summary": {
+        "zh-CN": "调研海淀区中小学橄榄球运动开展情况，与同学撰写联赛方案，协调校际比赛与训练。通过 Pioneer 从经济、政治和国际关系角度研究欧洲一体化。",
+        "en-US": "Surveyed school football programs in Haidian, co-wrote a league proposal and coordinated interschool games and practices. Studied European integration through economics, politics and international relations at Pioneer."
+      },
+      "application": {
+        "zh-CN": "把组织校际体育活动的经历用于莱斯大学的专业选择文书，解释为什么希望系统学习体育管理。",
+        "en-US": "Used experience organizing interschool sports to explain the choice of sport management in Rice’s Why Major essay."
+      },
+      "offers": [
+        {
+          "school": "rice",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500179&idx=1&sn=67d6860da7e35e2758bc24db49ec6734"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-12",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "IB",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "电影与媒体研究",
+        "en-US": "Cinema and media studies"
+      },
+      "summary": {
+        "zh-CN": "从创意写作和剧本创作转向电影研究，钻研法国新浪潮与电影语言，撰写与好莱坞黄金时代历史文化有关的论文。",
+        "en-US": "Moved from creative writing and screenwriting into film studies, exploring the French New Wave and writing on the cultural history of Hollywood’s Golden Age."
+      },
+      "application": {
+        "zh-CN": "受电影《塞瑟岛之旅》启发，以海与蓝色为意象讨论乡愁和归属感。每周与升学老师沟通，带着修订稿讨论补充文书。",
+        "en-US": "Inspired by Voyage to Cythera, used the sea and the color blue to explore nostalgia and belonging. Brought revised supplemental essays to weekly counseling meetings."
+      },
+      "offers": [
+        {
+          "school": "uchicago",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500148&idx=1&sn=3c95816552d7acd134dcdaa19f53acb8"
+          ],
+          "round": "ED1"
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-13",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "AP",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "教育研究",
+        "en-US": "Educational studies"
+      },
+      "summary": {
+        "zh-CN": "从剧社演员转为社长与导演。通过日语课比较文化和习俗，进一步关注比较研究在教育领域的应用。",
+        "en-US": "Progressed from acting to directing and leading the Thalia drama club. Comparing cultures in Japanese class led to an interest in comparative education."
+      },
+      "application": {
+        "zh-CN": "横向比较几所大学后选择圣路易斯华盛顿大学早申。主文书以骑车为线索，串起几段不同的探索。",
+        "en-US": "Compared several universities before choosing WashU for early decision. Used cycling as a thread connecting different experiences in the personal essay."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247499952&idx=1&sn=c07979745db9daec7d44dbb170dd9da6"
+          ],
+          "round": "ED"
+        }
+      ]
+    },
+    {
+      "id": "bnds-24-14",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "bnds",
+      "curriculum": "IB",
+      "sourceType": "school",
+      "publisher": "北京市十一学校 · 启航远翥（微信公众号）",
+      "focus": {
+        "zh-CN": "建筑与设计",
+        "en-US": "Architecture and design"
+      },
+      "summary": {
+        "zh-CN": "从艺术课程中的多种创作实践逐渐确定建筑与设计方向。在海外夏校经历同伴互评后，开始主动利用反馈改进项目。",
+        "en-US": "Explored different media in art classes before settling on architecture and design. Used peer critiques during a summer program abroad to improve project work."
+      },
+      "application": {
+        "zh-CN": "建议高二暑假一边参与项目一边记录素材，与咨询师讨论文书构思，并保持与学科老师的交流。",
+        "en-US": "Recommends recording ideas during summer projects, discussing essay plans with counselors and keeping in touch with subject teachers."
+      },
+      "offers": [
+        {
+          "school": "washu",
+          "sources": [
+            "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247499747&idx=1&sn=7c2b27a61b7f6d0f29d517378e4b7bcf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cor-02",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "认知科学与传播科技",
+        "en-US": "Cognitive science and communication technology"
+      },
+      "academics": "TOEFL 110+",
+      "summary": {
+        "zh-CN": "高中曾取得国家二级运动员证书。个人介绍还提到在虚拟社交平台创作游戏场景。进入范德堡后，参加发展心理学方向的社会认知实验室研究，另有助教经历。",
+        "en-US": "Earned a national athlete credential in high school and describes building scenes for a virtual platform. At Vanderbilt, joined developmental psychology research in a social cognition lab and worked as a teaching assistant."
+      },
+      "honors": {
+        "zh-CN": "国家二级运动员。",
+        "en-US": "National Level II athlete in China."
+      },
+      "offers": [
+        {
+          "school": "vanderbilt",
+          "sources": [
+            "https://corseniorfriend.com/mentor/8b01a362-7548-4c27-a126-de25cdd94528"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-03",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "经济学与数学",
+        "en-US": "Economics and mathematics"
+      },
+      "academics": "DET 140",
+      "summary": {
+        "zh-CN": "在高中担任学生会主席、学长团团长并负责同伴辅导。带队参加 NEC，研究女性心理与消费经济，在专题研讨中讨论中西方心理咨询方法的结合。",
+        "en-US": "Led the student council, peer mentoring and a tutoring project. Captained an NEC team, explored consumer economics and women’s psychology and studied approaches to integrating counseling traditions."
+      },
+      "honors": {
+        "zh-CN": "NEC 全国团体金奖、海淀区科技创新比赛二等奖、校长奖学金。",
+        "en-US": "NEC national team gold, second prize in a Haidian science and technology competition and a principal’s scholarship."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://corseniorfriend.com/mentor/7380eb47-2f27-4766-ba94-d019203f9d58"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-04",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "IB",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "计算机科学与影像创作",
+        "en-US": "Computer science and filmmaking"
+      },
+      "academics": "TOEFL 111",
+      "summary": {
+        "zh-CN": "在读自述提到在四川一家医院拍摄纪录片，并为 34 名小学生设计和教授 16 节线上英语与音乐课。进入大学后独立制作两部实验声像短片。",
+        "en-US": "Describes filming a documentary at a hospital in Sichuan and designing and teaching 16 online English and music lessons for 34 pupils. Later made two experimental audiovisual shorts at university."
+      },
+      "offers": [
+        {
+          "school": "hopkins",
+          "sources": [
+            "https://corseniorfriend.com/mentor/ae11a714-8547-4364-b385-8ebfe85b890b"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-05",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "商科、金融与数据科学",
+        "en-US": "Business, finance and data science"
+      },
+      "academics": "TOEFL 114 · SAT 1580",
+      "summary": {
+        "zh-CN": "高中参与面向乡村女生的 STEM 教育项目，通过家访了解需求，在五所学校开展图书角和课业辅导等工作。另参与肯尼亚女生教育项目，撰写双语提案。自述在纽约大学斯特恩商学院学习金融及数据科学。",
+        "en-US": "Worked on girls’ STEM education in five schools, using home visits to plan reading corners and tutoring. Wrote bilingual proposals for another initiative in Kenya. Reports studying finance and data science at NYU Stern."
+      },
+      "honors": {
+        "zh-CN": "iGEM 银奖、HOSA 国际卓越奖及国家银奖、NEC 个人杰出奖。",
+        "en-US": "iGEM silver, HOSA international recognition and national silver, and an NEC individual distinction."
+      },
+      "offers": [
+        {
+          "school": "nyu",
+          "sources": [
+            "https://corseniorfriend.com/mentor/30f87616-3944-4c4c-b1f6-9207a7609fd7"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-06",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "生物学与公共卫生",
+        "en-US": "Biology and public health"
+      },
+      "academics": "TOEFL 108 · SAT 1500",
+      "summary": {
+        "zh-CN": "选择文理学院后在史密斯学院学习生物学。自述大学阶段参加社区医疗志愿活动，并在大二通过独立研究项目分析抗生素使用与耐药性的关系。原文未列高中活动。",
+        "en-US": "Studies biology at Smith. Describes community health volunteering and a sophomore special study on antibiotic use and resistance. The profile does not list high school activities."
+      },
+      "offers": [
+        {
+          "school": "smith",
+          "sources": [
+            "https://corseniorfriend.com/mentor/9b3e15d7-05a5-4054-ae4d-8098993a5836"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-07",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "AP",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "社会科学与经济学",
+        "en-US": "Social sciences and economics"
+      },
+      "academics": "TOEFL 104",
+      "summary": {
+        "zh-CN": "曾参与视障儿童公益服务，包括电子书校对、线上授课与新年晚会。在读自述中提到正从社会科学转向经济学，尚未确认转专业结果。",
+        "en-US": "Proofread digital books, taught online and helped with a holiday celebration for children with visual impairments. Reports working toward a change from social science to economics, with no final change confirmed."
+      },
+      "offers": [
+        {
+          "school": "uc-davis",
+          "sources": [
+            "https://corseniorfriend.com/mentor/10e04ab1-6acf-40eb-8fba-de92922234d7"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cor-08",
+      "year": 2024,
+      "origin": "BJ",
+      "highSchool": "101id",
+      "curriculum": "IB",
+      "classYear": 2028,
+      "sourceType": "self",
+      "publisher": "COR SeniorFriend",
+      "focus": {
+        "zh-CN": "戏剧、文学与电影",
+        "en-US": "Theatre, literature and film"
+      },
+      "academics": "TOEFL 114",
+      "summary": {
+        "zh-CN": "高中担任飞盘社和校园媒体社团负责人、英才班班长。为导演访谈撰稿，参与恭王府宣传片拍摄，编导一部记录北京生活的微纪录片。自述入学后仍在探索戏剧等多个方向。",
+        "en-US": "Led ultimate frisbee and student media and served as a class leader. Prepared a director interview, helped film a museum video and directed a short documentary about Beijing. Reports exploring theatre and other fields at Vassar."
+      },
+      "offers": [
+        {
+          "school": "vassar",
+          "sources": [
+            "https://corseniorfriend.com/mentor/608da736-1f0b-4d2b-b02e-266be33666a5"
+          ],
+          "route": {
+            "zh-CN": "在读自述",
+            "en-US": "Self-reported enrollment"
+          }
+        }
+      ]
     }
   ],
   "prioritySchools": {
@@ -6505,5 +7868,97 @@
       "berkeley",
       "ucla"
     ]
+  },
+  "highSchools": {
+    "101id": {
+      "label": {
+        "zh-CN": "一零一中 ID",
+        "en-US": "101 ID"
+      },
+      "name": {
+        "zh-CN": "北京一零一中学国际部",
+        "en-US": "Beijing 101 High School International Department"
+      },
+      "aliases": [
+        "101ID",
+        "101国际部",
+        "一零一国际部",
+        "一零一中ID",
+        "北京101",
+        "一零一中国际部",
+        "ID"
+      ]
+    },
+    "101": {
+      "label": {
+        "zh-CN": "一零一中",
+        "en-US": "Beijing 101"
+      },
+      "name": {
+        "zh-CN": "北京一零一中学",
+        "en-US": "Beijing 101 High School"
+      },
+      "aliases": [
+        "北京101"
+      ]
+    },
+    "icc": {
+      "label": {
+        "zh-CN": "人大附 ICC",
+        "en-US": "RDFZ ICC"
+      },
+      "name": {
+        "zh-CN": "中国人民大学附属中学国际课程中心（ICC）",
+        "en-US": "International Curriculum Center, The High School Affiliated to Renmin University of China"
+      },
+      "aliases": [
+        "人大附中ICC",
+        "人大附ICC",
+        "人大附中国际部",
+        "RDFZICC"
+      ]
+    },
+    "sdsz": {
+      "label": {
+        "zh-CN": "北师大实验国际部",
+        "en-US": "SDSZ Intl."
+      },
+      "name": {
+        "zh-CN": "北京师范大学附属实验中学国际部",
+        "en-US": "International Department, The Experimental High School Attached to Beijing Normal University"
+      },
+      "aliases": [
+        "实验国际部",
+        "北师大附属实验国际部",
+        "北师大实验中学国际部",
+        "SDSZ"
+      ]
+    },
+    "bnds": {
+      "label": {
+        "zh-CN": "十一学校国际部",
+        "en-US": "BNDS Intl."
+      },
+      "name": {
+        "zh-CN": "北京市十一学校国际部",
+        "en-US": "Beijing National Day School International Department"
+      },
+      "aliases": [
+        "十一国际部",
+        "北京十一",
+        "BNDS"
+      ]
+    },
+    "zju-ossd": {
+      "label": {
+        "zh-CN": "浙大国际教育部",
+        "en-US": "ZJU"
+      },
+      "name": {
+        "zh-CN": "浙江大学国际教育部 OSSD 培训班",
+        "en-US": "Zhejiang University OSSD training program"
+      },
+      "aliases": []
+    }
   }
 }

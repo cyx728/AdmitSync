@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { profiles, intakes, prioritySchools, regionalReports } = require("../data/admission-cases.json");
+const { profiles, intakes, prioritySchools, regionalReports, highSchools } = require("../data/admission-cases.json");
 const map = require("../data/university-map.json");
 const programs = ["us", "uk", "hk", "overseas"].flatMap(region =>
   require("../data/" + region + "-undergraduate.json").programs);
@@ -56,6 +56,25 @@ test("case records have traceable school offers and bilingual summaries", () => 
       }
     }
   }
+});
+
+test("school labels and curriculum are independent of scores and reported graduation years", () => {
+  const programs = new Set(["AP", "IB", "OSSD", "A-Level"]);
+  for (const p of profiles) {
+    if (p.highSchool) {
+      const school = highSchools[p.highSchool];
+      assert.ok(school, p.id);
+      translated(school.label);
+      translated(school.name);
+      assert.ok(Array.isArray(school.aliases));
+    }
+    if (p.curriculum) assert.ok(programs.has(p.curriculum), p.id);
+    if (p.classYear) assert.equal(p.classYear, p.year + 4, p.id);
+  }
+  for (const id of ["101id", "sdsz", "icc", "bnds"]) {
+    assert.ok(profiles.some(p => p.origin === "BJ" && p.highSchool === id), id);
+  }
+  for (const curriculum of programs) assert.ok(profiles.some(p => p.curriculum === curriculum));
 });
 
 test("each listed QS and US News national top 20 school has three distinct applicants", () => {

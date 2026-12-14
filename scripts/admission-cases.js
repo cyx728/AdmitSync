@@ -57,8 +57,9 @@
   function normalize(value) {
     return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}*+]+/gu, " ").trim();
   }
-  function index(profile) {
+  function index(profile, highSchool) {
     const values = [profile.publisher, profile.essay, ...origins[profile.origin], ...types[profile.sourceType]];
+    if (highSchool) values.push(...Object.values(highSchool.name), ...Object.values(highSchool.label), ...highSchool.aliases);
     for (const field of [profile.focus, profile.summary, profile.honors, profile.application, profile.academics]) {
       if (typeof field === "string") values.push(field);
       else if (field) values.push(...Object.values(field));
@@ -140,8 +141,15 @@
   function details(profile, offers) {
     const body = node("div", "case-body");
     const notes = node("div", "case-notes");
+    const highSchool = data.highSchools?.[profile.highSchool];
+    const unknown = txt("未披露", "Not disclosed");
     for (const [title, value] of [
-      [txt("成绩与课程", "Academics"), local(profile.academics) || txt("未披露", "Not disclosed")],
+      [txt("高中或就读项目", "High school or program"), local(highSchool?.name)],
+      [txt("课程体系", "Curriculum"), profile.curriculum || unknown],
+      [txt("成绩与课程", "Academics"), local(profile.academics) || unknown],
+      [txt("入学年份依据", "Entry year basis"), profile.classYear && txt(
+        "本人资料列为本科 " + profile.classYear + " 届，按四年学制推算入学年份。在读方向可能与申请专业不同。",
+        "Estimated from the reported class of " + profile.classYear + " assuming a four-year degree. Current studies may differ from the intended major.")],
       [txt("经历与背景", "Background"), local(profile.summary)],
       [txt("荣誉与资助", "Honors & funding"), local(profile.honors)],
       [txt("文书与申请过程", "Application notes"), local(profile.application)],
@@ -187,10 +195,15 @@
     };
     const offers = profile.offers.slice().sort((a, b) => priority(a.school) - priority(b.school));
     const place = node("span", "case-place", region(profile.origin));
+    const highSchool = data.highSchools?.[profile.highSchool];
+    if (highSchool) place.append(node("small", "", local(highSchool.label)));
     place.append(node("small", "", profile.year + " · " + txt(...types[profile.sourceType])));
     const subject = node("span", "case-focus", local(profile.focus));
-    subject.append(node("small", "", profile.essay ? txt("文书全文 · ", "Essay · ") + profile.essay
-      : local(profile.academics) || txt("成绩未披露", "Grades not disclosed")));
+    const line = profile.essay ? txt("文书全文 · ", "Essay · ") + profile.essay : local(profile.academics);
+    const curriculum = profile.curriculum;
+    const parts = curriculum && !line.includes(curriculum) ? [curriculum, line] : [line];
+    if (highSchool && !curriculum) parts.unshift(txt("体系未披露", "Curriculum not disclosed"));
+    subject.append(node("small", "", parts.filter(Boolean).join(" · ") || txt("成绩未披露", "Grades not disclosed")));
     const targets = node("span", "case-targets");
     for (const offer of offers.slice(0, 2)) targets.append(node("span", "", name(offer.school)));
     if (offers.length > 2) targets.append(node("small", "", "+" + (offers.length - 2)));
@@ -228,7 +241,7 @@
     method.querySelector("a").textContent = txt("下载案例数据", "Download profiles") + " · JSON · " + checkedOn;
     document.querySelector(".case-controls").hidden = false;
     query.previousElementSibling.textContent = txt("搜索案例", "Search profiles");
-    query.placeholder = txt("院校、专业、活动或成绩", "School, field, activity or score");
+    query.placeholder = txt("高中、课程、大学或经历", "School, curriculum or activity");
     for (const [key, words] of Object.entries(materials)) {
       const box = byId(key);
       box.checked = !!selection(key);
@@ -243,16 +256,23 @@
     select("school", txt("录取院校 · 总案例数", "School · total profiles"), [["", txt("全部院校", "All schools")],
       ...options.map(id => [id, name(id) + " (" + (counts.get(id) || 0) + ")"])]);
     const term = normalize(query.value);
-    const words = term.split(" ").filter(Boolean);
+    // A mention of an AP exam or an IB activity alone does not identify the curriculum.
+    const words = term.replace(/\ba levels?\b/g, "alevel").split(" ").filter(Boolean);
+    const matchesWord = (p, word) => {
+      if (["ap", "ib", "ossd", "alevel"].includes(word)) {
+        return p.curriculum?.toLowerCase().replace("-", "") === word;
+      }
+      return searchable.get(p).some(token => /^[a-z]{1,3}$/.test(word) ? token === word : token.includes(word));
+    };
     // An exact school name should not include students who only attended its summer programs.
     const matchedSchools = schoolNames.get(term) || new Set();
     const rows = profiles.filter(p =>
       (!selection("year") || p.year === Number(selection("year"))) &&
       (!selection("source") || selection("source") === p.sourceType) &&
-      Object.keys(materials).every(key => !selection(key) || p[key]) &&
+      Object.keys(materials).every(key => !selection(key) || p[key] || (key === "academics" && p.curriculum)) &&
       p.offers.some(o => matchesSchool(o.school) && (!selection("school") || selection("school") === o.school)) &&
       (matchedSchools.size ? p.offers.some(o => matchesSchool(o.school) && matchedSchools.has(o.school))
-        : words.every(word => searchable.get(p).some(token => /^[a-z]{1,3}$/.test(word) ? token === word : token.includes(word)))));
+        : words.every(word => matchesWord(p, word))));
     const group = groups[selection("region")] || [];
     tabs("origins", "region", Object.keys(groups), rows);
     tabs("subregions", "area", group.length > 1 ? group : [], rows.filter(p => group.includes(p.origin)));
@@ -317,7 +337,7 @@
         }
       }
       for (const p of db.profiles) {
-        searchable.set(p, index(p));
+        searchable.set(p, index(p, db.highSchools?.[p.highSchool]));
         for (const { school } of p.offers) counts.set(school, (counts.get(school) || 0) + 1);
       }
       db.profiles.sort((a, b) => b.year - a.year);
