@@ -29,7 +29,7 @@
   const terms = values => values.flatMap(value => typeof value === "string" ? value : Object.values(value))
     .map(label => label.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const labels = key => [admitSync.translate(key, "zh-CN"), admitSync.translate(key, "en-US")];
-  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navCourses", "navFlags", "navCases", "campusMap", "about", "home", "login"];
+  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navCourses", "navFlags", "navCases", "campusMap", "about", "home"];
   const regions = { us: "navUs", hk: "navHk", uk: "navUk", overseas: "navOther" };
   const paths = { home: "index.html", login: "pages/verification.html", about: "pages/about.html" };
   for (const link of mast.querySelectorAll("#main-nav a")) {
@@ -45,6 +45,15 @@
     names: terms(labels(key)),
     tags: pageTags[key] || [],
   }));
+
+  function quickLinks() {
+    if (!flynAuth.available()) return entries;
+    return entries.concat({
+      title: () => flynAuth.user ? message("我的账号", "My account") : admitSync.translate("login"),
+      path: paths.login, names: terms([...labels("login"), "我的账号", "my account", "注册", "sign up", "重置密码", "reset password"]),
+      tags: ["login", "register"],
+    });
+  }
 
   function schoolEntries({ universities }) {
     return universities.map(({ id, names, aliases = [], location, catalog }) => ({
@@ -131,7 +140,7 @@
     const contains = (term, word) => /^[a-z]{1,3}$/.test(word)
       ? term.startsWith(word) || term.includes(" " + word)
       : term.replaceAll(" ", "").includes(word);
-    return entries.concat(catalog).map(item => {
+    return quickLinks().concat(catalog).map(item => {
       const score = item.names.some(name => name.replaceAll(" ", "") === full) ? 0
         : item.names.some(name => name.replaceAll(" ", "").startsWith(full)) ? 1
         : item.names.some(name => contains(name, full)) ? 2
@@ -183,7 +192,7 @@
 
   function render() {
     const query = input.value.trim();
-    const items = query ? matches(query) : entries;
+    const items = query ? matches(query) : quickLinks();
     status.textContent = !query ? message("快速访问", "Quick links")
       : loading ? message("正在搜索…", "Searching…")
       : !ready ? message("部分数据未加载，重新打开搜索可重试", "Some data is unavailable. Reopen search to retry.")
@@ -257,5 +266,6 @@
     }
   });
   window.addEventListener("admitsync:language", close);
+  window.addEventListener("flyn:auth", () => { if (!panel.hidden) render(); });
   window.addEventListener("pageshow", event => { if (event.persisted) close(); });
 })();

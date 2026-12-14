@@ -171,6 +171,30 @@ button {
 #main-nav a { font-size: 13px; font-weight: 500; white-space: nowrap; padding: 12px 0; }
 #main-nav a:hover, .credits a:hover { color: var(--blue); }
 .mast-tools { display: flex; gap: 9px; align-items: center; justify-self: end; }
+.account-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--control);
+}
+.mast[data-night] .account-link { background: #ffffff26; }
+.account-link:hover { color: var(--blue); }
+.account-link svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.account-link img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+@media (min-width: 1121px) and (max-width: 1290px) {
+  .mast-tools:has(.account-link:not([hidden])) { gap: 5px; }
+  .mast-tools:has(.account-link:not([hidden])) :is(.daylight label, .locale button) { width: 27px; }
+}
+@media (max-width: 420px) {
+  .mast-tools:has(.account-link:not([hidden])) { gap: 4px; }
+  .mast-tools:has(.account-link:not([hidden])) :is(.daylight label, .locale button) { width: 26px; min-width: 0; }
+}
+@media (max-width: 359px) {
+  .mast-tools:has(.account-link:not([hidden])) :is(.daylight label, .locale button) { width: 22px; }
+  .mast-tools .account-link { width: 27px; height: 27px; }
+}
 .locale, .daylight { display: flex; padding: 3px; background: var(--control); border-radius: 22px; justify-self: end; }
 .locale button { padding: 0; width: 34px; height: 25px; border-radius: 18px; font-size: 12px; color: inherit; }
 .locale button[aria-pressed="true"] { background: white; color: #111; box-shadow: 0 1px 4px #20284824; }

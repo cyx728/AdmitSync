@@ -4,13 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="../assets/images/flyn-en.svg" />
-    <title data-i18n="loginTitle">登录 | Flyn 飞临</title>
+    <meta name="robots" content="noindex" />
+    <title>Flyn 飞临</title>
     <script src="../scripts/daylight.js?v=899a38a99e9e"></script>
-    <link rel="stylesheet" href="../css/style.css?v=68601c907a28" />
+    <link rel="stylesheet" href="../css/style.css?v=4c9a9b78f4b6" />
     <script src="../scripts/main.js?v=2e0a9f0ba368" defer></script>
     <link rel="stylesheet" href="../css/site-search.css?v=be57379c4e8c" />
-    <script src="../scripts/site-search.js?v=23559a0e96f1" defer></script>
+    <script src="../scripts/auth-client.js?v=0c8aa06db3fc" defer></script>
+    <script src="../scripts/site-search.js?v=057567029f8c" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
+    <link rel="stylesheet" href="../css/account.css?v=231ff0cb1f85" />
+    <script src="../scripts/account.js?v=fa1fb65398d5" defer></script>
   </head>
   <body>
     <header class="mast site-header">
@@ -38,9 +42,91 @@
       </div>
     </header>
 
-    <main class="simple-page">
-      <h1 data-i18n="login">登录</h1>
-      <p data-i18n="loginStatus">Flyn 飞临 当前开放浏览，标记保存在此浏览器中。</p>
+    <main class="account-page">
+      <div class="connection" role="status">
+        <p id="connection-text">正在连接 Flyn…</p>
+        <a href="../index.html" data-site-link data-copy="home">返回首页</a>
+      </div>
+      <section class="account-panel" aria-labelledby="account-heading" hidden>
+        <div class="account-sky" aria-hidden="true">
+          <img src="../assets/images/flyn-en.svg" alt="" />
+          <p data-copy="journey">你的申请旅程，从这里起飞。</p>
+        </div>
+        <div class="account-content">
+          <div class="account-heading">
+            <h1 id="account-heading" tabindex="-1"></h1>
+            <span class="test-label" data-copy="test" hidden>测试环境</span>
+          </div>
+          <form id="account-form" method="post" hidden>
+            <div class="segments" id="methods" role="group">
+              <button type="button" data-method="password" data-copy="byPassword">密码登录</button>
+              <button type="button" data-method="code" data-copy="byCode">验证码登录</button>
+            </div>
+            <label id="identifier-field">
+              <span data-copy="identifier">邮箱、手机号或用户名</span>
+              <input name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required />
+            </label>
+            <div id="contacts" hidden>
+              <div class="contact-top">
+                <span id="contact-title"></span>
+                <button type="button" id="switch-channel"></button>
+              </div>
+              <div id="primary"></div>
+              <button type="button" id="add-contact" aria-expanded="false" aria-controls="secondary"></button>
+              <div id="secondary" hidden></div>
+              <p id="test-hint" class="field-hint" data-copy="testHint">测试验证码仅显示在后端控制台。</p>
+            </div>
+            <div id="registration" hidden>
+              <label>
+                <span data-copy="username">用户名</span>
+                <input name="username" autocomplete="username" minlength="2" maxlength="32" autocapitalize="none" spellcheck="false" required />
+              </label>
+              <div class="upload">
+                <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp" hidden />
+                <button type="button" id="choose-avatar">
+                  <img alt="" id="avatar-preview" hidden />
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <button type="button" id="avatar-action"></button>
+              </div>
+              <p class="field-hint" data-copy="avatarHint">未上传时，将自动生成专属像素头像。</p>
+            </div>
+            <div id="passwords">
+              <label>
+                <span id="password-label">密码</span>
+                <input type="password" name="password" autocomplete="current-password" maxlength="128" required />
+              </label>
+              <label id="confirm-field">
+                <span data-copy="confirm">确认密码</span>
+                <input type="password" name="confirmPassword" autocomplete="new-password" maxlength="128" required />
+              </label>
+            </div>
+            <a href="#reset" id="forgot" data-copy="forgot">忘记密码？</a>
+            <p role="status" id="feedback" hidden></p>
+            <button type="submit" class="account-primary"></button>
+            <p class="alternative"><span id="alternative-copy"></span> <a id="alternative-link" href="#register"></a></p>
+          </form>
+          <div class="account-profile" hidden>
+            <img alt="" width="80" height="80" />
+            <h2></h2>
+            <dl></dl>
+            <a class="account-primary" href="../index.html" data-site-link data-copy="home">返回首页</a>
+            <button type="button" id="sign-out" data-copy="logout">退出登录</button>
+            <p role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <template id="contact-template">
+      <label>
+        <span class="contact-name"></span>
+        <input class="contact-value" autocapitalize="none" spellcheck="false" maxlength="254" required />
+      </label>
+      <div class="code-line">
+        <input class="contact-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+        <button type="button" class="send-code"></button>
+      </div>
+    </template>
   </body>
 </html>
