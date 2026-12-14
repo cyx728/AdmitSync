@@ -16,6 +16,8 @@
     otherLead: ["从新加坡到加拿大，按地区查找学校，比较不同入学季的申请窗口、专业排名和毕业收入。", "From Singapore to Canada, explore application windows, subject rankings and graduate earnings by region."],
     timeline: ["查看申请时间线", "View timeline"],
     preview: ["预览院校", "Preview campus"],
+    nassau: ["普林斯顿大学拿骚楼", "Princeton · Nassau Hall"],
+    photoParallax: ["裁切与视差", "Crop & parallax"],
     summerNote: ["185 个项目", "185 programs"],
     summerLead: ["选一门想深入的学科，看看哪些课程、实验室和工作坊适合你的暑假。", "Choose a subject and find a course, lab or workshop that fits your summer."],
     summerCta: ["探索夏校项目", "Explore programs"],
