@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { profiles, intakes, prioritySchools, regionalReports, highSchools } = require("../data/admission-cases.json");
+const { profiles, intakes, prioritySchools, regionalReports, highSchools, majorGroups } = require("../data/admission-cases.json");
 const map = require("../data/university-map.json");
 const programs = ["us", "uk", "hk", "overseas"].flatMap(region =>
   require("../data/" + region + "-undergraduate.json").programs);
@@ -90,7 +90,7 @@ test("Beijing interviews supplement existing profiles without inflating applican
 });
 
 test("school labels and curriculum are independent of scores and reported graduation years", () => {
-  const programs = new Set(["AP", "IB", "OSSD", "A-Level"]);
+  const programs = new Set(["AP", "IB", "OSSD", "A-Level", "DSE", "VCE", "HSC", "Baccalauréat", "Matura", "CEGEP"]);
   for (const p of profiles) {
     if (p.highSchool) {
       const school = highSchools[p.highSchool];
@@ -106,6 +106,44 @@ test("school labels and curriculum are independent of scores and reported gradua
     assert.ok(profiles.some(p => p.origin === "BJ" && p.highSchool === id), id);
   }
   for (const curriculum of programs) assert.ok(profiles.some(p => p.curriculum === curriculum));
+});
+
+test("case majors are bilingual, distinct and scoped to an offer or the applicant's field", () => {
+  const keys = new Set();
+  const used = new Set();
+  for (const { label, majors } of majorGroups) {
+    translated(label);
+    for (const [key, name] of Object.entries(majors)) {
+      assert.ok(key && key !== "unknown" && !keys.has(key), key);
+      translated(name);
+      keys.add(key);
+    }
+  }
+  for (const p of profiles) {
+    if (p.essay) assert.ok(!p.majorIds, p.id);
+    for (const record of [p, ...p.offers]) {
+      if (!record.majorIds) continue;
+      assert.ok(record.majorIds.length && new Set(record.majorIds).size === record.majorIds.length, p.id);
+      if (record !== p) assert.ok(record.subjects && !p.majorIds, p.id);
+      for (const key of record.majorIds) {
+        assert.ok(keys.has(key), p.id + " " + key);
+        used.add(key);
+      }
+    }
+  }
+  assert.deepEqual(used, keys);
+  const { offers } = profiles.find(p => p.id === "md-23771");
+  assert.deepEqual(offers.find(o => o.school === "purdue").majorIds, ["ai"]);
+  assert.deepEqual(offers.find(o => o.school === "uci").majorIds, ["cs"]);
+});
+
+test("HKDSE records are filterable without promoting individual courses to curricula", () => {
+  for (const id of ["hk52-1", "hk33-1"]) {
+    const p = profiles.find(p => p.id === id);
+    assert.match(p.academics, /HKDSE/);
+    assert.equal(p.curriculum, "DSE");
+  }
+  assert.equal(profiles.find(p => p.id === "palm-101-2026").curriculum, undefined);
 });
 
 test("each listed QS and US News national top 20 school has three distinct applicants", () => {

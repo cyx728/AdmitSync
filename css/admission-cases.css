@@ -45,12 +45,13 @@
 #subregions button:not([aria-pressed="true"]):not(:hover) { background: none; }
 .case-inputs {
   display: grid;
-  grid-template-columns: 1.6fr .8fr 1fr 1.7fr .9fr;
+  grid-template-columns: 1.45fr 1.45fr 1fr 1fr;
   gap: 12px;
   border-top: 1px solid var(--line);
   padding-top: 16px;
   margin-top: 18px;
 }
+.case-inputs label:first-child { grid-column: span 2; }
 .case-inputs label { min-width: 0; font-size: 14px; }
 .case-inputs label span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 5px; }
 .case-inputs :is(input, select) {
@@ -100,6 +101,8 @@
   color: var(--application);
 }
 .case-targets small { margin: 0; }
+.case-focus .case-match { color: var(--blue); }
+.case-offer.is-match small { color: var(--blue); }
 .case-body {
   display: grid;
   grid-template-columns: 1.3fr 1fr;

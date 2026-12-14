@@ -79,7 +79,11 @@
           "subjects": {
             "zh-CN": "材料工程",
             "en-US": "Materials engineering"
-          }
+          },
+          "majorIds": [
+            "materials",
+            "engineering"
+          ]
         },
         {
           "school": "cmu",
@@ -89,7 +93,11 @@
           "subjects": {
             "zh-CN": "材料科学和工程",
             "en-US": "Materials science and engineering"
-          }
+          },
+          "majorIds": [
+            "materials",
+            "engineering"
+          ]
         },
         {
           "school": "duke",
@@ -99,7 +107,10 @@
           "subjects": {
             "zh-CN": "跨学科工程",
             "en-US": "Interdisciplinary engineering"
-          }
+          },
+          "majorIds": [
+            "engineering"
+          ]
         },
         {
           "school": "stanford",
@@ -109,7 +120,11 @@
           "subjects": {
             "zh-CN": "材料工程",
             "en-US": "Materials engineering"
-          }
+          },
+          "majorIds": [
+            "materials",
+            "engineering"
+          ]
         }
       ]
     },
@@ -141,7 +156,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "ucsb",
@@ -151,7 +169,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "uiuc",
@@ -161,7 +182,10 @@
           "subjects": {
             "zh-CN": "信息科学",
             "en-US": "Information science"
-          }
+          },
+          "majorIds": [
+            "information"
+          ]
         },
         {
           "school": "purdue",
@@ -171,7 +195,10 @@
           "subjects": {
             "zh-CN": "人工智能",
             "en-US": "Artificial intelligence"
-          }
+          },
+          "majorIds": [
+            "ai"
+          ]
         },
         {
           "school": "nyu",
@@ -181,7 +208,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "hku",
@@ -191,7 +221,11 @@
           "subjects": {
             "zh-CN": "人工智能与数据科学",
             "en-US": "AI and data science"
-          }
+          },
+          "majorIds": [
+            "ai",
+            "data"
+          ]
         }
       ],
       "application": {
@@ -227,7 +261,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         },
         {
           "school": "michigan",
@@ -237,7 +274,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         },
         {
           "school": "ucl",
@@ -247,7 +287,10 @@
           "subjects": {
             "zh-CN": "公共健康",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         },
         {
           "school": "imperial",
@@ -257,7 +300,10 @@
           "subjects": {
             "zh-CN": "生物医学",
             "en-US": "Biomedicine"
-          }
+          },
+          "majorIds": [
+            "biomedicine"
+          ]
         },
         {
           "school": "unc",
@@ -267,7 +313,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         },
         {
           "school": "usc",
@@ -277,7 +326,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         }
       ]
     },
@@ -305,7 +357,10 @@
           "subjects": {
             "zh-CN": "数据科学",
             "en-US": "Data science"
-          }
+          },
+          "majorIds": [
+            "data"
+          ]
         },
         {
           "school": "penn-state",
@@ -315,7 +370,10 @@
           "subjects": {
             "zh-CN": "天文+天文物理",
             "en-US": "Astronomy and astrophysics"
-          }
+          },
+          "majorIds": [
+            "astronomy"
+          ]
         },
         {
           "school": "ucsb",
@@ -325,7 +383,10 @@
           "subjects": {
             "zh-CN": "地理",
             "en-US": "Geography"
-          }
+          },
+          "majorIds": [
+            "earth"
+          ]
         },
         {
           "school": "uiuc",
@@ -335,7 +396,11 @@
           "subjects": {
             "zh-CN": "计算机+天文",
             "en-US": "Computer science and astronomy"
-          }
+          },
+          "majorIds": [
+            "cs",
+            "astronomy"
+          ]
         },
         {
           "school": "berkeley",
@@ -345,7 +410,10 @@
           "subjects": {
             "zh-CN": "天体物理",
             "en-US": "Astrophysics"
-          }
+          },
+          "majorIds": [
+            "astronomy"
+          ]
         }
       ],
       "grades": "40/42",
@@ -383,7 +451,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "ucl",
@@ -394,7 +466,11 @@
           "subjects": {
             "zh-CN": "机械工程 / 科学与工程助力社会变革",
             "en-US": "Mechanical engineering / Science and engineering for social change"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "ucsb",
@@ -404,7 +480,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "uci",
@@ -414,7 +494,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "uc-davis",
@@ -424,7 +508,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "ohio-state",
@@ -434,7 +522,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "purdue",
@@ -444,7 +536,11 @@
           "subjects": {
             "zh-CN": "机器人工程",
             "en-US": "Robotics"
-          }
+          },
+          "majorIds": [
+            "robotics",
+            "engineering"
+          ]
         },
         {
           "school": "uw",
@@ -454,7 +550,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "uva",
@@ -464,7 +564,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "vanderbilt",
@@ -474,7 +578,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "ucla",
@@ -484,7 +592,10 @@
           "subjects": {
             "zh-CN": "物理",
             "en-US": "Physics"
-          }
+          },
+          "majorIds": [
+            "physics"
+          ]
         }
       ]
     },
@@ -515,7 +626,10 @@
           "subjects": {
             "zh-CN": "心理学",
             "en-US": "Psychology"
-          }
+          },
+          "majorIds": [
+            "psychology"
+          ]
         },
         {
           "school": "uw",
@@ -525,7 +639,10 @@
           "subjects": {
             "zh-CN": "心理学",
             "en-US": "Psychology"
-          }
+          },
+          "majorIds": [
+            "psychology"
+          ]
         },
         {
           "school": "uiuc",
@@ -535,7 +652,10 @@
           "subjects": {
             "zh-CN": "心理学",
             "en-US": "Psychology"
-          }
+          },
+          "majorIds": [
+            "psychology"
+          ]
         },
         {
           "school": "smith",
@@ -545,7 +665,11 @@
           "subjects": {
             "zh-CN": "社会，健康与科学",
             "en-US": "Society, health and science"
-          }
+          },
+          "majorIds": [
+            "social",
+            "health"
+          ]
         },
         {
           "school": "wellesley",
@@ -555,7 +679,10 @@
           "subjects": {
             "zh-CN": "社会学",
             "en-US": "Sociology"
-          }
+          },
+          "majorIds": [
+            "sociology"
+          ]
         }
       ]
     },
@@ -583,7 +710,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "uiuc",
@@ -593,7 +723,11 @@
           "subjects": {
             "zh-CN": "计算机+语言学",
             "en-US": "Computer science and linguistics"
-          }
+          },
+          "majorIds": [
+            "cs",
+            "languages"
+          ]
         },
         {
           "school": "uc-davis",
@@ -603,7 +737,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "ucsd",
@@ -613,7 +750,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "unc",
@@ -623,7 +763,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "georgetown",
@@ -633,7 +776,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "washu",
@@ -643,7 +789,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "cmu",
@@ -653,7 +802,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "ucla",
@@ -663,7 +815,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "berkeley",
@@ -673,7 +828,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "cornell",
@@ -683,7 +841,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         },
         {
           "school": "duke",
@@ -693,7 +854,10 @@
           "subjects": {
             "zh-CN": "语言学",
             "en-US": "Linguistics"
-          }
+          },
+          "majorIds": [
+            "languages"
+          ]
         }
       ]
     },
@@ -726,7 +890,12 @@
           "subjects": {
             "zh-CN": "地理 / 可持续建筑环境，能源和资源",
             "en-US": "Geography / Sustainable built environments, energy and resources"
-          }
+          },
+          "majorIds": [
+            "earth",
+            "environment",
+            "architecture"
+          ]
         },
         {
           "school": "unc",
@@ -736,7 +905,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         },
         {
           "school": "duke",
@@ -746,7 +918,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         }
       ]
     },
@@ -814,6 +989,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23920.html"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -858,7 +1036,10 @@
       "activities": {
         "zh-CN": "任数学社副会长，策划圆周率日。编写收录 32 种昆虫和蜘蛛的校园图鉴，开发蛇类检测系统。为 18 名听障儿童设计语音练习，为 15 名视障儿童讲授生物，制作可触摸的分子模型。",
         "en-US": "Organized Pi Day as math club vice president, helped document 32 insect and spider species and developed a snake detection system. Designed speech activities for 18 children with hearing loss and taught biology to 15 visually impaired children using tactile models."
-      }
+      },
+      "majorIds": [
+        "math"
+      ]
     },
     {
       "id": "md-23970",
@@ -884,7 +1065,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "ucsb",
@@ -894,7 +1078,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "uc-davis",
@@ -904,7 +1091,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "nyu",
@@ -914,7 +1104,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "ohio-state",
@@ -924,7 +1117,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "bu",
@@ -934,7 +1130,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "hkust",
@@ -944,7 +1143,10 @@
           "subjects": {
             "zh-CN": "工商管理",
             "en-US": "Business administration"
-          }
+          },
+          "majorIds": [
+            "business"
+          ]
         },
         {
           "school": "uiuc",
@@ -954,7 +1156,10 @@
           "subjects": {
             "zh-CN": "传播学",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         }
       ]
     },
@@ -982,7 +1187,11 @@
           "subjects": {
             "zh-CN": "应用数学",
             "en-US": "Applied mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "uci",
@@ -992,7 +1201,10 @@
           "subjects": {
             "zh-CN": "量化经济学",
             "en-US": "Quantitative economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         },
         {
           "school": "ucsb",
@@ -1002,7 +1214,11 @@
           "subjects": {
             "zh-CN": "统计和数据科学",
             "en-US": "Statistics and data science"
-          }
+          },
+          "majorIds": [
+            "stats",
+            "data"
+          ]
         },
         {
           "school": "uc-davis",
@@ -1012,7 +1228,10 @@
           "subjects": {
             "zh-CN": "统计学",
             "en-US": "Statistics"
-          }
+          },
+          "majorIds": [
+            "stats"
+          ]
         },
         {
           "school": "ucsd",
@@ -1022,7 +1241,11 @@
           "subjects": {
             "zh-CN": "经济学和数学联合专业",
             "en-US": "Economics and mathematics"
-          }
+          },
+          "majorIds": [
+            "economics",
+            "math"
+          ]
         },
         {
           "school": "uiuc",
@@ -1032,7 +1255,10 @@
           "subjects": {
             "zh-CN": "计量经济学与定量经济学",
             "en-US": "Econometrics and quantitative economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         },
         {
           "school": "emory",
@@ -1042,7 +1268,11 @@
           "subjects": {
             "zh-CN": "社会科学 - 公共政策分析",
             "en-US": "Public policy analysis"
-          }
+          },
+          "majorIds": [
+            "policy",
+            "social"
+          ]
         },
         {
           "school": "michigan",
@@ -1052,7 +1282,10 @@
           "subjects": {
             "zh-CN": "社会理论和实践",
             "en-US": "Social theory and practice"
-          }
+          },
+          "majorIds": [
+            "social"
+          ]
         }
       ]
     },
@@ -1080,7 +1313,11 @@
           "subjects": {
             "zh-CN": "应用数学",
             "en-US": "Applied mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "wisconsin",
@@ -1090,7 +1327,11 @@
           "subjects": {
             "zh-CN": "机械工程",
             "en-US": "Mechanical engineering"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "uiuc",
@@ -1100,7 +1341,11 @@
           "subjects": {
             "zh-CN": "工程不定专业",
             "en-US": "Undeclared engineering"
-          }
+          },
+          "majorIds": [
+            "engineering",
+            "undecided"
+          ]
         },
         {
           "school": "cmu",
@@ -1110,7 +1355,10 @@
           "subjects": {
             "zh-CN": "数学",
             "en-US": "Mathematics"
-          }
+          },
+          "majorIds": [
+            "math"
+          ]
         },
         {
           "school": "michigan",
@@ -1120,7 +1368,11 @@
           "subjects": {
             "zh-CN": "大一新生工程不定专业",
             "en-US": "First-year engineering"
-          }
+          },
+          "majorIds": [
+            "engineering",
+            "undecided"
+          ]
         }
       ]
     },
@@ -1150,6 +1402,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24005.html"
           ]
         }
+      ],
+      "majorIds": [
+        "engineering"
       ]
     },
     {
@@ -1174,6 +1429,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24026.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -1202,6 +1460,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24027.html"
           ]
         }
+      ],
+      "majorIds": [
+        "mechanical",
+        "engineering"
       ]
     },
     {
@@ -1244,7 +1506,10 @@
           "subjects": {
             "zh-CN": "化学学院 · 化学",
             "en-US": "College of Chemistry · Chemistry"
-          }
+          },
+          "majorIds": [
+            "chemistry"
+          ]
         },
         {
           "school": "georgia-tech",
@@ -1312,7 +1577,10 @@
           "subjects": {
             "zh-CN": "人体运动学",
             "en-US": "Kinesiology"
-          }
+          },
+          "majorIds": [
+            "sports"
+          ]
         },
         {
           "school": "georgia-tech",
@@ -1322,7 +1590,11 @@
           "subjects": {
             "zh-CN": "计算数学",
             "en-US": "Computational mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "uiuc",
@@ -1332,7 +1604,11 @@
           "subjects": {
             "zh-CN": "计算机+统计",
             "en-US": "Computer science and statistics"
-          }
+          },
+          "majorIds": [
+            "cs",
+            "stats"
+          ]
         },
         {
           "school": "cmu",
@@ -1342,7 +1618,11 @@
           "subjects": {
             "zh-CN": "电子计算机工程",
             "en-US": "Electrical and computer engineering"
-          }
+          },
+          "majorIds": [
+            "electrical",
+            "engineering"
+          ]
         }
       ],
       "honors": {
@@ -1377,7 +1657,10 @@
           "subjects": {
             "zh-CN": "生物",
             "en-US": "Biology"
-          }
+          },
+          "majorIds": [
+            "biology"
+          ]
         },
         {
           "school": "utoronto",
@@ -1387,7 +1670,10 @@
           "subjects": {
             "zh-CN": "生物",
             "en-US": "Biology"
-          }
+          },
+          "majorIds": [
+            "biology"
+          ]
         },
         {
           "school": "colby",
@@ -1397,7 +1683,10 @@
           "subjects": {
             "zh-CN": "生物",
             "en-US": "Biology"
-          }
+          },
+          "majorIds": [
+            "biology"
+          ]
         },
         {
           "school": "georgetown",
@@ -1407,7 +1696,10 @@
           "subjects": {
             "zh-CN": "全球健康",
             "en-US": "Global health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         }
       ]
     },
@@ -1442,7 +1734,11 @@
           "subjects": {
             "zh-CN": "ICAM 跨学科计算与艺术-视觉艺术",
             "en-US": "ICAM visual arts"
-          }
+          },
+          "majorIds": [
+            "art",
+            "cs"
+          ]
         },
         {
           "school": "uc-davis",
@@ -1452,7 +1748,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "uci",
@@ -1462,7 +1761,10 @@
           "subjects": {
             "zh-CN": "游戏设计与互动媒体",
             "en-US": "Game design and interactive media"
-          }
+          },
+          "majorIds": [
+            "game"
+          ]
         },
         {
           "school": "ucsb",
@@ -1472,7 +1774,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "utoronto",
@@ -1482,7 +1787,10 @@
           "subjects": {
             "zh-CN": "计算机科学",
             "en-US": "Computer science"
-          }
+          },
+          "majorIds": [
+            "cs"
+          ]
         },
         {
           "school": "nyu",
@@ -1492,7 +1800,10 @@
           "subjects": {
             "zh-CN": "游戏设计",
             "en-US": "Game design"
-          }
+          },
+          "majorIds": [
+            "game"
+          ]
         },
         {
           "school": "berkeley",
@@ -1502,7 +1813,10 @@
           "subjects": {
             "zh-CN": "不定专业",
             "en-US": "Undeclared"
-          }
+          },
+          "majorIds": [
+            "undecided"
+          ]
         }
       ]
     },
@@ -1531,6 +1845,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23758.html"
           ]
         }
+      ],
+      "majorIds": [
+        "journalism"
       ]
     },
     {
@@ -1562,6 +1879,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23757.html"
           ]
         }
+      ],
+      "majorIds": [
+        "cs"
       ]
     },
     {
@@ -1592,7 +1912,10 @@
           "subjects": {
             "zh-CN": "数据科学",
             "en-US": "Data science"
-          }
+          },
+          "majorIds": [
+            "data"
+          ]
         },
         {
           "school": "ucsd",
@@ -1602,7 +1925,10 @@
           "subjects": {
             "zh-CN": "数据科学",
             "en-US": "Data science"
-          }
+          },
+          "majorIds": [
+            "data"
+          ]
         },
         {
           "school": "uw",
@@ -1612,7 +1938,11 @@
           "subjects": {
             "zh-CN": "计算机数学",
             "en-US": "Computational mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "uiuc",
@@ -1622,7 +1952,10 @@
           "subjects": {
             "zh-CN": "数据科学",
             "en-US": "Data science"
-          }
+          },
+          "majorIds": [
+            "data"
+          ]
         },
         {
           "school": "imperial",
@@ -1632,7 +1965,10 @@
           "subjects": {
             "zh-CN": "人工智能项目",
             "en-US": "Artificial intelligence"
-          }
+          },
+          "majorIds": [
+            "ai"
+          ]
         }
       ]
     },
@@ -1660,7 +1996,10 @@
           "subjects": {
             "zh-CN": "生物化学",
             "en-US": "Biochemistry"
-          }
+          },
+          "majorIds": [
+            "biochemistry"
+          ]
         },
         {
           "school": "edinburgh",
@@ -1670,7 +2009,10 @@
           "subjects": {
             "zh-CN": "分子生物学",
             "en-US": "Molecular biology"
-          }
+          },
+          "majorIds": [
+            "biology"
+          ]
         },
         {
           "school": "ucl",
@@ -1680,7 +2022,10 @@
           "subjects": {
             "zh-CN": "生物科学",
             "en-US": "Biological sciences"
-          }
+          },
+          "majorIds": [
+            "biology"
+          ]
         },
         {
           "school": "ohio-state",
@@ -1690,7 +2035,10 @@
           "subjects": {
             "zh-CN": "生物化学",
             "en-US": "Biochemistry"
-          }
+          },
+          "majorIds": [
+            "biochemistry"
+          ]
         },
         {
           "school": "unc",
@@ -1700,7 +2048,11 @@
           "subjects": {
             "zh-CN": "公共健康：生物统计",
             "en-US": "Public health, biostatistics"
-          }
+          },
+          "majorIds": [
+            "health",
+            "stats"
+          ]
         }
       ]
     },
@@ -1732,7 +2084,10 @@
           "subjects": {
             "zh-CN": "经济专业",
             "en-US": "Economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         },
         {
           "school": "uw",
@@ -1742,7 +2097,10 @@
           "subjects": {
             "zh-CN": "预备-社科（Pre-Social Science）",
             "en-US": "Pre-social science"
-          }
+          },
+          "majorIds": [
+            "social"
+          ]
         },
         {
           "school": "nyu",
@@ -1752,7 +2110,10 @@
           "subjects": {
             "zh-CN": "经济专业",
             "en-US": "Economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         }
       ]
     },
@@ -1818,6 +2179,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24207.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics",
+        "media"
       ]
     },
     {
@@ -1882,6 +2247,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24185.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -1912,7 +2280,10 @@
           "subjects": {
             "zh-CN": "预备传媒",
             "en-US": "Pre-communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "richmond",
@@ -1922,7 +2293,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         },
         {
           "school": "uci",
@@ -1932,7 +2306,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         },
         {
           "school": "bu",
@@ -1942,7 +2319,10 @@
           "subjects": {
             "zh-CN": "传媒",
             "en-US": "Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         }
       ]
     },
@@ -1970,7 +2350,10 @@
           "subjects": {
             "zh-CN": "工程",
             "en-US": "Engineering"
-          }
+          },
+          "majorIds": [
+            "engineering"
+          ]
         },
         {
           "school": "utoronto",
@@ -1980,7 +2363,10 @@
           "subjects": {
             "zh-CN": "工程",
             "en-US": "Engineering"
-          }
+          },
+          "majorIds": [
+            "engineering"
+          ]
         },
         {
           "school": "ohio-state",
@@ -1990,7 +2376,10 @@
           "subjects": {
             "zh-CN": "物理",
             "en-US": "Physics"
-          }
+          },
+          "majorIds": [
+            "physics"
+          ]
         },
         {
           "school": "bu",
@@ -2000,7 +2389,10 @@
           "subjects": {
             "zh-CN": "数学",
             "en-US": "Mathematics"
-          }
+          },
+          "majorIds": [
+            "math"
+          ]
         }
       ]
     },
@@ -2028,7 +2420,10 @@
           "subjects": {
             "zh-CN": "社会科学",
             "en-US": "Social sciences"
-          }
+          },
+          "majorIds": [
+            "social"
+          ]
         },
         {
           "school": "kcl",
@@ -2038,7 +2433,11 @@
           "subjects": {
             "zh-CN": "商业与金融数据分析",
             "en-US": "Data analytics for business and finance"
-          }
+          },
+          "majorIds": [
+            "analytics",
+            "finance"
+          ]
         },
         {
           "school": "uc-davis",
@@ -2048,7 +2447,10 @@
           "subjects": {
             "zh-CN": "社会学",
             "en-US": "Sociology"
-          }
+          },
+          "majorIds": [
+            "sociology"
+          ]
         },
         {
           "school": "ohio-state",
@@ -2058,7 +2460,10 @@
           "subjects": {
             "zh-CN": "经济学",
             "en-US": "Economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         },
         {
           "school": "uiuc",
@@ -2068,7 +2473,10 @@
           "subjects": {
             "zh-CN": "经济学",
             "en-US": "Economics"
-          }
+          },
+          "majorIds": [
+            "economics"
+          ]
         },
         {
           "school": "washu",
@@ -2078,7 +2486,10 @@
           "subjects": {
             "zh-CN": "社会学",
             "en-US": "Sociology"
-          }
+          },
+          "majorIds": [
+            "sociology"
+          ]
         }
       ]
     },
@@ -2104,6 +2515,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24055.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -2128,6 +2542,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24092.html"
           ]
         }
+      ],
+      "majorIds": [
+        "cs"
       ]
     },
     {
@@ -2199,6 +2616,10 @@
           ],
           "round": "RD"
         }
+      ],
+      "majorIds": [
+        "stats",
+        "cs"
       ]
     },
     {
@@ -2242,6 +2663,11 @@
           ],
           "round": "RD"
         }
+      ],
+      "majorIds": [
+        "math",
+        "applied-math",
+        "cs"
       ]
     },
     {
@@ -2312,7 +2738,11 @@
           ],
           "round": "JUPAS"
         }
-      ]
+      ],
+      "majorIds": [
+        "finance"
+      ],
+      "curriculum": "DSE"
     },
     {
       "id": "hk20-1",
@@ -2337,6 +2767,9 @@
             "https://news.hket.com/article/4156636/IB%E6%94%BE%E6%A6%9C2026%EF%BD%9C%E7%94%B7%E6%8B%94%E4%BA%94%E4%BD%8D%E7%8B%80%E5%85%83%E5%83%85%E4%B8%80%E4%BA%BA%E7%95%99%E6%B8%AF%E3%80%80%E7%84%A1%E4%B8%80%E6%8F%80%E8%AE%80%E9%86%AB%E3%80%80%E6%A6%9C%E7%9C%BC%E6%A3%84%E3%80%8C%E7%A5%9E%E7%A7%91%E3%80%8D%E6%8F%80%E8%8B%B1%E6%96%87%E6%96%87%E5%AD%B8"
           ]
         }
+      ],
+      "majorIds": [
+        "business"
       ]
     },
     {
@@ -2362,6 +2795,10 @@
             "https://news.hket.com/article/4156636/IB%E6%94%BE%E6%A6%9C2026%EF%BD%9C%E7%94%B7%E6%8B%94%E4%BA%94%E4%BD%8D%E7%8B%80%E5%85%83%E5%83%85%E4%B8%80%E4%BA%BA%E7%95%99%E6%B8%AF%E3%80%80%E7%84%A1%E4%B8%80%E6%8F%80%E8%AE%80%E9%86%AB%E3%80%80%E6%A6%9C%E7%9C%BC%E6%A3%84%E3%80%8C%E7%A5%9E%E7%A7%91%E3%80%8D%E6%8F%80%E8%8B%B1%E6%96%87%E6%96%87%E5%AD%B8"
           ]
         }
+      ],
+      "majorIds": [
+        "electrical",
+        "engineering"
       ]
     },
     {
@@ -2387,6 +2824,9 @@
             "https://news.hket.com/article/4156636/IB%E6%94%BE%E6%A6%9C2026%EF%BD%9C%E7%94%B7%E6%8B%94%E4%BA%94%E4%BD%8D%E7%8B%80%E5%85%83%E5%83%85%E4%B8%80%E4%BA%BA%E7%95%99%E6%B8%AF%E3%80%80%E7%84%A1%E4%B8%80%E6%8F%80%E8%AE%80%E9%86%AB%E3%80%80%E6%A6%9C%E7%9C%BC%E6%A3%84%E3%80%8C%E7%A5%9E%E7%A7%91%E3%80%8D%E6%8F%80%E8%8B%B1%E6%96%87%E6%96%87%E5%AD%B8"
           ]
         }
+      ],
+      "majorIds": [
+        "law"
       ]
     },
     {
@@ -2415,6 +2855,9 @@
             "https://www.hanlin.com/archives/1273362"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -2442,6 +2885,9 @@
             "https://www.scie.com.cn/i-dont-know/"
           ]
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -2513,6 +2959,10 @@
             "https://www.reddit.com/r/SGExams/comments/1rqhi0j/comment/o9v5xiy/"
           ]
         }
+      ],
+      "majorIds": [
+        "business",
+        "accounting"
       ]
     },
     {
@@ -2538,6 +2988,9 @@
             "https://www.reddit.com/r/SGExams/comments/1rqhi0j/comment/oaonrnu/"
           ]
         }
+      ],
+      "majorIds": [
+        "business"
       ]
     },
     {
@@ -2566,6 +3019,10 @@
             "https://www.reddit.com/r/SGExams/comments/1rqhi0j/comment/o9tdhdj/"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "cs"
       ]
     },
     {
@@ -2603,6 +3060,10 @@
             "https://www.reddit.com/r/SGExams/comments/1uyjia4/accepted_in_ntu_electrical_electronic_engineering/"
           ]
         }
+      ],
+      "majorIds": [
+        "electrical",
+        "engineering"
       ]
     },
     {
@@ -2631,7 +3092,11 @@
             "https://www.sfcc.vic.edu.au/news-articles/term-1-24-february-2026-2025-year-12-academic-awards-ceremony&ln=1"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "science"
+      ],
+      "curriculum": "VCE"
     },
     {
       "id": "a22-2",
@@ -2659,7 +3124,11 @@
             "https://www.sfcc.vic.edu.au/news-articles/term-1-24-february-2026-2025-year-12-academic-awards-ceremony&ln=1"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "design"
+      ],
+      "curriculum": "VCE"
     },
     {
       "id": "a22-3",
@@ -2683,7 +3152,11 @@
             "https://www.sfcc.vic.edu.au/news-articles/term-1-24-february-2026-2025-year-12-academic-awards-ceremony&ln=1"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "medicine"
+      ],
+      "curriculum": "VCE"
     },
     {
       "id": "a10-1",
@@ -2707,7 +3180,12 @@
             "https://www.nbcs.nsw.edu.au/hsc-results/"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "energy",
+        "engineering"
+      ],
+      "curriculum": "HSC"
     },
     {
       "id": "lac20-1",
@@ -2740,6 +3218,9 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -2768,6 +3249,10 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "agriculture",
+        "biology"
       ]
     },
     {
@@ -2798,6 +3283,9 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "biochemistry"
       ]
     },
     {
@@ -2822,7 +3310,11 @@
             "https://www.reddit.com/r/ethz/comments/1uy2bol/need_advice_with_my_choice/"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "cs"
+      ],
+      "curriculum": "Baccalauréat"
     },
     {
       "id": "ch70-1",
@@ -2849,7 +3341,11 @@
             "https://www.lgr.ch/personen/ehemalige-und-vegl"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "agriculture"
+      ],
+      "curriculum": "Matura"
     },
     {
       "id": "au64-1",
@@ -2876,6 +3372,9 @@
             "https://www.reddit.com/r/unsw/comments/1lxzv9c/anyone_who_also_received_offer_for_unsw_and_is/"
           ]
         }
+      ],
+      "majorIds": [
+        "medicine"
       ]
     },
     {
@@ -3128,6 +3627,9 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -3172,6 +3674,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23452.html"
           ]
         }
+      ],
+      "majorIds": [
+        "data",
+        "policy"
       ]
     },
     {
@@ -3232,6 +3738,9 @@
           ],
           "round": "EA"
         }
+      ],
+      "majorIds": [
+        "math"
       ]
     },
     {
@@ -3261,6 +3770,9 @@
           ],
           "round": "EA"
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -3294,6 +3806,9 @@
           ],
           "round": "REA"
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -3338,6 +3853,9 @@
           ],
           "round": "REA"
         }
+      ],
+      "majorIds": [
+        "music"
       ]
     },
     {
@@ -3366,6 +3884,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23468.html"
           ]
         }
+      ],
+      "majorIds": [
+        "history"
       ]
     },
     {
@@ -3401,6 +3922,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23456.html"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -3451,6 +3975,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23458.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics",
+        "math",
+        "applied-math"
       ]
     },
     {
@@ -3501,6 +4030,9 @@
           ],
           "round": "ED2"
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -3572,6 +4104,9 @@
           ],
           "round": "RD"
         }
+      ],
+      "majorIds": [
+        "politics"
       ]
     },
     {
@@ -3658,6 +4193,9 @@
             "en-US": "Dual degree"
           }
         }
+      ],
+      "majorIds": [
+        "earth"
       ]
     },
     {
@@ -3701,6 +4239,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23496.html"
           ]
         }
+      ],
+      "majorIds": [
+        "business"
       ]
     },
     {
@@ -3745,6 +4286,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23512.html"
           ]
         }
+      ],
+      "majorIds": [
+        "biology",
+        "health"
       ]
     },
     {
@@ -3792,6 +4337,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23516.html"
           ]
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -3835,6 +4383,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23526.html"
           ]
         }
+      ],
+      "majorIds": [
+        "physics",
+        "engineering"
       ]
     },
     {
@@ -3897,7 +4449,12 @@
       "activities": {
         "zh-CN": "参加亚马逊中国高中生暑期项目和 Penbeat 节奏敲击社团。",
         "en-US": "Joined Amazon China’s high school summer program and the Penbeat percussion club."
-      }
+      },
+      "majorIds": [
+        "cs",
+        "information",
+        "ai"
+      ]
     },
     {
       "id": "md-23727",
@@ -3971,6 +4528,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23720.html"
           ]
         }
+      ],
+      "majorIds": [
+        "food"
       ]
     },
     {
@@ -4018,6 +4578,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23751.html"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "ai"
       ]
     },
     {
@@ -4082,6 +4646,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23734.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -4126,6 +4693,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23655.html"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "science",
+        "business"
       ]
     },
     {
@@ -4172,6 +4744,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23644.html"
           ]
         }
+      ],
+      "majorIds": [
+        "physics",
+        "math"
       ]
     },
     {
@@ -4232,6 +4808,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23631.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics",
+        "business"
       ]
     },
     {
@@ -4322,6 +4902,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23619.html"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -4386,6 +4969,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23568.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics",
+        "business",
+        "humanities"
       ]
     },
     {
@@ -4412,6 +5000,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "sociology"
       ]
     },
     {
@@ -4446,6 +5037,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23523.html"
           ]
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -4497,7 +5091,11 @@
       "activities": {
         "zh-CN": "创办并负责校内 IP 社团，任学生会体育部长。组织水灾募捐，活动获北京午间新闻报道。",
         "en-US": "Founded the IP club and led student council sports activities. Organized a flood relief fundraiser covered by local news."
-      }
+      },
+      "majorIds": [
+        "physics",
+        "engineering"
+      ]
     },
     {
       "id": "md-23494",
@@ -4542,6 +5140,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23490.html"
           ]
         }
+      ],
+      "majorIds": [
+        "culture"
       ]
     },
     {
@@ -4567,6 +5168,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23470.html"
           ]
         }
+      ],
+      "majorIds": [
+        "information"
       ]
     },
     {
@@ -4597,6 +5201,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "environment"
       ]
     },
     {
@@ -4668,6 +5275,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23504.html"
           ]
         }
+      ],
+      "majorIds": [
+        "psychology",
+        "music"
       ]
     },
     {
@@ -4709,6 +5320,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23665.html"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry",
+        "physics",
+        "math"
       ]
     },
     {
@@ -4746,6 +5362,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23707.html"
           ]
         }
+      ],
+      "majorIds": [
+        "design"
       ]
     },
     {
@@ -4813,6 +5432,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23585.html"
           ]
         }
+      ],
+      "majorIds": [
+        "math"
       ]
     },
     {
@@ -4870,6 +5492,11 @@
           ],
           "round": "RD"
         }
+      ],
+      "majorIds": [
+        "physics",
+        "math",
+        "education"
       ]
     },
     {
@@ -4897,6 +5524,10 @@
             "https://www.caltech.edu/about/news/admitted-undergraduate-class-2025"
           ]
         }
+      ],
+      "majorIds": [
+        "materials",
+        "physics"
       ]
     },
     {
@@ -4925,6 +5556,10 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "astronomy",
+        "finance"
       ]
     },
     {
@@ -4950,7 +5585,11 @@
           ],
           "round": "JUPAS"
         }
-      ]
+      ],
+      "majorIds": [
+        "medicine"
+      ],
+      "curriculum": "DSE"
     },
     {
       "id": "us31-1",
@@ -5025,6 +5664,10 @@
             "https://www.fortbendisd.gov/our-district/around-the-bend/details/~board/around-the-bend/post/fbisd-senior-accepted-to-all-8-ivy-league-schools-chooses-none-of-them-233611-365947"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "engineering"
       ]
     },
     {
@@ -5053,6 +5696,10 @@
           ],
           "round": "QuestBridge"
         }
+      ],
+      "majorIds": [
+        "sociology",
+        "history"
       ]
     },
     {
@@ -5086,6 +5733,9 @@
             "https://wap.peccn.com/uk/202509/26/40721.html"
           ]
         }
+      ],
+      "majorIds": [
+        "physics"
       ]
     },
     {
@@ -5111,6 +5761,9 @@
             "https://wap.peccn.com/uk/202509/26/40721.html"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -5140,6 +5793,9 @@
             "https://wap.peccn.com/uk/202509/26/40721.html"
           ]
         }
+      ],
+      "majorIds": [
+        "engineering"
       ]
     },
     {
@@ -5165,6 +5821,10 @@
             "https://wap.peccn.com/uk/202509/26/40721.html"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "economics"
       ]
     },
     {
@@ -5190,6 +5850,9 @@
             "https://wap.peccn.com/uk/202509/26/40721.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -5218,7 +5881,12 @@
             "https://giving.mcgill.ca/all-stories/schulich-leaders-pursue-passion-stem"
           ]
         }
-      ]
+      ],
+      "majorIds": [
+        "software",
+        "engineering"
+      ],
+      "curriculum": "CEGEP"
     },
     {
       "id": "mc21-2",
@@ -5245,6 +5913,10 @@
             "https://giving.mcgill.ca/all-stories/schulich-leaders-pursue-passion-stem"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "biology"
       ]
     },
     {
@@ -5280,6 +5952,10 @@
             "https://www.reddit.com/r/ethz/comments/1ks1smj/got_accepted_to_some_amazing_unis_which_should_i/"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "cs"
       ]
     },
     {
@@ -5303,6 +5979,9 @@
             "https://www.reddit.com/r/UCAT/comments/1hwori2"
           ]
         }
+      ],
+      "majorIds": [
+        "medicine"
       ]
     },
     {
@@ -5467,6 +6146,10 @@
           ],
           "round": "REA"
         }
+      ],
+      "majorIds": [
+        "policy",
+        "environment"
       ]
     },
     {
@@ -5492,6 +6175,10 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "math",
+        "applied-math"
       ]
     },
     {
@@ -5574,6 +6261,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23411.html"
           ]
         }
+      ],
+      "majorIds": [
+        "math"
       ]
     },
     {
@@ -5611,6 +6301,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23435.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -5664,6 +6357,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23422.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -5700,6 +6396,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23386.html"
           ]
         }
+      ],
+      "majorIds": [
+        "art"
       ]
     },
     {
@@ -5773,6 +6472,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23256.html"
           ]
         }
+      ],
+      "majorIds": [
+        "physics",
+        "engineering"
       ]
     },
     {
@@ -5815,6 +6518,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23215.html"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "data",
+        "math"
       ]
     },
     {
@@ -5886,6 +6594,11 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23200.html"
           ]
         }
+      ],
+      "majorIds": [
+        "biology",
+        "bioengineering",
+        "engineering"
       ]
     },
     {
@@ -5911,6 +6624,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -5936,6 +6652,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "environment"
       ]
     },
     {
@@ -5988,6 +6707,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "environment"
       ]
     },
     {
@@ -6046,6 +6768,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23303.html"
           ]
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -6105,6 +6830,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23324.html"
           ]
         }
+      ],
+      "majorIds": [
+        "math"
       ]
     },
     {
@@ -6172,6 +6900,9 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23265.html"
           ]
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -6212,6 +6943,9 @@
           ],
           "round": "ED1"
         }
+      ],
+      "majorIds": [
+        "sociology"
       ]
     },
     {
@@ -6269,6 +7003,10 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23314.html"
           ]
         }
+      ],
+      "majorIds": [
+        "neuroscience",
+        "psychology"
       ]
     },
     {
@@ -6314,6 +7052,10 @@
             "https://udn.com/news/story/6885/7890416"
           ]
         }
+      ],
+      "majorIds": [
+        "languages",
+        "culture"
       ]
     },
     {
@@ -6442,6 +7184,11 @@
             "https://en.koreadaily.com/leah-choi-accepted-to-all-eight-ivy-league-schools-expected-to-enroll-at-harvard/"
           ]
         }
+      ],
+      "majorIds": [
+        "nursing",
+        "medicine",
+        "business"
       ]
     },
     {
@@ -6470,6 +7217,10 @@
             "https://skylinefoundation.org.au/jane-hansen-scholarship-award/"
           ]
         }
+      ],
+      "majorIds": [
+        "science",
+        "engineering"
       ]
     },
     {
@@ -6498,6 +7249,10 @@
             "https://skylinefoundation.org.au/jane-hansen-scholarship-award/"
           ]
         }
+      ],
+      "majorIds": [
+        "science",
+        "sports"
       ]
     },
     {
@@ -6677,7 +7432,10 @@
       "activities": {
         "zh-CN": "担任 Caring Minds 和学生会主席，发起自传式喜剧与电影项目，为 Inclusion Team 设计心理支持方案。在 Mininfinity 支教项目开设心理课，任年鉴和校刊总编。",
         "en-US": "Chaired Caring Minds and student government. Initiated an autobiographical comedy and film project, designed support activities for the Inclusion Team, taught psychology with Mininfinity and edited the yearbook and school publication."
-      }
+      },
+      "majorIds": [
+        "psychology"
+      ]
     },
     {
       "id": "md-24079",
@@ -6708,7 +7466,11 @@
           "subjects": {
             "zh-CN": "生物医学、生物化学",
             "en-US": "Biomedicine and biochemistry"
-          }
+          },
+          "majorIds": [
+            "biomedicine",
+            "biochemistry"
+          ]
         },
         {
           "school": "uc-davis",
@@ -6718,7 +7480,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         },
         {
           "school": "wisconsin",
@@ -6728,7 +7493,10 @@
           "subjects": {
             "zh-CN": "公共卫生",
             "en-US": "Public health"
-          }
+          },
+          "majorIds": [
+            "health"
+          ]
         }
       ],
       "grades": "GPA 4",
@@ -6822,7 +7590,10 @@
       "activities": {
         "zh-CN": "参与小学特殊需要学生心理支持项目，担任心理社骨干、中医药社副会长，创办并主持中国古典舞社。",
         "en-US": "Supported elementary pupils with additional needs. Helped run the psychology club, served as vice president of a traditional medicine club and founded a Chinese classical dance group."
-      }
+      },
+      "majorIds": [
+        "psychology"
+      ]
     },
     {
       "id": "md-23821",
@@ -6848,7 +7619,11 @@
           "subjects": {
             "zh-CN": "应用数学",
             "en-US": "Applied mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "ohio-state",
@@ -6858,7 +7633,10 @@
           "subjects": {
             "zh-CN": "数学",
             "en-US": "Mathematics"
-          }
+          },
+          "majorIds": [
+            "math"
+          ]
         },
         {
           "school": "wisconsin",
@@ -6868,7 +7646,10 @@
           "subjects": {
             "zh-CN": "数据科学",
             "en-US": "Data science"
-          }
+          },
+          "majorIds": [
+            "data"
+          ]
         },
         {
           "school": "uc-davis",
@@ -6878,7 +7659,11 @@
           "subjects": {
             "zh-CN": "应用数学",
             "en-US": "Applied mathematics"
-          }
+          },
+          "majorIds": [
+            "math",
+            "applied-math"
+          ]
         },
         {
           "school": "uci",
@@ -6888,7 +7673,10 @@
           "subjects": {
             "zh-CN": "数学",
             "en-US": "Mathematics"
-          }
+          },
+          "majorIds": [
+            "math"
+          ]
         }
       ],
       "grades": "A / A+",
@@ -6939,7 +7727,10 @@
       "activities": {
         "zh-CN": "任学生会副主席，联合北京八个国际部组建跨校学生会联盟，举办有 120 多人参加的学术展。参与制定校内特殊教育需求政策。",
         "en-US": "As student council vice president, united eight international divisions, organized a showcase for over 120 attendees and contributed to a special educational needs policy."
-      }
+      },
+      "majorIds": [
+        "economics"
+      ]
     },
     {
       "id": "palm-101-2026",
@@ -7010,7 +7801,11 @@
       "courseworkLabel": {
         "zh-CN": "AP 与 IB 选课",
         "en-US": "AP and IB courses"
-      }
+      },
+      "majorIds": [
+        "sociology",
+        "music"
+      ]
     },
     {
       "id": "offer-e21",
@@ -7078,7 +7873,11 @@
       "tests": {
         "zh-CN": "TOEFL 口语 24（访谈 51:25，未给总分）",
         "en-US": "TOEFL Speaking 24 (51:25, no total stated)"
-      }
+      },
+      "majorIds": [
+        "science",
+        "biology"
+      ]
     },
     {
       "id": "zju-ossd-26",
@@ -7111,6 +7910,10 @@
             "https://lx.zju.edu.cn/news_1.aspx?id=527"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "stats"
       ]
     },
     {
@@ -7185,7 +7988,10 @@
       "activities": {
         "zh-CN": "连续三年每月两次陪视障老人跑步，每次 5 公里。高二起通过听觉教学为视障儿童提供超过 25 小时英语辅导。另负责班级清洁排班与分工调整。",
         "en-US": "Guided blind runners over 5 km twice a month for three years. Provided more than 25 hours of audio-based English tutoring and managed classroom cleaning rotations."
-      }
+      },
+      "majorIds": [
+        "stats"
+      ]
     },
     {
       "id": "md-23561",
@@ -7229,7 +8035,10 @@
       "activities": {
         "zh-CN": "参加数学社和物理社，收集口述史资料。",
         "en-US": "Joined the mathematics and physics clubs and collected oral histories."
-      }
+      },
+      "majorIds": [
+        "math"
+      ]
     },
     {
       "id": "md-23525",
@@ -7271,7 +8080,12 @@
       "activities": {
         "zh-CN": "创办服装品牌，把孤独症儿童画作融入设计。担任羽毛球联赛队长，创办足球社，辅导 Java 社成员，2021 至 2024 年参加书信陪伴项目，完成 360 公里骑行。",
         "en-US": "Founded a clothing label featuring art by autistic children, captained a badminton team, started a soccer club and tutored Java. Joined a pen-pal program from 2021 to 2024 and completed a 360 km cycling trip."
-      }
+      },
+      "majorIds": [
+        "math",
+        "applied-math",
+        "stats"
+      ]
     },
     {
       "id": "md-23521",
@@ -7310,7 +8124,10 @@
       "activities": {
         "zh-CN": "参与经期卫生用品项目，任 BSI 脑科学社社长和 IYNA 媒体部负责人。在音乐剧、中文音乐和中医社团任副职，课余帮助家中茶铺与仓储公司运营。",
         "en-US": "Worked on a menstrual products initiative, led the BSI club and managed IYNA media. Held roles in musical theater, Chinese music and traditional medicine clubs and helped run a family tea shop and warehouse."
-      }
+      },
+      "majorIds": [
+        "health"
+      ]
     },
     {
       "id": "md-23520",
@@ -7356,7 +8173,10 @@
       "activities": {
         "zh-CN": "在清华大学无障碍发展研究中心做志愿者。任 ICC 经济社副社长，创办数独社并任社长。",
         "en-US": "Volunteered at Tsinghua’s accessibility research center, served as economics club vice president and founded the Sudoku club."
-      }
+      },
+      "majorIds": [
+        "economics"
+      ]
     },
     {
       "id": "palm-101-2025",
@@ -7393,7 +8213,10 @@
       "research": {
         "zh-CN": "调查川陕哲罗鲑，另研究湖泊水环境与鱼类的关系。报道未列研究样本量或发表情况。",
         "en-US": "Investigated Sichuan taimen and studied links between lake conditions and fish. Sample size and publication status were not given."
-      }
+      },
+      "majorIds": [
+        "biology"
+      ]
     },
     {
       "id": "palm-vol100",
@@ -7418,6 +8241,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "literature"
       ]
     },
     {
@@ -7459,7 +8285,10 @@
       "activities": {
         "zh-CN": "远程参加海外村庄饮水项目，在汽车企业营销部门实习。另有无人机航拍、公益组织、校内社团和志愿服务经历。",
         "en-US": "Interned remotely on a village drinking water initiative and worked in automotive marketing. Other activities included aerial photography, nonprofit work, clubs and volunteering."
-      }
+      },
+      "majorIds": [
+        "undecided"
+      ]
     },
     {
       "id": "icc-penn-25",
@@ -7498,7 +8327,10 @@
       "activities": {
         "zh-CN": "参加学校社团和校内志愿服务，课余爱好舞蹈。",
         "en-US": "Participated in school clubs, campus volunteering and dance."
-      }
+      },
+      "majorIds": [
+        "humanities"
+      ]
     },
     {
       "id": "icc-cornell-25",
@@ -7539,7 +8371,11 @@
       "activities": {
         "zh-CN": "在学校创办英文写作社，并参与为孤独症儿童提供支持的公益活动。",
         "en-US": "Founded an English writing club and volunteered in a support initiative for autistic children."
-      }
+      },
+      "majorIds": [
+        "politics",
+        "math"
+      ]
     },
     {
       "id": "md-23369",
@@ -7570,6 +8406,9 @@
           ],
           "round": "ED1"
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -7607,6 +8446,9 @@
             "en-US": "Admitted after deferral"
           }
         }
+      ],
+      "majorIds": [
+        "biology"
       ]
     },
     {
@@ -7636,6 +8478,9 @@
             "https://mp.weixin.qq.com/s/yGmgOq2ajqHVkx5oGar8Cw"
           ]
         }
+      ],
+      "majorIds": [
+        "media"
       ]
     },
     {
@@ -7665,6 +8510,10 @@
             "https://mp.weixin.qq.com/s/GYi-2uPFfUJPXpFeVRyHXg"
           ]
         }
+      ],
+      "majorIds": [
+        "humanities",
+        "undecided"
       ]
     },
     {
@@ -7694,6 +8543,9 @@
             "https://mp.weixin.qq.com/s/lP1BlLhS3er66xaa89Fz6w"
           ]
         }
+      ],
+      "majorIds": [
+        "architecture"
       ]
     },
     {
@@ -7723,6 +8575,9 @@
             "https://mp.weixin.qq.com/s/DzgkvEVe-2uo505Dwlf0rg"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry"
       ]
     },
     {
@@ -7752,6 +8607,10 @@
             "https://mp.weixin.qq.com/s/blxkqKA4Vh6CEgJz0oJIYQ"
           ]
         }
+      ],
+      "majorIds": [
+        "astronomy",
+        "philosophy"
       ]
     },
     {
@@ -7785,6 +8644,9 @@
             "en-US": "Conditional offer"
           }
         }
+      ],
+      "majorIds": [
+        "economics"
       ]
     },
     {
@@ -7814,6 +8676,9 @@
             "https://mp.weixin.qq.com/s/I18F1EpPGpKUki1Xvbo2RQ"
           ]
         }
+      ],
+      "majorIds": [
+        "cs"
       ]
     },
     {
@@ -7843,6 +8708,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500306&idx=1&sn=13040f8409abe59bd7f910471580bbc2"
           ]
         }
+      ],
+      "majorIds": [
+        "psychology",
+        "biology"
       ]
     },
     {
@@ -7872,6 +8741,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500200&idx=1&sn=fce186f7a5ad5db3f8ddd6357b537b89"
           ]
         }
+      ],
+      "majorIds": [
+        "social"
       ]
     },
     {
@@ -7901,6 +8773,11 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247500179&idx=1&sn=67d6860da7e35e2758bc24db49ec6734"
           ]
         }
+      ],
+      "majorIds": [
+        "business",
+        "economics",
+        "politics"
       ]
     },
     {
@@ -7931,6 +8808,10 @@
           ],
           "round": "ED1"
         }
+      ],
+      "majorIds": [
+        "film",
+        "media"
       ]
     },
     {
@@ -7961,6 +8842,9 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "education"
       ]
     },
     {
@@ -7990,6 +8874,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247499747&idx=1&sn=7c2b27a61b7f6d0f29d517378e4b7bcf"
           ]
         }
+      ],
+      "majorIds": [
+        "architecture",
+        "design"
       ]
     },
     {
@@ -8025,6 +8913,10 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "neuroscience",
+        "media"
       ]
     },
     {
@@ -8078,7 +8970,11 @@
       "application": {
         "zh-CN": "早申阶段写了十余篇文书，回顾参与过的活动，从具体经历中选择能回答各校问题的素材。",
         "en-US": "Wrote more than ten early application essays, drawing on specific experiences to answer different colleges’ prompts."
-      }
+      },
+      "majorIds": [
+        "economics",
+        "math"
+      ]
     },
     {
       "id": "cor-04",
@@ -8109,6 +9005,10 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "cs",
+        "film"
       ]
     },
     {
@@ -8143,6 +9043,11 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "business",
+        "finance",
+        "data"
       ]
     },
     {
@@ -8174,6 +9079,10 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "biology",
+        "health"
       ]
     },
     {
@@ -8205,6 +9114,10 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "social",
+        "economics"
       ]
     },
     {
@@ -8236,6 +9149,11 @@
             "en-US": "Self-reported enrollment"
           }
         }
+      ],
+      "majorIds": [
+        "theatre",
+        "literature",
+        "film"
       ]
     },
     {
@@ -8284,6 +9202,9 @@
             "en-US": "Peabody Institute · Double major"
           }
         }
+      ],
+      "majorIds": [
+        "music"
       ]
     },
     {
@@ -8320,6 +9241,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247507407&idx=1&sn=8e406a61231b2b157eb3668cacb58375&chksm=9a0e2a28c1852830f13092ef1ef1c8286b256c68a5fa4681b50c6b1dbc36eca7a411e3dd6ced#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "math",
+        "music"
       ]
     },
     {
@@ -8368,6 +9293,10 @@
             "en-US": "Trinity College Dublin and Columbia Dual BA"
           }
         }
+      ],
+      "majorIds": [
+        "math",
+        "economics"
       ]
     },
     {
@@ -8415,7 +9344,10 @@
           "subjects": {
             "zh-CN": "农业与生命科学学院 · 传播方向",
             "en-US": "CALS · Communication"
-          }
+          },
+          "majorIds": [
+            "media"
+          ]
         },
         {
           "school": "uiuc",
@@ -8425,7 +9357,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         },
         {
           "school": "ut-austin",
@@ -8435,7 +9370,10 @@
           "subjects": {
             "zh-CN": "环境科学",
             "en-US": "Environmental science"
-          }
+          },
+          "majorIds": [
+            "environment"
+          ]
         }
       ],
       "references": [
@@ -8499,7 +9437,10 @@
       "application": {
         "zh-CN": "媒体访谈将云南田野调查、迁徙纪录片、英国档案研究和校内授课列为申请素材，未披露各篇文书的具体分配。",
         "en-US": "The interview identifies fieldwork in Yunnan, a migration documentary, archival work in the UK and teaching as application material. It does not assign each experience to a particular essay."
-      }
+      },
+      "majorIds": [
+        "history"
+      ]
     },
     {
       "id": "wx-101id-25-sign",
@@ -8539,6 +9480,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247505429&idx=1&sn=cd3e6321aeada7f8ae56c60045d1cc23&chksm=9ad29622116782b83101ffd232fc7550d44e44cbdf82fbdd4516efd38d5e84498913925007e9#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "languages",
+        "culture"
       ]
     },
     {
@@ -8583,6 +9528,10 @@
             "en-US": "Early admission"
           }
         }
+      ],
+      "majorIds": [
+        "environment",
+        "food"
       ]
     },
     {
@@ -8619,6 +9568,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "music"
       ]
     },
     {
@@ -8663,6 +9615,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkyMjExNDM3MQ==&mid=2247487573&idx=1&sn=744f3dfec28dfa965d08d3f7d60134a7&chksm=c0fa9908920d3356b612f9ffb341dbb05c948bb1d73b1d371e73c451db445bbb000579f6d84e#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "history",
+        "biology"
       ]
     },
     {
@@ -8703,6 +9659,11 @@
             "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247503522&idx=1&sn=5e9e58a63208cb15c0b717fcf152e922&chksm=9a5f29163d91cfff2562b69c290f93c6b76e4175ae75bc91bad1f0ccdfce3896350afd3d7f4b#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "history",
+        "culture",
+        "social"
       ]
     },
     {
@@ -8735,6 +9696,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzAwNjI2NDgwNA==&mid=2247502993&idx=1&sn=c33b70bbd3abc2c0a572355ada2ae768&chksm=9af5f34786a47827b065a36cac9a39b8448a74fde66082abece13bb44fd4f213baf2c2bd6133#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "design",
+        "education"
       ]
     },
     {
@@ -8771,6 +9736,10 @@
             "en-US": "Early admission"
           }
         }
+      ],
+      "majorIds": [
+        "policy",
+        "sociology"
       ]
     },
     {
@@ -8821,6 +9790,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzYzNjIzNzYyOA==&mid=2247484390&idx=1&sn=4073b9a4929cb6d8d40c27eba527006b&chksm=f107d29489b2f1ddee277000958ffd4e5f63f90b9c405fa2d261cbf539e3771d4073d06b008f#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "politics",
+        "philosophy"
       ]
     },
     {
@@ -8857,6 +9830,11 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519022&idx=3&sn=fb15731816926056a0ac49325b5d5c1e&chksm=c221b91e6cd1aa59167f6224347df83ce549e39dacdd2228529e5021459bb22d3fe5930b1e75#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "humanities",
+        "languages"
       ]
     },
     {
@@ -8893,6 +9871,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519291&idx=3&sn=b9924d8c94e8df8baf7f3384e8db76ce&chksm=c2015ad6efd7e710317b45166ff5230d432fd19a1348cc934bcd7721034271bc396851ab5464#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "media"
       ]
     },
     {
@@ -8925,6 +9906,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528417&idx=2&sn=89fcfbf37aea9a5f994c9df6b2fe2464&chksm=c25b34f9eb36cc7b04761a155e6ea7eb6fcd27311f58e1390a669076c44c2d931e72c12b188f#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "journalism"
       ]
     },
     {
@@ -8961,6 +9945,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519291&idx=2&sn=fc37a570be84b46eb786ef5ad631f093&chksm=c23144a8ff13705be60a5376df6ec79c001bed0c6c692863a2cb42a9387c7c91a9333477c68f#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "astronomy"
       ]
     },
     {
@@ -8989,6 +9976,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519227&idx=2&sn=f961238c8b04bdf418497e59d01557c6&chksm=c20b0c59944ba9062743f615e1a9b6fa73a0898c007ca13eee224d2beda4ede0ac9940455ea2#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "sociology"
       ]
     },
     {
@@ -9021,6 +10011,10 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528492&idx=2&sn=72657e11909aee4543197a7d52bfcc1c&chksm=c2219d5e511138ca02f326f238880c6fef723c8a0fe9e1b7fb3098d574af8365eb4b92b21fd4#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "anthropology",
+        "history"
       ]
     },
     {
@@ -9055,6 +10049,10 @@
           ],
           "round": "ED"
         }
+      ],
+      "majorIds": [
+        "media",
+        "theatre"
       ]
     },
     {
@@ -9117,6 +10115,10 @@
             "https://mp.weixin.qq.com/s?__biz=Mzg3Mjk4NDczMw==&mid=2247494022&idx=1&sn=165a396b586b852cac33a6cad6fe534d&chksm=cfc9859c0db72ac881173038d8299e9773a542579993ec534448925ff5225a7d308485bb70f4#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "physics",
+        "media"
       ]
     },
     {
@@ -9158,6 +10160,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247502817&idx=1&sn=f44dcef04a265e3a21ac88a9ddf03f10&chksm=c3da4a338202e59d3b41f67627a15b50d3f750e71bb9de9af1014f3b402bbf4285879d8fb5ac#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "math"
       ]
     },
     {
@@ -9199,6 +10204,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247502993&idx=1&sn=35a099ce9176bc1198c497b4a1f8da8d&chksm=c312bcd9121af4f550d5ecd8d36a6bd4941ab7fc3ec05bafe792fe79cc1f46762452cde6ba48#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "law"
       ]
     },
     {
@@ -9240,6 +10248,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247503685&idx=1&sn=823635594a97568514e5cfa4578ade0f&chksm=c30bf18e0b149e127976f15b92747a9d1c5e03aa14ed21c3cfede7f3578e65c9e6cf24340ef0#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "science",
+        "history"
       ]
     },
     {
@@ -9277,6 +10289,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504942&idx=1&sn=14ed2004111923d3bca2f7248f67736e&chksm=c384816cb82055fb99a55090b15d72476e6bd60ec64dff837ccb25477b366ffc75ce61a3955d#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "cs",
+        "ai"
       ]
     },
     {
@@ -9316,7 +10332,11 @@
           "subjects": {
             "zh-CN": "机械工程与应用力学",
             "en-US": "Mechanical engineering and applied mechanics"
-          }
+          },
+          "majorIds": [
+            "mechanical",
+            "engineering"
+          ]
         },
         {
           "school": "hku",
@@ -9357,6 +10377,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505179&idx=1&sn=b9a0cb38dc60a6440fa2ef5032adbb3e&chksm=c3e09b00eb936362da5f8989ebca59ff9929c68b72fbc7cc1df37dbb398e91fa4477389658ad#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "chemistry",
+        "materials"
       ]
     },
     {
@@ -9394,6 +10418,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504930&idx=1&sn=a115b5310844fc7decdb6dadab9d230d&chksm=c3f49a287890a944338538a1ca74ee8ed9948421f4fdf014f7ef1fc41aeea099d4d0eaf312d8#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "design"
       ]
     },
     {
@@ -9435,6 +10462,10 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505314&idx=1&sn=7b6db871ec32d62b5fd170a02633753c&chksm=c3b49676dd591d42b80003f29735d0a72b01e9abebc33525b494a013c340ab796828434cf474#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "biology",
+        "sports"
       ]
     },
     {
@@ -9468,6 +10499,11 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247504356&idx=1&sn=b0a47174ab8e3974bfcf96f736ba5c67&chksm=c36641aa3bf97d6cfaa8368b18e808fb892f6b309f34332335ea71adabcf81f7c1a17252f2d3#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "undecided",
+        "biochemistry",
+        "philosophy"
       ]
     },
     {
@@ -9501,6 +10537,9 @@
             "https://mp.weixin.qq.com/s?__biz=MzkzMjUyMTY0Nw==&mid=2247505210&idx=1&sn=d3041a41ea061beff13eb4f2327fd037&chksm=c3c444b56412cf0e604c6b4430768e896c6515711bc6cae4f7f40865b1a6485d76b07cf9dc95#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "literature"
       ]
     },
     {
@@ -9547,6 +10586,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528336&idx=2&sn=58daa5eae103fcd9c0ba2bdb1c4b0608&chksm=c2dfcdd6f613405e22792cbd9dc572923a636b8ae26644777575f3cca5926f92d6e71b5cc7c0#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "literature"
       ]
     },
     {
@@ -9583,6 +10625,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247528644&idx=2&sn=a8b5a5ac3e4e7f42c3bdcf45b7334a4d&chksm=c295cdd01f76294066905ae7f844179af816878e628bf63d89ec6ca0c7da194ad4592f1e43a5#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "art"
       ]
     },
     {
@@ -9623,6 +10668,10 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247518912&idx=3&sn=0941a218b5e7a75ad78907338949a72a&chksm=c2ac14db023e0ee8d54a64c0d606d810b4fd50d4fc49cf636fb84781268cb678e5132084bd72#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "civil",
+        "engineering"
       ]
     },
     {
@@ -9655,6 +10704,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519167&idx=3&sn=fa943f3a01d82bf2853f3478e1f99fb4&chksm=c222c2d1ecf755d152a527cbca7a313d3cf5f346ca7fdc61dce98b6eebdd7e075ef62311a56a#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "sociology"
       ]
     },
     {
@@ -9683,6 +10735,9 @@
             "https://mp.weixin.qq.com/s?__biz=Mzk1NzMxNDQyNA==&mid=2247519484&idx=2&sn=1f75c6947d433272cde5b0ad8011dd88&chksm=c2f911b55f3b7afdc56911f2b30b7691453cc5bfb0b6b213635952ecb74b87feae1a783eec89#rd"
           ]
         }
+      ],
+      "majorIds": [
+        "theatre"
       ]
     },
     {
@@ -9857,5 +10912,323 @@
       },
       "aliases": []
     }
-  }
+  },
+  "majorGroups": [
+    {
+      "label": {
+        "zh-CN": "数学与计算",
+        "en-US": "Mathematics & computing"
+      },
+      "majors": {
+        "cs": {
+          "zh-CN": "计算机科学",
+          "en-US": "Computer science"
+        },
+        "ai": {
+          "zh-CN": "人工智能",
+          "en-US": "Artificial intelligence"
+        },
+        "data": {
+          "zh-CN": "数据科学",
+          "en-US": "Data science"
+        },
+        "information": {
+          "zh-CN": "信息科学",
+          "en-US": "Information science"
+        },
+        "software": {
+          "zh-CN": "软件工程",
+          "en-US": "Software engineering"
+        },
+        "math": {
+          "zh-CN": "数学",
+          "en-US": "Mathematics"
+        },
+        "applied-math": {
+          "zh-CN": "应用与计算数学",
+          "en-US": "Applied & computational math"
+        },
+        "stats": {
+          "zh-CN": "统计学",
+          "en-US": "Statistics"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "工程与建筑",
+        "en-US": "Engineering & architecture"
+      },
+      "majors": {
+        "engineering": {
+          "zh-CN": "工程学",
+          "en-US": "Engineering"
+        },
+        "mechanical": {
+          "zh-CN": "机械工程",
+          "en-US": "Mechanical engineering"
+        },
+        "electrical": {
+          "zh-CN": "电子与计算机工程",
+          "en-US": "Electrical & computer engineering"
+        },
+        "materials": {
+          "zh-CN": "材料科学与工程",
+          "en-US": "Materials science & engineering"
+        },
+        "robotics": {
+          "zh-CN": "机器人工程",
+          "en-US": "Robotics"
+        },
+        "civil": {
+          "zh-CN": "土木与环境工程",
+          "en-US": "Civil & environmental engineering"
+        },
+        "energy": {
+          "zh-CN": "能源工程",
+          "en-US": "Energy engineering"
+        },
+        "bioengineering": {
+          "zh-CN": "生物医学工程",
+          "en-US": "Biomedical engineering"
+        },
+        "architecture": {
+          "zh-CN": "建筑学",
+          "en-US": "Architecture"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "自然与生命科学",
+        "en-US": "Natural & life sciences"
+      },
+      "majors": {
+        "science": {
+          "zh-CN": "自然科学",
+          "en-US": "Natural sciences"
+        },
+        "physics": {
+          "zh-CN": "物理学",
+          "en-US": "Physics"
+        },
+        "astronomy": {
+          "zh-CN": "天文与天体物理",
+          "en-US": "Astronomy & astrophysics"
+        },
+        "chemistry": {
+          "zh-CN": "化学",
+          "en-US": "Chemistry"
+        },
+        "biology": {
+          "zh-CN": "生物与生命科学",
+          "en-US": "Biology & life sciences"
+        },
+        "biochemistry": {
+          "zh-CN": "生物化学",
+          "en-US": "Biochemistry"
+        },
+        "environment": {
+          "zh-CN": "环境与可持续发展",
+          "en-US": "Environment & sustainability"
+        },
+        "earth": {
+          "zh-CN": "地理与地球科学",
+          "en-US": "Geography & earth sciences"
+        },
+        "agriculture": {
+          "zh-CN": "农业与动物科学",
+          "en-US": "Agriculture & animal science"
+        },
+        "food": {
+          "zh-CN": "食品科学",
+          "en-US": "Food science"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "医学与健康",
+        "en-US": "Medicine & health"
+      },
+      "majors": {
+        "medicine": {
+          "zh-CN": "医学",
+          "en-US": "Medicine"
+        },
+        "biomedicine": {
+          "zh-CN": "生物医学",
+          "en-US": "Biomedical sciences"
+        },
+        "health": {
+          "zh-CN": "公共卫生与全球健康",
+          "en-US": "Public & global health"
+        },
+        "nursing": {
+          "zh-CN": "护理学",
+          "en-US": "Nursing"
+        },
+        "neuroscience": {
+          "zh-CN": "神经与认知科学",
+          "en-US": "Neuroscience & cognitive science"
+        },
+        "sports": {
+          "zh-CN": "运动与康复科学",
+          "en-US": "Exercise & rehabilitation science"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "商科与经济",
+        "en-US": "Business & economics"
+      },
+      "majors": {
+        "economics": {
+          "zh-CN": "经济学",
+          "en-US": "Economics"
+        },
+        "business": {
+          "zh-CN": "商科与管理",
+          "en-US": "Business & management"
+        },
+        "finance": {
+          "zh-CN": "金融学",
+          "en-US": "Finance"
+        },
+        "accounting": {
+          "zh-CN": "会计学",
+          "en-US": "Accounting"
+        },
+        "analytics": {
+          "zh-CN": "商业分析",
+          "en-US": "Business analytics"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "社会科学与法律",
+        "en-US": "Social sciences & law"
+      },
+      "majors": {
+        "social": {
+          "zh-CN": "社会科学",
+          "en-US": "Social sciences"
+        },
+        "sociology": {
+          "zh-CN": "社会学",
+          "en-US": "Sociology"
+        },
+        "psychology": {
+          "zh-CN": "心理学",
+          "en-US": "Psychology"
+        },
+        "politics": {
+          "zh-CN": "政治与国际关系",
+          "en-US": "Politics & international relations"
+        },
+        "policy": {
+          "zh-CN": "公共政策",
+          "en-US": "Public policy"
+        },
+        "law": {
+          "zh-CN": "法律",
+          "en-US": "Law"
+        },
+        "education": {
+          "zh-CN": "教育学",
+          "en-US": "Education"
+        },
+        "anthropology": {
+          "zh-CN": "人类学",
+          "en-US": "Anthropology"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "人文与传播",
+        "en-US": "Humanities & communications"
+      },
+      "majors": {
+        "humanities": {
+          "zh-CN": "人文与通识",
+          "en-US": "Humanities & liberal arts"
+        },
+        "history": {
+          "zh-CN": "历史与考古",
+          "en-US": "History & archaeology"
+        },
+        "languages": {
+          "zh-CN": "语言学",
+          "en-US": "Linguistics"
+        },
+        "literature": {
+          "zh-CN": "文学与古典学",
+          "en-US": "Literature & classics"
+        },
+        "philosophy": {
+          "zh-CN": "哲学与伦理",
+          "en-US": "Philosophy & ethics"
+        },
+        "culture": {
+          "zh-CN": "区域与文化研究",
+          "en-US": "Area & cultural studies"
+        },
+        "media": {
+          "zh-CN": "传媒与传播学",
+          "en-US": "Media & communications"
+        },
+        "journalism": {
+          "zh-CN": "新闻学",
+          "en-US": "Journalism"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "艺术与设计",
+        "en-US": "Arts & design"
+      },
+      "majors": {
+        "art": {
+          "zh-CN": "视觉艺术与艺术史",
+          "en-US": "Visual arts & art history"
+        },
+        "design": {
+          "zh-CN": "设计",
+          "en-US": "Design"
+        },
+        "game": {
+          "zh-CN": "游戏与互动媒体",
+          "en-US": "Games & interactive media"
+        },
+        "music": {
+          "zh-CN": "音乐与音频技术",
+          "en-US": "Music & audio technology"
+        },
+        "film": {
+          "zh-CN": "电影与影像",
+          "en-US": "Film"
+        },
+        "theatre": {
+          "zh-CN": "戏剧与表演",
+          "en-US": "Theatre & performance"
+        }
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "其他",
+        "en-US": "Other"
+      },
+      "majors": {
+        "undecided": {
+          "zh-CN": "未定专业",
+          "en-US": "Undeclared"
+        }
+      }
+    }
+  ]
 }
