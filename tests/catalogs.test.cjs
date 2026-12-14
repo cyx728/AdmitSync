@@ -9,6 +9,13 @@ function checkPoint(point) {
   assert.match(point.date, /^\d{4}-\d{2}(-\d{2})?$/);
   const date = point.date.length === 7 ? point.date + "-01" : point.date;
   assert.equal(new Date(date).toISOString().slice(0, 10), date);
+  if (point.anchorDay != null) {
+    assert.equal(point.date.length, 7);
+    const [year, month] = point.date.split("-").map(Number);
+    const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    assert.ok(Number.isInteger(point.anchorDay) && point.anchorDay >= 1 && point.anchorDay <= days);
+    assert.ok(point.dateLabel?.["zh-CN"] && point.dateLabel?.["en-US"]);
+  }
   if (point.time) assert.match(point.time, /^([01]\d|2[0-3]):[0-5]\d$/);
 }
 
@@ -44,6 +51,54 @@ test("catalog IDs, citations, calendar dates, time zones and interval boundaries
           const last = event.end.date.length === 7 ? event.end.date + "-31" : event.end.date;
           for (const point of points) assert.ok(event.start.date <= (point.date.length === 7 ? point.date + "-31" : point.date) && point.date <= last, p.id);
         }
+      }
+    }
+  }
+});
+
+test("named periods have two endpoints per program and contain their milestones", () => {
+  function position(point, event) {
+    const [year, month, day] = point.date.split("-").map(Number);
+    const start = Date.UTC(year, month - 1, day ?? point.anchorDay ?? 1);
+    if (day || point.anchorDay || (event.end && point === event.start)) return start;
+    const end = Date.UTC(year, month, 0);
+    return point === event.end && point.anchor !== "month-center" ? end : (start + end) / 2;
+  }
+  for (const data of [...Object.values(catalogs), ...summer]) {
+    const unused = new Set(Object.keys(data.periods ?? {}));
+    for (const program of data.programs) {
+      const groups = new Map();
+      for (const event of program.timeline) {
+        for (const point of [event.start, ...(event.milestones ?? []), event.end].filter(Boolean)) {
+          for (const field of ["periods", "withinPeriods"]) {
+            for (const key of point[field] ?? []) {
+              assert.ok(data.periods?.[key], program.id + ": " + key);
+              unused.delete(key);
+              if (!groups.has(key)) groups.set(key, { periods: [], withinPeriods: [] });
+              groups.get(key)[field].push(position(point, event));
+            }
+          }
+        }
+      }
+      for (const [key, group] of groups) {
+        const label = program.id + ": " + key;
+        assert.equal(group.periods.length, 2, label);
+        const [first, last] = group.periods.sort((a, b) => a - b);
+        assert.ok(first < last, label);
+        for (const date of group.withinPeriods) {
+          assert.ok(first < date && date < last, label);
+        }
+      }
+    }
+    assert.deepEqual([...unused], []);
+  }
+});
+
+test("Hong Kong and US timeline entries include explicit lanes", () => {
+  for (const data of [catalogs.hk, catalogs.us]) {
+    for (const program of data.programs) {
+      for (const event of program.timeline) {
+        assert.ok(Number.isInteger(event.lane) && event.lane >= 0, program.id);
       }
     }
   }

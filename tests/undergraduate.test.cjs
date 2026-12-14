@@ -44,7 +44,8 @@ test("each university file matches its index, with no orphaned or duplicate cour
     if (!school.count) continue;
     const file = id + ".json";
     files.push(file);
-    const raw = readFileSync(join(folder, file));
+    // Hash the LF payload written by the catalog generator, even on CRLF checkouts.
+    const raw = readFileSync(join(folder, file), "utf8").replaceAll("\r\n", "\n");
     assert.equal(createHash("sha256").update(raw).digest("hex").slice(0, 12), school.version, id);
     const { courses, links } = JSON.parse(raw);
     assert.equal(courses.length, school.count, id);

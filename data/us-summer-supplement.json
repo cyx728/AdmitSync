@@ -1562,13 +1562,6 @@
         "en-US": "Brown application checklist"
       }
     },
-    "bc-honors-apply": {
-      "url": "https://www.bc.edu/bc-web/sites/bc-experience/apply/honors-program-application.html",
-      "label": {
-        "zh-CN": "波士顿学院荣誉课程申请要求",
-        "en-US": "Boston College Honors application"
-      }
-    },
     "georgetown-business-admissions": {
       "url": "https://summer.georgetown.edu/programs/SHS34/business-leadership-academy/how-to-apply/",
       "label": {
@@ -11099,7 +11092,7 @@
           },
           "sources": [
             "bc-honors-program",
-            "bc-honors-apply"
+            "bc-apply-info"
           ]
         }
       },
@@ -11111,7 +11104,7 @@
         },
         "sources": [
           "bc-honors-program",
-          "bc-honors-apply"
+          "bc-apply-info"
         ]
       },
       "timeline": [

@@ -1492,7 +1492,11 @@
             "date": "2026-12",
             "periods": [
               "to-early-notice"
-            ]
+            ],
+            "dateLabel": {
+              "zh-CN": "2026年12月",
+              "en-US": "December 2026"
+            }
           },
           "provenance": "official",
           "sources": [
@@ -1534,7 +1538,11 @@
             "date": "2027-02",
             "periods": [
               "to-main-notice"
-            ]
+            ],
+            "dateLabel": {
+              "zh-CN": "2027年2月",
+              "en-US": "February 2027"
+            }
           },
           "provenance": "official",
           "sources": [
@@ -1545,7 +1553,11 @@
             "en-US": "The university publishes a February to May window for main-round decisions."
           },
           "end": {
-            "date": "2027-05"
+            "date": "2027-05",
+            "dateLabel": {
+              "zh-CN": "2027年5月",
+              "en-US": "May 2027"
+            }
           },
           "caption": {
             "zh-CN": "滚动放榜",
@@ -1723,6 +1735,42 @@
         },
         {
           "kind": "application",
+          "lane": 1,
+          "title": {
+            "zh-CN": "上传证明文件及更新成绩",
+            "en-US": "Upload supporting documents and update grades"
+          },
+          "caption": {
+            "zh-CN": "补交材料",
+            "en-US": "Documents"
+          },
+          "start": {
+            "date": "2026-10-02",
+            "time": "12:00",
+            "dateLabel": {
+              "zh-CN": "2026年10月2日 12:00 香港时间",
+              "en-US": "2 October 2026 at 12:00 Hong Kong time"
+            }
+          },
+          "end": {
+            "date": "2027-09-03",
+            "time": "23:59",
+            "dateLabel": {
+              "zh-CN": "2027年9月3日 23:59 香港时间",
+              "en-US": "3 September 2027 at 23:59 Hong Kong time"
+            }
+          },
+          "description": {
+            "zh-CN": "这是系统开放上传和更新成绩的时段，各专业要求的材料仍须按指定期限提交。",
+            "en-US": "This is the portal availability window. Observe the document deadlines for your programme."
+          },
+          "provenance": "official",
+          "sources": [
+            "hkbu-calendar"
+          ]
+        },
+        {
+          "kind": "application",
           "lane": 0,
           "title": {
             "zh-CN": "提前批截止（非本地、非内地）",
@@ -1752,6 +1800,7 @@
         },
         {
           "kind": "application",
+          "lane": 0,
           "title": {
             "zh-CN": "常规批开放（非本地、非内地）",
             "en-US": "Main round opens for non-local, non-mainland applicants"
@@ -1820,6 +1869,7 @@
         },
         {
           "kind": "application",
+          "lane": 0,
           "title": {
             "zh-CN": "延长批开放（香港本地及内地直申）",
             "en-US": "Extended round opens for local and mainland direct applicants"
@@ -1865,6 +1915,7 @@
         },
         {
           "kind": "application",
+          "lane": 0,
           "title": {
             "zh-CN": "延长批开放（非本地、非内地）",
             "en-US": "Extended round opens for non-local, non-mainland applicants"
@@ -2082,7 +2133,11 @@
             "en-US": "Interviews and rolling offers"
           },
           "start": {
-            "date": "2026-12"
+            "date": "2026-12",
+            "dateLabel": {
+              "zh-CN": "2026年12月（暂定）",
+              "en-US": "December 2026 (provisional)"
+            }
           },
           "provenance": "official",
           "sources": [
@@ -2093,7 +2148,11 @@
             "en-US": "The university describes this window as provisional."
           },
           "end": {
-            "date": "2027-05"
+            "date": "2027-05",
+            "dateLabel": {
+              "zh-CN": "2027年5月（暂定）",
+              "en-US": "May 2027 (provisional)"
+            }
           },
           "caption": {
             "zh-CN": "滚动放榜",
@@ -2367,13 +2426,16 @@
             "en-US": "The international qualifications leaflet lists July 31. Cultural Studies lists June 30 for non-local direct admission and July 31 for local non-JUPAS applicants. Non-local applicants should verify their programme deadline and plan for the earlier date."
           },
           "start": {
-            "date": "2027-06-30"
+            "date": "2027-06-30",
+            "withinPeriods": [
+              "main-to-final-round"
+            ]
           },
           "sources": [
-            "lingnan-2027-rounds"
+            "lingnan-2027-rounds",
+            "lingnan-dates"
           ],
-          "provenance": "official",
-          "unknownStart": true
+          "provenance": "official"
         },
         {
           "kind": "application",

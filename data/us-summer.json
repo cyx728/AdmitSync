@@ -1132,17 +1132,6 @@
         "en-US": "Filing"
       }
     },
-    "expected-period": {
-      "kind": "application",
-      "title": {
-        "zh-CN": "预计开放至预计申请截止",
-        "en-US": "Expected application opening to expected deadline"
-      },
-      "caption": {
-        "zh-CN": "预计申请期",
-        "en-US": "Expected filing"
-      }
-    },
     "expected-review": {
       "kind": "decision",
       "title": {
