@@ -1,4 +1,4 @@
-import { mountPrinceton } from "./princeton.js?v=fa2f42355265";
+import { mountPrinceton } from "./princeton.js?v=3fde0ca43a6d";
 import { mountCourt } from "./campus-views.js?v=dc31ba5f67d3";
 import { mountCentral } from "./central-parallax.js?v=148c7570ea82";
 

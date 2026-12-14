@@ -59,11 +59,16 @@ test("case records have traceable school offers and bilingual summaries", () => 
       for (const href of offer.sources) {
         const url = new URL(href);
         assert.equal(url.protocol, "https:");
-        // Agency pages from this collection represent one applicant and one offer each.
+        // The agency publishes both individual files and multi-student bulletins.
         if (url.hostname === "www.middlebury.cn") {
-          assert.match(url.pathname, /^\/benkeliuxueluquanli\/\d+\.html$/);
-          assert.ok(!sources.has(href), href);
-          sources.add(href);
+          assert.match(url.pathname, /^\/(benkeliuxueluquanli|luqujiebao)\/\d+\.html$/);
+          let key = href;
+          if (url.pathname.startsWith("/luqujiebao/")) {
+            assert.ok(Number.isInteger(offer.sourceEntry) && offer.sourceEntry > 0);
+            key += "#" + offer.sourceEntry;
+          }
+          assert.ok(!sources.has(key), key);
+          sources.add(key);
         }
       }
     }
@@ -188,7 +193,42 @@ test("intakes and applicant areas stay represented separately from aggregate rep
     assert.ok(intakes.includes(report.year));
     translated(report.summary);
     assert.equal(new URL(report.url).protocol, "https:");
-    assert.ok(!profiles.some(p => p.offers.some(o => o.sources.includes(report.url))));
+    if (report.countsByHighSchool) {
+      assert.ok(schools.has(report.school) && report.round);
+      for (const [id, count] of Object.entries(report.countsByHighSchool)) {
+        assert.ok(highSchools[id] && Number.isInteger(count) && count > 0);
+      }
+      for (const [id, count] of Object.entries(report.alternateCounts || {})) {
+        assert.ok(report.countsByHighSchool[id] && Number.isInteger(count) && count > 0);
+        assert.notEqual(count, report.countsByHighSchool[id]);
+      }
+      for (const ref of report.references) {
+        translated(ref.label);
+        assert.equal(new URL(ref.url).protocol, "https:");
+      }
+    }
+    // A roundup can also describe a student, but anonymous scores cannot establish a school.
+    for (const p of profiles.filter(p => p.offers.some(o => o.sources.includes(report.url)))) {
+      assert.ok(report.countsByHighSchool && p.tests && !p.highSchool);
+    }
+  }
+});
+
+test("Fall 2027 Beijing and Shanghai figures do not generate student profiles or inferred rounds", () => {
+  const counts = city => regionalReports.find(r => r.year === 2027 && r.origin === city && r.school === "uchicago").countsByHighSchool;
+  assert.equal(counts("BJ")["101id"], 2);
+  assert.equal(counts("BJ").sdsz, 3);
+  assert.equal(counts("SH").pinghe, 3);
+  const student = profiles.find(p => p.id === "early27-bj-ib-emory");
+  assert.equal(student.origin, "BJ");
+  assert.equal(student.curriculum, "IB");
+  assert.equal(student.tests, "SAT 1460");
+  assert.match(student.grades["zh-CN"], /预估 36\/42/);
+  assert.equal(student.highSchool, undefined);
+  assert.equal(student.offers[0].newEarly, true);
+  for (const p of profiles.filter(p => p.id.startsWith("md27-"))) {
+    assert.equal(p.highSchool, undefined);
+    assert.ok(p.offers.every(o => !o.newEarly && !o.round && o.route["en-US"].includes("unspecified")));
   }
 });
 

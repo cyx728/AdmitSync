@@ -203,7 +203,7 @@
     ]) {
       if (value) notes.append(node("h3", "", title), node("p", "", value));
     }
-    if (detailed) {
+    if (detailed || profile.year === 2027) {
       const missing = [
         ["grades", "校内成绩", "grades"], ["tests", "标化成绩", "test scores"],
         ["honors", "竞赛", "competitions"], ["research", "科研", "research"],
@@ -305,6 +305,31 @@
     return row;
   }
 
+  function showSchoolCounts(note, report, term, matchedSchools) {
+    if (!matchesOffer(report, matchedSchools)) return;
+    if (!term && !selection("year")) return;
+    const totals = [];
+    for (const [id, count] of Object.entries(report.countsByHighSchool)) {
+      const school = data.highSchools[id];
+      const names = [...Object.values(school.name), ...Object.values(school.label), ...school.aliases];
+      if (term && !matchedSchools.size && !names.some(n => normalize(n) === term)) continue;
+      const other = report.alternateCounts?.[id];
+      const caveat = other ? txt("（另有报道为 " + other + " 份）", " (also reported as " + other + ")") : "";
+      totals.push(local(school.label) + " " + count + txt(" 份", "") + caveat);
+    }
+    if (!totals.length) return;
+    if (!note.querySelector(".case-totals")) {
+      note.append(node("strong", "case-totals", txt("部分高中录取汇总 · 不计入个人案例", "Selected school totals · Excluded from profile counts")));
+    }
+    const block = node("details", "");
+    const title = [report.year, region(report.origin), name(report.school), report.round].join(" · ");
+    const header = node("summary", "", title);
+    header.append(node("span", "", totals.join(txt("、", ", "))));
+    block.append(header, node("p", "", local(report.summary)), externalLink(report.url, report.publisher + " ↗"));
+    for (const ref of report.references) block.append(" · ", externalLink(ref.url, local(ref.label) + " ↗"));
+    note.append(block);
+  }
+
   function render() {
     document.querySelector(".cases h1").textContent = txt("真实录取案例", "Admission profiles");
     if (!data) {
@@ -393,6 +418,10 @@
     for (const report of regionalReports) {
       if (major || curriculum) break;
       if (!matchesOrigin(report.origin) || (selection("year") && report.year !== Number(selection("year")))) continue;
+      if (report.countsByHighSchool) {
+        if (!["source", ...Object.keys(materials)].some(selection)) showSchoolCounts(note, report, term, matchedSchools);
+        continue;
+      }
       if (report.highSchool) {
         const school = data.highSchools[report.highSchool];
         const names = [...Object.values(school.name), ...Object.values(school.label), ...school.aliases];
@@ -404,6 +433,7 @@
     note.hidden = !note.childElementCount;
     const results = rows.filter(p => matchesOrigin(p.origin));
     status.textContent = results.length ? txt(results.length + " 位申请者 · 展开查看经历与原文", results.length + " applicants · Expand for details and sources")
+      : !note.hidden ? txt("目前仅有校级或地区汇总，暂无符合条件的个人案例。", "Only aggregate reports are available for this selection.")
       : txt("没有符合条件的个人案例。请调整筛选条件。", "No individual profiles match. Try a different filter.");
     reset.hidden = !filters.size;
     reset.textContent = txt("清除筛选", "Clear filters");

@@ -186,28 +186,47 @@ test("Nassau Hall uses three separate licensed exposures without a time filter",
   const sources = new Set(), images = new Set();
   const credits = read("assets/images/README.md").toString();
   const html = read("index.html").toString().split('<section id="summer"')[1].split("</section>")[0];
-  assert.match(html, /<canvas class="art depth-scene"/);
+  assert.match(html, /<div class="art depth-scene"/);
   assert.match(html, /class="photo-source"/);
   assert.match(html, /class="photo-license"/);
   assert.doesNotMatch(read("css/home.css").toString(), /#summer[^{}]*\{[^}]*\bfilter:/);
   assert.deepEqual(Object.keys(nassauViews), ["day","sunset","night"]);
   for (const [mode,view] of Object.entries(nassauViews)) {
-    assert.match(view.license, /^by(-sa)?\/[24]\.0$/);
+    assert.match(view.license, /^by(-sa)?\/[234]\.0$/);
     assert.ok(credits.includes(view.author) && credits.includes(view.source));
     assert.ok(credits.includes("https://creativecommons.org/licenses/" + view.license + "/"));
     sources.add(view.source);
     for (const width of [390, 1440, 2880]) {
       const path = nassauPhoto(mode,width);
       const image = read(path);
-      if (mode === "sunset") {
-        assert.equal(image.readUInt16BE(0), 0xffd8);
-      } else {
-        assert.equal(image.toString("ascii",8,12), "WEBP");
-        assert.equal(image.readUInt16LE(image.indexOf("VP8 ") + 14), width > 1600 ? 3200 : 1600);
-      }
+      assert.equal(image.toString("ascii",8,12), "WEBP");
+      const start = image.indexOf("VP8 ") + 14;
+      const w = image.readUInt16LE(start), h = image.readUInt16LE(start+2);
+      assert.equal(w, width > 1600 ? 3200 : 1600);
+      assert.ok(Math.abs(h * 960 / w - (view.height - (view.canopy || 0))) < 1);
       if (width === 1440) images.add(createHash("sha256").update(image).digest("hex"));
     }
   }
   assert.equal(sources.size,3);
   assert.equal(images.size,3);
+});
+
+test("Nassau Hall holds the gable centre, roof peak and baseline at all screen sizes", async () => {
+  const { nassauViews, nassauFrame } = await import("../scripts/princeton.js");
+  for (const [w,h,copy] of [[1440,804,394],[1920,784,351],[390,464,-26],[320,412,66],[768,920,300]]) {
+    const portrait = w/h <= 23/20;
+    const anchors = Object.values(nassauViews).map(view => {
+      const frame = nassauFrame(view,w,h,copy,portrait);
+      const x = frame.left + view.axis*frame.scale;
+      const peak = frame.top + view.roof*frame.scale;
+      const lawn = frame.top + view.foot*frame.scale;
+      assert.ok(x > 0 && x < w && peak > 0 && lawn < h);
+      if (portrait) assert.ok(peak > copy);
+      assert.ok(frame.top + frame.height >= h);
+      assert.ok(frame.left + frame.width >= w);
+      return [x,peak,lawn].map(Math.round);
+    });
+    assert.deepEqual(anchors[0],anchors[1]);
+    assert.deepEqual(anchors[1],anchors[2]);
+  }
 });

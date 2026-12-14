@@ -53,16 +53,28 @@ fallbacks are still frames of this same shader at the initial angle.
 
 The summer section shows three separate photographs of Nassau Hall at
 Princeton University. The dates and times below follow the source metadata.
-Each photo and its displayed adaptation (responsive crop and pointer
-parallax) retain the licence linked in its row. The page links to the
+Each photo and its displayed adaptation (registration on the central gable,
+responsive crop, extended canopy above the night skyline and parallax layers) retain the licence linked in its row. The page links to the
 matching photographer's original and licence. There is no time-based color
 grading or artificial sky.
 
 | Site time | Original and photographer | Taken | Licence | Local files |
 | --- | --- | --- | --- | --- |
+| Day | [Cannon Green and Nassau Hall, Princeton University](https://commons.wikimedia.org/wiki/File:Cannon_Green_and_Nassau_Hall,_Princeton_University.jpg) by Ken Lund | 2019-03-31 13:11 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | `home/nassau-green-day-{1600,3200}.webp`, from 5184 × 3539 |
+| Sunset | [Nassau Hall, Princeton University, Princeton NJ](https://commons.wikimedia.org/wiki/File:Nassau_Hall,_Princeton_University,_Princeton_NJ.jpg) by John Phelan | 2013-11-04 16:13 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | `home/nassau-sunset-{1600,3200}.webp`, from 3264 × 2448 |
+| Night | [Princeton University – Nassau Hall](https://commons.wikimedia.org/wiki/File:Princeton_University_-_Nassau_Hall_(28319503622).jpg) by Anthony Cuffari | 2016-05-11 21:33 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | `home/nassau-night-{1600,3200}.webp`, from 5184 × 3456 |
+
+Day and golden-hour photographs look across Cannon Green. The night
+exposure shows the entrance on the opposite elevation. The three photos
+share a centreline, roof apex and ground line while preserving the different
+sight lines to the cupola.
+
+Archived Nassau Hall photographs from the previous layout
+
+| Site time | Original and photographer | Taken | Licence | Local files |
+| --- | --- | --- | --- | --- |
 | Day | [Nassau Hall – Princeton University](https://commons.wikimedia.org/wiki/File:Nassau_Hall_-_Princeton_University_(55144981395).jpg) by Ajay Suresh (ajay_suresh) | 2026-03-10 11:47 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `home/nassau-day-{1600,3200}.webp`, resized and compressed |
 | Sunset | [dusk falls over Nassau Hall](https://www.flickr.com/photos/klg19/6378484405/) by Karen Green (KLGreenNYC) | 2011-11-19 16:30 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | `home/nassau-sunset.jpg`, 1024 × 768 JPEG as served |
-| Night | [Princeton University – Nassau Hall](https://commons.wikimedia.org/wiki/File:Princeton_University_-_Nassau_Hall_(28319503622).jpg) by Anthony Cuffari | 2016-05-11 21:33 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | `home/nassau-night-{1600,3200}.webp`, resized and compressed |
 
 The retired `home/princeton-{1440,3000}.webp` files are resized copies of
 Zeete's [Princeton University Graduate College, NJ – looking north](https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg),

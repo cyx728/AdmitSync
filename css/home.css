@@ -204,7 +204,14 @@ button:active, .actions a:active { transform: scale(.97); }
 #intro .copy { flex: none; }
 #summer { --paper: #193751; --tone: white; --button: white; --label: #102f50; }
 #summer .art { object-position: center 35%; }
-#summer img.campus-photo { object-fit: cover; }
+#summer .depth-scene { overflow: hidden; }
+.nassau-view { background: #14253a; }
+.nassau-view .court-focus {
+  mask-image: linear-gradient(to right, transparent, black 12% 96%, transparent),
+              linear-gradient(transparent, black 1% 98%, transparent);
+}
+.nassau-tower, .nassau-trees { transform-origin: 50% 100%; }
+.nassau-lawn { transform-origin: 50% 0; }
 #summer .copy { text-shadow: 0 2px 14px #06204452; }
 #summer .copy h2 + p { opacity: 1; }
 #summer .primary { text-shadow: none; }
@@ -218,19 +225,19 @@ button:active, .actions a:active { transform: scale(.97); }
 }
 /* Keep the cupola clear of the text. Identical contrast behind the copy
    for every exposure, with no time-specific treatment of the photographs. */
-@media (min-aspect-ratio: 101/100) {
+@media (aspect-ratio > 23/20) {
   #summer { align-items: flex-start; text-align: left; }
   #summer .copy { width: min(35vw, 560px); text-wrap: balance; }
   #summer .copy h2 + p { margin-inline: 0; max-width: 18em; }
   #summer .copy h2:lang(en) { font-size: clamp(34px, 4.4vw, 76px); }
   #summer .actions { justify-content: flex-start; }
   #summer::after {
-    background: linear-gradient(97deg,#041527bf, #04152791 35%, transparent 53%),
+    background: linear-gradient(92deg,#051328f2, #06142adc 32%, #08163272 48%, transparent 63%),
                 linear-gradient(transparent 89%, #0009);
   }
 }
-@media (max-aspect-ratio: 101/100) {
-  #summer::after { background: linear-gradient(#07182c80, #07182c45 35%,transparent 55% 88%,#0009); }
+@media (max-aspect-ratio: 23/20) {
+  #summer::after { background: linear-gradient(#07182cb3, #07182c66 32%,transparent 55% 88%,#0009); }
 }
 
 .split { padding: clamp(12px, 5svh, 80px) var(--gutter); }
