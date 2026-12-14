@@ -516,6 +516,25 @@ button:active, .actions a:active { transform: scale(.97); }
 #uk .copy { width: min(34vw, 520px); }
 .court .depth-scene { inset: 0; overflow: hidden; }
 .court-view { background: var(--paper); }
+/* Grade only the MIT dusk photograph, before the time-of-day crossfade.
+   The dome moves lower and to the centre in portrait. */
+#us .court-view[data-period="sunset"] {
+  isolation: isolate;
+  --glow: ellipse 39% 34% at 52% 31%;
+  --dusk: #745588bd, #e69b92e6 16%, #ffcc91df 34%, #ffaa7366 47%, #9761773d 68%, #cb87a474;
+}
+#us .court-view[data-period="sunset"]::before,
+#us .court-view[data-period="sunset"]::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+#us .court-view[data-period="sunset"]::before {
+  background: radial-gradient(var(--glow), #ffad5c61, transparent);
+  mix-blend-mode: screen;
+}
+#us .court-view[data-period="sunset"]::after {
+  background: linear-gradient(var(--dusk));
+  mix-blend-mode: color;
+}
 .court-frame, .court-opening { position: absolute; }
 .court-opening {
   overflow: hidden;
@@ -540,6 +559,10 @@ button:active, .actions a:active { transform: scale(.97); }
 .court [data-view="night"] + .harbour-credit { color: #bfc8d383; }
 .court .harbour-credit { align-items: center; justify-content: flex-end; flex-wrap: wrap; max-width: calc(100% - 28px); row-gap: 0; }
 @media (max-aspect-ratio: 23/20) {
+  #us .court-view[data-period="sunset"] {
+    --glow: ellipse 70% 24% at 10% 55%;
+    --dusk: #55467acf, #a76b8a 26%, #efa395ed 43%, #ffcb91ce 56%, #df906743 67%, #9761773d 80%, #cb87a474;
+  }
   .court, #uk { align-items: flex-start; justify-content: center; text-align: center; padding: 6svh var(--gutter) 0; }
   .court .copy, #uk .copy { width: min(88vw,650px); }
   .court .copy h2 + p { margin-inline: auto; }
