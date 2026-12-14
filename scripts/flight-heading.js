@@ -6,17 +6,21 @@ export function rightBearing(dx,dy) {
 
 // Align the actual fold with the model's local X axis before banking.
 // The portrait glider has a different keel angle from the landscape one.
-export function aimPlane(plane,heading,roll,pitch) {
+export function foldAngle(plane) {
   if(plane.userData.trim===undefined) {
     const fold=plane.getObjectByName("Keel").geometry.attributes.position;
     plane.userData.trim=Math.atan2(fold.getY(1)-fold.getY(0),fold.getX(1)-fold.getX(0));
   }
-  plane.rotation.set(roll,pitch,heading,"ZYX");
-  plane.rotateZ(-plane.userData.trim);
+  return plane.userData.trim;
 }
 
-// Follow the visible slope in transit, then ease toward the measured
-// title at either end. Reversing changes the wake, never the facing side.
+export function aimPlane(plane,heading,roll,pitch) {
+  plane.rotation.set(roll,pitch,heading,"ZYX");
+  plane.rotateZ(-foldAngle(plane));
+}
+
+// Follow the visible slope in transit, then ease into the resting pose
+// at either end. Reversing changes the wake, never the facing side.
 export function flightTrack() {
   const points=[];
   let previous,heading,course,direction=0;

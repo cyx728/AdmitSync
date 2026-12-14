@@ -1,32 +1,41 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 
-// Positions in document coordinates relative to the start of the US section.
-// Each copy rectangle includes the same padding as the dashed flight path.
-const layouts = [
-  { width:1440, seam:844, us:[89,673,261,583], hk:[379,1060,908,1189],
-    start:[1357,150,82], end:[324,1265,120] },
-  { width:390, seam:792, us:[11,379,68,297], hk:[11,379,868,1097],
-    start:[105,330,51], end:[60,1160,60] },
-  { width:320, seam:628, us:[7,313,40,306], hk:[10,310,678,976],
-    start:[86,333,42], end:[50,1030,50] },
-];
+const sections=["intro","us","hk","uk","other","summer","flags","map","about"];
 
-for(const {width,seam,us,hk,start,end} of layouts) {
-  test(`US to Hong Kong path stays clear of copy at ${width}px`,async()=>{
-    const { harbourRoute }=await import("../scripts/flight.js");
-    const route=harbourRoute(start,end,us,hk,width,seam);
-    assert.deepEqual(route.at(0),start.slice(0,2));
-    assert.deepEqual(route.at(1).map(Math.round),end.slice(0,2));
-    let previous=start;
-    for(let i=1;i<=500;i++) {
-      const [x,y]=route.at(i/500);
-      assert.ok(x>0 && x<width && y>0 && y<2*seam);
-      assert.ok(Math.hypot(x-previous[0],y-previous[1])<.016*Math.max(seam,width));
-      for(const [left,right,top,bottom] of [us,hk]) {
-        assert.ok(x<=left+12 || x>=right-12 || y<=top+8 || y>=bottom-8);
+function scene(id,width,height,compact) {
+  const centered=compact || ["intro","flags","map","about"].includes(id);
+  const left=width*(centered ? .09 : id==="uk" ? .59 : .07);
+  const w=width*(centered ? .82 : .34);
+  const box={width:w,left,right:left+w,top:height*.25,bottom:height*.58};
+  const copy={getBoundingClientRect:()=>box,offsetHeight:20};
+  return {id,querySelector:selector=>selector==="canvas.art" || selector===".marker" ? null : copy};
+}
+
+for(const [width,height,compact] of [[1440,844,false],[390,792,true],[320,628,true]]) {
+  test(`all nine docks alternate and every glide is continuous at ${width}px`,async t=>{
+    const {landing,chapterPoint}=await import("../scripts/flight.js");
+    global.scrollY=0;
+    global.innerHeight=height;
+    t.after(()=>{delete global.scrollY;delete global.innerHeight;});
+    const path=sections.map(id=>landing(scene(id,width,height,compact),compact,compact,0,height,width));
+    for(const [i,[x,y,span]] of path.entries()) {
+      assert.ok(i%2 ? x>width*.5 : x<width*.5,sections[i]);
+      assert.ok(x>0 && x<width && y>0 && y<height && span>0);
+      if(i===0) continue;
+      const a=path[i-1],b=path[i];
+      const at=u=>chapterPoint(sections[i-1],a,b,u,0,height,compact);
+      const start=at(0),end=at(1);
+      assert.deepEqual([start.x,start.h,start.span],a);
+      assert.ok(Math.hypot(end.x-x,end.h-y,end.span-span)<1e-8);
+      let previous=start;
+      for(let j=1;j<=200;j++) {
+        const point=at(j/200);
+        assert.ok((point.x-previous.x)*(x-a[0])>0);
+        assert.ok(Math.hypot(point.x-previous.x,point.h-previous.h)<.016*Math.max(width,height));
+        assert.ok(point.h>0 && point.h<height);
+        previous=point;
       }
-      previous=[x,y];
     }
   });
 }
@@ -46,54 +55,15 @@ test("native glides run at 85% speed and can reverse or skip chapters", async ()
   assert.equal(glide(6,1800,true),6);
 });
 
-test("a wheel turn carries the glider off the globe without a second delay",async()=>{
-  const {globeDeparture}=await import("../scripts/flight.js");
-  const glide=globeDeparture();
-  const {chapterMs}=await import("../scripts/flight-timing.js");
-  glide(0,800,true,0,true);
-  assert.deepEqual(glide(400,800,true,chapterMs/2,true),{fly:.5,moving:false});
-  assert.equal(glide(800,800,true,chapterMs,true),null);
-});
-
-test("a narrow path clears stacked copy and returns to its original dock",async()=>{
-  const {passCopy}=await import("../scripts/flight.js");
-  for(const width of [320,390,768]) {
-    const blocks=[{top:100,bottom:350,clearance:42}];
-    for(let y=100;y<=350;y+=5) {
-      const [x,h,bank]=passCopy(width*.38,y,width,blocks);
-      assert.ok(x>0 && x<width*.06);
-      assert.equal(h,y);
-      assert.equal(bank,1);
-    }
-    assert.deepEqual(passCopy(98,392,width,blocks),[98,392,0]);
+test("the hero keeps its original unrotated model at rest in both layouts",async()=>{
+  const {aimPlane,foldAngle}=await import("../scripts/flight-heading.js");
+  const {flightModel}=await import("../scripts/dioramas.js");
+  for(const portrait of [false,true]) {
+    const plane=flightModel(portrait);
+    const original=plane.quaternion.clone();
+    aimPlane(plane,foldAngle(plane),0,0);
+    assert.ok(plane.quaternion.angleTo(original)<1e-7);
   }
-});
-
-test("chapter curves vary in both axes and preserve each landing in either direction",async()=>{
-  const {chapterPoint}=await import("../scripts/flight.js");
-  for(const [id,x1,y1,x2,y2,bow] of [
-    ["intro",.345,.68,.105,.15,.05625],["hk",.072,.68,.115,.265,.19875],
-    ["summer",.185,.6,.067,.455,-.10875],["flags",.067,.455,.17,.23,.20625],
-    ["map",.17,.23,.115,.55,-.1725],
-  ]) {
-    const a=[x1,y1],b=[x2,1+y2];
-    assert.deepEqual(chapterPoint(id,a,b,0,1,1),a);
-    assert.deepEqual(chapterPoint(id,a,b,1,1,1),b);
-    const [x,y]=chapterPoint(id,a,b,.5,1,1);
-    assert.ok(Math.abs(y-.5-(y1+y2)/2-bow)<1e-9);
-    if(id==="intro") assert.ok(x<.33);
-    if(id==="hk") assert.ok(x>.45 && x<.52 && y-.5>.5);
-    for(let i=0;i<=100;i++) {
-      const u=i/100,[px,py]=chapterPoint(id,a,b,u,1,1);
-      assert.ok(px>.05 && px<.95 && py-u>.06 && py-u<.94);
-    }
-  }
-});
-
-test("stacked UK copy has a right-hand corridor",async()=>{
-  const {passCopy}=await import("../scripts/flight.js");
-  const blocks=[{top:100,bottom:350,clearance:42,right:true}];
-  assert.ok(passCopy(180,200,400,blocks)[0]>400*.94);
 });
 
 test("both paper folds point along the actual course even while banking",async()=>{
@@ -130,11 +100,12 @@ test("reversal rebuilds the wake behind the plane and turns without a snap",asyn
   assert.ok(Math.cos(pose.heading-Math.atan2(2,6))>.999999);
 });
 
-test("both approaches settle on the same title and always face right",async()=>{
-  const {flightTrack,rightBearing}=await import("../scripts/flight-heading.js");
-  for(const [dx,dy] of [[103,246],[140,-345],[598,100],[188,-384],[42,0]]) {
-    const bearing=rightBearing(dx,dy);
-    assert.ok(Math.abs(bearing-Math.atan2(-dy,dx))<1e-9);
+test("both approaches settle at the same natural angle without locking onto copy",async()=>{
+  const {flightTrack}=await import("../scripts/flight-heading.js");
+  const {restAngle}=await import("../scripts/flight.js");
+  for(const id of sections.slice(1)) {
+    const bearing=restAngle(id);
+    assert.ok(Math.abs(bearing)<Math.PI/6);
     for(const direction of [-1,1]) {
       const track=flightTrack();
       let pose;

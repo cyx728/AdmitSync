@@ -2,7 +2,7 @@ import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
 
-import { aimPlane, rightBearing } from "./flight-heading.js?v=378617d3c179";
+import { aimPlane, rightBearing } from "./flight-heading.js?v=a5b8507e85c0";
 import { flightSpeed } from "./flight-timing.js?v=1a20d00a5045";
 
 const tau=2*Math.PI;
@@ -38,13 +38,10 @@ export function orbitPath(earth) {
 // projected nose visible and right-facing, even at the two limbs.
 export function orbitPilot(mobile) {
   const plane=flightModel(mobile);
-  const pose=plane.userData.pose={heading:0,roll:0,pitch:0};
-  function aim(tangent,roll=0,bearing=0,settle=0,tilt=0) {
-    const slope=rightBearing(tangent.x,-tangent.y);
-    pose.heading=T.MathUtils.lerp(slope,bearing,settle);
-    pose.roll=roll;
-    pose.pitch=T.MathUtils.clamp(-Math.asin(T.MathUtils.clamp(tangent.z,-1,1))+tilt,-1.18,1.18);
-    aimPlane(plane,pose.heading,roll,pose.pitch);
+  function aim(tangent,roll=0,tilt=0) {
+    const heading=rightBearing(tangent.x,-tangent.y);
+    const pitch=T.MathUtils.clamp(-Math.asin(T.MathUtils.clamp(tangent.z,-1,1))+tilt,-1.18,1.18);
+    aimPlane(plane,heading,roll,pitch);
   }
   return {plane,aim};
 }
@@ -141,43 +138,48 @@ function vapour(curve) {
 
 export function orbitMotion() {
   let seconds=0,lap=0;
-  return (dt,active,quiet,departing=false)=>{
+  return (dt,active,quiet)=>{
     if(!quiet) seconds+=dt;
     if(!active) lap=0;
     else if(quiet) lap=1;
-    else if(!departing) lap=Math.min(1,lap+dt/lapSeconds);
+    else lap=Math.min(1,lap+dt/lapSeconds);
     // Take off as the page moves and ease to rest at the end of the lap.
     const progress=lap*(.5+lap*(2-1.5*lap));
     return {seconds,progress};
   };
 }
 
-async function compose() {
+async function compose(hasGlider) {
   const earth=await rotatingEarth();
   const globe=earthView(earth,rotationSeconds);
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
   camera.position.z=650;
   const curve=orbitPath(earth),wake=vapour(curve);
-  const pilots=[orbitPilot(false),orbitPilot(true)];
+  const pilots=hasGlider ? [] : [orbitPilot(false),orbitPilot(true)];
   const planes=pilots.map(pilot=>pilot.plane);
-  scene.add(softShadow(),earth,wake.ribbon,...planes);
+  // The page glider stays at its left dock. A point of light carries
+  // the existing orbital wake so there is only one paper aircraft.
+  const beacon=new T.Mesh(new T.SphereGeometry(3.6,16,12),new T.MeshBasicMaterial({color:0xffffff}));
+  beacon.visible=hasGlider;
+  scene.add(softShadow(),earth,wake.ribbon,beacon,...planes);
   const motion=orbitMotion();
   const tangent=new T.Vector3();
   let pitch=0,yaw=0,rest=0;
-  function animate(dt,active,shared,mobile,quiet,tx,ty,departing,bearing) {
-    const {seconds,progress}=motion(dt,active,quiet,departing);
+  function animate(dt,active,mobile,quiet,tx,ty) {
+    const {seconds,progress}=motion(dt,active,quiet);
     globe.update(dt,quiet,tx,ty,document.documentElement.dataset.time);
-    planes[0].visible=shared && !mobile;
-    planes[1].visible=shared && mobile;
-    wake.ribbon.visible=shared;
-    // Preserve the exact launch pose for the cross-page glider, even
-    // when scrolling interrupts the entry lap. Earth keeps rotating.
-    if(departing) return;
+    if(hasGlider) {
+      curve.getPointAt(progress,beacon.position);
+      wake.update(progress,seconds,beacon);
+      return;
+    }
+    planes[0].visible=!mobile;
+    planes[1].visible=mobile;
     const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
     curve.getTangentAt(progress,tangent);
-    // Ease onto the title before touchdown, then allow gentle banking.
+    // Keep the orbit tangent at rest, with only a gentle bank.
     rest=progress===1 ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
@@ -185,10 +187,10 @@ async function compose() {
     yaw+=follow*((quiet?0:tx)-yaw);
     const t=quiet?0:seconds;
     aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21),
-      bearing,T.MathUtils.smoothstep(progress,.87,1),idle*(.17*yaw+.013*Math.sin(t*.73)));
+      idle*(.17*yaw+.013*Math.sin(t*.73)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
-    if(shared) wake.update(progress,t,plane);
+    wake.update(progress,t,plane);
   }
   return {scene,camera,animate,planes,globe,resetLap:()=>motion(0,false,false)};
 }
@@ -196,7 +198,7 @@ async function compose() {
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,slot,notifyFlight,frame=0,last=0,visible=false,shared=!flight,departing=false,tx=0,ty=0,bearing=0;
+  let view,renderer,slot,frame=0,last=0,visible=false,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -206,26 +208,17 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty,departing,bearing);
-    lightAircraft(view.planes[Number(mobile.matches)],document.documentElement.dataset.time);
+    view.animate(dt,true,mobile.matches,quiet,tx,ty);
+    if(!flight) lightAircraft(view.planes[Number(mobile.matches)],document.documentElement.dataset.time);
     renderer.render(view.scene,view.camera);
-    if(!shared && !departing) notifyFlight?.();
   }
   function resume() {
     cancelAnimationFrame(frame);
     last=0;
     draw(performance.now());
   }
-  function shareDepth(value,leaving,angle) {
-    if(shared===value && departing===leaving && bearing===angle) return;
-    bearing=angle;
-    departing=leaving;
-    shared=value;
-    if(!visible && !departing) view.resetLap();
-    resume();
-  }
   async function load() {
-    view=await compose();
+    view=await compose(!!flight);
     renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
     // Upload the atlas and compile the shaders before the first visible
     // frame. A tiny render warms both pilots without advancing the lap.
@@ -261,7 +254,6 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     window.addEventListener("admitsync:time",()=>{ if(reduced.matches) resume(); });
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
-    notifyFlight=flight?.observeOrbit(slot,shareDepth,view.planes);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{
@@ -280,7 +272,7 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
   new IntersectionObserver(entries=>{
     for(const entry of entries) {
       visible=entry.isIntersecting;
-      if(!visible && !departing) view?.resetLap();
+      if(!visible) view?.resetLap();
     }
     resume();
   },viewport).observe(section);

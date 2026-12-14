@@ -60,13 +60,14 @@ test("mobile crops clear both languages and never stretch the last row of the wa
   }
 });
 
-test("the wide-screen flight path clears the left edge of the Central heading",async()=>{
-  const {harbourRoute}=await import("../scripts/flight.js");
-  const hk=[89,732,915,1165],end=[104,1390,89];
-  const path=harbourRoute([151,128,82],end,[89,673,261,583],hk,1440,844);
+test("the flight passes right of the Hong Kong heading before landing below it",async()=>{
+  const {chapterPoint}=await import("../scripts/flight.js");
+  const a=[.79,.125,.066],b=[.145,.685,.066];
   for(let i=0;i<=500;i++) {
-    const [x,y]=path.at(i/500);
-    if(y>=hk[2] && y<=hk[3]) assert.ok(x+path.span*.5<hk[0]);
+    const u=i/500;
+    const {x,h,span}=chapterPoint("us",a,b,u,0,1);
+    const y=h+u-1;
+    if(y>=.08 && y<=.445) assert.ok(x-span*.5>.50);
+    if(i===500) assert.ok(x<.2 && y>.6);
   }
-  assert.deepEqual(path.at(1).map(Math.round),end.slice(0,2));
 });
