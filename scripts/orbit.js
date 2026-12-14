@@ -2,12 +2,18 @@ import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
 
-import { aimPlane, rightBearing } from "./flight-heading.js?v=a5b8507e85c0";
 import { flightSpeed } from "./flight-timing.js?v=1a20d00a5045";
 
 const tau=2*Math.PI;
 export const lapSeconds=3.6/flightSpeed;
 export const rotationSeconds=48;
+// The overlay and depth-tested orbit use this same orthographic frame.
+const frameWidth=360,originX=176,originY=174;
+export function orbitDock(box,plane) {
+  const scale=box.width/frameWidth;
+  return [box.left+(originX+plane.position.x)*scale,
+    box.top+(originY-plane.position.y)*scale,plane.scale.x*scale];
+}
 
 // Project the front-centre dock onto the spin axis. The resulting circle
 // is perpendicular to that axis and tangent to the downhill heading at rest.
@@ -34,14 +40,18 @@ export function orbitPath(earth) {
   };
 }
 
-// Retain depth through the far side of the orbit while keeping the
-// projected nose visible and right-facing, even at the two limbs.
+// The desktop and portrait models have different fold angles. Rotate their
+// actual keel-to-nose vectors onto local +X before yaw, pitch and roll.
 export function orbitPilot(mobile) {
   const plane=flightModel(mobile);
-  function aim(tangent,roll=0,tilt=0) {
-    const heading=rightBearing(tangent.x,-tangent.y);
-    const pitch=T.MathUtils.clamp(-Math.asin(T.MathUtils.clamp(tangent.z,-1,1))+tilt,-1.18,1.18);
-    aimPlane(plane,heading,roll,pitch);
+  const keel=plane.getObjectByName("Keel").geometry.attributes.position;
+  const forward=new T.Vector3().fromBufferAttribute(keel,1)
+    .sub(new T.Vector3().fromBufferAttribute(keel,0)).normalize();
+  const trim=new T.Quaternion().setFromUnitVectors(forward,new T.Vector3(1,0,0));
+  function aim(tangent,roll=0) {
+    plane.rotation.set(roll,-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y)),
+      Math.atan2(tangent.y,tangent.x),"ZYX");
+    plane.quaternion.multiply(trim);
   }
   return {plane,aim};
 }
@@ -138,67 +148,67 @@ function vapour(curve) {
 
 export function orbitMotion() {
   let seconds=0,lap=0;
-  return (dt,active,quiet)=>{
+  return (dt,active,quiet,paused=false)=>{
     if(!quiet) seconds+=dt;
     if(!active) lap=0;
     else if(quiet) lap=1;
-    else lap=Math.min(1,lap+dt/lapSeconds);
-    // Take off as the page moves and ease to rest at the end of the lap.
+    else if(!paused) lap=Math.min(1,lap+dt/lapSeconds);
+    // Ease into the orbit and decelerate before returning to the dock.
     const progress=lap*(.5+lap*(2-1.5*lap));
     return {seconds,progress};
   };
 }
 
-async function compose(hasGlider) {
+async function compose() {
   const earth=await rotatingEarth();
   const globe=earthView(earth,rotationSeconds);
   const scene=new T.Scene();
-  const camera=new T.OrthographicCamera(-176,184,174,-186,1,1200);
+  const camera=new T.OrthographicCamera(-originX,frameWidth-originX,originY,originY-frameWidth,1,1200);
   camera.position.z=650;
   const curve=orbitPath(earth),wake=vapour(curve);
-  const pilots=hasGlider ? [] : [orbitPilot(false),orbitPilot(true)];
+  const pilots=[orbitPilot(false),orbitPilot(true)];
   const planes=pilots.map(pilot=>pilot.plane);
-  // The page glider stays at its left dock. A point of light carries
-  // the existing orbital wake so there is only one paper aircraft.
-  const beacon=new T.Mesh(new T.SphereGeometry(3.6,16,12),new T.MeshBasicMaterial({color:0xffffff}));
-  beacon.visible=hasGlider;
-  scene.add(softShadow(),earth,wake.ribbon,beacon,...planes);
+  scene.add(softShadow(),earth,wake.ribbon,...planes);
   const motion=orbitMotion();
-  const tangent=new T.Vector3();
+  // Both folds share one live handoff point, even when the screen rotates
+  // while the overlay is flying away from a paused orbit.
+  const pose={plane:planes[0],tangent:new T.Vector3()};
   let pitch=0,yaw=0,rest=0;
-  function animate(dt,active,mobile,quiet,tx,ty) {
-    const {seconds,progress}=motion(dt,active,quiet);
+  function animate(dt,active,shared,mobile,quiet,tx,ty) {
+    const {seconds,progress}=motion(dt,active,quiet,!shared);
     globe.update(dt,quiet,tx,ty,document.documentElement.dataset.time);
-    if(hasGlider) {
-      curve.getPointAt(progress,beacon.position);
-      wake.update(progress,seconds,beacon);
-      return;
-    }
-    planes[0].visible=!mobile;
-    planes[1].visible=mobile;
+    planes[0].visible=shared && !mobile;
+    planes[1].visible=shared && mobile;
+    wake.ribbon.visible=shared;
+    // The overlay takes over at this exact point if a turn interrupts
+    // the lap. Keep the dock fixed until the glider returns or leaves.
+    if(!shared && progress>0) return;
     const {plane,aim}=pilots[Number(mobile)];
     curve.getPointAt(progress,plane.position);
-    curve.getTangentAt(progress,tangent);
-    // Keep the orbit tangent at rest, with only a gentle bank.
+    pose.plane=plane;
+    const tangent=curve.getTangentAt(progress,pose.tangent);
+    // Keep the nose on the tangent through touchdown. Only then blend
+    // in the small pointer-controlled turns and vertical drift.
     rest=progress===1 ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
     yaw+=follow*((quiet?0:tx)-yaw);
     const t=quiet?0:seconds;
-    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21),
-      idle*(.17*yaw+.013*Math.sin(t*.73)));
+    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21));
+    plane.rotateY(idle*(.17*yaw+.013*Math.sin(t*.73)));
+    plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
-    wake.update(progress,t,plane);
+    if(shared) wake.update(progress,t,plane);
   }
-  return {scene,camera,animate,planes,globe,resetLap:()=>motion(0,false,false)};
+  return {scene,camera,animate,pose,globe,resetLap:()=>motion(0,false,false)};
 }
 
 // Keep a live depth buffer for the Earth. It cannot share the renderer that
 // captures the static posters and disposes their geometry immediately.
 export function mountOrbit(section,flight,reduced,viewport,fallback) {
-  let view,renderer,slot,frame=0,last=0,visible=false,tx=0,ty=0;
+  let view,renderer,slot,frame=0,last=0,visible=false,shared=!flight,tx=0,ty=0;
   const mobile=matchMedia("(max-aspect-ratio:4/5)");
   function draw(now) {
     frame=0;
@@ -208,8 +218,8 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     if(last && now-last<1000/30-1) return;
     const dt=last?Math.min(.12,(now-last)/1000):0;
     last=now;
-    view.animate(dt,true,mobile.matches,quiet,tx,ty);
-    if(!flight) lightAircraft(view.planes[Number(mobile.matches)],document.documentElement.dataset.time);
+    view.animate(dt,true,shared,mobile.matches,quiet,tx,ty);
+    lightAircraft(view.pose.plane,document.documentElement.dataset.time);
     renderer.render(view.scene,view.camera);
   }
   function resume() {
@@ -217,8 +227,13 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     last=0;
     draw(performance.now());
   }
+  function shareDepth(value) {
+    if(shared===value) return;
+    shared=value;
+    resume();
+  }
   async function load() {
-    view=await compose(!!flight);
+    view=await compose();
     renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
     // Upload the atlas and compile the shaders before the first visible
     // frame. A tiny render warms both pilots without advancing the lap.
@@ -254,6 +269,8 @@ export function mountOrbit(section,flight,reduced,viewport,fallback) {
     window.addEventListener("admitsync:time",()=>{ if(reduced.matches) resume(); });
     reduced.addEventListener("change",resume);
     mobile.addEventListener("change",resume);
+    view.animate(0,true,shared,mobile.matches,reduced.matches,tx,ty);
+    flight?.observeOrbit(slot,shareDepth,view.pose);
     resume();
   }
   const preload=new IntersectionObserver(([entry])=>{

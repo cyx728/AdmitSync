@@ -1,18 +1,19 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { flightTrack, aimPlane, foldAngle } from "./flight-heading.js?v=a5b8507e85c0";
+import { flightTrack, aimPlane, foldAngle } from "./flight-heading.js?v=30f7539fde6a";
+import { orbitDock } from "./orbit.js?v=be5da4f84cf9";
 import { followScroll } from "./flight-timing.js?v=1a20d00a5045";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
 const ease=t=>t*t*(3-2*t);
 const mix=(a,b,t)=>a+(b-a)*t;
 
-// Each dock owns its side, height and resting angle. Reversing or skipping
-// chapters therefore needs no direction flag or alternating counter.
+// The angle is only a fallback for an initial deep link or reduced motion.
+// Ordinary turns keep the actual arrival heading.
 const docks={
-  intro: [.32,.67,0], us:[.79,.125,15], hk:[.145,.685,-11],
+  intro: [.32,.67,0], us:[.79,.125,15], hk:[.145,.685,169],
   uk:[.735,.15,9], other:[.235,.83,-21], summer:[.81,.285,21],
-  flags:[.085,.455,-16], map:[.86,.165,12], about:[.115,.56,-7],
+  flags:[.085,.455,164], map:[.86,.165,12], about:[.115,.56,-173],
 };
 export const restAngle=id=>docks[id][2]*Math.PI/180;
 
@@ -93,18 +94,42 @@ const turns={
   other:[.08,.77,.51,.12], summer:[.38,.72,.81,.9],
   flags:[.26,.94,.17,.055], map:[.16,.73,.32,.96],
 };
-export function chapterPoint(id,a,b,u,top,height,compact=false) {
+// Return the position and analytical tangent of the same cubic. Computing
+// the derivative directly keeps the nose on course even on a late frame.
+export function chapterPoint(id,a,b,u,top,height,compact=false,orbit=null) {
   const v=1-u;
   const [first,second,rise,dip]=turns[id];
-  const along=u*u*u+3*u*v*(first*v+second*u);
-  const x=mix(a[0],b[0],along);
-  // Travel below the stacked action buttons on narrow screens.
   const floor=compact ? .59 : 0;
-  const c1=top+height*Math.max(floor,rise),c2=top+height*Math.max(floor,dip);
-  const h=a[1]*v*v*v+3*u*v*(c1*v+c2*u)+b[1]*u*u*u;
+  let x1=mix(a[0],b[0],first),x2=mix(a[0],b[0],second);
+  let y1=top+height*Math.max(floor,rise),y2=top+height*Math.max(floor,dip);
+  if(orbit) {
+    // Keep the leftward sweep between the two right-hand campuses. Join
+    // the near side of the orbit along its projected tangent from either side.
+    const {dock,tangent,left,width}=orbit;
+    // Shorten the whole handle at an edge. Clamping only Y would rotate
+    // the tangent and cause a heading change at the join.
+    const vertical=tangent.y>0 ? top+height*.94-dock[1] : dock[1]-top-height*.06;
+    const horizontal=tangent.x>0 ? dock[0] : width-dock[0];
+    const reach=Math.max(0,Math.min(Math.max(dock[0]-left,dock[2]),
+      vertical/Math.max(.001,Math.abs(tangent.y)),
+      horizontal/Math.max(.001,Math.abs(tangent.x))));
+    const x=dock[0]-reach*tangent.x;
+    const y=dock[1]+reach*tangent.y;
+    if(id==="uk") {
+      b=dock;
+      x1=left; x2=x; y2=y;
+    } else {
+      a=dock;
+      x1=x; y1=y; x2=left;
+    }
+  }
+  const x=a[0]*v*v*v+3*u*v*(x1*v+x2*u)+b[0]*u*u*u;
+  const h=a[1]*v*v*v+3*u*v*(y1*v+y2*u)+b[1]*u*u*u;
+  const dx=3*((x1-a[0])*v*v+2*(x2-x1)*u*v+(b[0]-x2)*u*u);
+  const dh=3*((y1-a[1])*v*v+2*(y2-y1)*u*v+(b[1]-y2)*u*u);
   const growth=ease(clamp(id==="intro" ? u*2.6 : u));
   const span=mix(a[2],b[2],growth)*(1-.12*Math.sin(Math.PI*u));
-  return {x,h,span};
+  return {x,h,span,dx,dh};
 }
 
 export function startFlight() {
@@ -119,6 +144,8 @@ export function startFlight() {
   document.body.append(overlay);
   const trail=overlay.querySelector("svg");
   const scenes=[...document.querySelectorAll(".scene")];
+  const earth=scenes.findIndex(s=>s.id==="other");
+  let globe,globeBox;
   const followPage=followScroll();
   const track=flightTrack();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -144,7 +171,7 @@ export function startFlight() {
   if(renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compile(scene,camera);
   let stops=[],path=[],bounds=[],width,height,top;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
-  let previousPose="",idleTimer,flightTime=0;
+  let previousPose="",idleTimer,flightTime=0,heroRest=1;
   function layout() {
     dirty=false;
     width=document.documentElement.clientWidth;
@@ -152,6 +179,10 @@ export function startFlight() {
     top=document.querySelector(".mast").offsetHeight;
     const rects=scenes.map(s=>s.getBoundingClientRect());
     stops=rects.map(b=>b.top+scrollY-top);
+    if(globe) {
+      const box=globe.image.getBoundingClientRect();
+      globeBox={left:box.left,top:box.top+scrollY-stops[earth],width:box.width};
+    }
     path=scenes.map((s,i)=>landing(s,compact.matches,portrait.matches,stops[i]+top,rects[i].height,width));
     for(const [i,point] of path.entries()) point[1]-=stops[i];
     bounds=scenes.map(s=>{
@@ -199,7 +230,13 @@ export function startFlight() {
     const p=followPage(quiet ? Math.round(target) : target,now,quiet || turning);
     if(!quiet && p!==target) wake();
     const i=Math.min(Math.floor(p),path.length-2),t=p-i,dock=Math.round(p);
-    const {x,h,span}=chapterPoint(scenes[i].id,path[i],path[i+1],t,top,height-top,compact.matches);
+    const orbiting=!!globe && p===earth;
+    globe?.shareDepth(orbiting);
+    const orbit=globe && Math.abs(p-earth)<1 ? {
+      dock:orbitDock(globeBox,globe.pose.plane),tangent:globe.pose.tangent,left:path[earth][0],width,
+    } : null;
+    const sample=chapterPoint(scenes[i].id,path[i],path[i+1],t,top,height-top,compact.matches,orbit);
+    const {x,h,span}=sample;
     const arc=Math.sin(Math.PI*t);
     const plane=currentPlane();
     const dt=last?Math.min(now-last,80):16;
@@ -207,11 +244,12 @@ export function startFlight() {
     const follow=1-Math.exp(-dt/145);
     mx+=follow*(tx-mx);
     my+=follow*(ty-my);
-    const hero=1-ease(clamp(p*3));
+    // Restore the original hero only once the returning flight has stopped.
+    heroRest=p===0 ? (quiet ? 1 : Math.min(1,heroRest+dt/230)) : 0;
+    const hero=ease(heroRest);
     const aim=quiet ? 0 : hero;
     const bearing=dock===0 ? foldAngle(plane) : restAngle(scenes[dock].id);
-    const pose=track(p,x,h,now,bearing,quiet || resized);
-    if(pose.steering && !quiet) wake();
+    const pose=track(p,x,h,now,bearing,quiet || resized || orbiting,sample);
     if(aim) flightTime+=dt/1000;
     const drift=aim*Math.PI/180;
     const roll=.27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93);
@@ -226,26 +264,26 @@ export function startFlight() {
     // Keep the fold legible against the pale globe, map and crest panels.
     const period=document.documentElement.dataset.time;
     const tint=id=>id==="summer" ? 1 :
-      period!=="night" && (id==="other" || id==="map" || id==="about") ? .67 : 0;
+      period!=="night" && (id==="map" || id==="about" || (!globe && id==="other")) ? .67 : 0;
     const light=lightAircraft(plane,period,mix(tint(scenes[i].id),tint(scenes[i+1].id),ease(t)));
     const side=span*1.28;
     // CSS handles continuous changes in size. Avoid reallocating the
     // multisampled WebGL buffer on every few frames of the first dive.
     const resolution=side*devicePixelRatio;
     const pixels=resolution>768 ? 1536 : resolution>384 ? 768 : resolution>192 ? 384 : 192;
-    const ready=!hero || !!scenes[0].querySelector("canvas.art");
+    const ready=!orbiting && (!hero || !!scenes[0].querySelector("canvas.art"));
     if(ready && planeCanvas.width!==pixels) renderer.setSize(pixels,pixels,false);
     planeCanvas.style.transform="translate3d("+(x-side/2)+"px,"+(h-side/2)+"px,0) scale("+side/pixels+")";
     overlay.classList.toggle("cruising",!quiet && dock>0 && Math.abs(p-dock)<.004);
     planeCanvas.style.visibility=ready?"visible":"hidden";
-    drawTrail(pose.points,y,quiet ? 0 : pose.opacity*(.78+.18*arc));
+    drawTrail(pose.points,y,quiet || orbiting ? 0 : pose.opacity*(.78+.18*arc));
     const key=[plane.id,plane.rotation.x,plane.rotation.y,plane.rotation.z,planeCanvas.width,light.r,light.g,light.b].join("/");
     if(ready && previousPose!==key) {
       renderer.render(scene,camera);
       previousPose=key;
     }
     if(aim && ready) {
-      if(Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
+      if(heroRest<1 || Math.abs(mx-tx)+Math.abs(my-ty)>.001) wake();
       else idleTimer=setTimeout(wake,32);
     }
   }
@@ -278,5 +316,9 @@ export function startFlight() {
   planeCanvas.addEventListener("webglcontextrestored",()=>{overlay.hidden=false;previousPose="";resize();});
   resize();
   function observe(image) { observer.observe(image);resize(); }
-  return {steer,observe};
+  function observeOrbit(image,shareDepth,pose) {
+    globe={image,shareDepth,pose};
+    observe(image);
+  }
+  return {steer,observe,observeOrbit};
 }

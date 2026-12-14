@@ -84,49 +84,53 @@ test("both paper folds point along the actual course even while banking",async()
   }
 });
 
-test("reversal rebuilds the wake behind the plane and turns without a snap",async()=>{
+test("reversing the route turns the nose and rebuilds the wake on the first frame",async()=>{
   const {flightTrack}=await import("../scripts/flight-heading.js");
   const track=flightTrack();
   let pose;
   for(let i=0;i<=30;i++) pose=track(1+i/60,100+6*i,100+2*i,16*i,.4);
   assert.ok(Math.abs(pose.heading-Math.atan2(-2,6))<1e-6);
   for(let i=1;i<=20;i++) {
-    const prev=pose.heading;
     pose=track(1.5-i/60,280-6*i,160-2*i,480+16*i,.4);
-    assert.ok(Math.abs(pose.heading-prev)<.31);
+    assert.ok(Math.cos(pose.heading-Math.atan2(2,-6))>.999999);
     assert.equal(pose.points.length,i+1);
     assert.ok(pose.points[0].x>pose.points.at(-1).x);
   }
-  assert.ok(Math.cos(pose.heading-Math.atan2(2,6))>.999999);
 });
 
-test("both approaches settle at the same natural angle without locking onto copy",async()=>{
+test("a stop retains its incoming course, including vertical and leftward arrivals",async()=>{
   const {flightTrack}=await import("../scripts/flight-heading.js");
-  const {restAngle}=await import("../scripts/flight.js");
-  for(const id of sections.slice(1)) {
-    const bearing=restAngle(id);
-    assert.ok(Math.abs(bearing)<Math.PI/6);
-    for(const direction of [-1,1]) {
-      const track=flightTrack();
-      let pose;
-      for(let i=0;i<=85;i++) {
-        const gap=Math.max(0,60-i);
-        pose=track(4-direction*gap/60,300-gap*direction,200+gap*5,16*i,bearing);
-        assert.ok(Math.cos(pose.heading)>0);
-      }
-      assert.ok(Math.abs(pose.heading-bearing)<1e-6);
+  for(const [dx,dy] of [[1,2],[-1,2],[-1,-2],[1,-2],[0,1],[0,-1]]) {
+    const track=flightTrack();
+    track(2.9,100,200,0,.7);
+    for(let i=1;i<=12;i++) {
+      const pose=track(3,100+dx,200+dy,16*i,.7);
+      assert.ok(Math.cos(pose.heading-Math.atan2(-dy,dx))>.999999);
       assert.equal(pose.opacity,0);
-      assert.equal(pose.steering,false);
     }
   }
 });
 
-test("vertical climbs, leftward dives and rapid reversals keep a right-facing nose",async()=>{
+test("every nose follows the signed cubic tangent, even on long frames",async()=>{
   const {flightTrack}=await import("../scripts/flight-heading.js");
-  const track=flightTrack();
-  for(let i=0;i<200;i++) {
-    const pose=track(2+.47*Math.sin(i/20),400-Math.floor(i/30),300+90*Math.cos(i/10),i*16,.7);
-    assert.ok(Math.cos(pose.heading)>.2);
-    if(i===20) assert.ok(pose.opacity>0 && pose.points.length>2);
+  const {chapterPoint}=await import("../scripts/flight.js");
+  for(const [i,id] of sections.slice(0,-1).entries()) {
+    for(const compact of [true,false]) {
+      const a=[i%2 ? 800 : 120,180,70], b=[i%2 ? 120 : 800,480,80];
+      const at=u=>chapterPoint(id,a,b,u,52,740,compact);
+      const track=flightTrack();
+      let previous=0,now=0;
+      for(const u of [0,.02,.23,.62,.995,.97,.75,.45,.44,.52,.26,.01]) {
+        const sample=at(u);
+        const pose=track(i+u,sample.x,sample.h,now+=90,0,false,sample);
+        if(u) {
+          const step=Math.sign(u-previous)*.00001;
+          const before=at(u-step),after=at(u+step);
+          const expected=Math.atan2(before.h-after.h,after.x-before.x);
+          assert.ok(Math.cos(pose.heading-expected)>.999999,id);
+        }
+        previous=u;
+      }
+    }
   }
 });

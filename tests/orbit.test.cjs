@@ -77,7 +77,7 @@ test("the centre dock keeps the downward heading on arrival and departure", asyn
   assert.ok(dock.z>150);
 });
 
-test("fallback gliders keep a right-facing nose throughout the orbit", async () => {
+test("both orbital gliders follow the 3D tangent through the front and back of the globe", async () => {
   const {orbitPath,orbitPilot} = await orbit;
   const path = orbitPath(await spinningEarth());
   for(const mobile of [false,true]) {
@@ -89,8 +89,7 @@ test("fallback gliders keep a right-facing nose throughout the orbit", async () 
       const tangent = path.getTangentAt(i/128);
       aim(tangent,.19*Math.sin(2*Math.PI*i/128));
       const nose=forward.clone().applyQuaternion(plane.quaternion);
-      assert.ok(nose.x>0);
-      assert.ok(nose.y*tangent.y>=-1e-9);
+      assert.ok(nose.dot(tangent)>.999999);
     }
   }
 });
@@ -107,16 +106,43 @@ test("a partial drag off Earth pauses and resumes on the shared clock",async()=>
   assert.equal(read(7,6200),7);
 });
 
-test("both Earth transitions share the same left dock, including on pull-up",async()=>{
+test("both approaches meet the orbit at its live position, span and direction",async()=>{
   const {chapterPoint}=await import("../scripts/flight.js");
-  const uk=[.735,.15,.066],earth=[.235,.83,.066],summer=[.81,.285,.066];
-  const arrival=chapterPoint("uk",uk,earth,1,0,1);
-  const departure=chapterPoint("other",earth,summer,0,0,1);
-  assert.ok(Math.abs(arrival.x-departure.x)<1e-9 && arrival.h===departure.h);
-  for(const u of [.1,.5,.9]) {
-    assert.ok(chapterPoint("uk",uk,earth,u,0,1).x>earth[0]);
-    assert.ok(chapterPoint("other",earth,summer,u,0,1).x>earth[0]);
+  const {orbitPath,orbitPilot,orbitDock}=await orbit;
+  const path=orbitPath(await spinningEarth());
+  for(const mobile of [false,true]) {
+    const width=mobile ? 390 : 1360;
+    const box=mobile ? {left:15,top:340,width:360} : {left:640,top:66,width:720};
+    const uk=[width*.73,150,82],earth=[width*.23,690,92],summer=[width*.81,280,80];
+    const {plane}=orbitPilot(mobile);
+    for(let step=0;step<=128;step++) {
+      const u=step/128;
+      const tangent=path.getTangentAt(u);
+      path.getPointAt(u,plane.position);
+      plane.scale.setScalar(57*(1+plane.position.z*.00062));
+      const dock=orbitDock(box,plane);
+      const state={dock,tangent,left:earth[0],width};
+      const arrival=chapterPoint("uk",uk,earth,1,56,764,mobile,state);
+      const departure=chapterPoint("other",earth,summer,0,56,764,mobile,state);
+      for(const point of [arrival,departure]) {
+        assert.ok(Math.hypot(point.x-dock[0],point.h-dock[1],point.span-dock[2])<1e-7);
+      }
+      const course=Math.atan2(tangent.y,tangent.x);
+      assert.ok(Math.cos(Math.atan2(-arrival.dh,arrival.dx)-course)>.99999);
+      assert.ok(Math.cos(Math.atan2(departure.dh,-departure.dx)-course)>.99999);
+    }
   }
+});
+
+test("leaving mid-orbit freezes the handoff point while Earth continues to spin",async()=>{
+  const {orbitMotion}=await orbit;
+  const motion=orbitMotion();
+  const start=motion(.9,true,false);
+  const paused=motion(1,true,false,true);
+  assert.equal(paused.progress,start.progress);
+  assert.ok(paused.seconds>start.seconds);
+  assert.ok(motion(.1,true,false).progress>paused.progress);
+  assert.equal(motion(0,false,false).progress,0);
 });
 
 test("the flight renderer cannot intercept input or move the document", () => {
