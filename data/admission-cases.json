@@ -15,6 +15,39 @@
         "zh-CN": "澳门慈幼中学的校长推荐录取统计列出港大计算机科学、生物医学各 1 人，港科大机械及航空航天工程 3 人、电子及计算机工程 1 人。学校未逐人披露申请材料，以上人数不计入案例。",
         "en-US": "Instituto Salesiano reports principal nomination offers at HKU in computer science (1) and biomedicine (1), and at HKUST in mechanical and aerospace engineering (3) and electronic and computer engineering (1). These totals are excluded from individual profiles."
       }
+    },
+    {
+      "origin": "BJ",
+      "year": 2025,
+      "publisher": "人大附中国际部 ICC · 微信公众号",
+      "url": "https://mp.weixin.qq.com/s/YPU0p0mdhMmQoV4tuRB00g",
+      "summary": {
+        "zh-CN": "人大附 ICC 的 2025 届分享会介绍了毕业生的昆虫研究、公益团队管理和老年人需求调研，还讨论了英国申请笔试和面试准备。校方没有逐人列出录取院校，分享者未另计人数。",
+        "en-US": "RDFZ ICC’s 2025 panel covered insect research, volunteer team management, community projects for older residents and UK admissions tests and interviews. Speakers are not counted separately because the school did not match them to universities."
+      },
+      "highSchool": "icc"
+    },
+    {
+      "origin": "BJ",
+      "year": 2025,
+      "publisher": "新东方前途出国 · 启航远翥案例回顾",
+      "url": "https://liuxue.xdf.cn/blog/blog_7628435.shtml",
+      "summary": {
+        "zh-CN": "十一学校国际部 2025 届公众号“启航远翥”的案例回顾涵盖数学与 AI、日语与经济、音乐与应用数学等跨学科经历。回顾没有逐人对应录取结果，不计入个人案例。",
+        "en-US": "A review of the BNDS Class of 2025 WeChat series covers math and AI, Japanese and economics, and music and applied math. It does not link students with specific offers and is excluded from the count."
+      },
+      "highSchool": "bnds"
+    },
+    {
+      "origin": "BJ",
+      "year": 2026,
+      "publisher": "国际教育联盟 · 北京早申背景",
+      "url": "https://www.jingsailian.com/news/1622393.html",
+      "summary": {
+        "zh-CN": "2026 届早申资料中，一零一中 ID 的圣路易斯华盛顿大学案例列出托福 105+、SAT 1500+，卡内基梅隆大学案例列出托福 110+、SAT 1500+。原文只给分数区间，无法与其他档案可靠去重，未另计人数。",
+        "en-US": "For 2026 early admission, the 101 ID WashU example lists TOEFL 105+ and SAT 1500+. The Carnegie Mellon example lists TOEFL 110+ and SAT 1500+. Score bands alone cannot distinguish these applicants from other profiles, so neither increases the count."
+      },
+      "highSchool": "101id"
     }
   ],
   "profiles": [
@@ -259,10 +292,9 @@
         "zh-CN": "数据科学、天文与地理",
         "en-US": "Data science, astronomy & geography"
       },
-      "academics": "40/42 · SAT 1460 · TOEFL 112",
       "summary": {
-        "zh-CN": "用 Python 分析 TESS 光变曲线，研究云贵地形与减震规划。把北京中轴线人文地图做成多语言小程序，创办观星社并编写手册。",
-        "en-US": "Analyzed TESS light curves with Python and terrain for earthquake mitigation. Built a multilingual cultural map of Beijing, founded a stargazing club and wrote its handbook."
+        "zh-CN": "数据科学申请者，将天文和地理观测转化为地图及数字工具。",
+        "en-US": "A data science applicant used maps and software to present observations in astronomy and geography."
       },
       "offers": [
         {
@@ -315,7 +347,17 @@
             "en-US": "Astrophysics"
           }
         }
-      ]
+      ],
+      "grades": "40/42",
+      "tests": "SAT 1460 · TOEFL 112",
+      "research": {
+        "zh-CN": "用 Python 分析 TESS 的光变曲线。另以云贵地区地形数据研究地震预测和减震规划，开发地震教育网页，供校内地理课使用。",
+        "en-US": "Analyzed TESS light curves in Python. Studied earthquake prediction and risk reduction using terrain in Yunnan and Guizhou and created a classroom website about earthquakes."
+      },
+      "activities": {
+        "zh-CN": "创办观星社，编写观星手册。为北京中轴线人文地图开发多语言小程序，手绘城市、山脉和河流等 60 多张地图并在校展出。",
+        "en-US": "Founded a stargazing club, wrote a guide and built a multilingual map of Beijing’s Central Axis. Exhibited over 60 hand-drawn maps of cities, mountains and rivers."
+      }
     },
     {
       "id": "md-23858",
@@ -785,17 +827,13 @@
         "zh-CN": "数学",
         "en-US": "Mathematics"
       },
-      "academics": {
-        "zh-CN": "A & A+ · SAT 1540 (单次), 1580 (拼分) · TOEFL 115",
-        "en-US": "A & A+ · SAT 1540 (single), 1580 (superscore) · TOEFL 115"
-      },
       "summary": {
-        "zh-CN": "从人口学角度研究不同规模冲突带来的影响。为 HIR 写作比赛调研电子垃圾跨境流转与环境成本分配。建模研究充电设施调度，带队分析电动巴士转型成本。参加 AwesomeMath 夏校并担任数学社副会长。",
-        "en-US": "Studied demographic effects of conflicts at different scales. Investigated cross-border electronic waste and unequal environmental costs for an HIR essay. Modeled charging schedules and electric bus transition costs. Attended AwesomeMath and served as math club vice president."
+        "zh-CN": "数学申请者，参加 AwesomeMath 夏校。研究兴趣从养蚂蚁延伸到物种扩散模型。",
+        "en-US": "A mathematics applicant attended AwesomeMath and turned an ant-keeping hobby into a question about species dispersal."
       },
       "honors": {
-        "zh-CN": "HIR 写作竞赛获奖、HiMCM 决赛奖、海淀区科技创新大赛二等奖。",
-        "en-US": "HIR writing recognition Also a HiMCM finalist and a second prize recipient at a Haidian innovation competition."
+        "zh-CN": "四人团队参加 HiMCM，负责电动巴士转型成本分析，获决赛奖。充电桩调度项目获 2025 年海淀区青少年科技创新大赛二等奖。电子垃圾文章获 HIR 写作奖。",
+        "en-US": "Led cost analysis for a four-person HiMCM finalist team on electric buses. The charging project earned second prize in Haidian in 2025. The e-waste essay won HIR recognition."
       },
       "offers": [
         {
@@ -804,7 +842,23 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23945.html"
           ]
         }
-      ]
+      ],
+      "grades": {
+        "zh-CN": "A、A+，无数值 GPA",
+        "en-US": "A and A+, no numeric GPA"
+      },
+      "tests": {
+        "zh-CN": "SAT 单次 1540，拼分 1580 · TOEFL 115",
+        "en-US": "SAT 1540 single sitting, 1580 superscore · TOEFL 115"
+      },
+      "research": {
+        "zh-CN": "预测不同气温下红火蚁在中国的扩散速度。英才计划课题研究如何调度成组的充电桩。另比较不同规模的冲突对人口的影响，调查电子垃圾跨境流转和处置成本分配。",
+        "en-US": "Modeled how temperature affects fire ant spread in China and studied scheduling for clusters of EV chargers. Also compared demographic effects across conflict sizes and investigated cross-border e-waste flows."
+      },
+      "activities": {
+        "zh-CN": "任数学社副会长，策划圆周率日。编写收录 32 种昆虫和蜘蛛的校园图鉴，开发蛇类检测系统。为 18 名听障儿童设计语音练习，为 15 名视障儿童讲授生物，制作可触摸的分子模型。",
+        "en-US": "Organized Pi Day as math club vice president, helped document 32 insect and spider species and developed a snake detection system. Designed speech activities for 18 children with hearing loss and taught biology to 15 visually impaired children using tactile models."
+      }
     },
     {
       "id": "md-23970",
@@ -1154,21 +1208,20 @@
       "id": "md-24036",
       "year": 2026,
       "origin": "BJ",
-      "highSchool": "101",
+      "highSchool": "101id",
       "sourceType": "agency",
-      "publisher": "明德立人",
+      "publisher": "明德立人 · 北京一零一中国际部公众号",
       "focus": {
         "zh-CN": "化学",
         "en-US": "Chemistry"
       },
-      "academics": "43/45",
       "summary": {
-        "zh-CN": "参与四项化学论文工作，在内蒙古结合土壤治理研究与口述史。把列车与鸟类碰撞的调查整理为科普手册，并参与 STEM 支教。",
-        "en-US": "Worked on four chemistry papers, paired soil research with oral history in Inner Mongolia, wrote a guide to bird collisions with trains and volunteered as a STEM teacher."
+        "zh-CN": "一零一中 ID 公众号《申请故事》第 10 期确认伯克利化学学院录取。明德立人另列成绩、奖项和其他录取。两份资料的届别、学校、化学方向、内蒙古土壤与口述史项目及康莱德经历吻合，按同一人合并。",
+        "en-US": "The 101 ID interview confirms Berkeley’s College of Chemistry. Grades, awards and other offers come from an agency. The records are grouped based on the same cohort, school, field, Inner Mongolia soil and oral history project and Conrad Challenge."
       },
       "honors": {
-        "zh-CN": "UKChO 首轮金奖、CCC 全国金奖、Conrad 中国区决赛",
-        "en-US": "UKChO round one gold, CCC national gold, Conrad China finalist"
+        "zh-CN": "UKChO 首轮金奖、加拿大化学竞赛全国金奖、物理碗全国铜奖。康莱德挑战赛进入中国区决赛，团队在 FabLab 用 3D 打印和激光切割制作室内日光导入与过滤装置。",
+        "en-US": "UKChO round one gold, Canadian Chemistry Contest national gold and Physics Bowl national bronze. The Conrad Challenge China finalist team used 3D printing and laser cutting to prototype a daylight collection and filtering device."
       },
       "offers": [
         {
@@ -1187,7 +1240,11 @@
           "school": "berkeley",
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/24034.html"
-          ]
+          ],
+          "subjects": {
+            "zh-CN": "化学学院 · 化学",
+            "en-US": "College of Chemistry · Chemistry"
+          }
         },
         {
           "school": "georgia-tech",
@@ -1200,6 +1257,33 @@
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/24032.html"
           ]
+        }
+      ],
+      "grades": {
+        "zh-CN": "43/45（机构记录）",
+        "en-US": "43/45 (agency report)"
+      },
+      "curriculum": "IB",
+      "coursework": {
+        "zh-CN": "高一修 AP 化学和 AP 物理，随后学习 IBDP 化学。完成 AP 化学项目、IB 化学 IA 与拓展论文（EE），物理 IA 研究泡泡衰减。",
+        "en-US": "Took AP Chemistry and AP Physics in grade 10, then IBDP Chemistry. Completed an AP chemistry project, a chemistry IA and extended essay, and a physics IA on bubble decay."
+      },
+      "research": {
+        "zh-CN": "通过北京市英才计划进入北京化工大学实验室，参与催化剂性能研究和优化。与同学到中科院化学所学习。回到内蒙古后，从盐碱地治理转向工业发展如何改变城市生活，采访工人、退休职工和行业专家，制作口述史网站和纪录片。机构另记四项化学论文工作。",
+        "en-US": "Studied catalyst performance and optimization at Beijing University of Chemical Technology through a talent program and visited the CAS Institute of Chemistry. In Inner Mongolia, followed a soil salinity project with interviews about industrial change, publishing an oral history website and documentary. The agency also lists work on four chemistry papers."
+      },
+      "activities": {
+        "zh-CN": "高二与同学组织化学竞赛辅导。高一执导《西游记》改编剧，负责选角、剧本、服装与排练。另参与 STEM 支教，把列车撞鸟调查整理成科普手册。",
+        "en-US": "Coached younger chemistry competitors in grade 11. Directed a stage adaptation of Journey to the West in grade 10, from casting to rehearsal. Taught STEM and wrote a guide on bird collisions with trains."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "北京一零一中国际部公众号 · 2026 届申请故事第 10 期",
+            "en-US": "101 ID on WeChat · Class of 2026, Vol. 10"
+          },
+          "url": "https://mp.weixin.qq.com/s/6tavF4Xg_BMX5StmXDXBFQ",
+          "sourceType": "school"
         }
       ]
     },
@@ -3765,14 +3849,13 @@
         "zh-CN": "计算机、信息科学与 AI",
         "en-US": "Computing, information science & AI"
       },
-      "academics": "AP · SAT 1510 · TOEFL 111",
       "summary": {
-        "zh-CN": "用 AI 帮老人整理回忆录，参与英语教育和校园辅导工具开发。参加亚马逊中国暑期项目及节奏敲击社团。",
-        "en-US": "Used AI to help older adults create memoirs, developed English learning and school counseling tools, and participated in Amazon China’s summer program and a percussion club."
+        "zh-CN": "申请计算机、信息科学和人工智能，项目集中在回忆记录、英语学习和学校辅导。",
+        "en-US": "Applied across computing, information science and AI, with projects for education and personal storytelling."
       },
       "honors": {
-        "zh-CN": "USACO 金组、FTC 中国区决赛",
-        "en-US": "USACO Gold division and FTC China finals"
+        "zh-CN": "USACO 金组，FTC 中国区决赛。另参加欧几里得数学竞赛，未列分数。",
+        "en-US": "USACO Gold division and FTC China finals. Entered the Euclid contest with no reported score."
       },
       "offers": [
         {
@@ -3805,7 +3888,16 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23599.html"
           ]
         }
-      ]
+      ],
+      "tests": "SAT 1510 · TOEFL 111",
+      "research": {
+        "zh-CN": "尝试用 AI 帮助老人整理回忆录，参与英语学习工具和校园心理辅导助手项目。",
+        "en-US": "Developed AI projects for older adults writing memoirs, English learners and school counseling."
+      },
+      "activities": {
+        "zh-CN": "参加亚马逊中国高中生暑期项目和 Penbeat 节奏敲击社团。",
+        "en-US": "Joined Amazon China’s high school summer program and the Penbeat percussion club."
+      }
     },
     {
       "id": "md-23727",
@@ -4368,10 +4460,9 @@
         "zh-CN": "物理与工程",
         "en-US": "Physics & engineering"
       },
-      "academics": "AP · A & A+ · SAT 1560 · TOEFL 112",
       "summary": {
-        "zh-CN": "参与环境建模及地震与气候相关性研究，负责学生会体育工作，组织洪灾募捐，另做中日文化比较。",
-        "en-US": "Worked on environmental models and earthquake-climate correlations. Organized sports activities and flood relief fundraising and compared Chinese and Japanese cultures."
+        "zh-CN": "申请物理和工程方向，开展两项环境研究，另做中日文化比较。",
+        "en-US": "Applied in physics and engineering with two environmental studies and a comparative project on Chinese and Japanese culture."
       },
       "honors": {
         "zh-CN": "AIME 9、两年物理碗银奖",
@@ -4396,7 +4487,17 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23501.html"
           ]
         }
-      ]
+      ],
+      "grades": "A / A+",
+      "tests": "SAT 1560 · TOEFL 112",
+      "research": {
+        "zh-CN": "分别研究核废水建模及地震与气候的关系。",
+        "en-US": "Modeled nuclear wastewater and examined links between seismic activity and climate."
+      },
+      "activities": {
+        "zh-CN": "创办并负责校内 IP 社团，任学生会体育部长。组织水灾募捐，活动获北京午间新闻报道。",
+        "en-US": "Founded the IP club and led student council sports activities. Organized a flood relief fundraiser covered by local news."
+      }
     },
     {
       "id": "md-23494",
@@ -6522,13 +6623,9 @@
         "zh-CN": "心理学",
         "en-US": "Psychology"
       },
-      "academics": {
-        "zh-CN": "全 A，不排名 · TOEFL 115 · SAT 1530",
-        "en-US": "All A grades, unranked · TOEFL 115 · SAT 1530"
-      },
       "summary": {
-        "zh-CN": "在 Pioneer 研究临床心理学，将自传式喜剧、电影制作与心理学结合。担任心理健康社团负责人和学生会主席，编辑年鉴与校刊，还在支教项目中开设心理课。",
-        "en-US": "Studied clinical psychology through Pioneer and combined autobiographical comedy with filmmaking. Led a mental health club and the student council, edited the yearbook and school journal and taught psychology in an outreach program."
+        "zh-CN": "以心理学为申请方向，把临床心理研究与喜剧创作、电影制作及支教结合。",
+        "en-US": "Linked psychology with comedy, filmmaking and teaching."
       },
       "offers": [
         {
@@ -6567,7 +6664,20 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/24081.html"
           ]
         }
-      ]
+      ],
+      "grades": {
+        "zh-CN": "全 A，不排名",
+        "en-US": "All A grades, unranked"
+      },
+      "tests": "TOEFL 115 · SAT 1530",
+      "research": {
+        "zh-CN": "在 Pioneer 研究临床心理学，另做电影与心理学交叉课题，并在清华大学分子与蛋白质实验室参与研究。",
+        "en-US": "Studied clinical psychology through Pioneer, worked on film and psychology and joined a molecular and protein laboratory at Tsinghua."
+      },
+      "activities": {
+        "zh-CN": "担任 Caring Minds 和学生会主席，发起自传式喜剧与电影项目，为 Inclusion Team 设计心理支持方案。在 Mininfinity 支教项目开设心理课，任年鉴和校刊总编。",
+        "en-US": "Chaired Caring Minds and student government. Initiated an autobiographical comedy and film project, designed support activities for the Inclusion Team, taught psychology with Mininfinity and edited the yearbook and school publication."
+      }
     },
     {
       "id": "md-24079",
@@ -6580,14 +6690,13 @@
         "zh-CN": "生物医学与公共卫生",
         "en-US": "Biomedicine and public health"
       },
-      "academics": "GPA 4 · TOEFL 113 · SAT 1580",
       "summary": {
-        "zh-CN": "在 CCIR 撰写免疫调节综述，参加英才计划和公共政策夏校。发起校园急救社，绘制 AED 分布图并组织培训，向有关部门提交普及建议。还制作体操分析视频并组织 TEDx 活动。",
-        "en-US": "Wrote a review on immune regulation at CCIR and attended a public policy summer school. Founded a first aid club, mapped campus AEDs, ran training and submitted a proposal for wider access. Also produced gymnastics analysis videos and organized TEDx events."
+        "zh-CN": "从免疫学研究延伸到公共卫生，在人大夏校分析政策案例，并把校园急救设施调查写成政策建议。",
+        "en-US": "Connected immunology to public health through policy case studies at Renmin University and a proposal on access to defibrillators."
       },
       "honors": {
-        "zh-CN": "英国生物奥赛金奖、HOSA 化学金奖、ICC Star 前 10%。",
-        "en-US": "British Biology Olympiad gold, HOSA chemistry gold and ICC Star top 10%."
+        "zh-CN": "BBO 金奖、HOSA 化学金奖、ICC Star 前 10%。另列 AIME、SJA 晋级及校园电影节最佳创意奖。",
+        "en-US": "BBO gold, HOSA chemistry gold and ICC Star top 10%. Also listed AIME, advancement in SJA and a school film festival creativity award."
       },
       "offers": [
         {
@@ -6621,7 +6730,17 @@
             "en-US": "Public health"
           }
         }
-      ]
+      ],
+      "grades": "GPA 4",
+      "tests": "TOEFL 113 · SAT 1580",
+      "research": {
+        "zh-CN": "在 CCIR 撰写天然化合物与免疫平衡综述。通过英才计划在清华实验室研究植物化合物与 B 细胞，另用公开数据分析流感免疫动态。",
+        "en-US": "Reviewed natural compounds and immune regulation through CCIR. Studied plant compounds and B cells at Tsinghua and analyzed influenza immunity using public data."
+      },
+      "activities": {
+        "zh-CN": "发起急救社，绘制校园 AED 地图、组织培训并提交普及建议。在协和医院志愿导诊并分析热线数据。任英语演讲社社长，组织 TEDx 与跨校交流，制作体操分析视频。",
+        "en-US": "Started a first aid club, mapped AEDs, ran training and submitted policy proposals. Helped patients navigate a hospital and analyzed hotline data. Led the English speaking club, organized TEDx events and produced gymnastics videos."
+      }
     },
     {
       "id": "md-23954",
@@ -6634,13 +6753,9 @@
         "zh-CN": "心理学",
         "en-US": "Psychology"
       },
-      "academics": {
-        "zh-CN": "A、A+ · TOEFL 109 · SAT 单次 1540，拼分 1580",
-        "en-US": "A and A+ grades · TOEFL 109 · SAT 1540 single sitting, 1580 superscore"
-      },
       "summary": {
-        "zh-CN": "研究家庭教养方式与儿童注意力、情绪的关系，发表有关偷窃癖干预的研究。参加小学心理支持项目，负责中医药社团事务并创办古典舞社。",
-        "en-US": "Studied parenting, attention and mood in children and published research on interventions for kleptomania. Supported primary school pupils, helped lead a traditional medicine club and founded a classical dance group."
+        "zh-CN": "以心理学为申请方向，关注儿童发展和干预支持。",
+        "en-US": "Applied in psychology with interests in child development and intervention."
       },
       "offers": [
         {
@@ -6691,7 +6806,23 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23946.html"
           ]
         }
-      ]
+      ],
+      "grades": {
+        "zh-CN": "A、A+，无数值 GPA",
+        "en-US": "A and A+, no numeric GPA"
+      },
+      "tests": {
+        "zh-CN": "TOEFL 109 · SAT 单次 1540，拼分 1580",
+        "en-US": "TOEFL 109 · SAT 1540 single sitting, 1580 superscore"
+      },
+      "research": {
+        "zh-CN": "元培项目研究家庭教养方式与儿童注意力及情绪之间的联系。2024 年 9 至 12 月研究偷窃癖的影响因素与干预方式，机构记录列为已发表。",
+        "en-US": "Examined parenting, attention and mood in children. The agency reports a publication from a September–December 2024 study of risk factors and interventions for kleptomania."
+      },
+      "activities": {
+        "zh-CN": "参与小学特殊需要学生心理支持项目，担任心理社骨干、中医药社副会长，创办并主持中国古典舞社。",
+        "en-US": "Supported elementary pupils with additional needs. Helped run the psychology club, served as vice president of a traditional medicine club and founded a Chinese classical dance group."
+      }
     },
     {
       "id": "md-23821",
@@ -6704,13 +6835,9 @@
         "zh-CN": "应用数学与数据科学",
         "en-US": "Applied mathematics and data science"
       },
-      "academics": {
-        "zh-CN": "校内成绩均为 A 或 A+ · TOEFL 108 · SAT 1490",
-        "en-US": "A and A+ grades · TOEFL 108 · SAT 1490"
-      },
       "summary": {
-        "zh-CN": "把北京市花粉传播预测研究做成小程序，另模拟花样滑冰评分系统，分析孤独症儿童社交策略。担任校内 AI 社社长，参加拉丁舞比赛。",
-        "en-US": "Built a mini app for forecasting pollen dispersal in Beijing, simulated figure skating scores and analyzed social strategies for autistic children. Led the school AI club and competed in Latin dance."
+        "zh-CN": "从花粉预报到体育评分，尝试把应用数学和数据分析用在日常问题中。",
+        "en-US": "Applied mathematics and data analysis to problems ranging from pollen forecasts to sports scoring."
       },
       "offers": [
         {
@@ -6763,7 +6890,17 @@
             "en-US": "Mathematics"
           }
         }
-      ]
+      ],
+      "grades": "A / A+",
+      "tests": "TOEFL 108 · SAT 1490",
+      "research": {
+        "zh-CN": "预测北京花粉传播路径并做成小程序。另模拟花样滑冰动作评分系统，分析孤独症儿童社交策略。",
+        "en-US": "Developed a mini app predicting pollen movement in Beijing, simulated figure skating scores and analyzed social strategies among autistic children."
+      },
+      "activities": {
+        "zh-CN": "任校园 AI 社社长、晨星社管理成员，多次参加拉丁舞比赛。",
+        "en-US": "Led the AI club, helped manage the Morning Star club and competed in Latin dance."
+      }
     },
     {
       "id": "cor-09",
@@ -6778,10 +6915,9 @@
         "zh-CN": "经济学",
         "en-US": "Economics"
       },
-      "academics": "TOEFL 108",
       "summary": {
-        "zh-CN": "高中参加多项经济学竞赛。担任学生会副主席期间，联合北京八个国际部组建学生会联盟，举办超过 120 人参与的跨校学术展，并参与制定校内特殊教育需求政策。",
-        "en-US": "Competed in economics and served as student council vice president. Helped form a network of eight Beijing international divisions, organized an academic exhibition for more than 120 participants and worked on a special educational needs policy."
+        "zh-CN": "高中参与学生自治，进入波士顿大学后在学生会收集同学对校园生活的反馈并协助办活动。",
+        "en-US": "Continued student governance at Boston University by gathering campus feedback and helping run events."
       },
       "offers": [
         {
@@ -6794,7 +6930,16 @@
             "en-US": "Self-reported enrollment"
           }
         }
-      ]
+      ],
+      "tests": "TOEFL 108",
+      "honors": {
+        "zh-CN": "参加多项经济学竞赛，未列赛事名称或名次。",
+        "en-US": "Entered multiple economics competitions. Names and placements were not given."
+      },
+      "activities": {
+        "zh-CN": "任学生会副主席，联合北京八个国际部组建跨校学生会联盟，举办有 120 多人参加的学术展。参与制定校内特殊教育需求政策。",
+        "en-US": "As student council vice president, united eight international divisions, organized a showcase for over 120 attendees and contributed to a special educational needs policy."
+      }
     },
     {
       "id": "palm-101-2026",
@@ -6804,12 +6949,12 @@
       "sourceType": "agency",
       "publisher": "棕榈 · 搜狐转载",
       "focus": {
-        "zh-CN": "声音艺术与性别议题",
-        "en-US": "Sound art and gender"
+        "zh-CN": "社会学、声音艺术与性别议题",
+        "en-US": "Sociology, sound art and gender"
       },
       "summary": {
-        "zh-CN": "九年级开始写歌，参与班歌和部歌创作，高二暑假在音乐公司实习。通过 CTB 关注女性消费品溢价，之后录制家务劳动的声音，用 Max/MSP 制作互动声音装置。",
-        "en-US": "Began songwriting in grade 9, wrote school music and interned at a music company. Studied gender-based pricing through CTB, then recorded household tasks and built an interactive sound installation with Max/MSP."
+        "zh-CN": "选校时看重小班讨论和克莱蒙特五校联盟跨校选课的机会。访谈将申请方向列为社会学，写歌和社会观察贯穿高中三年。",
+        "en-US": "Valued small seminars and cross-registration across the Claremont Colleges. The interview lists sociology as the field and connects songwriting with social observation."
       },
       "offers": [
         {
@@ -6823,7 +6968,41 @@
             "en-US": "Early admission"
           }
         }
-      ]
+      ],
+      "tests": "SAT 1500+ · TOEFL 115+",
+      "coursework": {
+        "zh-CN": "高一修 AP 英语语言与写作、荣誉中文，高二起修 IBDP 英语 A 文学和中文 A 语言与文学，两门均为 SL。另修 AP 心理学和高三的 AP 乐理。访谈未说明是否攻读完整 IB 文凭。",
+        "en-US": "Took AP English Language and honors Chinese in grade 10, then IB English A Literature and Chinese A Language and Literature at SL. Also took AP Psychology and senior-year AP Music Theory. Full IB diploma status was not specified."
+      },
+      "research": {
+        "zh-CN": "在人类学导师指导下研究家庭中常被忽视的劳动。自行设计访谈提纲，对回答编码、分析，写成 18 页论文。采集家务声响，以一天为线索编排录音，再用 Max/MSP 制成互动声音装置。",
+        "en-US": "Designed interviews on invisible household work, coded responses and wrote an 18-page paper with an anthropology mentor. Arranged recordings of chores into a day-long narrative and built an interactive Max/MSP installation."
+      },
+      "activities": {
+        "zh-CN": "九年级开始写歌，参与班歌和部歌创作，高二暑假在音乐公司实习一个月。将女性消费品溢价调查写成歌曲，举办主题展览，并与 13 位同伴创办杂志，从体育、科技和音乐等领域讨论性别差异。",
+        "en-US": "Wrote songs from grade 9, contributed to class and department songs and interned at a music company for a month. Turned pricing research into a song, held an exhibition and co-founded a magazine with 13 peers covering gender in sports, STEM and music."
+      },
+      "honors": {
+        "zh-CN": "高一参加 CTB，团队调查“粉红税”，通过社交平台海报收集读者反馈。未列奖项。",
+        "en-US": "Entered CTB in grade 10, investigated gender-based pricing and gathered feedback on social media posters. No award was specified."
+      },
+      "application": {
+        "zh-CN": "主文书从艺术创作受阻写起，呈现如何在限制中改变表达方式。初稿偏重概述，修改时逐句检查是否写出了具体场景。第一篇补充文书从不同文化对同一情绪的解读写到社会学兴趣。第二篇回顾宣传海报反响有限后，如何让同伴通过展览和杂志参与议题，并由此重新理解领导力。",
+        "en-US": "The main essay followed a creative setback and the search for other ways to express an idea. Revisions replaced general statements with scenes. One supplement traced an interest in sociology to different cultural readings of emotion. The other examined leadership through a shift from posters to collaborative advocacy."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "棕榈录取故事第 105 期 · 标化、科研与三篇文书",
+            "en-US": "PalmDrive Vol. 105 · Scores, research and essays"
+          },
+          "url": "https://www.sohu.com/a/1016405262_121124018"
+        }
+      ],
+      "courseworkLabel": {
+        "zh-CN": "AP 与 IB 选课",
+        "en-US": "AP and IB courses"
+      }
     },
     {
       "id": "offer-e21",
@@ -6837,21 +7016,17 @@
         "zh-CN": "自然科学（生物方向）",
         "en-US": "Natural sciences (biological)"
       },
-      "academics": {
-        "zh-CN": "普高课程与 AP 并修",
-        "en-US": "National curriculum with AP"
-      },
       "summary": {
-        "zh-CN": "在英才计划中开展心脏瓣膜课题，研究从三月持续到九月。2026 年 10 月的访谈将受访者介绍为剑桥大学圣凯瑟琳学院自然科学一年级学生。",
-        "en-US": "Worked on a heart valve project from March to September through a research mentorship. The October 2026 interview identifies a first-year natural sciences student at St Catharine’s College, Cambridge."
+        "zh-CN": "2026 年 10 月接受《Offer 背后》采访时，已在剑桥大学圣凯瑟琳学院就读自然科学一年级。",
+        "en-US": "A first-year natural sciences student at St Catharine’s College, Cambridge, when interviewed in October 2026."
       },
       "honors": {
-        "zh-CN": "丘成桐中学科学奖生物金奖、科学金奖。",
-        "en-US": "Yau Science Award gold in biology and overall science gold."
+        "zh-CN": "2024 年丘成桐中学科学奖生物金奖及跨学科科学金奖。2025 年与同学合作，用流体力学和微分方程研究防溅设计，获中国内地赛区物理一等奖，入围总决赛。",
+        "en-US": "Won both biology and overall science gold in 2024. A 2025 team project on splash prevention using fluid mechanics and differential equations earned a mainland first prize in physics and advanced to the finals."
       },
       "application": {
-        "zh-CN": "访谈 41 分起回顾英美双申与早申决策，50 分起讨论剑桥录取条件和英国个人陈述。",
-        "en-US": "The interview covers US and UK applications from minute 41 and Cambridge offer conditions and the UK personal statement from minute 50."
+        "zh-CN": "英美双申，访谈约 41 分起复盘美本早申选择。约 51 分 25 秒自述凭 AP 申请剑桥，录取附雅思条件。随后谈到英国个人陈述应精选活动和竞赛，并讨论笔试与面试的作用。未公开本人文书题材或原文。",
+        "en-US": "Applied in both the US and the UK. Around minute 41, reflected on US early applications. At 51:25, described applying to Cambridge with APs and receiving an IELTS condition. Discussed selecting activities and competitions for a UK personal statement and preparing for assessments. Personal essay topics and text were not shared."
       },
       "offers": [
         {
@@ -6860,7 +7035,42 @@
             "https://www.xiaoyuzhoufm.com/episode/6ae589b097726cd4675a8323"
           ]
         }
-      ]
+      ],
+      "coursework": {
+        "zh-CN": "普高课程与 AP 并修",
+        "en-US": "Chinese national curriculum with AP classes"
+      },
+      "research": {
+        "zh-CN": "通过英才计划开展心脏机械瓣课题，研究从三月持续至九月。参考鲨鱼鳞片的微沟槽，设计瓣叶表面结构。用粒子图像测速观察模拟主动脉内的流场，再通过数值模拟比较不同结构对剪切应力的影响。",
+        "en-US": "Studied mechanical heart valves from March to September through a research mentorship. Inspired by shark skin, designed textured valve surfaces, measured flow in a simulated aorta using particle image velocimetry and compared shear stress under different geometries using numerical models."
+      },
+      "references": [
+        {
+          "label": {
+            "zh-CN": "丘成桐中学科学奖 · 心脏机械瓣研究论文（PDF）",
+            "en-US": "Yau Award · Mechanical heart valve paper (PDF)"
+          },
+          "url": "https://www.yau-awards.com/uploads/file/20241106/20241106152250_66239.pdf"
+        },
+        {
+          "label": {
+            "zh-CN": "清华大学 · 2024 年双金奖报道",
+            "en-US": "Tsinghua · 2024 gold awards"
+          },
+          "url": "https://www.tsinghua.edu.cn/info/1182/115896.htm"
+        },
+        {
+          "label": {
+            "zh-CN": "丘成桐中学科学奖 · 2025 年物理入围项目",
+            "en-US": "Yau Award · 2025 physics finalists"
+          },
+          "url": "https://www.yau-awards.com/show-86-53.html"
+        }
+      ],
+      "tests": {
+        "zh-CN": "TOEFL 口语 24（访谈 51:25，未给总分）",
+        "en-US": "TOEFL Speaking 24 (51:25, no total stated)"
+      }
     },
     {
       "id": "zju-ossd-26",
@@ -6907,32 +7117,31 @@
         "zh-CN": "统计学",
         "en-US": "Statistics"
       },
-      "academics": {
-        "zh-CN": "GPA 92+ · TOEFL 101 · 无 SAT",
-        "en-US": "GPA 92+ · TOEFL 101 · No SAT"
-      },
       "summary": {
-        "zh-CN": "用票房数据做回归分析，研究国产电影保护政策。与同伴调查 80 人、访谈 10 人，探讨短视频推荐算法对青少年的影响。用 200 张表情图像开发车内灯光调节模型，连续三年为视障老人提供跑步陪伴。",
-        "en-US": "Used box office data to evaluate film policy by regression. Surveyed 80 people and interviewed 10 about short video recommendations, trained an adaptive car lighting model on 200 facial images and guided runners with visual impairments for three years."
+        "zh-CN": "申请统计学。高一在北京人工智能研究院实习，用 100 次查询比较 10 个语言模型在广告策划中的表现。",
+        "en-US": "Applied for statistics. During a grade 10 AI research internship in Beijing, compared ten language models on advertising tasks using 100 queries."
       },
       "offers": [
         {
           "school": "ohio-state",
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/23584.html"
-          ]
+          ],
+          "round": "RD"
         },
         {
           "school": "uc-davis",
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/23583.html"
-          ]
+          ],
+          "round": "RD"
         },
         {
           "school": "uci",
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/23582.html"
-          ]
+          ],
+          "round": "RD"
         },
         {
           "school": "bu",
@@ -6945,7 +7154,8 @@
           "school": "minnesota",
           "sources": [
             "https://www.middlebury.cn/benkeliuxueluquanli/23580.html"
-          ]
+          ],
+          "round": "EA"
         },
         {
           "school": "uiuc",
@@ -6954,7 +7164,20 @@
           ],
           "round": "EA"
         }
-      ]
+      ],
+      "grades": "GPA 92+",
+      "tests": {
+        "zh-CN": "TOEFL 101 · 无 SAT",
+        "en-US": "TOEFL 101 · No SAT"
+      },
+      "research": {
+        "zh-CN": "高一研究 GAN 和 Stable Diffusion 文生图模型，完成约 5,000 字论文。团队问卷覆盖 80 人，另访谈 10 人，研究短视频推荐与自律。高二用 200 张微表情图像训练车内灯光模型，模拟蒲公英种子扩散并与飞蓬对比。高二至高三对 2015–2018 年中外电影票房做回归，评估国产电影保护政策。",
+        "en-US": "Wrote a paper on GANs and Stable Diffusion and studied short-video recommendations through 80 survey responses and ten interviews. Trained a vehicle lighting model on 200 facial images and compared seed dispersal across two plants. Used 2015–18 box office data to evaluate domestic film protections by regression."
+      },
+      "activities": {
+        "zh-CN": "连续三年每月两次陪视障老人跑步，每次 5 公里。高二起通过听觉教学为视障儿童提供超过 25 小时英语辅导。另负责班级清洁排班与分工调整。",
+        "en-US": "Guided blind runners over 5 km twice a month for three years. Provided more than 25 hours of audio-based English tutoring and managed classroom cleaning rotations."
+      }
     },
     {
       "id": "md-23561",
@@ -6968,10 +7191,9 @@
         "zh-CN": "数学",
         "en-US": "Mathematics"
       },
-      "academics": "TOEFL 108 · SAT 1480",
       "summary": {
-        "zh-CN": "在数学社、物理社之外，把口述史与地理信息系统（GIS）结合，整理家族迁徙路线。完成两项数学研究并发表成果。",
-        "en-US": "Combined oral history with geographic information systems to map family migration, joined math and physics clubs and published work from two math projects."
+        "zh-CN": "申请数学。公开材料同时记录了数学研究和家族迁徙史项目。",
+        "en-US": "A mathematics applicant with projects in mathematical research and family migration history."
       },
       "honors": {
         "zh-CN": "丘赛华北区二等奖，参加 AIME，入选国际标准大赛中国代表队。",
@@ -6990,7 +7212,16 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23560.html"
           ]
         }
-      ]
+      ],
+      "tests": "TOEFL 108 · SAT 1480",
+      "research": {
+        "zh-CN": "完成两项数学研究并发表成果，另用地理信息系统（GIS）整理家族迁徙路线。",
+        "en-US": "Published work from two mathematics projects and mapped family migration using GIS."
+      },
+      "activities": {
+        "zh-CN": "参加数学社和物理社，收集口述史资料。",
+        "en-US": "Joined the mathematics and physics clubs and collected oral histories."
+      }
     },
     {
       "id": "md-23525",
@@ -7004,13 +7235,9 @@
         "zh-CN": "应用数学与统计",
         "en-US": "Applied mathematics and statistics"
       },
-      "academics": {
-        "zh-CN": "成绩单含 2 门 C、4 门 B · TOEFL 116 · SAT 1490",
-        "en-US": "Two Cs and four Bs · TOEFL 116 · SAT 1490"
-      },
       "summary": {
-        "zh-CN": "发表绝缘机器人研究，开发信息平台小程序，把孤独症儿童的绘画用于自创服装品牌。带领羽毛球队，辅导 Java 社成员，连续多年参与书信公益项目。",
-        "en-US": "Published work on an insulating robot, built an information app and started a clothing brand featuring art by autistic children. Led badminton, mentored Java club members and sustained a letter exchange project."
+        "zh-CN": "申请应用数学与统计，在机器人、编程和社区项目中承担开发与组织工作。",
+        "en-US": "Applied in mathematics and statistics with work in robotics, programming and community projects."
       },
       "honors": {
         "zh-CN": "AMC 10 前 1%，晋级 AIME，2022 年 HACKJ 亚洲第一、FRC 北部赛区第一。",
@@ -7023,7 +7250,20 @@
             "https://www.middlebury.cn/benkeliuxueluquanli/23525.html"
           ]
         }
-      ]
+      ],
+      "grades": {
+        "zh-CN": "成绩单含 2 门 C、4 门 B",
+        "en-US": "Two C and four B grades"
+      },
+      "tests": "TOEFL 116 · SAT 1490",
+      "research": {
+        "zh-CN": "发表绝缘机器人研究，参与探索性数据分析（EDA）项目，开发信息平台小程序。报道时数据分析仍在进行。",
+        "en-US": "Published work on an insulating robot and developed an information platform mini app. An exploratory data analysis project was ongoing when reported."
+      },
+      "activities": {
+        "zh-CN": "创办服装品牌，把孤独症儿童画作融入设计。担任羽毛球联赛队长，创办足球社，辅导 Java 社成员，2021 至 2024 年参加书信陪伴项目，完成 360 公里骑行。",
+        "en-US": "Founded a clothing label featuring art by autistic children, captained a badminton team, started a soccer club and tutored Java. Joined a pen-pal program from 2021 to 2024 and completed a 360 km cycling trip."
+      }
     },
     {
       "id": "md-23521",
@@ -7037,13 +7277,9 @@
         "zh-CN": "公共卫生与社会",
         "en-US": "Public health and society"
       },
-      "academics": {
-        "zh-CN": "A、A+ · TOEFL 109 · SAT 单次 1520，拼分 1530",
-        "en-US": "A and A+ grades · TOEFL 109 · SAT 1520 single sitting, 1530 superscore"
-      },
       "summary": {
-        "zh-CN": "参与经期卫生用品项目，研究原发性痛经与慢性疼痛。负责脑科学社与神经科学社媒体工作，同时参与音乐剧、中文音乐社和家庭茶叶店日常运营。",
-        "en-US": "Worked on menstrual product access and research on dysmenorrhea and chronic pain. Led a brain science club, managed neuroscience outreach, joined music groups and helped run a family tea business."
+        "zh-CN": "申请公共卫生与社会方向，关注经期健康与慢性疼痛。",
+        "en-US": "Applied in public health and society with interests in menstrual health and chronic pain."
       },
       "offers": [
         {
@@ -7053,7 +7289,20 @@
           ],
           "round": "ED"
         }
-      ]
+      ],
+      "grades": "A / A+",
+      "tests": {
+        "zh-CN": "TOEFL 109 · SAT 单次 1520，拼分 1530",
+        "en-US": "TOEFL 109 · SAT 1520 single sitting, 1530 superscore"
+      },
+      "research": {
+        "zh-CN": "研究原发性痛经的相关因素与治疗方向，在 GPSI 研究慢性疼痛。另在生物教师指导下完成微萍实验。",
+        "en-US": "Studied factors associated with primary dysmenorrhea, explored chronic pain through GPSI and completed a teacher-supervised duckweed experiment."
+      },
+      "activities": {
+        "zh-CN": "参与经期卫生用品项目，任 BSI 脑科学社社长和 IYNA 媒体部负责人。在音乐剧、中文音乐和中医社团任副职，课余帮助家中茶铺与仓储公司运营。",
+        "en-US": "Worked on a menstrual products initiative, led the BSI club and managed IYNA media. Held roles in musical theater, Chinese music and traditional medicine clubs and helped run a family tea shop and warehouse."
+      }
     },
     {
       "id": "md-23520",
@@ -7067,17 +7316,13 @@
         "zh-CN": "经济学",
         "en-US": "Economics"
       },
-      "academics": {
-        "zh-CN": "成绩单含 2 门 B · TOEFL 108 · ACT 35",
-        "en-US": "Two Bs · TOEFL 108 · ACT 35"
-      },
       "summary": {
-        "zh-CN": "赴埃及研学，评估中国光伏产业经验在当地的适用性。发表八篇经济评论，担任经济社副社长，创办数独社，并参与无障碍阅读眼镜的开发。",
-        "en-US": "Studied whether lessons from Chinese solar power development could apply in Egypt. Published eight economics commentaries, helped run the economics club, founded a sudoku club and worked on accessible reading glasses."
+        "zh-CN": "经济学申请者，发表八篇经济评论，结合埃及研学分析产业政策。",
+        "en-US": "An economics applicant published eight commentaries and studied industry policy during a trip to Egypt."
       },
       "application": {
-        "zh-CN": "ED 递交后托福由 108 提升到 110。",
-        "en-US": "The TOEFL score rose from 108 to 110 after the ED application was submitted."
+        "zh-CN": "以托福 108 提交 ED 申请。110 分为递交后的考试成绩，未说明是否补交。",
+        "en-US": "Submitted an ED application with TOEFL 108. A later test yielded 110. The source does not say whether it was forwarded."
       },
       "offers": [
         {
@@ -7087,7 +7332,23 @@
           ],
           "round": "ED"
         }
-      ]
+      ],
+      "grades": {
+        "zh-CN": "成绩单含 2 门 B",
+        "en-US": "Two B grades"
+      },
+      "tests": {
+        "zh-CN": "TOEFL 108（ED 后 110）· ACT 35",
+        "en-US": "TOEFL 108 (110 after ED) · ACT 35"
+      },
+      "research": {
+        "zh-CN": "评估中国光伏产业的发展经验能否在埃及应用，在拔尖人才计划参与无障碍阅读眼镜开发。",
+        "en-US": "Examined whether China’s solar industry experience could transfer to Egypt. Joined a talent program developing accessible reading glasses."
+      },
+      "activities": {
+        "zh-CN": "在清华大学无障碍发展研究中心做志愿者。任 ICC 经济社副社长，创办数独社并任社长。",
+        "en-US": "Volunteered at Tsinghua’s accessibility research center, served as economics club vice president and founded the Sudoku club."
+      }
     },
     {
       "id": "palm-101-2025",
@@ -7101,8 +7362,8 @@
         "en-US": "Fish ecology and fieldwork"
       },
       "summary": {
-        "zh-CN": "从钓鱼爱好出发，逐渐转向野外调查，研究川陕哲罗鲑和湖泊水环境与鱼类之间的关系。原文没有公布具体录取专业。",
-        "en-US": "An interest in fishing led to fieldwork on Sichuan taimen and studies of lake water and fish. The source does not name an admitted major."
+        "zh-CN": "101 ID 2025 届学生，报道时在康奈尔大学就读。鱼类生态是探索方向，报道没有说明录取专业。",
+        "en-US": "The 2025 graduate was attending Cornell when interviewed. Fish ecology was an interest, with no admitted major specified."
       },
       "application": {
         "zh-CN": "十年级借活动确定兴趣方向，十一年级深化研究并准备标化考试，十二年级集中整理主文书和补充文书。",
@@ -7116,7 +7377,15 @@
             "https://www.sohu.com/a/978170281_121124018"
           ]
         }
-      ]
+      ],
+      "activities": {
+        "zh-CN": "长期钓鱼，随后把对鱼类和栖息环境的观察带入野外调查。",
+        "en-US": "A fishing hobby led to field observations of fish and their habitats."
+      },
+      "research": {
+        "zh-CN": "调查川陕哲罗鲑，另研究湖泊水环境与鱼类的关系。报道未列研究样本量或发表情况。",
+        "en-US": "Investigated Sichuan taimen and studied links between lake conditions and fish. Sample size and publication status were not given."
+      }
     },
     {
       "id": "palm-vol100",
@@ -7142,6 +7411,127 @@
           "round": "ED"
         }
       ]
+    },
+    {
+      "id": "sdsz-penn-25",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "sdsz",
+      "sourceType": "media",
+      "publisher": "国际教育联盟 · 转载",
+      "focus": {
+        "zh-CN": "暂未定专业",
+        "en-US": "Undeclared"
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://www.jingsailian.com/news/1614596.html"
+          ],
+          "round": "ED"
+        }
+      ],
+      "tests": {
+        "zh-CN": "SAT 1550+ · TOEFL 110+ · 4 门 AP 5 分",
+        "en-US": "SAT 1550+ · TOEFL 110+ · Four AP scores of 5"
+      },
+      "summary": {
+        "zh-CN": "宾大早申录取，报道列为未定专业。学术经历包括斯坦福人文夏校，活动覆盖社会研究、工程设计与商业实践。",
+        "en-US": "Admitted early to Penn without a declared major. Attended Stanford’s humanities summer program and explored social research, design and business."
+      },
+      "honors": {
+        "zh-CN": "John Locke 写作竞赛入围，参加数学建模竞赛和 Real World Design Challenge。",
+        "en-US": "Shortlisted in the John Locke essay competition. Entered mathematical modeling and the Real World Design Challenge."
+      },
+      "research": {
+        "zh-CN": "参加 Pioneer 科研项目。报道还列出关于城市发展和社会公平的研究，未说明两者是否为同一课题。",
+        "en-US": "Participated in Pioneer. The report also mentions research on urban development and social equity without specifying whether this was the Pioneer project."
+      },
+      "activities": {
+        "zh-CN": "远程参加海外村庄饮水项目，在汽车企业营销部门实习。另有无人机航拍、公益组织、校内社团和志愿服务经历。",
+        "en-US": "Interned remotely on a village drinking water initiative and worked in automotive marketing. Other activities included aerial photography, nonprofit work, clubs and volunteering."
+      }
+    },
+    {
+      "id": "icc-penn-25",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "media",
+      "publisher": "国际教育联盟 · 转载",
+      "focus": {
+        "zh-CN": "文理方向",
+        "en-US": "Arts and sciences"
+      },
+      "offers": [
+        {
+          "school": "penn",
+          "sources": [
+            "https://www.jingsailian.com/news/1614596.html"
+          ],
+          "round": "RD"
+        }
+      ],
+      "grades": "GPA 4.0",
+      "tests": "TOEFL 110+ · SAT 1500+",
+      "summary": {
+        "zh-CN": "通过常规申请获得宾大录取。报道只列出文理方向，未细分专业。",
+        "en-US": "Admitted to Penn in regular decision. The article identifies arts and sciences without a specific major."
+      },
+      "research": {
+        "zh-CN": "有三段研究经历，未披露课题、分工或成果。",
+        "en-US": "Three research experiences are listed without topics, roles or outcomes."
+      },
+      "honors": {
+        "zh-CN": "参加生物和数学竞赛，未列赛事名称和名次。",
+        "en-US": "Participated in biology and mathematics contests. Names and results were not specified."
+      },
+      "activities": {
+        "zh-CN": "参加学校社团和校内志愿服务，课余爱好舞蹈。",
+        "en-US": "Participated in school clubs, campus volunteering and dance."
+      }
+    },
+    {
+      "id": "icc-cornell-25",
+      "year": 2025,
+      "origin": "BJ",
+      "highSchool": "icc",
+      "sourceType": "media",
+      "publisher": "国际教育联盟 · 转载",
+      "focus": {
+        "zh-CN": "政治与数学",
+        "en-US": "Politics and mathematics"
+      },
+      "offers": [
+        {
+          "school": "cornell",
+          "sources": [
+            "https://www.jingsailian.com/news/1440740.html"
+          ],
+          "route": {
+            "zh-CN": "早申",
+            "en-US": "Early admission"
+          }
+        }
+      ],
+      "tests": "TOEFL 115 · ACT 36",
+      "summary": {
+        "zh-CN": "早申进入康奈尔文理学院，报道列出政治和数学两个方向。",
+        "en-US": "Admitted early to Cornell Arts and Sciences with reported interests in politics and mathematics."
+      },
+      "research": {
+        "zh-CN": "参加 Pioneer 项目和芝加哥大学 Immersion 暑期课程，未公布具体课题。",
+        "en-US": "Participated in Pioneer and the University of Chicago Immersion summer program. Specific topics were not given."
+      },
+      "honors": {
+        "zh-CN": "参加 HiMCM 高中数学建模竞赛和美国学术十项全能（USAD）。",
+        "en-US": "Competed in HiMCM and the US Academic Decathlon."
+      },
+      "activities": {
+        "zh-CN": "在学校创办英文写作社，并参与为孤独症儿童提供支持的公益活动。",
+        "en-US": "Founded an English writing club and volunteered in a support initiative for autistic children."
+      }
     },
     {
       "id": "md-23369",

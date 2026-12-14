@@ -27,7 +27,7 @@
   };
   const materials = {
     academics: ["成绩或课程", "Grades or courses"],
-    honors: ["荣誉或资助", "Honors or funding"],
+    honors: ["竞赛、荣誉或资助", "Competitions, honors or funding"],
     application: ["文书、推荐或面试", "Essays, references or interviews"],
     essay: ["文书全文", "Full essays"],
   };
@@ -57,10 +57,16 @@
   function normalize(value) {
     return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}*+]+/gu, " ").trim();
   }
+  function academicLine(profile) {
+    return local(profile.academics) || [local(profile.grades), local(profile.tests)].filter(Boolean).join(" · ")
+      || local(profile.coursework);
+  }
   function index(profile, highSchool) {
     const values = [profile.publisher, profile.essay, ...origins[profile.origin], ...types[profile.sourceType]];
     if (highSchool) values.push(...Object.values(highSchool.name), ...Object.values(highSchool.label), ...highSchool.aliases);
-    for (const field of [profile.focus, profile.summary, profile.honors, profile.application, profile.academics]) {
+    for (const field of [profile.focus, profile.summary, profile.honors, profile.application, profile.academics,
+      profile.grades, profile.tests, profile.coursework, profile.research, profile.activities,
+      ...(profile.references || []).map(ref => ref.label)]) {
       if (typeof field === "string") values.push(field);
       else if (field) values.push(...Object.values(field));
     }
@@ -143,18 +149,33 @@
     const notes = node("div", "case-notes");
     const highSchool = data.highSchools?.[profile.highSchool];
     const unknown = txt("未披露", "Not disclosed");
+    const detailed = profile.grades || profile.tests || profile.coursework || profile.research || profile.activities;
     for (const [title, value] of [
       [txt("高中或就读项目", "High school or program"), local(highSchool?.name)],
-      [txt("课程体系", "Curriculum"), profile.curriculum || unknown],
-      [txt("成绩与课程", "Academics"), local(profile.academics) || unknown],
+      [txt("课程体系", "Curriculum"), profile.curriculum || local(profile.courseworkLabel) || unknown],
+      [txt("成绩与课程", "Academics"), local(profile.academics) || (!detailed && unknown)],
+      [txt("校内成绩与 GPA", "Grades & GPA"), local(profile.grades)],
+      [txt("标化成绩", "Test scores"), local(profile.tests)],
+      [txt("课程与选课", "Coursework"), local(profile.coursework)],
       [txt("入学年份依据", "Entry year basis"), profile.classYear && txt(
         "本人资料列为本科 " + profile.classYear + " 届，按四年学制推算入学年份。在读方向可能与申请专业不同。",
         "Estimated from the reported class of " + profile.classYear + " assuming a four-year degree. Current studies may differ from the intended major.")],
       [txt("经历与背景", "Background"), local(profile.summary)],
-      [txt("荣誉与资助", "Honors & funding"), local(profile.honors)],
+      [detailed ? txt("竞赛与荣誉", "Competitions & honors") : txt("荣誉与资助", "Honors & funding"), local(profile.honors)],
+      [txt("科研与项目", "Research & projects"), local(profile.research)],
+      [txt("课外活动", "Activities"), local(profile.activities)],
       [txt("文书与申请过程", "Application notes"), local(profile.application)],
     ]) {
       if (value) notes.append(node("h3", "", title), node("p", "", value));
+    }
+    if (detailed) {
+      const missing = [
+        ["grades", "校内成绩", "grades"], ["tests", "标化成绩", "test scores"],
+        ["honors", "竞赛", "competitions"], ["research", "科研", "research"],
+        ["activities", "课外活动", "activities"], ["application", "文书与申请过程", "application details"],
+      ].filter(([key]) => !profile[key]).map(([, zh, en]) => txt(zh, en));
+      if (missing.length) notes.append(node("h3", "", txt("来源未披露", "Not reported")),
+        node("p", "", missing.join(txt("、", ", "))));
     }
     const results = node("div", "case-offers");
     results.append(node("h3", "", txt("录取院校与出处", "Offers & sources")));
@@ -176,6 +197,14 @@
       if (!shared) offer.sources.forEach((href, i) => row.append(citation(href, offer.sources.length > 1 ? i + 1 : "")));
       if (offer.subjects) row.append(node("small", "", local(offer.subjects)));
       results.append(row);
+    }
+    if (profile.references?.length) {
+      results.append(node("h3", "case-references", txt("补充材料", "Further sources")));
+      for (const ref of profile.references) {
+        const item = node("p", "");
+        item.append(externalLink(ref.url, local(ref.label) + " ↗"));
+        results.append(item);
+      }
     }
     body.append(notes, results);
     return body;
@@ -199,10 +228,10 @@
     if (highSchool) place.append(node("small", "", local(highSchool.label)));
     place.append(node("small", "", profile.year + " · " + txt(...types[profile.sourceType])));
     const subject = node("span", "case-focus", local(profile.focus));
-    const line = profile.essay ? txt("文书全文 · ", "Essay · ") + profile.essay : local(profile.academics);
+    const line = profile.essay ? txt("文书全文 · ", "Essay · ") + profile.essay : academicLine(profile);
     const curriculum = profile.curriculum;
     const parts = curriculum && !line.includes(curriculum) ? [curriculum, line] : [line];
-    if (highSchool && !curriculum) parts.unshift(txt("体系未披露", "Curriculum not disclosed"));
+    if (highSchool && !curriculum) parts.unshift(local(profile.courseworkLabel) || txt("体系未披露", "Curriculum not disclosed"));
     subject.append(node("small", "", parts.filter(Boolean).join(" · ") || txt("成绩未披露", "Grades not disclosed")));
     const targets = node("span", "case-targets");
     for (const offer of offers.slice(0, 2)) targets.append(node("span", "", name(offer.school)));
@@ -236,8 +265,8 @@
     const method = document.querySelector(".case-method");
     method.querySelector("summary").textContent = txt("地区、年份与来源说明", "How to read these profiles");
     method.querySelector("p").textContent = txt(
-      "按申请时就读地归类，缺少学校信息时采用原文明确的申请所在地。年份按本科入学届别，含提前批、附条件录取及学校公布的升学去向。方向涵盖申请意向、学术兴趣或文书主题，具体专业以逐校原文为准。每人每校只计一次。同一来源中背景与经历一致的多份录取已合并。成绩沿用原量表，未披露的项目不推算。本站未独立核验录取信。公开样本有选择偏差，不能据此推算录取率。",
-      "Region follows the school attended, or the stated application location when necessary. Entry years include early and conditional offers and school-reported destinations. Fields can be interests, intended subjects or essay topics. Check sources for each program. Multiple reports with matching backgrounds and activities from one source are grouped, counting each applicant once per school. Scores retain the original scales. Missing details are not estimated. Offer letters have not been independently verified. These selected reports cannot establish admission rates.");
+      "按申请时就读地归类，缺少学校信息时采用原文明确的申请所在地。年份按本科入学届别，含提前批、附条件录取及学校公布的升学去向。方向涵盖申请意向、学术兴趣或文书主题，具体专业以逐校原文为准。每人每校只计一次。同一人的多份录取合并展示。跨来源合并时注明判断依据，学校与机构的材料可在详情中分别查阅。成绩沿用原量表，未披露的项目不推算。本站未独立核验录取信。公开样本有选择偏差，不能据此推算录取率。",
+      "Region follows the school attended, or the stated application location when necessary. Entry years include early and conditional offers and school-reported destinations. Fields can be interests, intended subjects or essay topics. Check sources for each program. Each applicant is counted once per school. Where records from different publishers are grouped, the profile explains the match and links to the sources. Scores retain the original scales. Missing details are not estimated. Offer letters have not been independently verified. These selected reports cannot establish admission rates.");
     method.querySelector("a").textContent = txt("下载案例数据", "Download profiles") + " · JSON · " + checkedOn;
     document.querySelector(".case-controls").hidden = false;
     query.previousElementSibling.textContent = txt("搜索案例", "Search profiles");
@@ -268,8 +297,9 @@
     const matchedSchools = schoolNames.get(term) || new Set();
     const rows = profiles.filter(p =>
       (!selection("year") || p.year === Number(selection("year"))) &&
-      (!selection("source") || selection("source") === p.sourceType) &&
-      Object.keys(materials).every(key => !selection(key) || p[key] || (key === "academics" && p.curriculum)) &&
+      (!selection("source") || selection("source") === p.sourceType ||
+        p.references?.some(ref => ref.sourceType === selection("source"))) &&
+      Object.keys(materials).every(key => !selection(key) || p[key] || (key === "academics" && (p.curriculum || academicLine(p)))) &&
       p.offers.some(o => matchesSchool(o.school) && (!selection("school") || selection("school") === o.school)) &&
       (matchedSchools.size ? p.offers.some(o => matchesSchool(o.school) && matchedSchools.has(o.school))
         : words.every(word => matchesWord(p, word))));
@@ -279,7 +309,13 @@
     const note = byId("regional-note");
     note.replaceChildren();
     for (const report of regionalReports) {
-      if (selection("region") !== "hmt" || !matchesOrigin(report.origin) || (selection("year") && report.year !== Number(selection("year")))) continue;
+      if (!matchesOrigin(report.origin) || (selection("year") && report.year !== Number(selection("year")))) continue;
+      if (report.highSchool) {
+        const school = data.highSchools[report.highSchool];
+        const names = [...Object.values(school.name), ...Object.values(school.label), ...school.aliases];
+        if (!term || !names.some(name => normalize(name) === term) ||
+          ["school", "source", "dest", ...Object.keys(materials)].some(selection)) continue;
+      } else if (selection("region") !== "hmt") continue;
       note.append(node("p", "", local(report.summary)), externalLink(report.url, report.publisher + " · " + report.year + " ↗"));
     }
     note.hidden = !note.childElementCount;

@@ -28,6 +28,18 @@ test("case records have traceable school offers and bilingual summaries", () => 
     translated(p.summary);
     if (p.honors) translated(p.honors);
     if (p.application) translated(p.application);
+    for (const field of [p.tests, p.grades, p.coursework]) {
+      if (typeof field === "object") translated(field);
+      if (field) assert.doesNotMatch(JSON.stringify(field), /19\d\d-\d\d-|00:00:00/);
+    }
+    for (const field of [p.activities, p.research, p.courseworkLabel]) {
+      if (field) translated(field);
+    }
+    for (const ref of p.references || []) {
+      translated(ref.label);
+      if (ref.sourceType) assert.ok(["agency", "school", "media", "self"].includes(ref.sourceType));
+      assert.equal(new URL(ref.url).protocol, "https:");
+    }
     if (p.essay) {
       assert.equal(p.sourceType, "school");
       assert.ok(p.application && p.offers.length === 1);
@@ -54,6 +66,25 @@ test("case records have traceable school offers and bilingual summaries", () => 
           sources.add(href);
         }
       }
+    }
+  }
+});
+
+test("Beijing interviews supplement existing profiles without inflating applicant counts", () => {
+  const chemistry = profiles.filter(p => p.references?.some(ref => ref.url.endsWith("/6tavF4Xg_BMX5StmXDXBFQ")));
+  assert.equal(chemistry.length, 1);
+  const [p] = chemistry;
+  assert.equal(p.highSchool, "101id");
+  assert.equal(p.curriculum, "IB");
+  assert.equal(p.tests, undefined);
+  assert.match(p.grades["zh-CN"], /43\/45/);
+  assert.ok(p.offers.some(o => o.school === "berkeley"));
+  const pomona = profiles.find(p => p.id === "palm-101-2026");
+  assert.ok(pomona.application && pomona.activities && pomona.tests && pomona.research);
+  assert.ok(!pomona.essay);
+  for (const year of [2025, 2026]) {
+    for (const id of ["101id", "icc", "sdsz"]) {
+      assert.ok(profiles.some(p => p.highSchool === id && p.year === year && p.research));
     }
   }
 });
@@ -99,6 +130,7 @@ test("intakes and applicant areas stay represented separately from aggregate rep
     assert.ok(profiles.some(p => p.origin === origin), origin);
   }
   for (const report of regionalReports) {
+    if (report.highSchool) assert.ok(highSchools[report.highSchool]);
     assert.ok(intakes.includes(report.year));
     translated(report.summary);
     assert.equal(new URL(report.url).protocol, "https:");

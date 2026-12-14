@@ -112,6 +112,7 @@
 .case-body p:last-child { margin-bottom: 0; }
 .case-offers { padding-left: 24px; border-left: 1px solid var(--line); }
 .case-offers .case-publisher { font-size: 13px; margin-bottom: 5px; }
+.case-offers .case-references { margin-top: 20px; }
 .case-offer { padding: 9px 0; border-top: 1px solid var(--line); }
 .case-offer:first-of-type { margin-top: 12px; }
 .case-offer a:first-child { color: var(--ink); margin-right: auto; }
