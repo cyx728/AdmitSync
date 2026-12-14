@@ -13,7 +13,9 @@
 | 未来的生产 HTTPS 站点 | 同源 `/api/v1/` | 站点代理该路径，保留 Host。仅接受 production。当前未指定任何生产 IP 或域名 |
 | GitHub Pages、file 协议、其他非本地 HTTP | 不发请求 | 隐藏账号入口和账号搜索结果，保留静态浏览 |
 
-页面首先调用 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，且环境为 test 或 production。随后请求 `GET me`。两者通过后才显示账号功能。单次探测请求超时为 3 秒。网络错误或响应不符合约定时，表单会隐藏，直接访问账号页也只显示返回首页的提示。测试环境显示标记并提示从后端控制台取码。
+页面首先调用 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，且环境为 test 或 production。随后请求 `GET me`。两者通过后才显示账号功能。单次探测请求超时为 3 秒。网络错误或响应不符合约定时，表单会隐藏，直接访问账号页也只显示返回首页的提示。
+
+从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。
 
 在控制台可用 `document.documentElement.dataset.backend` 查看 pending、offline、test 或 production。页面可见时，已连接每 30 秒复查，本地离线每 8 秒重试，HTTPS 离线每 60 秒重试。恢复网络、切回标签页也会触发检查。
 
@@ -36,7 +38,7 @@ updateAccountEntry();
 
 | 方法和路径 | 请求体 | 成功响应 |
 | --- | --- | --- |
-| GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test"}` |
+| GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test","features":{"phoneRegistration":false,"phoneOtp":true,"emailDelivery":"console"}}` |
 | GET me | 无 | 200，`{"user":null}` 或 `{"user":{…}}` |
 | GET friends | 无 | 当前账号的好友、收到及发出的请求 |
 | POST friends | userId、action 和对应参数 | 关系、可见范围或指定好友的分享内容 |
@@ -45,7 +47,7 @@ updateAccountEntry();
 | GET sync | 可选查询参数 since | 200，当前账号的版本与快照，版本相同时省略 data 和 counts |
 | POST sync | userId、revision、data | 200，返回写入后的版本与快照 |
 | POST auth/code | channel、value、purpose | 200，`{"expiresIn":300,"retryAfter":60}` |
-| POST auth/register | primary、username、password、confirmPassword，可选 secondary、avatar | 201，设置会话并返回 user |
+| POST auth/register | primary、username、password、confirmPassword，可选 avatar | 201，设置会话并返回 user |
 | POST auth/login | method 与下文对应字段 | 200，设置会话并返回 user |
 | POST auth/reset-password | channel、value、code、password、confirmPassword | 200，`{"ok":true}`。原会话失效，需重新登录 |
 | POST auth/logout | `{}` | 200，`{"ok":true}`，清除当前会话 |
@@ -54,20 +56,16 @@ updateAccountEntry();
 
 ```js
 const email = { channel: "email", value: "user@example.com" };
-const phone = { channel: "phone", value: "+8613800138000" };
 await flynAuth.submit("code", { ...email, purpose: "register" });
-// 仅在绑定第二凭证时申请第二个验证码。
-await flynAuth.submit("code", { ...phone, purpose: "register" });
 await flynAuth.submit("register", {
   username: "FlynUser",
   password,
   confirmPassword,
   primary: { ...email, code: emailCode },
-  secondary: { ...phone, code: phoneCode },
 });
 ```
 
-- primary 可选 email 或 phone。只注册一种联系方式时省略 secondary。提供第二种时必须与第一种渠道不同，且两者都用 register 验证码。邮箱转为小写，手机号保存为国际格式。中国大陆可省略 +86，其他地区请加国家区号。
+- 当前仅允许 email 作为 primary，省略 secondary。注册时请求手机验证码，或在任一联系方式中提交手机号，都会返回 400。将来后端明确开启 phoneRegistration 且支持 phoneOtp 后，才能重新使用原来的双渠道注册。旧账号仍可以用绑定过的手机号和密码登录。
 - 验证码为六位字符串，按联系方式与用途隔离，5 分钟有效。申请新码替代旧码，单码可尝试 5 次，成功后失效。注册只向未绑定的联系方式发码，登录和重置只向已绑定的联系方式发码。接口的统一成功响应不保证已实际投递，响应体始终不含验证码。
 - 用户名为 2–32 个字符，支持 Unicode 文字、数字、点、下划线、短横线，至少一个文字字符。使用 NFKC 规范化，按小写比较唯一性。密码最长 128 个 UTF-16 单元，去除首尾空白后至少 8 位，原文必须与确认值相同。
 - avatar 为可选的 JPEG、PNG、WebP 静态图 Data URL。原文件不超过 2 MiB 和 1600 万像素，服务端居中裁剪为 256 × 256 的 WebP。省略时按用户 ID 生成对称像素头像。注册 JSON 上限 2,810,000 字节，资料修改上限 9,800,000 字节，同步上限 1 MiB，其余写请求上限 8192 字节。
@@ -78,9 +76,8 @@ await flynAuth.submit("register", {
 // identifier 接受用户名、邮箱或手机号。
 await flynAuth.submit("login", { method: "password", identifier, password });
 
-// 验证码登录也可将 phone 换为 email。
-await flynAuth.submit("code", { ...phone, purpose: "login" });
-await flynAuth.submit("login", { method: "code", ...phone, code: loginCode });
+await flynAuth.submit("code", { ...email, purpose: "login" });
+await flynAuth.submit("login", { method: "code", ...email, code: loginCode });
 
 // 使用已验证的任一联系方式重置。
 await flynAuth.submit("code", { ...email, purpose: "reset" });
@@ -103,6 +100,7 @@ const userId = flynAuth.user.id;
 await flynAuth.submit("profile", { userId, username, bio, avatar, cover });
 
 // 新增或更换联系方式时，验证码发给新的邮箱或手机，且只适用于当前账号。
+const phone = { channel: "phone", value: "+8613800138000" };
 await flynAuth.submit("code", { ...phone, purpose: "bind" });
 await flynAuth.submit("profile", { userId, contact: { ...phone, code }, currentPassword });
 await flynAuth.submit("profile", { userId, primaryChannel: "phone", currentPassword });
@@ -177,6 +175,7 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 | --- | --- | --- |
 | 400 | invalid_email、invalid_phone、invalid_channel、invalid_username、invalid_password、password_mismatch、invalid_avatar、invalid_code | 核对相应字段，过期或用完尝试次数后重新取码 |
 | 400 | invalid_bio、invalid_cover、invalid_revision、invalid_application_data | 检查资料长度、图片或快照字段 |
+| 400 | phone_registration_disabled、sms_unavailable | 使用邮箱注册或改用已绑定的邮箱验证 |
 | 401 | invalid_login、authentication_required | 检查当前密码或重新登录 |
 | 403 | account_changed | 停止当前写入，重新检测会话 |
 | 409 | sync_conflict | 读取新版本并合并重试 |
@@ -184,6 +183,6 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 | 409 | account_conflict | 更换已使用的用户名或联系方式 |
 | 413 / 415 | too_large、json_required | 缩小图片或改用 JSON |
 | 429 | rate_limited | 等待 retryAfter 秒，避免自动重复提交 |
-| 503 | delivery_failed | 投递网关暂不可用，稍后重试 |
+| 503 | delivery_failed | 邮箱客户端或网关提交失败，本次验证码已失效 |
 
 同一联系方式每个用途间隔 60 秒，所有用途合计 24 小时最多申请 20 次。同一 IP 每 10 分钟最多申请 40 次验证码，每 5 分钟最多 100 次账号写请求。同一登录标识每 5 分钟最多尝试 15 次密码登录。每个账号每 5 分钟最多 15 次敏感资料修改尝试，每分钟最多 120 次同步写入。

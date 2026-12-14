@@ -69,6 +69,7 @@
     contact: ["添加或更换联系方式", "Add or replace a contact"], code: ["6 位验证码", "6-digit code"],
     send: ["获取验证码", "Send code"], sent: ["请查看新联系方式收到的验证码。", "Check your new contact for the code."],
     testHint: ["请在后端控制台查看验证码。", "Check the server console for your code."],
+    delivery_failed: ["验证码发送失败，请稍后重试。", "Code delivery failed. Try again later."],
     newPassword: ["新密码", "New password"], confirm: ["确认新密码", "Confirm new password"],
     changePassword: ["修改密码", "Change password"], current: ["当前密码", "Current password"],
     revoke: ["保存后，其他设备需要重新登录。", "Saving signs you out on other devices."],
@@ -281,6 +282,9 @@
     invitationCount(user?.invitations);
     for (const key of ["email", "phone"]) $("#edit-" + key + " small").textContent = user ? user[key] || text("unbound") : "";
     $("#edit-primary small").textContent = user ? text(user.primaryChannel) : "";
+    $("#edit-phone").hidden = !flynAuth.phoneOtp && !user?.phone;
+    $("#edit-phone").disabled = !flynAuth.phoneOtp;
+    $("#edit-primary").hidden = !flynAuth.phoneOtp && !user?.phone;
     if (!user) {
       renderPins({});
       profile.querySelector("img").removeAttribute("src");
@@ -595,7 +599,7 @@
         const result = await flynAuth.submit("code", { channel, value: fields.value.value, purpose: "bind" });
         cooldowns.set(key, Date.now() + result.retryAfter * 1000);
         if (key !== address()) return;
-        hint.textContent = text(flynAuth.environment === "test" ? "testHint" : "sent");
+        hint.textContent = text(flynAuth.consoleCode(channel) ? "testHint" : "sent");
         fields.code.focus();
       } catch (reason) {
         if (reason.retryAfter) cooldowns.set(key, Date.now() + reason.retryAfter * 1000);

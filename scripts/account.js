@@ -31,6 +31,9 @@
     primary: ["主要联系方式", "Primary contact"], verified: ["已验证", "Verified"],
     code: ["6 位验证码", "6-digit code"], send: ["获取验证码", "Send code"], sending: ["发送中…", "Sending…"],
     sent: ["如该联系方式可用，验证码将在 5 分钟内有效。", "If eligible, your code is valid for 5 minutes."],
+    sentEmail: ["请查看邮箱和垃圾邮件文件夹，验证码 5 分钟内有效。", "Check your inbox and spam folder. The code expires in 5 minutes."],
+    phone_registration_disabled: ["暂时仅支持邮箱注册。", "Please register with email for now."],
+    sms_unavailable: ["短信验证暂不可用，请使用邮箱。", "SMS is unavailable. Please use email."],
     sentTest: ["请查看后端控制台，验证码 5 分钟内有效。若没有新验证码，请核对账号和操作。", "Check the server console. Codes last 5 minutes. If no code appears, check the account and action."],
     password: ["密码", "Password"], newPassword: ["新密码", "New password"], confirm: ["确认密码", "Confirm password"],
     passwordHint: ["至少 8 位", "At least 8 characters"], forgot: ["忘记密码？", "Forgot password?"],
@@ -120,7 +123,15 @@
     const byPassword = login && method === "password";
     const testing = flynAuth.environment === "test";
     heading.textContent = text(page);
-    $(".test-label").hidden = $("#test-hint").hidden = !testing;
+    const allowPhone = register ? flynAuth.phoneRegistration : flynAuth.phoneOtp;
+    if (!allowPhone) {
+      if (channel === "phone") contacts[0].querySelectorAll("input").forEach(input => input.value = "");
+      channel = "email";
+      extra = false;
+    }
+    $(".test-label").hidden = !testing;
+    $("#test-hint").hidden = !flynAuth.consoleCode(channel) && !(register && extra && flynAuth.consoleCode(opposite()));
+    $("#switch-channel").hidden = !allowPhone;
     form.hidden = false;
     $("#methods").hidden = !login;
     $("#methods").setAttribute("aria-label", text("signIn"));
@@ -130,7 +141,7 @@
     show(contacts[1], register && extra);
     $("#contact-title").textContent = text(channel);
     $("#switch-channel").textContent = text(channel === "email" ? "usePhone" : "useEmail");
-    $("#add-contact").hidden = !register;
+    $("#add-contact").hidden = !register || !allowPhone;
     $("#add-contact").textContent = text(extra ? "remove" : channel === "email" ? "addPhone" : "addEmail");
     $("#add-contact").setAttribute("aria-expanded", String(extra));
     setContact(contacts[0], channel);
@@ -199,7 +210,7 @@
         const result = await flynAuth.submit("code", { channel, value, purpose: purpose() });
         cooldowns.set(key, Date.now() + result.retryAfter * 1000);
         if (key !== cooldownKey(group)) return;
-        message(flynAuth.environment === "test" ? "sentTest" : "sent");
+        message(flynAuth.consoleCode(channel) ? "sentTest" : channel === "email" ? "sentEmail" : "sent");
         group.querySelector(".contact-code").focus();
       } catch (error) {
         if (error.retryAfter) cooldowns.set(key, Date.now() + error.retryAfter * 1000);

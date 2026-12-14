@@ -20,6 +20,7 @@ const flynAuth = (() => {
   icon.setAttribute("aria-hidden", "true");
   icon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>';
   let environment = "pending", user = null, pending, timer, revision = 0;
+  let features = {};
 
   function paint() {
     const en = html.lang.startsWith("en");
@@ -39,8 +40,10 @@ const flynAuth = (() => {
     return environment === "test" || environment === "production";
   }
 
-  function update(mode, profile) {
-    const changed = mode !== environment || JSON.stringify(user) !== JSON.stringify(profile);
+  function update(mode, profile, capabilities = features) {
+    const changed = mode !== environment || JSON.stringify(user) !== JSON.stringify(profile) ||
+      JSON.stringify(capabilities) !== JSON.stringify(features);
+    features = capabilities;
     environment = mode;
     html.dataset.backend = mode;
     user = profile;
@@ -51,7 +54,7 @@ const flynAuth = (() => {
 
   async function request(path, body) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), body ? 15000 : 3000);
+    const timeout = setTimeout(() => controller.abort(), path === "auth/code" ? 30000 : body ? 15000 : 3000);
     try {
       const response = await fetch(new URL(path, base), {
         ...(body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
@@ -78,7 +81,7 @@ const flynAuth = (() => {
             (!local && health.environment === "test")) throw new Error("unavailable");
         const state = await request("me");
         if (state.user !== null && !state.user?.id) throw new Error("unavailable");
-        if (revision === starting) update(health.environment, state.user);
+        if (revision === starting) update(health.environment, state.user, health.features ?? {});
       } catch {
         if (revision === starting) update("offline", null);
       } finally {
@@ -125,6 +128,9 @@ const flynAuth = (() => {
   }
   return { available, probe, submit, syncRequest,
     friends: payload => request("friends", payload),
+    get phoneRegistration() { return features.phoneRegistration === true && features.phoneOtp === true; },
+    get phoneOtp() { return features.phoneOtp !== false; },
+    consoleCode(channel) { return environment === "test" && (channel === "phone" || !features.emailDelivery || features.emailDelivery === "console"); },
     get coverUrl() { return user?.coverVersion ? new URL("me/cover?v=" + encodeURIComponent(user.coverVersion), base).href : null; },
     get user() { return user; }, get environment() { return environment; } };
 })();
