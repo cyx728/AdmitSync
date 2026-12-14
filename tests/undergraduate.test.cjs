@@ -12,6 +12,7 @@ function official(id, url) {
   const { hostname, protocol } = new URL(url);
   assert.equal(protocol, "https:");
   const domain = new URL(institutions[id].homepage).hostname.replace(/^(?:www|en|new|twin-cities)\./, "");
+  if (id === "berklee" && hostname === "www.berklee.edu") return;
   if (id === "washu" && hostname === "bulletin.wustl.edu") return;
   assert.ok(hostname === domain || hostname.endsWith("." + domain), id + " " + url);
 }
@@ -80,12 +81,49 @@ test("programs retain course associations across different official catalog form
     ["mit", "Computer Science and Engineering (Course 6-3)", "6.1010", "Fundamentals of Programming"],
     ["hkust", "BEng in Computer Science", "COMP 1023", "Introduction to Python Programming"],
     ["usyd", "Data Science · Table A (2026)", "DATA1001", "Foundations of Data Science"],
-    ["mcgill", "Major Mathematics (BSc)", "MATH 133", "Linear Algebra and Geometry"],
+    ["mcgill", "Major Mathematics (B. Sc.)", "MATH 133", "Linear Algebra and Geometry"],
   ]) {
     const { courses, links } = require(join(folder, id + ".json"));
     const position = index[id].programs.find(p => p[0] === program)[4];
     assert.ok(links[position].some(i => courses[i][0] === code && courses[i][1] === title), program);
   }
-  assert.equal(index.mit.programs.length, 55);
-  assert.ok(index.mit.programs.every(p => p[3] > 0));
+  const charts = index.mit.programs.filter(p => p[2].includes("/degree-charts/"));
+  assert.equal(charts.length, 55);
+  assert.ok(charts.every(p => p[3] > 0));
+  assert.ok(index.mit.programs.some(p => p[2].includes("/subjects/") && p[3]));
+  for (const [id, pattern] of [
+    ["cornell", /^[A-Z]+ [1-4]\d{3}$/],
+    ["uw", / [1-4]\d{2}$/],
+    ["wesleyan", /^[A-Z]+[1-4]\d{2}/],
+  ]) {
+    const { courses } = require(join(folder, id + ".json"));
+    for (const [code] of courses) assert.match(code, pattern, id + " " + code);
+  }
+});
+
+test("schools without program details have separate course selections, excluding AP rules", () => {
+  for (const s of schools) {
+    if (s.graduate || index[s.id].count) continue;
+    const selections = s.entries.filter(entry => !entry.ap && entry.name);
+    assert.ok(selections.length, s.id);
+    for (const entry of selections) {
+      assert.ok(fields[entry.field] && entry.name[1], s.id);
+    }
+    official(s.id, s.courseSource || s.catalog || s.source);
+  }
+});
+
+test("handbook pages stay associated with their own degrees", () => {
+  const details = index.cuhk.programs.filter(p => p[3]);
+  assert.deepEqual(details.map(p => Number(new URL(p[2]).hash.split("=")[1])).sort((a, b) => a - b),
+    [41, 44, 49, 53, 58, 63]);
+  const { courses, links } = require(join(folder, "cuhk.json"));
+  const contains = (program, code) => {
+    const row = details.find(p => p[0].startsWith(program));
+    return links[row[4]].some(id => courses[id][0] === code);
+  };
+  assert.ok(contains("Hospitality", "HTMG4528"));
+  assert.ok(!contains("Quantitative Finance", "HTMG4528"));
+  assert.equal(index.osaka.programs.filter(p => p[3]).length, 3);
+  assert.ok(index.edinburgh.programs.every(p => !/\bPGDE\b/.test(p[0])));
 });

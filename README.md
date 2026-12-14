@@ -18,12 +18,12 @@ Flyn 飞临 是面向国际申请者的申请信息索引。它把各项目的�
 
 ### 本科专业与课程
 
-[分专业目录](pages/university-courses.html?view=programs)单独整理校方培养方案、院系课程目录和本科课表。选定学校可按专业、课程原名和课号搜索，例如[香港科技大学的 COMP 1023](pages/university-courses.html?view=programs&school=hkust&q=COMP%201023)。[仅看有课程明细的目录](pages/university-courses.html?view=programs&detail=courses)会排除仅提供官网链接的项目。
+[分专业目录](pages/university-courses.html?view=programs)单独整理校方培养方案、院系课程目录和本科课表。选定学校可按专业、课程原名和课号搜索，例如[香港科技大学的 COMP 1023](pages/university-courses.html?view=programs&school=hkust&q=COMP%201023)。[仅看有课程明细的目录](pages/university-courses.html?view=programs&detail=courses)会排除仅提供官网链接的项目。未核对到分专业课表的学校仍可检索[课程选录](pages/university-courses.html?view=programs&detail=samples)，这些选录不计入分专业明细。
 
 - 2026-12-14 整理。范围不完整，含不同学年的培养方案、选修清单、跨专业课程和部分往年手册。专业类型由站点为检索归类。请按入学年度查看校方原文，确认课程层次、必修与选修、学期安排和专业限制。分专业数据与原有课程选录存在重叠，两者数量不能相加。
-- [索引](data/undergraduate/index.json)使用地图学校 ID。`subjects` 标识以学科、院系或课程选录为主的资料。每个 `programs` 数组项依次记录校方名称、专业分类、原文 URL、站内课程数和关联表行号。没有明细时课程数为 0、行号为 `null`，不代表该校没有开课。
+- [索引](data/undergraduate/index.json)使用地图学校 ID。`subjects` 标识以学科、院系或课程选录为主的资料。`mixed` 标识同时提供专业和学科资料的学校。每个 `programs` 数组项依次记录校方名称、专业分类、原文 URL、站内课程数和关联表行号。没有明细时课程数为 0、行号为 `null`，不代表该校没有开课。
 - 选校搜索或展开时加载对应的 `data/undergraduate/<学校 ID>.json`。`links` 按专业列出 `courses` 中的行号，`courses` 每行是课号与官方课名。同校用课号去重，未列课号时按原名合并。目录统计为已收录记录数。
-- 维护时用 `python3 scripts/undergraduate_catalog.py 学校ID 本地官网快照` 预览提取结果。HTML 依赖 lxml，香港科技大学的专业要求 PDF 使用 pdfplumber。校对页面和提取结果后，追加 `--update "索引中的原文URL"` 可替换对应条目并重建关联和版本号。官网版式不同的学校需按来源适配解析规则。
+- 维护时用 `python3 scripts/undergraduate_catalog.py 学校ID 本地官网快照` 预览提取结果。HTML 依赖 lxml，PDF 使用 pdfplumber，Trinity College 的双栏手册使用 pypdfium2。同一手册列出多个专业时，预览需用 `--source "索引中的原文URL"` 指定专业对应的起始页。校对页面和提取结果后，追加 `--update "索引中的原文URL"` 可替换对应条目并重建关联和版本号。官网版式不同的学校需按来源适配解析规则。
 - 运行 `node --test tests/undergraduate.test.cjs tests/university-courses.test.cjs` 校验来源域名、课程关联、去重、文件版本、AP 规则及导航。
 
 ## 真实录取案例

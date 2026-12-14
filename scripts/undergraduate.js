@@ -38,12 +38,12 @@ const undergraduate = (() => {
     const total = withCourses.reduce((sum, item) => sum + item.count, 0).toLocaleString("en-US");
     const programs = sources.reduce((sum, item) => sum + (item.programs?.length || 0), 0).toLocaleString("en-US");
     document.querySelector("#coverage").textContent = t(
-      `${schools.length} 所院校提供官网资料，${indexed} 所列出 ${programs} 个专业、方向与学科，其中 ${withCourses.length} 所可查 ${total} 条本科课程明细。`,
-      `University sources for ${schools.length} institutions. Browse ${programs} programs and subjects at ${indexed} institutions, with ${total} course records at ${withCourses.length}.`);
+      `${schools.length} 所院校提供官网资料，${indexed} 所列出 ${programs} 个专业、方向与学科。其中 ${withCourses.length} 所可查 ${total} 条本科课程明细，另 ${schools.length - withCourses.length} 所可查课程选录。`,
+      `University sources for ${schools.length} institutions. Browse ${programs} programs and subjects at ${indexed} institutions, with ${total} course records at ${withCourses.length}. Selected courses are available at ${schools.length - withCourses.length} more.`);
     document.querySelector("#course-help summary").textContent = t("课程范围与统计方式", "Coverage and counting");
     document.querySelector("#course-help p").textContent = t(
-      "本次整理于 2026-12-14，仅收录部分课程。按校方培养方案、选课清单或院系目录整理，包含可选课、跨专业课程及本科生可选的高阶课程。按校内课号去重，缺少课号时按原名合并。学科分类供检索使用。课程所属学年、必修与选修、实际开课和先修条件请核对原文。仅有官网链接的项目未计入课程数。",
-      "Partial coverage, compiled on 2026-12-14. Degree plans and subject listings can include electives, shared courses and advanced options. Records are counted once per institution by code or, without a code, title. Fields are search aids. Check official pages for years, availability, requirements and prerequisites. Link-only programs do not add to course counts.");
+      "2026-12-14 整理，覆盖部分课程。课程选录来自原课程页，未计入分专业明细。按校方培养方案、选课清单或院系目录整理，包含可选课、跨专业课程及本科生可选的高阶课程。按校内课号去重，缺少课号时按原名合并。学科分类供检索使用。课程所属学年、必修与选修、实际开课和先修条件请核对原文。仅有官网链接的项目未计入课程数。",
+      "Partial coverage, compiled on 2026-12-14. Selected courses are counted separately. Degree plans and subject listings can include electives, shared courses and advanced options. Records are counted once per institution by code or, without a code, title. Fields are search aids. Check official pages for years, availability, requirements and prerequisites. Link-only programs do not add to course counts.");
     form.classList.add("program-filters");
     for (const select of form.querySelectorAll("select")) {
       select.disabled = ![region, school, field, detail].includes(select);
@@ -60,25 +60,30 @@ const undergraduate = (() => {
     choices(region, t("大学地区", "Region"), Object.entries(data.regions));
     choices(field, t("专业类型", "Field of study"), Object.entries(fields));
     choices(detail, t("收录范围", "Coverage"), [
-      ["courses", ["有课程明细", "With course lists"]], ["links", ["仅官网入口", "Official links only"]],
+      ["courses", ["分专业或学科明细", "Program or subject courses"]],
+      ["samples", ["仅课程选录", "Selected courses only"]],
+      ["links", ["仅官网入口", "Official links only"]],
     ]);
     function schoolChoices(value) {
       const options = schools.filter(s => !region.value || s.region === region.value)
         .map(s => [s.id, s.name]).sort((a, b) => local(a[1]).localeCompare(local(b[1]), document.documentElement.lang));
       choices(school, t("大学", "University"), options, value);
     }
+    function programName(name) {
+      return name.replace(/^Subject · /, t("学科目录 · ", "Subject · "));
+    }
     function inScope([, tags, , count]) {
-      return (!field.value || tags.includes(field.value)) &&
+      return detail.value !== "samples" && (!field.value || tags.includes(field.value)) &&
         (!detail.value || Boolean(count) === (detail.value === "courses"));
     }
     function programChoices(value) {
       const programs = catalog[school.value]?.programs || [];
-      major.disabled = !programs.length;
-      major.parentElement.hidden = major.disabled;
       const choicesByProgram = programs.filter(inScope).map(([name, , url, count]) => {
-        const label = count ? name + " · " + count : name;
+        const label = programName(name) + (count ? " · " + count : "");
         return [url, [label, label]];
       });
+      major.disabled = !choicesByProgram.length;
+      major.parentElement.hidden = major.disabled;
       choices(major, t("具体专业或学科", "Program or subject"), choicesByProgram, value);
     }
     schoolChoices(params.get("school"));
@@ -93,13 +98,13 @@ const undergraduate = (() => {
       const header = node("div", "program-title");
       const link = externalLink(source, t("校方原文 ↗", "Official page ↗"));
       if (!count) {
-        header.append(node("span", "", name), link);
+        header.append(node("span", "", programName(name)), link);
         item.append(header);
         return item;
       }
       const toggle = node("button", "program-toggle");
       toggle.type = "button";
-      toggle.append(node("span", "", name), node("small", "", matching
+      toggle.append(node("span", "", programName(name)), node("small", "", matching && matching.length !== count
         ? t(`${matching.length} / ${count} 门`, `${matching.length} of ${count} courses`)
         : t(`${count} 门`, `${count} courses`)));
       header.append(toggle, link);
@@ -140,15 +145,16 @@ const undergraduate = (() => {
       return item;
     }
 
-    function group({ s, items, table, fallback }) {
+    function group({ s, items, table, samples }) {
       const section = node("section", "course-group");
       const head = node("header");
       const title = node("h2", "", local(s.name));
       title.append(node("small", "", local(data.regions[s.region])));
       const heading = node("div");
       heading.append(title);
-      if (!fallback) {
-        const scope = catalog[s.id].subjects ? t("按学科或院系整理", "Subject or department listings")
+      if (items.length) {
+        const scope = catalog[s.id].mixed ? t("专业与学科目录", "Programs and subject listings")
+          : catalog[s.id].subjects ? t("按学科或院系整理", "Subject or department listings")
           : t("按专业或方向整理", "Program or track listings");
         const n = items.filter(([program]) => program[3]).length;
         heading.append(node("small", "", scope + t(` · ${items.length} 项，${n} 项有明细`, ` · ${n} of ${items.length} with courses`)));
@@ -161,12 +167,22 @@ const undergraduate = (() => {
       links.append(original);
       head.append(heading, links);
       section.append(head);
-      if (fallback) {
+      if (samples.length) {
+        const list = node("ul");
+        const courses = samples.map(entry => [entry.code || "", entry.name[1]]);
+        const name = t("课程选录 · 未核对专业归属", "Selected courses · Program affiliation unverified");
+        const program = [name, [], s.courseSource || s.catalog || s.source, courses.length, 0];
+        const records = { courses, links: [courses.map((_, i) => i)] };
+        list.append(programRow(s, program, records, school.value || q.value ? records.links[0] : null));
+        section.append(list);
+      }
+      if (!items.length && !samples.length) {
         const info = node("p", "program-empty", t("尚未整理分专业课表。", "Program details are not yet indexed. "));
         if (!source) info.append(externalLink(s.catalog || s.courseSource || s.source, t("查看已有校方资料 ↗", "Available university source ↗")));
         section.append(info);
         return section;
       }
+      if (!items.length) return section;
       const list = node("ul");
       const more = node("button", "course-more");
       let shown = 0;
@@ -196,10 +212,10 @@ const undergraduate = (() => {
       q.setAttribute("aria-label", q.placeholder);
       const words = q.value.split(/\s+/).map(normalize).filter(Boolean);
       const groups = [];
-      let detailCount = 0, totalCount = 0, failed = false;
+      let detailCount = 0, totalCount = 0, sampleCount = 0, failed = false;
       let table;
       const selected = catalog[school.value];
-      if (words.length && selected?.count && detail.value !== "links") {
+      if (words.length && selected?.count && (!detail.value || detail.value === "courses")) {
         status.textContent = t("正在查找课程…", "Searching courses…");
         try {
           table = await load(school.value + ".json?v=" + selected.version);
@@ -234,14 +250,22 @@ const undergraduate = (() => {
           items.push([program, matching]);
           if (count) detailCount++;
         }
-        const fallback = !listings.length && !field.value && !query.length && detail.value !== "courses";
-        if (items.length || fallback) groups.push({ s, items, table, fallback });
+        const showSamples = !catalog[s.id].count && !major.value && (!detail.value || detail.value === "samples");
+        const samples = showSamples ? s.entries.filter(entry => !entry.ap && entry.name &&
+          (!field.value || field.value === entry.field) &&
+          (!query.length || school.value && query.every(word => entry.search.some(term => term.includes(word))))) : [];
+        sampleCount += samples.length;
+        const guide = !listings.length && !field.value && !query.length && detail.value === "links";
+        if (items.length || samples.length || guide) groups.push({ s, items, table, samples });
         totalCount += items.length;
       }
-      groups.sort((a, b) => Number(Boolean(b.items[0]?.[0][3])) - Number(Boolean(a.items[0]?.[0][3])) || a.fallback - b.fallback);
+      groups.sort((a, b) => Number(Boolean(b.items[0]?.[0][3])) - Number(Boolean(a.items[0]?.[0][3])) ||
+        Number(!a.items.length) - Number(!b.items.length));
+      const sampleLabel = sampleCount ? t(` · ${sampleCount} 门课程选录`, ` · ${sampleCount} selected courses`) : "";
       status.textContent = failed ? t("课表读取失败，当前仅搜索专业名称。", "Course search unavailable. Showing program matches.")
+        : groups.length && !totalCount ? t(`${groups.length} 所院校`, `${groups.length} ${groups.length === 1 ? "institution" : "institutions"}`) + sampleLabel
         : groups.length ? t(`${groups.length} 所院校 · ${totalCount} 个专业与学科 · ${detailCount} 个有课程明细`,
-          `${groups.length} ${groups.length === 1 ? "institution" : "institutions"} · ${totalCount} programs and subjects · ${detailCount} with courses`)
+          `${groups.length} ${groups.length === 1 ? "institution" : "institutions"} · ${totalCount} programs and subjects · ${detailCount} with courses`) + sampleLabel
           : t("未找到匹配的目录记录，可放宽筛选条件。", "No matching programs. Try broader filters.");
       results.replaceChildren();
       const more = node("button", "more-schools");
