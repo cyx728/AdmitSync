@@ -1,7 +1,7 @@
-import { startFlight } from "./flight.js?v=66fab406499f";
+import { startFlight } from "./flight.js?v=a84b9b65ab83";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
-import { startParallax } from "./parallax.js?v=b6d3e6436c54";
+import { startParallax } from "./parallax.js?v=1d6af9fd37b8";
 import { tiltControl } from "./tilt.js?v=4734c460a0c7";
 import { mountOrbit } from "./orbit.js?v=a1c4ac315fcd";
 
@@ -176,7 +176,7 @@ function mountStills(flight) {
       });
     }
   },{rootMargin:"550px 0px"});
-  flight?.observe(document.querySelector("#summer canvas.art"));
+  flight?.observe(document.querySelector("#summer .art"));
   observer.observe(document.getElementById("about"));
   function watchMarkers() {
     if(compact.matches) return;

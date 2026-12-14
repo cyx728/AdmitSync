@@ -60,7 +60,7 @@ function landing(section,compact,portrait,top,height,width) {
     const y=copy.bottom+scrollY+span*.73+22;
     return [width*(wide ? .072 : .155),Math.min(top+height-span*.6,y+(wide ? height*.1 : 0)),span];
   }
-  const image=section.querySelector(id==="other" ? ".art" : "canvas.art");
+  const image=section.querySelector(id==="other" || id==="summer" ? ".art" : "canvas.art");
   const point=artwork[id==="intro" && portrait?"portrait":id];
   if(!image || !point) {
     const [x,y,span]=(compact?smallAnchors:anchors)[id] ?? [.5,.67,.08];
