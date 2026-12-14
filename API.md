@@ -15,7 +15,7 @@
 
 页面首先调用 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，且环境为 test 或 production。随后请求 `GET me`。两者通过后才显示账号功能。单次探测请求超时为 3 秒。网络错误或响应不符合约定时，表单会隐藏，直接访问账号页也只显示返回首页的提示。
 
-从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。
+从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook、graph 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 或 graph 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。Graph 只由后端调用，前端不接触发件账号和授权凭据。请求成功仅表示受理，邮件可能延迟到达。
 
 在控制台可用 `document.documentElement.dataset.backend` 查看 pending、offline、test 或 production。页面可见时，已连接每 30 秒复查，本地离线每 8 秒重试，HTTPS 离线每 60 秒重试。恢复网络、切回标签页也会触发检查。
 
