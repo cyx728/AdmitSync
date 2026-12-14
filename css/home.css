@@ -97,9 +97,15 @@ button:active, .actions a:active { transform: scale(.97); }
 .copy { position: relative; text-wrap: balance; }
 .copy h1, .copy h2, .copy p { margin: 0; }
 .copy h1 {
+  font-family: "Apple Chancery", "URW Chancery L", "Monotype Corsiva", cursive;
   font-size: clamp(72px, min(8.4vw, 13svh), 144px);
-  line-height: 1.08; letter-spacing: -.048em; font-weight: 700;
-  padding-right: .06em;
+  font-weight: 700;
+  font-style: italic;
+  font-synthesis: weight style;
+  line-height: 1.08;
+  letter-spacing: .04em;
+  text-align: center;
+  padding-bottom: .2em; /* Leave room for the long descender in Apple Chancery. */
 }
 .copy h2 { font-weight: 700; font-size: clamp(44px, min(5.3vw, 9svh), 94px); line-height: 1.13; letter-spacing: -.045em; }
 .copy h2:lang(en) { letter-spacing: -.035em; }
