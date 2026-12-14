@@ -1,7 +1,7 @@
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
-import { flightTrack, aimPlane, foldAngle } from "./flight-heading.js?v=30f7539fde6a";
-import { orbitDock } from "./orbit.js?v=be5da4f84cf9";
+import { flightTrack, aimPlane, foldAngle, upperHeading, turnHeading } from "./flight-heading.js?v=f449cf347158";
+import { orbitDock } from "./orbit.js?v=177fc4579059";
 import { followScroll } from "./flight-timing.js?v=1a20d00a5045";
 
 const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
@@ -11,9 +11,9 @@ const mix=(a,b,t)=>a+(b-a)*t;
 // The angle is only a fallback for an initial deep link or reduced motion.
 // Ordinary turns keep the actual arrival heading.
 const docks={
-  intro: [.32,.67,0], us:[.79,.125,15], hk:[.145,.685,169],
-  uk:[.735,.15,9], other:[.235,.83,-21], summer:[.81,.285,21],
-  flags:[.085,.455,164], map:[.86,.165,12], about:[.115,.56,-173],
+  intro: [.5,.67,0], us:[.79,.125,15], hk:[.145,.685,169],
+  uk:[.735,.15,9], other:[.235,.83,21], summer:[.81,.285,21],
+  flags:[.085,.455,164], map:[.86,.165,12], about:[.115,.56,173],
 };
 export const restAngle=id=>docks[id][2]*Math.PI/180;
 
@@ -80,7 +80,7 @@ export function landing(section,compact,portrait,top,height,width) {
   const pinned=section.querySelector(".pinned-countdowns:not([hidden])");
   const size=pinned ? Math.min(115,width*.24) : Math.min(span*sx,width*.87,height*.78);
   if(pinned) return [width*.26,top+height-44,size];
-  const px=Math.max(size*.53,width*x);
+  const px=width*x;
   const py=box.top+scrollY+(box.height-h*sy)*v+cy*sy;
   const minimum=copy.bottom+scrollY+size*.21+9;
   return [px,clamp(py,minimum,top+height-size*.23),size];
@@ -171,7 +171,7 @@ export function startFlight() {
   if(renderer.extensions.has("KHR_parallel_shader_compile")) renderer.compile(scene,camera);
   let stops=[],path=[],bounds=[],width,height,top;
   let frame=0,last=0,dirty=true,tx=0,ty=0,mx=0,my=0;
-  let previousPose="",idleTimer,flightTime=0,heroRest=1;
+  let previousPose="",idleTimer,flightTime=0,heroRest=1,heading;
   function layout() {
     dirty=false;
     width=document.documentElement.clientWidth;
@@ -248,13 +248,19 @@ export function startFlight() {
     heroRest=p===0 ? (quiet ? 1 : Math.min(1,heroRest+dt/230)) : 0;
     const hero=ease(heroRest);
     const aim=quiet ? 0 : hero;
-    const bearing=dock===0 ? foldAngle(plane) : restAngle(scenes[dock].id);
+    const bearing=orbiting ? upperHeading(orbit.tangent.x,orbit.tangent.y) :
+      dock===0 ? foldAngle(plane) : restAngle(scenes[dock].id);
     const pose=track(p,x,h,now,bearing,quiet || resized || orbiting,sample);
+    if(heading===undefined || quiet || resized || orbiting || heroRest===1) heading=bearing;
+    else {
+      heading=turnHeading(heading,pose.heading,dt);
+      if(heading!==pose.heading) wake();
+    }
     if(aim) flightTime+=dt/1000;
     const drift=aim*Math.PI/180;
     const roll=.27*arc+.10*aim*my+drift*.55*Math.sin(flightTime*.93);
     const pitch=.22*arc+.17*aim*mx+drift*.35*Math.sin(flightTime*.76);
-    aimPlane(plane,pose.heading,roll,pitch);
+    aimPlane(plane,heading,roll,pitch);
     if(hero) {
       // The original hero uses the untrimmed paper model and ZXY controls.
       const z=aim*(.054*mx-.127*my)+drift*.42*Math.sin(flightTime*1.19);

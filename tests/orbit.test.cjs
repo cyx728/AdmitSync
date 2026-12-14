@@ -77,7 +77,7 @@ test("the centre dock keeps the downward heading on arrival and departure", asyn
   assert.ok(dock.z>150);
 });
 
-test("both orbital gliders follow the 3D tangent through the front and back of the globe", async () => {
+test("both orbital gliders preserve depth and face above the horizon throughout a lap", async () => {
   const {orbitPath,orbitPilot} = await orbit;
   const path = orbitPath(await spinningEarth());
   for(const mobile of [false,true]) {
@@ -89,7 +89,8 @@ test("both orbital gliders follow the 3D tangent through the front and back of t
       const tangent = path.getTangentAt(i/128);
       aim(tangent,.19*Math.sin(2*Math.PI*i/128));
       const nose=forward.clone().applyQuaternion(plane.quaternion);
-      assert.ok(nose.dot(tangent)>.999999);
+      assert.ok(nose.y>=-1e-7);
+      assert.ok(nose.distanceTo(tangent.clone().setY(Math.abs(tangent.y)))<1e-6);
     }
   }
 });

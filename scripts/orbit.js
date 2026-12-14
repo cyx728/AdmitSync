@@ -3,6 +3,7 @@ import { flightModel, lightAircraft } from "./dioramas.js?v=486e21045b61";
 import { rotatingEarth, earthView } from "./satellite-earth.js?v=4603cca9f495";
 
 import { flightSpeed } from "./flight-timing.js?v=1a20d00a5045";
+import { upperHeading } from "./flight-heading.js?v=f449cf347158";
 
 const tau=2*Math.PI;
 export const lapSeconds=3.6/flightSpeed;
@@ -48,9 +49,10 @@ export function orbitPilot(mobile) {
   const forward=new T.Vector3().fromBufferAttribute(keel,1)
     .sub(new T.Vector3().fromBufferAttribute(keel,0)).normalize();
   const trim=new T.Quaternion().setFromUnitVectors(forward,new T.Vector3(1,0,0));
-  function aim(tangent,roll=0) {
-    plane.rotation.set(roll,-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y)),
-      Math.atan2(tangent.y,tangent.x),"ZYX");
+  function aim(tangent,roll=0,tilt=0,steer=0) {
+    const heading=T.MathUtils.clamp(upperHeading(tangent.x,tangent.y)+steer,0,Math.PI);
+    const pitch=-Math.atan2(tangent.z,Math.hypot(tangent.x,tangent.y));
+    plane.rotation.set(roll,pitch+tilt,heading,"ZYX");
     plane.quaternion.multiply(trim);
   }
   return {plane,aim};
@@ -187,17 +189,16 @@ async function compose() {
     curve.getPointAt(progress,plane.position);
     pose.plane=plane;
     const tangent=curve.getTangentAt(progress,pose.tangent);
-    // Keep the nose on the tangent through touchdown. Only then blend
-    // in the small pointer-controlled turns and vertical drift.
+    // Blend in pointer steering and vertical drift only after touchdown.
     rest=progress===1 ? Math.min(.45,rest+dt) : 0;
     const idle=T.MathUtils.smoothstep(rest,0,.45);
     const follow=quiet ? 1 : 1-Math.exp(-dt*6);
     pitch+=follow*((quiet?0:ty)-pitch);
     yaw+=follow*((quiet?0:tx)-yaw);
     const t=quiet?0:seconds;
-    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21));
-    plane.rotateY(idle*(.17*yaw+.013*Math.sin(t*.73)));
-    plane.rotateZ(idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
+    aim(tangent,.19*Math.sin(progress*tau)+.10*pitch+.014*Math.sin(t*1.21),
+      idle*(.17*yaw+.013*Math.sin(t*.73)),
+      idle*(.054*yaw-.127*pitch+.009*Math.sin(t*1.19)));
     plane.position.y+=quiet ? 0 : idle*1.5*Math.sin(t*1.32);
     plane.scale.setScalar(57*(1+plane.position.z*.00062));
     if(shared) wake.update(progress,t,plane);

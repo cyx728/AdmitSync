@@ -13,9 +13,17 @@ export function aimPlane(plane,heading,roll,pitch) {
   plane.rotateZ(-foldAngle(plane));
 }
 
-// The model uses positive Y up, while screen coordinates increase down.
-// Keep the last course when scrolling stops. A reversal flips the tangent
-// immediately and starts a new trail at the turning point.
+// Reflect descents above the horizon. Right, up and left correspond to
+// 0, PI/2 and PI in the model, independent of the screen's Y convention.
+export const upperHeading=(dx,dy)=>Math.atan2(Math.abs(dy),dx);
+
+// Interpolate in the upper half-circle, including a full left/right reversal.
+export function turnHeading(from,to,ms) {
+  const step=Math.PI*ms/180;
+  return from<to ? Math.min(to,from+step) : Math.max(to,from-step);
+}
+
+// Keep the last course at rest and restart the trail on reversal.
 export function flightTrack() {
   const points=[];
   let previous,heading,direction=0;
@@ -25,7 +33,7 @@ export function flightTrack() {
     if(reset || !previous || Math.abs(p-previous.p)>.5) {
       points.length=0;
       direction=0;
-      heading=bearing;
+      heading=Math.abs(bearing);
     } else {
       const sign=Math.sign(p-previous.p);
       if(sign && direction && sign!==direction) points.length=0;
@@ -35,7 +43,7 @@ export function flightTrack() {
         // At an exact stop the next leg may already have been selected.
         // In that case use the final displacement on the incoming leg.
         heading=distance && tangent && Math.hypot(tangent.dx,tangent.dh)>.0001 ?
-          Math.atan2(-sign*tangent.dh,sign*tangent.dx) : Math.atan2(-dy,dx);
+          upperHeading(sign*tangent.dx,tangent.dh) : upperHeading(dx,dy);
         if(!points.length) points.push(previous);
         points.push(here);
       }
