@@ -1,4 +1,4 @@
-import { chapterMs } from "./flight-timing.js?v=d6b472befa3d";
+import { chapterMs } from "./flight-timing.js?v=cfec6cae8535";
 
 // Only wheel-driven chapter changes need custom timing. Leave touch, keyboard,
 // hash navigation and scrolling within taller chapters to the browser.
@@ -30,18 +30,13 @@ import { chapterMs } from "./flight-timing.js?v=d6b472befa3d";
     const span = Math.min(1, Math.abs(to - from) / (innerHeight - mast.offsetHeight));
     const time = chapterMs * Math.sqrt(span);
     const start = performance.now();
-    let previous = start;
-    let elapsed = 0;
     direction = Math.sign(to - from);
     root.setAttribute("data-chapter-turn", "");
     // Mandatory CSS snapping would pull each intermediate frame back to a stop.
     root.style.scrollSnapType = "none";
     function step(now) {
-      // A late frame while a scene loads should not skip most of the glide.
-      elapsed += Math.max(0, Math.min(90, now - previous));
-      previous = now;
-      // Keep slow image decodes from extending a full turn beyond 2.8s.
-      const t = Math.min(1, Math.max(elapsed / time, (now - start) / (time + 400)));
+      // Keep the plane and chapter on one clock even if a frame is late.
+      const t = Math.max(0, Math.min(1, (now - start) / time));
       // Gentle take-off and landing without rushing through the middle.
       const progress = t * t * (3 - 2 * t);
       window.scrollTo({ top: from + (to - from) * progress, behavior: "instant" });

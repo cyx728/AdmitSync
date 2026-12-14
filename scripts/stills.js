@@ -1,4 +1,4 @@
-import { startFlight } from "./flight.js?v=8e491defda84";
+import { startFlight } from "./flight.js?v=ec33ce7dcd86";
 import * as T from "../assets/vendor/three/three.module.min.js";
 import { buildDiorama, disposeScene } from "./dioramas.js?v=486e21045b61";
 import { startParallax } from "./parallax.js?v=921c67ea7238";

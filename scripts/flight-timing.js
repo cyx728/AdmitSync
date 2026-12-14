@@ -1,4 +1,4 @@
-export const chapterMs = 2400;
+export const chapterMs = 1200;
 
 // Native touch, keyboard and anchor scrolling can finish before the aircraft.
 // Limit travel to one chapter per glide, without queuing skipped chapters.

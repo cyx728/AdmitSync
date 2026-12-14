@@ -93,15 +93,15 @@ test("both gliders point along the flight path even when banking", async () => {
   }
 });
 
-test("a quick page turn starts a direct 2.4 second glide with no wait or extra orbit", async () => {
+test("a quick page turn starts a direct 1.2 second glide with no wait or extra orbit", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
   const step=globeDeparture();
   assert.equal(step(280,700,true,0),null);
   assert.equal(step(0,700,true,5),null);
-  for(let t=0;t<2400;t+=50) {
-    assert.deepEqual(step(700,700,true,10+t),{fly:t/2400,moving:true});
+  for(let t=0;t<1200;t+=50) {
+    assert.deepEqual(step(700,700,true,10+t),{fly:t/1200,moving:true});
   }
-  assert.equal(step(700,700,true,2410),null);
+  assert.equal(step(700,700,true,1210),null);
   assert.equal(step(700,700,true,8000),null);
 });
 
@@ -122,7 +122,7 @@ test("a partial drag starts the glide, pauses in place and resumes without jumpi
   read(0,800,true,0);
   assert.equal(read(80,800,true,10).fly,0);
   assert.ok(read(80,800,true,30).fly>0);
-  assert.ok(read(80,800,true,170).moving);
+  assert.ok(read(80,800,true,100).moving);
   for(let t=270;t<6000;t+=100) assert.deepEqual(read(80,800,true,t),{fly:.1,moving:false});
   const resumed=read(800,800,true,6110);
   assert.ok(resumed.moving && resumed.fly>.1 && resumed.fly<.25);

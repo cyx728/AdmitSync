@@ -31,25 +31,25 @@ for(const {width,seam,us,hk,start,end} of layouts) {
   });
 }
 
-test("native scroll glides for 2.4s, reverses in place and skips distant stops", async () => {
+test("native scroll glides for 1.2s, reverses in place and skips distant stops", async () => {
   const {followScroll}=await import("../scripts/flight-timing.js");
   const glide=followScroll();
   assert.equal(glide(2,0),2);
-  for(let t=100;t<=2400;t+=100) {
-    assert.ok(Math.abs(glide(3,t)-(2+t/2400))<1e-9);
+  for(let t=100;t<=1200;t+=100) {
+    assert.ok(Math.abs(glide(3,t)-(2+t/1200))<1e-9);
   }
-  assert.ok(glide(2,2500)<3);
-  assert.equal(glide(3,2600),3);
-  assert.equal(glide(7,2700),7);
-  assert.equal(glide(6,2800,true),6);
+  assert.ok(glide(2,1300)<3);
+  assert.equal(glide(3,1400),3);
+  assert.equal(glide(7,1500),7);
+  assert.equal(glide(6,1600,true),6);
 });
 
 test("a wheel turn carries the glider off the globe without a second delay",async()=>{
   const {globeDeparture}=await import("../scripts/flight.js");
   const glide=globeDeparture();
   glide(0,800,true,0,true);
-  assert.deepEqual(glide(400,800,true,1200,true),{fly:.5,moving:false});
-  assert.equal(glide(800,800,true,2400,true),null);
+  assert.deepEqual(glide(400,800,true,600,true),{fly:.5,moving:false});
+  assert.equal(glide(800,800,true,1200,true),null);
 });
 
 test("a narrow path clears stacked copy and returns to its original dock",async()=>{
