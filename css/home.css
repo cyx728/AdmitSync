@@ -232,8 +232,9 @@ button:active, .actions a:active { transform: scale(.97); }
 .reverse { justify-content: flex-end; }
 .reverse .art { left: 0; }
 .night { --tone: white; --button: white; --label: #101636; }
-#other { --paper: #e5f1ff; --tone: #0e234b; }
+#other { justify-content: flex-end; --paper: #e5f1ff; --tone: #0e234b; }
 #other .art {
+  left: 0; right: auto;
   width: min(52vw, var(--screen)); height: auto; aspect-ratio: 1; top: 50%; translate: 0 -50%;
   mask-image: radial-gradient(ellipse closest-side, black 79%, transparent 100%);
 }
@@ -584,6 +585,7 @@ button:active, .actions a:active { transform: scale(.97); }
    Loading the canvas must not change the position of the next chapter. */
 @media (max-width:800px) and (min-height:541px), (max-aspect-ratio:1/1) {
   .split { flex-direction: column; text-align: center; padding: min(8svh, 94px) var(--gutter) 0; }
+  #other { justify-content: flex-start; }
   .split .copy, #other .copy { width: 100%; }
   .scene-visual {
     display: block; order: 2; width: 100vw; flex: 1 0 120px; margin-top: 12px;

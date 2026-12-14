@@ -60,13 +60,13 @@ test("mobile crops clear both languages and never stretch the last row of the wa
   }
 });
 
-test("the wide-screen flight path stays to the right of the Central heading",async()=>{
+test("the wide-screen flight path clears the left edge of the Central heading",async()=>{
   const {harbourRoute}=await import("../scripts/flight.js");
-  const hk=[89,732,915,1165],end=[870,1040,98];
-  const path=harbourRoute([1357,150,82],end,[89,673,261,583],hk,1440,844);
+  const hk=[89,732,915,1165],end=[104,1390,89];
+  const path=harbourRoute([151,128,82],end,[89,673,261,583],hk,1440,844);
   for(let i=0;i<=500;i++) {
     const [x,y]=path.at(i/500);
-    if(y>=hk[2]) assert.ok(x-end[2]*.5>hk[1]);
+    if(y>=hk[2] && y<=hk[3]) assert.ok(x+path.span*.5<hk[0]);
   }
   assert.deepEqual(path.at(1).map(Math.round),end.slice(0,2));
 });

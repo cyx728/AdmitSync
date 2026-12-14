@@ -77,7 +77,7 @@ test("the centre dock keeps the downward heading on arrival and departure", asyn
   assert.ok(dock.z>150);
 });
 
-test("both gliders point along the flight path even when banking", async () => {
+test("both gliders keep a right-facing nose through the full orbit and settle on the title", async () => {
   const {orbitPath,orbitPilot} = await orbit;
   const path = orbitPath(await spinningEarth());
   for(const mobile of [false,true]) {
@@ -87,21 +87,26 @@ test("both gliders point along the flight path even when banking", async () => {
     const forward = nose.sub(plane.position.clone().fromBufferAttribute(keel,0)).normalize();
     for(let i=0;i<=128;i++) {
       const tangent = path.getTangentAt(i/128);
-      aim(tangent,.19*Math.sin(2*Math.PI*i/128));
-      assert.ok(forward.clone().applyQuaternion(plane.quaternion).dot(tangent)>.999999);
+      const bearing=1.25;
+      aim(tangent,.19*Math.sin(2*Math.PI*i/128),bearing,i===128 ? 1 : 0);
+      const nose=forward.clone().applyQuaternion(plane.quaternion);
+      assert.ok(nose.x>0);
+      if(i===128) assert.ok(Math.abs(Math.atan2(nose.y,nose.x)-bearing)<1e-6);
+      else assert.ok(nose.y*tangent.y>=-1e-9);
     }
   }
 });
 
-test("a quick page turn starts a direct 1.2 second glide with no wait or extra orbit", async () => {
+test("a quick page turn starts a direct 85% speed glide with no wait or extra orbit", async () => {
   const {globeDeparture}=await import("../scripts/flight.js");
   const step=globeDeparture();
   assert.equal(step(280,700,true,0),null);
   assert.equal(step(0,700,true,5),null);
-  for(let t=0;t<1200;t+=50) {
-    assert.deepEqual(step(700,700,true,10+t),{fly:t/1200,moving:true});
+  const {chapterMs}=await import("../scripts/flight-timing.js");
+  for(let t=0;t<chapterMs;t+=50) {
+    assert.deepEqual(step(700,700,true,10+t),{fly:t/chapterMs,moving:true});
   }
-  assert.equal(step(700,700,true,1210),null);
+  assert.equal(step(700,700,true,11+chapterMs),null);
   assert.equal(step(700,700,true,8000),null);
 });
 
@@ -173,7 +178,7 @@ test("each visit starts exactly one lap without resetting the Earth or wake cloc
   const {orbitMotion,lapSeconds} = await orbit;
   const advance = orbitMotion();
   assert.equal(advance(1,false,false).progress,0);
-  assert.equal(lapSeconds,3.6);
+  assert.equal(lapSeconds,3.6/.85);
   const firstFrame = advance(1/60,true,false);
   assert.ok(firstFrame.progress>.001);
   const halfway = advance(lapSeconds/2-1/60,true,false);
