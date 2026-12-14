@@ -89,7 +89,7 @@ const admitSync = (() => {
       region: "州／特区",
       collegeRank: "排名",
       enrollment: "确认入学",
-      universityTimelineHelp: "QS 为 2027 世界大学综合排名。U.S. News 采用 2027 美国最佳大学榜，综合性大学与文理学院分别排名。= 表示并列。约略日期和「最迟」日期沿用官网口径，滚动放榜见展开说明。点按时间节点可查来源及时间差。Flag 保存在当前浏览器。",
+      universityTimelineHelp: "QS 为 2027 世界大学综合排名。U.S. News 采用 2027 美国最佳大学榜，综合性大学与文理学院分别排名。= 表示并列。约略日期和「最迟」日期沿用官网口径，滚动放榜见展开说明。点按时间节点可查来源及时间差。标记自动保存在本机，登录后跨设备同步。",
       universityScope: "表内日期适用于所列校区的本科新生。专业补件、作品集、奖助学金和其他特殊申请路径可另设截止日，以招生办和申请门户公告为准。",
       universityFilterEmpty: "没有符合筛选条件的学校。可调整表头筛选。",
       universityNoScript: "请启用 JavaScript 查看学校和时间线。",
@@ -123,7 +123,7 @@ const admitSync = (() => {
       ukRegion: "地区",
       ukReply: "答复录取",
       ukScope: "各校中标有 10 月特殊专业期限的行，具体适用课程以 UCAS 和学校招生页为准。校内测试、作品集与面试可有独立日程。",
-      regionalTimelineHelp: "QS 为 2027 世界大学综合排名，= 表示并列。点按时间节点可查日期依据、当地时间与时间差。Flag 保存在当前浏览器。",
+      regionalTimelineHelp: "QS 为 2027 世界大学综合排名，= 表示并列。点按时间节点可查日期依据、当地时间与时间差。标记自动保存在本机，登录后跨设备同步。",
       flagComparison: "Flag 对比",
       flagComparisonTitle: "Flag 对比 | Flyn 飞临",
       flagHeading: "已标记项目对比",
@@ -133,7 +133,7 @@ const admitSync = (() => {
       flagCatalog: "来源表",
       flagType: "类型",
       flagSession: "答复／活动",
-      flagHelp: "时间节点保留原表的日期精度、当地时间和来源。标记保存在当前浏览器。",
+      flagHelp: "时间节点保留原表的日期精度、当地时间和来源。标记自动保存在本机，登录后跨设备同步。",
       flagNoScript: "请启用 JavaScript 查看已标记的项目。",
       flagEmpty: "还没有已标记的院校或项目。请在任一申请表中点按空心旗标。",
       flagFilterEmpty: "当前筛选下没有符合条件的已标记项目。",
@@ -151,7 +151,7 @@ const admitSync = (() => {
       aboutPurpose: "Flyn 飞临 面向国际申请者整理本科和夏校信息，把各项目的关键日期放在同一条时间线上，方便比较日程、发现时间冲突并核对申请要求。",
       aboutTimelineHeading: "申请时间线",
       aboutTimeline: "本科表覆盖美国、香港和英国的 2027 年秋季入学申请。美国夏校表可对照申请、放榜和活动日期。展开条目可查看双语说明，点按名称访问官网，点按「去申请」打开申请页。",
-      aboutComparison: "点按时间节点可查看当地时间及时间差。用 Flag 标记感兴趣的院校或项目，再打开 Flag 对比页在同一条时间轴上查看。标记保存在当前浏览器。",
+      aboutComparison: "点按时间节点可查看当地时间及时间差。用 Flag 标记感兴趣的院校或项目，再打开 Flag 对比页在同一条时间轴上查看。标记自动保存在本机，登录后跨设备同步。",
       aboutSourcesHeading: "数据与出处",
       aboutSources: "日期和项目说明来自主办方公布的材料。时间线保留原始日期精度，并在浮窗里提供出处。基于资料整理得出的项目分类或申请难度会标注为推断。",
       aboutProject: "Flyn 飞临 是可直接托管在 GitHub Pages 的静态站点。项目数据以 JSON 保存，与页面和应用脚本一起维护。",
@@ -183,7 +183,7 @@ const admitSync = (() => {
       difficulty: "申请难度",
       timeline: "时间线",
       timelineControls: "点按 ▸ 展开项目介绍，点按项目名称访问院校或主办方主页，点按「去申请」打开申请页。表头的筛选键可筛选和排序。",
-      timelineHelp: "悬停或点按可查看出处，时间节点同时显示时间差。Flag 标记保存在本浏览器。",
+      timelineHelp: "悬停或点按可查看出处，时间节点同时显示时间差。标记自动保存在本机，登录后跨设备同步。",
       filterLabels: "要显示的标签",
       selectAllLabels: "全选",
       selectNoLabels: "全不选",
@@ -253,7 +253,7 @@ const admitSync = (() => {
       region: "State/D.C.",
       collegeRank: "Rank",
       enrollment: "Reply",
-      universityTimelineHelp: "QS shows 2027 overall world ranks. U.S. News shows 2027 ranks for National Universities or National Liberal Arts Colleges, according to each school’s category. = marks a tie. Approximate dates and “by” dates follow the official wording. See expanded rows for rolling decisions. Select timeline points for sources and time differences. Flags are saved in this browser.",
+      universityTimelineHelp: "QS shows 2027 overall world ranks. U.S. News shows 2027 ranks for National Universities or National Liberal Arts Colleges, according to each school’s category. = marks a tie. Approximate dates and “by” dates follow the official wording. See expanded rows for rolling decisions. Select timeline points for sources and time differences. Flags are saved locally and sync across devices when signed in.",
       universityScope: "Dates apply to first-year applicants at the listed campuses. Check the admissions office and applicant portal for deadlines for program supplements, portfolios, aid, and special admission pathways.",
       universityFilterEmpty: "No institutions match. Adjust the column filters to see more schools.",
       universityNoScript: "Enable JavaScript to see the institutions and timeline.",
@@ -287,7 +287,7 @@ const admitSync = (() => {
       ukRegion: "Nation",
       ukReply: "Reply to offers",
       ukScope: "Check UCAS and the university to see which courses use the October deadline. Tests, portfolios, and interviews may have their own dates.",
-      regionalTimelineHelp: "QS gives the 2027 overall world rank. = marks a tie. Select timeline points for their source, local time, and time difference. Flags are saved in this browser.",
+      regionalTimelineHelp: "QS gives the 2027 overall world rank. = marks a tie. Select timeline points for their source, local time, and time difference. Flags are saved locally and sync across devices when signed in.",
       flagComparison: "Flagged",
       flagComparisonTitle: "Flagged comparison | Flyn 飞临",
       flagHeading: "Compare flagged programmes",
@@ -297,7 +297,7 @@ const admitSync = (() => {
       flagCatalog: "Catalogue",
       flagType: "Type",
       flagSession: "Reply or session",
-      flagHelp: "Timeline points retain their source, local time, and date precision. Flags are stored in this browser.",
+      flagHelp: "Timeline points retain their source, local time, and date precision. Flags are saved locally and sync across devices when signed in.",
       flagNoScript: "Enable JavaScript to view flagged programmes.",
       flagEmpty: "You have no flagged institutions or programmes yet. Select the outline flag in any application table.",
       flagFilterEmpty: "No flagged entries match the current filters.",
@@ -315,7 +315,7 @@ const admitSync = (() => {
       aboutPurpose: "Flyn 飞临 organizes undergraduate and summer program information for international applicants. Its timelines make it easier to compare schedules, spot conflicts, and check requirements with organizers.",
       aboutTimelineHeading: "Application timelines",
       aboutTimeline: "The undergraduate tables cover fall 2027 applications in the U.S., Hong Kong, and the UK. The U.S. summer table compares application, decision, and session dates. Expand an entry for bilingual details. Select a name for the homepage or Apply for the application page.",
-      aboutComparison: "Timeline points show local times and how far away each event is. Flag institutions or programs of interest and open the Flagged page to see them on one timeline. Flags are stored in this browser.",
+      aboutComparison: "Timeline points show local times and how far away each event is. Flag institutions or programs of interest and open the Flagged page to see them on one timeline. Flags are saved locally and sync across devices when signed in.",
       aboutSourcesHeading: "Data and sources",
       aboutSources: "Dates and program descriptions come from materials published by the organizers. Timeline points preserve the precision of the published date and link to their sources. Program categories and selectivity ratings inferred from those materials are marked as such.",
       aboutProject: "Flyn 飞临 is a static site that can be hosted directly on GitHub Pages. Program data lives in JSON alongside the pages and scripts.",
@@ -330,7 +330,7 @@ const admitSync = (() => {
       aboutContributorsLink: "View contribution history on GitHub",
       login: "Log in",
       loginTitle: "Log in | Flyn 飞临",
-      loginStatus: "Flyn 飞临 is open to browse. Flags are stored in this browser.",
+      loginStatus: "Flyn 飞临 is open to browse. Flags are saved locally and sync across devices when signed in.",
       seasonTimeline: "application timeline",
       application: "Applications",
       decision: "Decisions",
@@ -347,7 +347,7 @@ const admitSync = (() => {
       difficulty: "Difficulty",
       timeline: "Timeline",
       timelineControls: "Select ▸ to expand program details. Select a program name for its host’s homepage or Apply for its application page. Use the column filters to filter and sort programs.",
-      timelineHelp: "Hover or tap to see the source. Timeline points also show the time difference. Flags are saved in this browser.",
+      timelineHelp: "Hover or tap to see the source. Timeline points also show the time difference. Flags are saved locally and sync across devices when signed in.",
       filterLabels: "Labels to show",
       selectAllLabels: "Select all",
       selectNoLabels: "Deselect all",
@@ -419,6 +419,7 @@ const admitSync = (() => {
 
   function readPreference(key) {
     try {
+      if (window.flynSync) return window.flynSync.read(key);
       return localStorage.getItem(key);
     } catch {
       return null;
@@ -427,6 +428,7 @@ const admitSync = (() => {
 
   function writePreference(key, value) {
     try {
+      if (window.flynSync) return window.flynSync.write(key, value);
       localStorage.setItem(key, value);
     } catch {
       // The page can still be used when the browser blocks storage.
@@ -483,6 +485,11 @@ const admitSync = (() => {
 
   const linkLanguage = new URLSearchParams(location.search).get("lang");
   applyLanguage(supportedLanguage(linkLanguage) || supportedLanguage(readPreference(languageKey)) || defaultLanguage);
+  window.addEventListener("storage", event => {
+    if (event.key !== languageKey && event.key !== null) return;
+    const language = supportedLanguage(readPreference(languageKey)) || defaultLanguage;
+    if (language !== document.documentElement.lang) applyLanguage(language);
+  });
 
   if (analyticsEnabled) {
     loadAnalytics();

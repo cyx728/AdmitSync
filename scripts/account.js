@@ -6,7 +6,6 @@
   const fields = form.elements;
   const heading = $("#account-heading");
   const feedback = $("#feedback");
-  const profile = $(".account-profile");
   const submit = $(".account-primary");
   const file = $("#avatar-file");
   const preview = $("#avatar-preview");
@@ -19,7 +18,7 @@
     connecting: ["正在连接 Flyn…", "Connecting to Flyn…"],
     offline: ["账号服务暂不可用，仍可浏览全部申请信息。", "Accounts are unavailable. You can still explore all programs."],
     login: ["欢迎回来", "Welcome back"], register: ["创建账号", "Create account"],
-    reset: ["重置密码", "Reset password"], account: ["我的账号", "My account"],
+    reset: ["重置密码", "Reset password"],
     signIn: ["登录", "Log in"], logout: ["退出登录", "Log out"], back: ["返回登录", "Back to login"],
     byPassword: ["密码登录", "Password"], byCode: ["验证码登录", "One-time code"],
     identifier: ["邮箱、手机号或用户名", "Email, phone or username"],
@@ -110,44 +109,19 @@
     group.querySelector("button").setAttribute("aria-label", text(kind) + " · " + text("send"));
   }
 
-  function renderProfile() {
-    const user = flynAuth.user;
-    profile.querySelector("h2").textContent = user?.username ?? "";
-    const image = profile.querySelector("img");
-    const list = profile.querySelector("dl");
-    image.removeAttribute("src");
-    list.replaceChildren();
-    if (!user) return;
-    image.src = user.avatar;
-    for (const kind of ["email", "phone"]) {
-      if (!user[kind]) continue;
-      const title = document.createElement("dt");
-      title.textContent = text(kind) + " · " + text(user.primaryChannel === kind ? "primary" : "verified");
-      const value = document.createElement("dd");
-      value.textContent = user[kind];
-      list.append(title, value);
-    }
-  }
-
   function render() {
     document.querySelectorAll("[data-copy]").forEach(node => node.textContent = text(node.dataset.copy));
     $(".connection").hidden = flynAuth.available();
     $(".account-panel").hidden = !flynAuth.available();
     $("#connection-text").textContent = text(flynAuth.environment === "pending" ? "connecting" : "offline");
     document.title = flynAuth.available() ? text(page) + " | Flyn 飞临" : "Flyn 飞临";
-    if (!flynAuth.available()) {
-      renderProfile();
-      return;
-    }
-    const register = page === "register", login = page === "login", account = page === "account";
+    if (!flynAuth.available()) return;
+    const register = page === "register", login = page === "login";
     const byPassword = login && method === "password";
     const testing = flynAuth.environment === "test";
     heading.textContent = text(page);
     $(".test-label").hidden = $("#test-hint").hidden = !testing;
-    form.hidden = account;
-    profile.hidden = !account;
-    renderProfile();
-    if (account) return;
+    form.hidden = false;
     $("#methods").hidden = !login;
     $("#methods").setAttribute("aria-label", text("signIn"));
     form.querySelectorAll("[data-method]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.method === method)));
@@ -188,7 +162,11 @@
   }
 
   function navigate() {
-    const next = flynAuth.user ? "account" : ({ "#register": "register", "#reset": "reset" })[location.hash] || "login";
+    if (flynAuth.user) {
+      location.replace("flags.html");
+      return;
+    }
+    const next = ({ "#register": "register", "#reset": "reset" })[location.hash] || "login";
     if (next !== page || !flynAuth.available()) {
       form.reset();
       clearAvatar();
@@ -301,6 +279,7 @@
         await flynAuth.submit("login", method === "password"
           ? { method, identifier: fields.identifier.value, password } : { method, ...primary });
       }
+      if (flynAuth.user) return;
       history.replaceState(null, "", location.pathname + location.search);
       navigate();
       if (action === "reset") message("changed");
@@ -312,22 +291,6 @@
       refreshButtons();
     }
   });
-  $("#sign-out").onclick = async event => {
-    const button = event.currentTarget;
-    button.disabled = true;
-    const errorBox = profile.querySelector("[role=alert]");
-    errorBox.hidden = true;
-    try {
-      await flynAuth.submit("logout", {});
-      history.replaceState(null, "", location.pathname + location.search);
-      navigate();
-    } catch (error) {
-      errorBox.hidden = false;
-      errorBox.textContent = text(error.message);
-    } finally {
-      button.disabled = false;
-    }
-  };
   window.addEventListener("hashchange", () => { navigate(); heading.focus(); });
   window.addEventListener("flyn:auth", navigate);
   window.addEventListener("admitsync:language", render);

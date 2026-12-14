@@ -8,14 +8,15 @@
   let timer, group, preference;
 
   function read() {
-    try { return JSON.parse(localStorage.getItem(key)); }
+    try { return JSON.parse(window.flynSync ? window.flynSync.read(key) : localStorage.getItem(key)); }
     catch { return preference; }
   }
 
   function save(value) {
     preference = value;
     try {
-      if (value) localStorage.setItem(key, JSON.stringify(value));
+      if (window.flynSync) window.flynSync.write(key, value ? JSON.stringify(value) : null);
+      else if (value) localStorage.setItem(key, JSON.stringify(value));
       else localStorage.removeItem(key);
     } catch { /* The selection still works in this document. */ }
   }
@@ -30,9 +31,11 @@
   function sync() {
     const now = new Date();
     const { period, until } = schedule(now);
-    // A different next boundary also invalidates stale choices after travel
-    // or a manual clock change. Local midnights are not boundaries.
-    if (preference && (!periods.includes(preference.period) || preference.until !== until)) save(null);
+    // A synced selection can originate in another timezone. Respect its
+    // absolute expiry instead of clearing it for all devices on arrival.
+    const invalidTime = window.flynSync?.active ? !(preference?.until > +now) : preference?.until !== until;
+    if (preference && (!periods.includes(preference.period) || invalidTime)) save(null);
+    const nextChange = preference?.until ?? until;
     const current = preference?.period || period;
     if (root.dataset.time !== current) {
       root.dataset.time = current;
@@ -41,7 +44,7 @@
     if (group) {
       const en = root.lang.startsWith("en");
       const names = en ? ["Day", "Sunset", "Night"] : ["白天", "夕阳", "黑夜"];
-      const hour = String(new Date(until).getHours()).padStart(2, "0") + ":00";
+      const hour = new Date(nextChange).toTimeString().slice(0, 5);
       const status = preference ? (en ? "Automatic at " : "恢复自动 ") + hour : (en ? "Automatic" : "自动");
       group.setAttribute("aria-label", (en ? "Time of day, " : "时段，") + status);
       group.querySelectorAll("input").forEach((input, i) => {
@@ -50,7 +53,7 @@
       });
     }
     clearTimeout(timer);
-    timer = setTimeout(sync, Math.min(60000, until - now + 20));
+    timer = setTimeout(sync, Math.min(60000, nextChange - now + 20));
   }
 
   function restore() {
@@ -65,6 +68,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) restore(); });
   window.addEventListener("admitsync:language", sync);
   document.addEventListener("DOMContentLoaded", () => {
+    restore();
     const locale = document.querySelector(".mast .locale");
     const tools = document.createElement("div");
     tools.className = "mast-tools";

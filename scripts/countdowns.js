@@ -10,7 +10,7 @@ const admitCountdowns = (() => {
   function read() {
     if (sessionPins) return sessionPins;
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
+      const saved = JSON.parse(admitSync.readPreference(storageKey));
       if (Array.isArray(saved)) {
         const unique = new Map();
         for (const pin of saved) {
@@ -19,7 +19,8 @@ const admitCountdowns = (() => {
             unique.set(pin.id, pin);
           }
         }
-        return [...unique.values()].slice(0, limit);
+        // Two devices can each have five pins. Keep all of them after a merge.
+        return [...unique.values()];
       }
     } catch {
       // Local storage may be unavailable for this page.
@@ -29,7 +30,9 @@ const admitCountdowns = (() => {
 
   function save(pins) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(pins));
+      if (window.flynSync) window.flynSync.write(storageKey, JSON.stringify(pins));
+      else localStorage.setItem(storageKey, JSON.stringify(pins));
+      sessionPins = undefined;
     } catch {
       sessionPins = pins;
     }
@@ -134,5 +137,5 @@ const admitCountdowns = (() => {
     render();
   }
 
-  return { limit, read, toggle, subscribe };
+  return { limit, read, toggle, remove, subscribe };
 })();

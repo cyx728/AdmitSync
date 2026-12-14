@@ -124,7 +124,7 @@
 #avatar-preview:not([hidden]) + svg { display: none; }
 #forgot { justify-self: end; margin-top: -7px; font-size: 14px; }
 #feedback { color: var(--blue); font-size: 14px; }
-#feedback.problem, .account-profile [role=alert] { color: var(--danger); }
+#feedback.problem { color: var(--danger); }
 .account-page .account-primary {
   border-radius: 999px;
   background: var(--action);
@@ -138,11 +138,6 @@
 }
 .account-page .account-primary:is(a, :enabled):hover { text-decoration: none; filter: brightness(1.08); }
 .alternative { text-align: center; font-size: 14px; color: var(--muted); }
-.account-profile { display: grid; justify-items: center; gap: 14px; overflow-wrap: anywhere; min-width: 0; }
-.account-profile img { border-radius: 50%; }
-.account-profile dl { width: 100%; margin-bottom: 8px; }
-.account-profile dt { font-size: 13px; color: var(--secondary-text); border-top: 1px solid var(--line); padding: 12px 0 3px; }
-.account-profile dd { font-size: 16px; margin-bottom: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .account-panel { animation: arrive .48s var(--ease) both; }
   @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }

@@ -6,21 +6,25 @@
     <meta name="description" content="同一条时间轴显示你在各申请表标记的本科院校和夏校项目。点按实心旗标可以取消标记。" />
     <link rel="icon" type="image/svg+xml" href="../assets/images/flyn-en.svg" />
     <title data-i18n="flagComparisonTitle">Flag 对比 | Flyn 飞临</title>
-    <script src="../scripts/daylight.js?v=899a38a99e9e"></script>
+    <script src="../scripts/daylight.js?v=8aa5a7ede177"></script>
     <link rel="stylesheet" href="../css/style.css?v=4c9a9b78f4b6" />
     <link rel="stylesheet" href="../css/summer.css?v=f5d01edf9345" />
     <link rel="stylesheet" href="../css/us-simulation.css?v=bde71a194cbf" />
     <link rel="stylesheet" href="../css/countdowns.css?v=e76123521b02" />
-    <script src="../scripts/main.js?v=2e0a9f0ba368" defer></script>
+    <script src="../scripts/sync-model.js?v=702c3f7fbb0b" defer></script>
+    <script src="../scripts/sync.js?v=ddde3ad85621" defer></script>
+    <script src="../scripts/main.js?v=b965b7282aaa" defer></script>
     <link rel="stylesheet" href="../css/site-search.css?v=be57379c4e8c" />
-    <script src="../scripts/auth-client.js?v=0c8aa06db3fc" defer></script>
-    <script src="../scripts/site-search.js?v=057567029f8c" defer></script>
-    <script src="../scripts/countdowns.js?v=c95b5fac4692" defer></script>
+    <script src="../scripts/auth-client.js?v=a25843b16405" defer></script>
+    <script src="../scripts/site-search.js?v=e77715ef1455" defer></script>
+    <script src="../scripts/countdowns.js?v=87289cc57f13" defer></script>
     <script src="../scripts/us-simulation.js?v=0fd70324defa" defer></script>
     <link rel="stylesheet" href="../css/university-outcomes.css?v=76f263b3649d" />
     <script src="../scripts/university-outcomes.js?v=df24f2cb64a1" defer></script>
-    <script src="../scripts/summer.js?v=03b6238bdc3a" defer></script>
+    <script src="../scripts/summer.js?v=898f607c6319" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
+    <link rel="stylesheet" href="../css/applications.css?v=2e6e37e1bbd0" />
+    <script src="../scripts/applications.js?v=f35d3375eef5" defer></script>
   </head>
   <body class="summer-page" data-catalog="flags">
     <header class="mast site-header">
@@ -49,10 +53,35 @@
     </header>
 
     <main class="summer-main">
-      <header class="summer-intro">
+      <header class="summer-intro" id="guest-intro">
         <h1 class="summer-heading" data-i18n="flagHeading">已标记项目对比</h1>
         <p class="summer-context" data-i18n="flagIntro">同一条时间轴显示你在各申请表标记的本科院校和夏校项目。点按实心旗标可以取消标记。</p>
       </header>
+      <section id="my-applications" aria-labelledby="applications-heading" hidden>
+        <div class="profile-cover"><img alt="" hidden /></div>
+        <div class="account-profile">
+          <img alt="" width="118" height="118" />
+          <div class="profile-name">
+            <h1 id="applications-heading"></h1>
+            <p class="profile-bio" hidden></p>
+          </div>
+          <div class="sync-line">
+            <span role="status" id="sync-status"></span>
+            <button type="button" id="sync-now" data-app="sync">立即同步</button>
+          </div>
+        </div>
+        <div id="stored-totals" role="group"></div>
+      </section>
+
+      <section id="pin-timeline" aria-labelledby="pin-heading" hidden>
+        <div>
+          <h2 id="pin-heading" data-app="pinned">固定时间线</h2>
+          <button type="button" id="earlier-pin" hidden>‹</button>
+          <button type="button" id="later-pin" hidden>›</button>
+          <button type="button" data-action="countdowns" data-app="manage">管理倒计时</button>
+        </div>
+        <ol tabindex="0" aria-labelledby="pin-heading"></ol>
+      </section>
 
       <p class="catalog-status" role="status" tabindex="-1" data-catalog-status hidden></p>
       <noscript><p class="catalog-status" data-i18n="flagNoScript">请启用 JavaScript 查看已标记的项目。</p></noscript>
@@ -102,10 +131,83 @@
         </table>
       </section>
       <div class="timeline-notes" data-timeline-notes hidden>
-        <p id="timeline-help" data-i18n="flagHelp">时间节点保留原表的日期精度、当地时间和来源。标记保存在当前浏览器。</p>
+        <p id="timeline-help" data-i18n="flagHelp">时间节点保留原表的日期精度、当地时间和来源。标记自动保存在本机，登录后跨设备同步。</p>
         <ul class="data-notes" data-data-notes></ul>
       </div>
+      <section id="account-settings" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title" data-app="settings">账号设置</h2>
+        <p id="account-feedback" role="status" hidden></p>
+        <div class="settings-grid">
+          <button type="button" id="edit-account" data-action="edit"><span data-app="edit">编辑个人资料</span><small data-app="editHint">头像、封面、用户名与自述</small></button>
+          <button type="button" id="edit-email" data-action="email"><span data-app="email">邮箱</span><small></small></button>
+          <button type="button" id="edit-phone" data-action="phone"><span data-app="phone">手机号</span><small></small></button>
+          <button type="button" id="edit-primary" data-action="primary"><span data-app="primary">主要联系方式</span><small></small></button>
+          <button type="button" id="edit-password" data-action="changePassword"><span data-app="changePassword">修改密码</span><small data-app="passwordHint">使用当前密码验证</small></button>
+          <button type="button" id="sign-out" data-action="logout"><span data-app="logout">退出登录</span><small data-app="logoutHint">仅退出此浏览器</small></button>
+        </div>
+      </section>
     </main>
+
+    <template id="panel-template">
+      <dialog class="profile-dialog">
+        <div class="edit-top">
+          <h2></h2>
+          <button type="button" class="close-panel" aria-label="关闭">×</button>
+        </div>
+        <div class="dialog-body"></div>
+      </dialog>
+    </template>
+    <template id="edit-template">
+      <div class="edit-cover"><img alt="" hidden /></div>
+      <div class="edit-row">
+        <button type="button" data-image="cover" data-app="cover">更换封面</button>
+        <button type="button" data-clear="cover" data-app="defaultCover">恢复默认封面</button>
+        <input type="file" name="cover" accept="image/png,image/jpeg,image/webp" hidden />
+      </div>
+      <div class="edit-row">
+        <img class="edit-avatar" alt="" width="60" height="60" />
+        <button type="button" data-image="avatar" data-app="avatar">更换头像</button>
+        <button type="button" data-clear="avatar" data-app="auto">使用像素头像</button>
+        <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" hidden />
+      </div>
+      <label><span data-app="username">用户名</span>
+        <input name="username" autocomplete="username" required minlength="2" maxlength="32" />
+      </label>
+      <label><span data-app="bio">自述（选填）</span>
+        <textarea name="bio" maxlength="160" rows="3"></textarea>
+        <small class="bio-length"></small>
+      </label>
+    </template>
+    <template id="contact-template">
+      <p class="bound-contact"></p>
+      <label><span class="new-contact"></span><input name="value" autocomplete="off" maxlength="254" required /></label>
+      <div class="edit-row">
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required />
+        <button type="button" class="send-bind" data-app="send">获取验证码</button>
+      </div>
+      <p class="bind-hint" role="status"></p>
+      <label class="primary-choice"><input type="checkbox" name="isPrimary" /><span data-app="setPrimary">设为主要联系方式</span></label>
+    </template>
+    <template id="primary-template">
+      <label><span data-app="primary">主要联系方式</span><select name="primaryChannel"></select></label>
+    </template>
+    <template id="changePassword-template">
+      <label><span data-app="newPassword">新密码</span>
+        <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+      </label>
+      <label><span data-app="confirm">确认新密码</span>
+        <input type="password" name="confirmPassword" autocomplete="new-password" maxlength="128" required />
+      </label>
+    </template>
+    <template id="verify-template">
+      <label><span data-app="current">当前密码</span>
+        <input type="password" name="currentPassword" autocomplete="current-password" maxlength="128" required />
+      </label>
+      <p data-app="revoke">保存后，其他设备需要重新登录。</p>
+    </template>
+    <template id="logout-template">
+      <p data-app="logoutConfirm">退出后显示本机的访客数据。未同步的修改会保留，重新登录此账号后继续同步。</p>
+    </template>
 
     <dialog class="filter-dialog" id="column-filter-dialog" aria-labelledby="column-filter-title">
       <form method="dialog">

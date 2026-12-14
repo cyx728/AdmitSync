@@ -12,7 +12,6 @@ const flynAuth = (() => {
   const base = new URL("/api/v1/", local && !bundled ? "http://" + location.hostname + ":8787" : root);
   const link = document.createElement("a");
   link.className = "account-link";
-  link.href = new URL("pages/verification.html", root);
   link.hidden = true;
   const avatar = document.createElement("img");
   avatar.alt = "";
@@ -24,7 +23,10 @@ const flynAuth = (() => {
 
   function paint() {
     const en = html.lang.startsWith("en");
-    const label = user ? (en ? "Account · " : "我的账号 · ") + user.username : admitSync.translate("login");
+    const label = user ? (en ? "My applications · " : "我的申请 · ") + user.username : admitSync.translate("login");
+    link.href = new URL(user ? "pages/flags.html" : "pages/verification.html", root);
+    const nav = document.querySelector('#main-nav [data-i18n="navFlags"]');
+    if (nav) nav.hidden = Boolean(user);
     link.title = label;
     link.setAttribute("aria-label", label);
     link.hidden = !available();
@@ -38,7 +40,7 @@ const flynAuth = (() => {
   }
 
   function update(mode, profile) {
-    const changed = mode !== environment || user?.id !== profile?.id;
+    const changed = mode !== environment || JSON.stringify(user) !== JSON.stringify(profile);
     environment = mode;
     html.dataset.backend = mode;
     user = profile;
@@ -117,5 +119,11 @@ const flynAuth = (() => {
   window.addEventListener("pageshow", event => { if (event.persisted) probe(); });
   window.addEventListener("online", probe);
   window.addEventListener("admitsync:language", paint);
-  return { available, probe, submit, get user() { return user; }, get environment() { return environment; } };
+  function syncRequest(revision, payload) {
+    if (!user || !available()) throw new Error("authentication_required");
+    return request(revision === null ? "sync" : "sync?since=" + revision, payload);
+  }
+  return { available, probe, submit, syncRequest,
+    get coverUrl() { return user?.coverVersion ? new URL("me/cover?v=" + encodeURIComponent(user.coverVersion), base).href : null; },
+    get user() { return user; }, get environment() { return environment; } };
 })();

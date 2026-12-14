@@ -11,6 +11,7 @@
   };
   const summer = catalogName === "summer";
   const compareFlags = catalogName === "flags";
+  let flagGroup = "total";
   const catalogNames = compareFlags ? Object.keys(catalogEntries) : [catalogName];
   const flagCatalogNames = catalogName === "overseas-undergraduate" ? [...catalogNames, "uk-undergraduate"] : catalogNames;
   const flagKey = (name) => `admitsync:${name}-flags`;
@@ -308,7 +309,8 @@
 
   function saveFilterSettings() {
     const selections = Object.fromEntries([...filters].map(([field, selected]) => [field, [...selected]]));
-    admitSync.writePreference(filterSettingsKey, JSON.stringify({ selections, sorting, geographicRegion }));
+    const ranking = rankMode === "overall" ? undefined : { mode: rankMode, subjects: [...(outcomesFilters?.matches ?? [])] };
+    admitSync.writePreference(filterSettingsKey, JSON.stringify({ selections, sorting, geographicRegion, ranking }));
   }
 
   function restoreFilterSettings() {
@@ -319,6 +321,14 @@
       return;
     }
     if (!saved) return;
+    if (saved.ranking?.mode === "qs") rankMode = "qs";
+    if (saved.ranking?.mode === "subject" && outcomesFilters && Array.isArray(saved.ranking.subjects)) {
+      const selected = saved.ranking.subjects.filter(id => Object.hasOwn(outcomes.subjects, id));
+      if (selected.length) {
+        rankMode = "subject";
+        outcomesFilters.setSubjects(selected);
+      }
+    }
     if (catalog.geographicRegions?.[saved.geographicRegion]) geographicRegion = saved.geographicRegion;
 
     for (const { field } of filterControls) {
@@ -871,6 +881,7 @@
   }
 
   function syncTodayMarker() {
+    if (!domain || comparison.hidden) return;
     const now = new Date();
     const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     const visible = today >= domain.start && today <= domain.end;
@@ -1668,6 +1679,7 @@
 
   function flaggedPrograms() {
     return catalogNames.flatMap((name) => {
+      if ((flagGroup === "universities" && name === "summer") || (flagGroup === "summer" && name !== "summer")) return [];
       const { label } = catalogEntries[name];
       const summary = { "zh-CN": admitSync.translate(label, "zh-CN"), "en-US": admitSync.translate(label, "en-US") };
       return (loadedCatalogs.get(name)?.programs ?? []).filter((program) => !program.flagCatalog && flags.get(name).has(program.id)).map((program) => ({
@@ -1738,6 +1750,7 @@
   }
 
   async function load() {
+    let target, subject;
     const statusKey = (suffix) => compareFlags ? `flagCatalog${suffix}` : summer ? `catalog${suffix}` : `universityCatalog${suffix}`;
     if (location.protocol === "file:") {
       setStatus(statusKey("FileError"));
@@ -1798,9 +1811,9 @@
       }
       restoreApplicantStatus();
       const params = new URLSearchParams(location.search);
-      const target = summer && catalog.programs.find(program => program.id === params.get("program"));
+      target = summer && catalog.programs.find(program => program.id === params.get("program"));
       const subjectKey = params.get("subject");
-      const subject = !compareFlags && outcomesFilters && Object.hasOwn(outcomes.subjects, subjectKey)
+      subject = !compareFlags && outcomesFilters && Object.hasOwn(outcomes.subjects, subjectKey)
         && outcomes.subjects[subjectKey];
       // A direct search result may be hidden by saved filters. Leave those preferences intact.
       if (target) {
@@ -1829,10 +1842,25 @@
     }
 
     compactLayout.addEventListener("change", render);
+    if (compareFlags) window.addEventListener("flyn:flag-group", event => {
+      flagGroup = event.detail;
+      render();
+    });
     window.addEventListener("admitsync:language", render);
     window.addEventListener("storage", ({ key }) => {
+      if ((key === filterSettingsKey || key === null) && !target && !subject) {
+        filters.clear();
+        rankMode = "overall";
+        outcomesFilters?.reset();
+        sorting = undefined;
+        geographicRegion = "";
+        restoreFilterSettings();
+        if (catalog.geographicRegions) outcomesFilters?.setRegion(geographicRegion);
+        render();
+      }
       if (hasApplicantFilter && (key === applicantKey || key === null)) {
         restoreApplicantStatus();
+        if (target && !matchesApplicantGroup(applicantGroup(target))) applicantStatus = "all";
         if (key === applicantKey) renderProgramRows();
       }
       refreshFlags(flagCatalogNames.filter((name) => key === null || key === flagKey(name)));

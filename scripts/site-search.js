@@ -48,8 +48,12 @@
 
   function quickLinks() {
     if (!flynAuth.available()) return entries;
+    if (flynAuth.user) return entries.map((item, index) => pages[index] !== "navFlags" ? item : {
+      ...item, title: () => message("我的申请", "My applications"),
+      names: [...item.names, ...terms(["我的申请", "My applications", "账号设置", "My account"])],
+    });
     return entries.concat({
-      title: () => flynAuth.user ? message("我的账号", "My account") : admitSync.translate("login"),
+      title: () => admitSync.translate("login"),
       path: paths.login, names: terms([...labels("login"), "我的账号", "my account", "注册", "sign up", "重置密码", "reset password"]),
       tags: ["login", "register"],
     });
