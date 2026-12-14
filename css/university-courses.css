@@ -79,3 +79,53 @@
   .course-group h2 { font-size: 18px; }
   .course-links { justify-content: start; }
 }
+
+.course-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+.course-views a {
+  color: var(--blue);
+  background: var(--subtle);
+  border-radius: var(--radius);
+  text-decoration: none;
+  padding: 9px 14px;
+  font-weight: 500;
+}
+.course-views a[aria-current] { color: var(--surface); background: var(--blue); }
+.course-views a:hover { text-decoration: underline; }
+.program-link { font-weight: 600; }
+.courses [hidden] { display: none !important; }
+#course-filters.program-filters { grid-template-columns: 1fr 1.6fr 1.25fr 1fr; }
+.program-title, .program-body li, .program-toggle { display: flex; gap: 14px; align-items: baseline; }
+.program-title, .program-body li, .program-empty { padding: 14px 22px; border-top: 1px solid var(--line); }
+.program-title { justify-content: space-between; }
+.program-title:hover { background: var(--stripe); }
+.program-title a { font-size: 13px; flex-shrink: 0; color: var(--blue); }
+.courses .program-toggle { text-align: left; white-space: normal; padding: 0; flex: 1; }
+.program-toggle span { flex: 1; }
+.program-toggle small { text-align: right; }
+.program-toggle::before { content: "+"; }
+.program-toggle[aria-expanded="true"]::before { content: "−"; }
+.program-body { background: var(--subtle); }
+.program-body ol { list-style: none; padding: 0; margin: 0; }
+.program-body li { font-size: 14px; padding-block: 10px; }
+.program-body strong { font-weight: 500; flex: 0 0 145px; }
+.program-empty { margin: 0; font-size: 14px; }
+.program-empty a { color: var(--blue); }
+.program-row { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  #course-filters.program-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .program-title, .program-body li, .program-empty { padding-inline: 14px; }
+  .program-body strong { flex-basis: 95px; }
+  .program-title, .program-toggle { gap: 8px; font-size: 14px; }
+  .course-views a { font-size: 14px; padding: 8px 10px; }
+}
+@media (max-width: 520px) {
+  .program-title { flex-wrap: wrap; align-items: start; }
+  .program-title > :first-child { flex-basis: 100%; }
+  .program-title a { margin-left: auto; }
+}
+.program-choice { grid-column: 1 / -1; }

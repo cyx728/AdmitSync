@@ -12,8 +12,9 @@
     <link rel="stylesheet" href="../css/site-search.css?v=be57379c4e8c" />
     <script src="../scripts/site-search.js?v=23559a0e96f1" defer></script>
     <script src="../scripts/campus-data.js?v=cab28d5d97f2" defer></script>
-    <script src="../scripts/university-courses.js?v=2d10fae648dd" defer></script>
-    <link rel="stylesheet" href="../css/university-courses.css?v=3e39b11d41f4" />
+    <script src="../scripts/undergraduate.js?v=557def1fc9ff" defer></script>
+    <script src="../scripts/university-courses.js?v=c04195d92796" defer></script>
+    <link rel="stylesheet" href="../css/university-courses.css?v=012a0029b72a" />
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
   </head>
   <body>
@@ -44,6 +45,10 @@
 
     <main class="simple-page courses">
       <h1 data-i18n="navCourses">大学课程</h1>
+      <nav class="course-views" aria-label="课程视图">
+        <a href="university-courses.html">课程与 AP 规则</a>
+        <a href="?view=programs">本科专业与课程</a>
+      </nav>
       <p id="coverage"></p>
       <details id="course-help">
         <summary></summary>
@@ -57,6 +62,8 @@
         <label><span></span><select name="region"></select></label>
         <label><span></span><select name="school"></select></label>
         <label><span></span><select name="field"></select></label>
+        <label hidden><span></span><select name="detail" disabled></select></label>
+        <label class="program-choice" hidden><span></span><select name="program" disabled></select></label>
         <label><span></span><select name="kind"></select></label>
         <label><span></span><select name="ap"></select></label>
         <label><span></span><select name="score"></select></label>

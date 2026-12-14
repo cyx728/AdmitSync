@@ -2,6 +2,7 @@
 
 (() => {
   const { getMap, node, externalLink } = campusData;
+  const programView = new URLSearchParams(location.search).get("view") === "programs";
   const form = document.querySelector("#course-filters");
   const status = document.querySelector("#course-status");
   const results = document.querySelector("#course-results");
@@ -42,7 +43,7 @@
           .map(normalize);
         return { ...entry, field, kind, search, exams };
       });
-      return { ...school, entries, hasRules, name: [names.zh, names.en] };
+      return { ...school, entries, hasRules, aliases, name: [names.zh, names.en] };
     });
   }
 
@@ -60,12 +61,33 @@
       .map(s => [s.id, s.name]).sort((a, b) => local(a[1]).localeCompare(local(b[1]), document.documentElement.lang))), selected);
   }
 
+  function viewLinks() {
+    const nav = document.querySelector(".course-views");
+    nav.setAttribute("aria-label", t("课程视图", "Course views"));
+    const [credit, programs] = nav.children;
+    credit.textContent = t("课程与 AP 规则", "Courses & AP credit");
+    programs.textContent = t("本科专业与课程", "Undergraduate programs");
+    (programView ? programs : credit).setAttribute("aria-current", "page");
+    const selected = new URLSearchParams(location.search).get("school");
+    for (const [link, query] of [[credit, ""], [programs, "view=programs"]]) {
+      const url = new URL(location.pathname, location.href);
+      url.search = query;
+      if (selected) url.searchParams.set("school", selected);
+      link.href = url;
+    }
+  }
+
   function setup() {
+    viewLinks();
     document.title = t("大学课程", "University Courses") + " | Flyn 飞临";
     if (!schools) {
       status.textContent = location.protocol === "file:"
         ? t("请通过本地服务器或 GitHub Pages 查看课程。", "Open via a local server or GitHub Pages.")
         : t("课程加载失败，请刷新重试。", "Unable to load courses. Please refresh to retry.");
+      return;
+    }
+    if (programView) {
+      undergraduate.setup({ schools: schools.filter(s => !s.graduate), data, form, results, status, t, local, normalize, viewLinks });
       return;
     }
     const count = schools.length;
@@ -142,6 +164,11 @@
     if (school.courseSource) links.append(externalLink(school.courseSource, t("课程来源 ↗", "Course source ↗")));
     if (school.catalog) links.append(externalLink(school.catalog, t("课程目录 ↗", "Course catalog ↗")));
     if (school.policy) links.append(externalLink(school.policy, t("学分政策 ↗", "Credit policy ↗")));
+    if (!school.graduate) {
+      const programs = node("a", "program-link", t("本科专业与课程 →", "Undergraduate programs →"));
+      programs.href = "?view=programs&school=" + school.id;
+      links.prepend(programs);
+    }
     header.append(heading, links);
     const list = node("ul");
     const more = node("button", "course-more");
@@ -212,6 +239,7 @@
       else url.searchParams.delete(key);
     }
     history.replaceState(null, "", url);
+    viewLinks();
   }
 
   function matchesKind(entry, kind) {
