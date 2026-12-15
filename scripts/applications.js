@@ -15,13 +15,15 @@
   const labels = {
     admin: ["网站管理", "Site admin"],
     applications: ["我的申请", "My applications"], edit: ["编辑个人资料", "Edit profile"], logout: ["退出登录", "Log out"],
-    settings: ["账号设置", "Account settings"], editHint: ["头像、背景图、用户名和个人介绍", "Photo, background, name and bio"],
+    settings: ["账号设置", "Account settings"], profile: ["个人资料", "Profile"],
+    editHint: ["头像、封面与简介", "Photo, cover and bio"],
+    sharingShort: ["好友可见范围", "Sharing"], sharingHint: ["管理分享内容", "What friends see"],
     editShort: ["编辑资料", "Edit profile"], bio: ["个人介绍（选填）", "Bio (optional)"],
     bioHint: ["介绍一下自己和感兴趣的方向吧", "Share a little about yourself and your interests"],
     addBio: ["添加个人介绍", "Add a bio"], cover: ["更换背景图", "Change background"],
     uploadCover: ["上传背景图", "Upload background"], defaultCover: ["恢复默认背景", "Reset background"],
     friends: ["好友", "Friends"], incoming: ["收到的申请", "Incoming requests"], outgoing: ["已发送", "Sent requests"],
-    invite: ["发送申请", "Send request"], inviteHint: ["输入对方的完整用户名", "Enter their exact username"],
+    invite: ["发送申请", "Send request"], inviteHint: ["对方的完整用户名", "Exact username"],
     sharing: ["好友可见范围", "What friends can see"],
     privacy: ["默认只显示用户名。开启后，所有已确认的好友都能看到该项的最新内容。联系方式始终保密。", "Only your username is visible by default. All confirmed friends can see the latest items you enable. Contacts stay private."],
     pinPrivacy: ["倒计时的标题和日期可能透露院校或项目名称。", "Countdown titles and dates may reveal schools or programs."],
@@ -41,8 +43,7 @@
     account_changed: ["账号已切换，请刷新页面。", "Account changed. Reload this page."],
     invalid_cover: ["请选择 5 MB 以内的 JPG、PNG 或 WebP 静态图片。", "Use a still JPG, PNG or WebP up to 5 MB."],
     invalid_bio: ["个人介绍最多 150 字。", "Keep your bio within 150 characters."],
-    passwordHint: ["使用当前密码验证", "Verify with your current password"],
-    logoutHint: ["仅退出此浏览器", "On this browser only"],
+    passwordHint: ["验证当前密码", "Verify current password"],
     logoutConfirm: ["退出后显示本机的访客数据。未同步的修改会保留，重新登录此账号后继续同步。", "This browser will return to the guest view. Pending changes stay on this device until you sign back in."],
     setPrimary: ["设为主要联系方式", "Use as primary contact"], unbound: ["尚未绑定", "Not linked"],
     addOther: ["请先添加另一种联系方式，再切换主要联系方式。", "Link a second contact before switching your primary contact."],
@@ -200,7 +201,7 @@
       return li;
     }
     if (key === "countdowns") {
-      for (const pin of data[flynModel.pins] ?? []) {
+      for (const pin of [...(data[flynModel.pins] ?? [])].sort((a, b) => a.timestamp - b.timestamp)) {
         const title = pin.title[document.documentElement.lang];
         const date = new Date(pin.timestamp).toLocaleString(document.documentElement.lang, { dateStyle: "medium", timeStyle: "short" });
         const item = row(title, pin.precision === "exact" ? date : "≈ " + date);
@@ -286,15 +287,20 @@
     $(".profile-bio").textContent = characters(user?.bio ?? "").slice(0, bioLimit).join("");
     $(".profile-bio").hidden = !user?.bio;
     invitationCount(user?.invitations);
-    for (const key of ["email", "phone"]) $("#edit-" + key + " small").textContent = user ? user[key] || text("unbound") : "";
+    for (const key of ["email", "phone"]) {
+      const info = $("#edit-" + key + " small");
+      info.textContent = info.title = user ? user[key] || text("unbound") : "";
+    }
     $("#edit-primary small").textContent = user ? text(user.primaryChannel) : "";
     $("#edit-email").disabled = Boolean(user?.permanentAdmin);
     if (user?.permanentAdmin) $("#edit-email small").textContent +=
       document.documentElement.lang.startsWith("en") ? " · Permanent admin" : " · 永久管理员";
-    $("#edit-phone").hidden = !flynAuth.phoneOtp && !user?.phone;
+    const showPhone = flynAuth.phoneOtp || Boolean(user?.phone);
+    $("#edit-phone").hidden = $("#edit-primary").hidden = !showPhone;
+    $("#profile-shortcut").hidden = $("#privacy-shortcut").hidden = showPhone;
     $("#edit-phone").disabled = !flynAuth.phoneOtp;
-    $("#edit-primary").hidden = !flynAuth.phoneOtp && !user?.phone;
     if (!user) {
+      $("#account-feedback").hidden = true;
       renderPins({});
       profile.querySelector("img").removeAttribute("src");
       if (selected !== "total") select("total");
@@ -489,6 +495,7 @@
           return;
         }
         savedFields = result.sharing;
+        sharing.querySelector(".sharing-count").textContent = savedFields.length + " / " + toggles.size;
         invitationCount(result.items.filter(item => item.state === "incoming").length);
         draw(result.items);
         if (change?.action === "request") form.reset();
@@ -628,6 +635,7 @@
     });
   }
 
+  let feedbackTimer;
   function buildForm(panel, body, key, user) {
     const form = document.createElement("form");
     form.method = "post";
@@ -715,6 +723,8 @@
         panel.close();
         $("#account-feedback").textContent = text("saved");
         $("#account-feedback").hidden = false;
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => { $("#account-feedback").hidden = true; }, 3500);
       } catch (reason) {
         error(reason.message);
       } finally {
@@ -727,7 +737,11 @@
     button.setAttribute("aria-haspopup", "dialog");
     button.onclick = () => {
       const panel = openPanel(button.dataset.action);
-      if (button.id === "edit-background") panel?.querySelector('[name="cover"]').click();
+      if (button.id === "privacy-shortcut" && panel) {
+        const sharing = panel.querySelector("#sharing-options");
+        sharing.open = true;
+        sharing.querySelector("summary").focus();
+      } else if (button.id === "edit-background") panel?.querySelector('[name="cover"]').click();
       else if (button.closest(".profile-actions") && button.dataset.action === "edit") panel?.querySelector("textarea").focus();
     };
   }

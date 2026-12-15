@@ -23,8 +23,8 @@
     <script src="../scripts/university-outcomes.js?v=df24f2cb64a1" defer></script>
     <script src="../scripts/summer.js?v=fe8a219d43b2" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
-    <link rel="stylesheet" href="../css/applications.css?v=95da47213ecb" />
-    <script src="../scripts/applications.js?v=7450f5872851" defer></script>
+    <link rel="stylesheet" href="../css/applications.css?v=5571a8b82a23" />
+    <script src="../scripts/applications.js?v=65a86af55024" defer></script>
   </head>
   <body class="summer-page" data-catalog="flags">
     <header class="mast site-header">
@@ -72,7 +72,7 @@
             <h1 id="applications-heading"></h1>
             <p class="profile-bio" hidden></p>
             <div class="profile-actions">
-              <button type="button" data-action="edit">
+              <button type="button" id="edit-account" data-action="edit">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
                 <span data-app="editShort">编辑资料</span>
               </button>
@@ -88,7 +88,10 @@
           </div>
           <div class="sync-line">
             <span role="status" id="sync-status"></span>
-            <button type="button" id="sync-now" data-app="sync">立即同步</button>
+            <button type="button" id="sync-now">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg>
+              <span data-app="sync">立即同步</span>
+            </button>
           </div>
         </div>
         <div id="stored-totals" role="group"></div>
@@ -96,15 +99,22 @@
 
       <section id="pin-timeline" aria-labelledby="pin-heading" hidden>
         <div>
-          <h2 id="pin-heading" data-app="pinned">固定时间线</h2>
-          <button type="button" id="earlier-pin" hidden>‹</button>
-          <button type="button" id="later-pin" hidden>›</button>
+          <h2 id="pin-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></svg><span data-app="pinned">固定时间线</span></h2>
+          <button type="button" id="earlier-pin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" id="later-pin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button type="button" data-action="countdowns" data-app="manage">管理倒计时</button>
         </div>
         <ol tabindex="0" aria-labelledby="pin-heading"></ol>
       </section>
 
       <p class="catalog-status" role="status" tabindex="-1" data-catalog-status hidden></p>
+      <div class="flag-discovery">
+        <a href="us-undergraduate.html" data-site-link data-i18n="navUs">美国本科</a>
+        <a href="hk-undergraduate.html" data-site-link data-i18n="navHk">香港本科</a>
+        <a href="uk-undergraduate.html" data-site-link data-i18n="navUk">英国本科</a>
+        <a href="overseas-undergraduate.html" data-site-link data-i18n="navOther">其他海外本科</a>
+        <a href="us-summer.html" data-site-link data-i18n="navSummer">美国夏校</a>
+      </div>
       <noscript><p class="catalog-status" data-i18n="flagNoScript">请启用 JavaScript 查看已标记的项目。</p></noscript>
 
       <section class="comparison" aria-labelledby="comparison-heading" data-comparison hidden>
@@ -156,16 +166,46 @@
         <ul class="data-notes" data-data-notes></ul>
       </div>
       <section id="account-settings" aria-labelledby="settings-title" hidden>
-        <h2 id="settings-title" data-app="settings">账号设置</h2>
-        <p id="account-feedback" role="status" hidden></p>
-        <div class="settings-grid">
-          <button type="button" id="edit-account" data-action="edit"><span data-app="edit">编辑个人资料</span><small data-app="editHint">头像、背景图、用户名和个人介绍</small></button>
-          <button type="button" id="edit-email" data-action="email"><span data-app="email">邮箱</span><small></small></button>
-          <button type="button" id="edit-phone" data-action="phone"><span data-app="phone">手机号</span><small></small></button>
-          <button type="button" id="edit-primary" data-action="primary"><span data-app="primary">主要联系方式</span><small></small></button>
-          <button type="button" id="edit-password" data-action="changePassword"><span data-app="changePassword">修改密码</span><small data-app="passwordHint">使用当前密码验证</small></button>
-          <button type="button" id="sign-out" data-action="logout"><span data-app="logout">退出登录</span><small data-app="logoutHint">仅退出此浏览器</small></button>
+        <div class="settings-heading">
+          <h2 id="settings-title" data-app="settings">账号设置</h2>
+          <button type="button" id="sign-out" data-action="logout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m5-13 5 5-5 5m-6-5h11"/></svg>
+            <span data-app="logout">退出登录</span>
+          </button>
         </div>
+        <div class="settings-grid">
+          <button type="button" id="profile-shortcut" data-action="edit" hidden>
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span data-app="profile">个人资料</span>
+            <small data-app="editHint">头像、封面与简介</small>
+          </button>
+          <button type="button" id="edit-email" data-action="email">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM3 7l9 6 9-6"/></svg></span>
+            <span data-app="email">邮箱</span>
+            <small></small>
+          </button>
+          <button type="button" id="edit-phone" data-action="phone">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2Zm3 16h2"/></svg></span>
+            <span data-app="phone">手机号</span>
+            <small></small>
+          </button>
+          <button type="button" id="edit-primary" data-action="primary">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"/></svg></span>
+            <span data-app="primary">主要联系方式</span>
+            <small></small>
+          </button>
+          <button type="button" id="privacy-shortcut" data-action="friends" hidden>
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span data-app="sharingShort">好友可见范围</span>
+            <small data-app="sharingHint">管理分享内容</small>
+          </button>
+          <button type="button" id="edit-password" data-action="changePassword">
+            <span class="setting-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm1 0V8a5 5 0 0 1 10 0v2m-5 4v3"/></svg></span>
+            <span data-app="changePassword">修改密码</span>
+            <small data-app="passwordHint">使用当前密码验证</small>
+          </button>
+        </div>
+        <p id="account-feedback" role="status" hidden></p>
       </section>
     </main>
 
@@ -184,7 +224,7 @@
         <button type="submit" data-app="invite">发送申请</button>
       </form>
       <details id="sharing-options">
-        <summary data-app="sharing">好友可见范围</summary>
+        <summary><span data-app="sharing">好友可见范围</span><span class="sharing-count"></span></summary>
         <p class="friends-note" data-app="privacy"></p>
         <div class="sharing-fields"></div>
         <p class="friends-note" data-app="pinPrivacy"></p>
