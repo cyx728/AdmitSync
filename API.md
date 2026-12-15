@@ -38,13 +38,14 @@ updateAccountEntry();
 
 | 方法和路径 | 请求体 | 成功响应 |
 | --- | --- | --- |
-| GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test","features":{"phoneRegistration":false,"phoneOtp":true,"emailDelivery":"console"}}` |
-| GET me | 无 | 200，`{"user":null}` 或 `{"user":{…}}` |
+| GET health | 无 | 200，`{"service":"flyn","version":1,"environment":"test","features":{"phoneRegistration":false,"phoneOtp":true,"emailDelivery":"console","syncEvents":true}}` |
+| GET me | 可选查询参数 profileRevision | 200，`{"user":null}` 或 `{"user":{…}}`，版本相同时可只返回 userId 和 invitations |
 | GET friends | 无 | 当前账号的好友、收到及发出的请求 |
 | POST friends | userId、action 和对应参数 | 关系、可见范围或指定好友的分享内容 |
 | GET me/cover | 无 | 200，当前账号的 WebP 封面，无自定义封面返回 404 |
-| POST auth/profile | userId 以及修改的字段 | 200，返回更新后的 user |
-| GET sync | 可选查询参数 since | 200，当前账号的版本与快照，版本相同时省略 data 和 counts |
+| POST auth/profile | userId、profileRevision 以及修改的字段 | 200，返回更新后的 user |
+| GET sync | 可选查询参数 since 和 profileRevision | 200，独立比较申请和资料版本，按需返回更新 |
+| GET sync/events | 登录后用 EventSource 订阅 | 200，text/event-stream，仅推送变更通知 |
 | POST sync | userId、revision、data | 200，返回写入后的版本与快照 |
 | POST auth/code | channel、value、purpose | 200，`{"expiresIn":300,"retryAfter":60}` |
 | POST auth/register | primary、username、password、confirmPassword，可选 avatar | 201，设置会话并返回 user |
@@ -91,23 +92,34 @@ await flynAuth.submit("logout", {});
 
 ### 编辑账号
 
-user 还包含自述 `bio` 和封面版本 `coverVersion`。无自述时返回空字符串，无自定义封面时版本为 null。用 `flynAuth.coverUrl` 读取带版本参数的图片，值为 null 时显示本站默认封面。封面接口只允许登录用户读取自己的图片。
+user 还包含自述 `bio`、封面版本 `coverVersion` 和独立的资料版本 `profileRevision`。无自述时返回空字符串，无自定义封面时版本为 null。用 `flynAuth.coverUrl` 读取带版本参数的图片，值为 null 时显示本站默认封面。封面接口只允许登录用户读取自己的图片。
 
 资料弹窗只传修改过的字段。个人介绍最多 150 字，用 Intl.Segmenter 按字素簇计数。组合表情按一个字计算。封面格式和像素上限与头像相同，原图最多 5 MiB，保存为 1600 × 540 的 WebP。传 `avatar: null` 或 `cover: null` 恢复默认图。
 
 ```js
-const userId = flynAuth.user.id;
-await flynAuth.submit("profile", { userId, username, bio, avatar, cover });
+// 每个例子代表一次独立操作。打开弹窗时记录版本，提交时沿用该值。
+const { id: userId, profileRevision } = flynAuth.user;
+await flynAuth.submit("profile", { userId, profileRevision, username, bio, avatar, cover });
 
 // 新增或更换联系方式时，验证码发给新的邮箱或手机，且只适用于当前账号。
 const phone = { channel: "phone", value: "+8613800138000" };
 await flynAuth.submit("code", { ...phone, purpose: "bind" });
-await flynAuth.submit("profile", { userId, contact: { ...phone, code }, currentPassword });
-await flynAuth.submit("profile", { userId, primaryChannel: "phone", currentPassword });
-await flynAuth.submit("profile", { userId, password: nextPassword, confirmPassword, currentPassword });
+await flynAuth.submit("profile", { userId, profileRevision, contact: { ...phone, code }, currentPassword });
+await flynAuth.submit("profile", { userId, profileRevision, primaryChannel: "phone", currentPassword });
+await flynAuth.submit("profile", { userId, profileRevision, password: nextPassword, confirmPassword, currentPassword });
 ```
 
 更改联系方式、切换主要联系方式和修改密码均要求当前密码。绑定时也可同时提交 primaryChannel。主要联系方式须已绑定。上述敏感修改会注销其他设备的会话，并作废相关的未使用验证码。
+
+### 多设备更新
+
+生产设备使用同一 HTTPS 站点和同一后端。服务端使用已授权的 Outlook.com 邮箱通过 Microsoft Graph 发信，浏览器只调用 `auth/code`。请勿在前端配置发件凭证。各设备独立登录，不复制 Cookie。测试和生产账号相互隔离。
+
+资料版本从 0 开始，每次修改递增。旧客户端仍可省略版本，新代码应始终传入打开弹窗时的版本。如果另一台设备已更新，服务端返回 `409 profile_conflict`。前端保留草稿，重新读取资料，只对互不重叠的普通字段自动重试一次。同字段冲突需用户选择，敏感资料变更需重新核对。
+
+当 `features.syncEvents` 为 true，前台页面用带会话的 EventSource 订阅 `sync/events`。收到 ready、profile、data 或 friends 时重新检查快照，session 表示该会话失效。流中不含资料、申请内容或令牌。每个会话最多 3 个连接，每个账号最多 16 个，额外连接返回 204。没有事件流时仍可轮询或使用「立即同步」。代理应关闭流式响应缓冲及缓存。
+
+例如 `GET sync?since=3&profileRevision=2` 可同时检查两种版本。若申请版本仍是 3，省略 data 和 counts。资料版本变化时附带最新 profile，否则只附加 invitations。`GET me?profileRevision=2` 同样避免重复下载头像。若返回的 userId 与本地账号不符，须重新请求完整的 `GET me` 并切换账号副本。
 
 ## 好友
 
@@ -179,6 +191,7 @@ await flynAuth.submit("profile", { userId, password: nextPassword, confirmPasswo
 | 401 | invalid_login、authentication_required | 检查当前密码或重新登录 |
 | 403 | account_changed | 停止当前写入，重新检测会话 |
 | 409 | sync_conflict | 读取新版本并合并重试 |
+| 409 | profile_conflict | 保留草稿，核对新资料后再提交 |
 | 403 | origin_denied | 检查访问来源、本地主机或 HTTPS 反向代理 |
 | 409 | account_conflict | 更换已使用的用户名或联系方式 |
 | 413 / 415 | too_large、json_required | 缩小图片或改用 JSON |

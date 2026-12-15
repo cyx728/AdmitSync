@@ -82,6 +82,10 @@
     invalid_email: ["请检查邮箱地址。", "Check your email address."], invalid_phone: ["请检查手机号和区号。", "Check the phone and country code."],
     invalid_avatar: ["请使用 2 MB 以内的 JPG、PNG 或 WebP 图片。", "Use a JPG, PNG or WebP up to 2 MB."],
     account_conflict: ["用户名或联系方式已被占用，或资料已变更，请重新检查。", "Details changed or already in use. Check and retry."],
+    profile_conflict: ["另一台设备刚更新了账号，请重新打开此窗口核对最新资料。", "Another device updated your account. Reopen this dialog to review the changes."],
+    review: ["另一台设备也修改了下列内容。你的草稿已保留，请选择要保存的版本。", "Another device edited the same fields. Your draft is still here. Choose which version to keep."],
+    latest: ["加载最新资料，放弃本次草稿", "Load latest profile and discard this draft"],
+    keepDraft: ["用我的修改覆盖冲突项", "Keep my edits for conflicting fields"],
     rate_limited: ["操作过于频繁，请稍后重试。", "Please wait before trying again."],
     error: ["操作未完成，请重试。", "Could not complete the request. Please retry."],
   };
@@ -370,6 +374,7 @@
     refresh.onclick = () => load();
     body.append(refresh);
     let busy = false;
+    opened.refreshFriends = () => { if (!busy && !list.hidden) load(); };
 
     function options(row, item, confirm = false) {
       const actions = item.state === "incoming" ? ["accept", "decline"] :
@@ -647,6 +652,45 @@
     if (key === "changePassword") {
       values = () => ({ password: fields.password.value, confirmPassword: fields.confirmPassword.value });
     }
+    let base = user;
+    async function save(changes) {
+      const send = () => flynAuth.submit("profile", {
+        userId: user.id, profileRevision: base.profileRevision, ...changes, currentPassword: fields.currentPassword?.value,
+      });
+      try {
+        return await send();
+      } catch (reason) {
+        if (reason.message !== "profile_conflict") throw reason;
+        await flynAuth.probe();
+        const latest = flynAuth.user;
+        if (key !== "edit" || latest?.id !== user.id || latest.profileRevision === base.profileRevision) throw reason;
+        // Only rebase fields that still have their original remote values.
+        const conflicts = Object.keys(changes).filter(field => {
+          const prop = field === "cover" ? "coverVersion" : field;
+          return base[prop] !== latest[prop];
+        });
+        base = latest;
+        if (!conflicts.length) return send();
+        error("review");
+        for (const field of conflicts) {
+          const value = ["username", "bio"].includes(field) ? " · " + (latest[field] || "—") : "";
+          alert.append(node("span", text(field) + value));
+        }
+        if (!form.querySelector(".load-latest")) {
+          const reload = node("button", text("latest"));
+          reload.type = "button";
+          reload.className = "load-latest";
+          reload.onclick = () => {
+            form.remove();
+            buildForm(panel, body, key, flynAuth.user);
+          };
+          form.insertBefore(reload, submit);
+        }
+        submit.textContent = text("keepDraft");
+        alert.scrollIntoView({ block: "nearest" });
+        return null;
+      }
+    }
     form.onsubmit = async event => {
       event.preventDefault();
       if (submit.disabled || flynAuth.user?.id !== user.id) return;
@@ -659,7 +703,7 @@
           location.replace("verification.html");
           return;
         }
-        await flynAuth.submit("profile", { userId: user.id, ...values(), currentPassword: fields.currentPassword?.value });
+        if (!await save(values())) return;
         panel.close();
         $("#account-feedback").textContent = text("saved");
         $("#account-feedback").hidden = false;
@@ -681,6 +725,9 @@
   }
   $("#sync-now").onclick = () => flynSync.sync();
   window.addEventListener("flyn:auth", render);
+  window.addEventListener("flyn:change", event => {
+    if (event.detail === "friends" || event.detail === "ready") opened?.refreshFriends?.();
+  });
   window.addEventListener("admitsync:language", render);
   window.addEventListener("flyn:sync", updateData);
   render();

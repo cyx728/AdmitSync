@@ -21,6 +21,7 @@ const flynAuth = (() => {
   icon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>';
   let environment = "pending", user = null, pending, timer, revision = 0;
   let features = {};
+  let events, watching;
 
   function paint() {
     const en = html.lang.startsWith("en");
@@ -40,14 +41,46 @@ const flynAuth = (() => {
     return environment === "test" || environment === "production";
   }
 
+  function stopWatching() {
+    events?.close();
+    events = watching = null;
+  }
+
+  function watch() {
+    const id = available() && features.syncEvents && window.EventSource && !document.hidden && user?.id;
+    if (id && id === watching) return;
+    stopWatching();
+    if (!id) return;
+    watching = id;
+    const source = new EventSource(new URL("sync/events", base), { withCredentials: true });
+    events = source;
+    source.onmessage = event => {
+      if (source !== events || id !== user?.id) return;
+      if (event.data === "session") {
+        stopWatching();
+        probe();
+        return;
+      }
+      window.dispatchEvent(new CustomEvent("flyn:change", { detail: event.data }));
+    };
+    // EventSource reconnects after network failures. A closed stream (e.g.
+    // an expired session) falls back to the normal authenticated sync loop.
+    source.onerror = () => {
+      if (source === events && source.readyState === EventSource.CLOSED) stopWatching();
+    };
+  }
+
   function update(mode, profile, capabilities = features) {
+    if (mode === environment && user && profile?.id === user.id &&
+        profile.profileRevision < user.profileRevision) profile = user;
     const changed = mode !== environment || JSON.stringify(user) !== JSON.stringify(profile) ||
       JSON.stringify(capabilities) !== JSON.stringify(features);
+    if (!changed) return;
     features = capabilities;
     environment = mode;
     html.dataset.backend = mode;
     user = profile;
-    if (!changed) return;
+    watch();
     paint();
     window.dispatchEvent(new Event("flyn:auth"));
   }
@@ -79,7 +112,14 @@ const flynAuth = (() => {
         if (health.service !== "flyn" || health.version !== 1 ||
             !["production", "test"].includes(health.environment) ||
             (!local && health.environment === "test")) throw new Error("unavailable");
-        const state = await request("me");
+        let state;
+        const known = user;
+        if (environment === health.environment && Number.isSafeInteger(known?.profileRevision)) {
+          state = await request("me?profileRevision=" + known.profileRevision);
+          if (state.userId === known.id) state = { user: { ...known, invitations: state.invitations } };
+        }
+        // Another tab may have signed into an account at the same revision.
+        if (!state || state.userId) state = await request("me");
         if (state.user !== null && !state.user?.id) throw new Error("unavailable");
         if (revision === starting) update(health.environment, state.user, health.features ?? {});
       } catch {
@@ -116,15 +156,29 @@ const flynAuth = (() => {
     probe();
   });
   document.addEventListener("visibilitychange", () => {
+    watch();
     if (document.hidden) clearTimeout(timer);
     else probe();
   });
-  window.addEventListener("pageshow", event => { if (event.persisted) probe(); });
+  window.addEventListener("pagehide", stopWatching);
+  window.addEventListener("pageshow", event => { if (event.persisted) { watch(); probe(); } });
   window.addEventListener("online", probe);
   window.addEventListener("admitsync:language", paint);
-  function syncRequest(revision, payload) {
+  async function syncRequest(version, payload) {
     if (!user || !available()) throw new Error("authentication_required");
-    return request(revision === null ? "sync" : "sync?since=" + revision, payload);
+    if (payload) return request("sync", payload);
+    const current = user;
+    const query = new URLSearchParams();
+    if (version !== null) query.set("since", version);
+    if (Number.isSafeInteger(current.profileRevision)) query.set("profileRevision", current.profileRevision);
+    const result = await request("sync" + (query.size ? "?" + query : ""));
+    if (current === user && current.id === result.userId) {
+      if (result.profile?.id === current.id) update(environment, result.profile);
+      else if (Number.isInteger(result.invitations) && result.invitations !== current.invitations) {
+        update(environment, { ...user, invitations: result.invitations });
+      }
+    }
+    return result;
   }
   return { available, probe, submit, syncRequest,
     friends: payload => request("friends", payload),

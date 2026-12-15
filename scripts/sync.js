@@ -214,6 +214,9 @@ window.flynSync = (() => {
     else schedule(100);
   });
   window.addEventListener("online", () => schedule(100));
+  // Changes can arrive during an upload. Queue a fresh read rather than
+  // replacing any pending edits with the other device's snapshot.
+  window.addEventListener("flyn:change", () => schedule(60));
   window.addEventListener("pageshow", event => { if (event.persisted) schedule(100); });
 
   return {
