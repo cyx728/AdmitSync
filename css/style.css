@@ -177,6 +177,36 @@ button {
 #main-nav a { font-size: 13px; font-weight: 500; white-space: nowrap; padding: 12px 0; }
 #main-nav a:hover, .credits a:hover { color: var(--blue); }
 .mast-tools { display: flex; gap: 9px; align-items: center; justify-self: end; }
+.account-menu { position: relative; flex: none; }
+.account-peek {
+  position: absolute; z-index: 15; inset: 100% 0 auto auto; padding-top: 12px;
+  width: min(324px, calc(100vw - 48px)); color: var(--text); text-align: left;
+}
+.peek-paper {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 17px; box-shadow: 0 18px 50px #12274624, 0 2px 8px #1227460a;
+}
+.peek-profile { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.peek-profile img { width: 44px; height: 44px; border-radius: 50%; }
+.peek-profile span { flex: 1; min-width: 0; }
+.peek-profile strong, .peek-profile small { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.peek-profile strong { font-size: 16px; font-weight: 650; }
+.peek-profile small, .peek-profile b, .peek-counts { color: var(--muted); }
+.peek-profile b { font-size: 23px; font-weight: 400; }
+.peek-profile small { font-size: 12px; }
+.peek-counts { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 11px; margin: 16px 0 12px;
+  padding: 12px 0; text-align: center; border-radius: 13px; background: var(--subtle); }
+.peek-counts b { display: block; font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+.peek-counts span + span { border-left: 1px solid var(--line); }
+.peek-logout { display: block; width: 100%; padding: 8px; font-size: 13px; border: 0; border-radius: 11px;
+  background: transparent; color: #bc3640; cursor: pointer; }
+.peek-logout:hover, .peek-logout:focus-visible { background: #dc384410; }
+.peek-logout:disabled { opacity: .55; }
+.peek-paper [role=alert] { color: #bc3640; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-peek:not([hidden]) .peek-paper { animation: peek-in .16s ease-out; }
+  @keyframes peek-in { from { transform: translateY(-5px); opacity: 0; } }
+}
 .account-link {
   display: grid;
   place-items: center;

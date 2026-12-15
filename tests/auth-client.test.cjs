@@ -13,11 +13,12 @@ function load(origin, respond) {
   const html = { lang: "zh-CN", dataset: {} };
   const timers = new Map(), requests = [];
   let link;
-  const element = () => ({ setAttribute() {}, removeAttribute() {}, replaceChildren() {} });
+  const element = () => ({ setAttribute() {}, removeAttribute() {}, replaceChildren() {},
+    append(...children) { this.children=children; }, querySelector() { return element(); } });
   const document = {
     documentElement: html, currentScript: { src: new URL("scripts/auth-client.js", location).href },
     createElement: element, createElementNS: element, addEventListener() {},
-    querySelector: selector => selector === ".mast-tools" ? { append(a) { link = a; } } : null,
+    querySelector: selector => selector === ".mast-tools" ? { append(menu) { link = menu.children[0]; } } : null,
   };
   const auth = vm.runInNewContext(source + "\nflynAuth", {
     document, location, URL, AbortController, Event, queueMicrotask,

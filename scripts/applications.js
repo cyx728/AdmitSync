@@ -288,6 +288,9 @@
     invitationCount(user?.invitations);
     for (const key of ["email", "phone"]) $("#edit-" + key + " small").textContent = user ? user[key] || text("unbound") : "";
     $("#edit-primary small").textContent = user ? text(user.primaryChannel) : "";
+    $("#edit-email").disabled = Boolean(user?.permanentAdmin);
+    if (user?.permanentAdmin) $("#edit-email small").textContent +=
+      document.documentElement.lang.startsWith("en") ? " · Permanent admin" : " · 永久管理员";
     $("#edit-phone").hidden = !flynAuth.phoneOtp && !user?.phone;
     $("#edit-phone").disabled = !flynAuth.phoneOtp;
     $("#edit-primary").hidden = !flynAuth.phoneOtp && !user?.phone;

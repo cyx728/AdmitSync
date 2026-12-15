@@ -128,8 +128,17 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 | GET history | 最近 100 条管理记录 |
 | POST check-mail / check-site | 传空对象。分别检查个人 Graph 发件账号授权、服务器到固定公开站点的可达性 |
 | GET / POST speed | 下载 1 MiB 或提交最多 256 KiB 的 application/octet-stream 进行测速 |
+| GET logs | 管理员实时日志 SSE。首帧为最多 200 条事件组成的数组，后续每帧一条。收到 revoked 事件立即关闭连接并退出管理台 |
+| POST versions | 可传 force。返回 frontend、backend 的当前 Git 提交、修订序号、最新提交、比对状态和检查时间 |
+| POST backup | 仅永久管理员可用。再次提交 password，返回当前环境的 .sqlite.gz 附件。包含密码哈希和用户信息，不含会话、验证码和临时限流记录 |
+| POST role-code | 提交 action、userId、password，服务器检查管理员密码并向永久管理员邮箱发送专用验证码 |
+| POST role | 提交同一个 action、userId、password 及 6 位字符串 code。权限改变后目标用户所有会话失效 |
 
-暂停注册时，注册验证码及注册提交返回 `403 registration_closed`，现有用户仍可正常登录。管理接口不提供提权和删除账号操作。
+暂停注册时，注册验证码及注册提交返回 `403 registration_closed`，现有用户仍可正常登录。管理接口不提供账号删除操作。
+
+`user.permanentAdmin` 标识永久管理员。该账号保留 `role=admin`，无法被停用、降级或换绑邮箱。管理员可以对正常启用的普通账号执行 `grant_admin`，仅永久管理员可以执行 `remove_admin`。验证码仅对当前操作者、会话、目标账号、环境及指定操作生效，5 分钟有效，最多试错 5 次。验证码只由管理接口签发，不能用登录或重置验证码代替。
+
+导航头像悬浮卡读取当前用户与 `flynModel.counts(flynSync.data)`，不额外请求完整用户列表。用户退出时先尝试同步待保存的更改，再提交 logout。
 
 ### 多设备更新
 

@@ -16,6 +16,72 @@ const flynAuth = (() => {
   link.hidden = true;
   const avatar = document.createElement("img");
   avatar.alt = "";
+  const menu = document.createElement("div");
+  menu.className = "account-menu";
+  const card = document.createElement("div");
+  card.className = "account-peek";
+  card.hidden = true;
+  card.id = "account-peek";
+  card.innerHTML = '<div class="peek-paper"><a class="peek-profile"><img alt=""><span><strong></strong><small></small></span><b aria-hidden="true">›</b></a>' +
+    '<div class="peek-counts"></div><button class="peek-logout" type="button"></button><small role="alert" hidden></small></div>';
+  menu.append(link, card);
+  const signOut = card.querySelector("button");
+  const logoutError = card.querySelector("[role=alert]");
+  link.setAttribute("aria-controls",card.id);
+  const copy = (zh,en) => html.lang.startsWith("en") ? en : zh;
+  function summary() {
+    if (!user || card.hidden) return;
+    const counts = flynModel.counts(window.flynSync?.data || {});
+    card.querySelector("strong").textContent = user.username;
+    card.querySelector("small").textContent = copy("我的申请 · 共 " + counts.total + " 项", "My applications · " + counts.total + " saved");
+    card.querySelector("img").src = user.avatar;
+    card.querySelector("a").href = link.href;
+    signOut.textContent = copy("退出登录","Log out");
+    card.querySelector(".peek-counts").replaceChildren(...[
+      [copy("院校","Schools"),counts.universities], [copy("夏校","Summer"),counts.summer],
+      [copy("倒计时","Timers"),counts.countdowns], [copy("偏好与筛选","Settings"),counts.preferences+counts.filters],
+    ].map(([name,value])=>{
+      const cell = document.createElement("span"), number = document.createElement("b");
+      number.textContent = value;
+      cell.append(number,name);
+      return cell;
+    }));
+  }
+  function expand(open) {
+    card.hidden = !user || !open;
+    link.setAttribute("aria-expanded",String(!card.hidden));
+    if (!card.hidden) summary();
+    else {
+      card.querySelector("strong").textContent = "";
+      card.querySelector("small").textContent = "";
+      card.querySelector("img").removeAttribute("src");
+      card.querySelector(".peek-counts").replaceChildren();
+      logoutError.hidden = true;
+    }
+  }
+  menu.onpointerenter = e => { if (e.pointerType === "mouse") expand(true); };
+  menu.onpointerleave = () => { if (!menu.contains(document.activeElement)) expand(false); };
+  menu.onfocusin = () => expand(true);
+  menu.onfocusout = e => { if (!menu.contains(e.relatedTarget)) expand(false); };
+  menu.onkeydown = e => {
+    if (e.key === "Escape") { link.focus(); expand(false); }
+    if (e.key === "ArrowDown" && user) { e.preventDefault(); expand(true); card.querySelector("a").focus(); }
+  };
+  signOut.onclick = async () => {
+    if (signOut.disabled || !user) return;
+    const id = user.id;
+    signOut.disabled = true;
+    try {
+      if (["pending","syncing"].includes(window.flynSync?.status)) await window.flynSync.sync();
+      if (user?.id !== id) return;
+      await submit("logout",{});
+      location.replace(new URL("pages/verification.html",root));
+    } catch {
+      logoutError.textContent = copy("退出失败，请检查网络后重试。","Could not log out. Check your connection.");
+      logoutError.hidden = false;
+    } finally { signOut.disabled = false; }
+  };
+  window.addEventListener("flyn:sync",summary);
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon.setAttribute("viewBox", "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
@@ -30,12 +96,15 @@ const flynAuth = (() => {
     link.href = new URL(user ? "pages/flags.html" : "pages/verification.html", root);
     const nav = document.querySelector('#main-nav [data-i18n="navFlags"]');
     if (nav) nav.hidden = Boolean(user);
-    link.title = label;
+    link.title = user ? "" : label;
     link.setAttribute("aria-label", label);
     link.hidden = !showEntry();
+    menu.hidden = link.hidden;
     if (user) avatar.src = user.avatar;
     else avatar.removeAttribute("src");
     link.replaceChildren(user ? avatar : icon);
+    if (!user) expand(false);
+    else summary();
   }
 
   function available() {
@@ -164,7 +233,7 @@ const flynAuth = (() => {
 
   // This script is deferred. Start before the heavier page modules finish,
   // but let flynAuth be assigned before the first auth event can fire.
-  document.querySelector(".mast-tools")?.append(link);
+  document.querySelector(".mast-tools")?.append(menu);
   html.dataset.backend = environment;
   paint();
   queueMicrotask(probe);
