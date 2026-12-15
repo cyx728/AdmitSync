@@ -8,13 +8,13 @@
     <title data-i18n="communityTitle">社区 | Flyn 飞临</title>
     <script src="../scripts/daylight.js?v=6cb9db34aa8c"></script>
     <link rel="stylesheet" href="../css/style.css?v=8854a914150b" />
+    <script src="../scripts/community.js?v=ec4ec94af857" defer></script>
     <script src="../scripts/sync-model.js?v=702c3f7fbb0b" defer></script>
     <script src="../scripts/sync.js?v=c5ed6a498809" defer></script>
     <script src="../scripts/main.js?v=3e43b7547264" defer></script>
     <link rel="stylesheet" href="../css/site-search.css?v=9a79ba512e54" />
     <script src="../scripts/auth-client.js?v=4302b515633b" defer></script>
     <script src="../scripts/site-search.js?v=5c52a9a2c4b4" defer></script>
-    <script src="../scripts/community.js?v=e76cdc1b2475" defer></script>
     <link rel="stylesheet" href="../css/interface.css?v=49f4738fc94c" />
     <link rel="stylesheet" href="../css/community.css?v=9a91753fbbe4" />
   </head>
@@ -68,7 +68,7 @@
               <a href="https://github.com/cyx728" target="_blank" rel="noopener noreferrer"><img src="../assets/images/community/cyx728.png" width="27" height="27" alt="" />cyx728</a>
               <a href="https://github.com/slepttt" target="_blank" rel="noopener noreferrer"><img src="../assets/images/community/slepttt.png" width="27" height="27" alt="" />slepttt</a>
             </div>
-            <button type="button" aria-haspopup="dialog" aria-controls="support-dialog" id="show-payment">
+            <button type="button" aria-haspopup="dialog" commandfor="support-dialog" command="show-modal" id="show-payment">
               <span data-i18n="communityPay">查看微信收款码</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
             </button>
@@ -100,7 +100,7 @@
 
     <dialog id="support-dialog" aria-labelledby="payment-title" aria-describedby="payment-help">
       <div class="payment-sheet">
-        <button type="button" class="close-payment" data-i18n-label="communityClose" aria-label="关闭收款码" autofocus>
+        <button type="button" class="close-payment" commandfor="support-dialog" command="close" data-i18n-label="communityClose" aria-label="关闭收款码" autofocus>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
         </button>
         <h2 id="payment-title" data-i18n="communityCodeTitle">微信支持</h2>
