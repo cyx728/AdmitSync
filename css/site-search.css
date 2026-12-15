@@ -123,7 +123,8 @@
 #site-results small { grid-column: 1 / -1; font-size: 12px; opacity: .74; }
 
 @media (min-width: 1121px) {
-  .mast-inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  /* Let search shrink before the account controls can cover a menu link. */
+  .mast-inner { grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); }
   .mast-tools { white-space: nowrap; }
   #main-nav { gap: clamp(10px, 1.2vw, 16px); }
   #main-nav:lang(en) { gap: clamp(8px, .8vw, 11px); }

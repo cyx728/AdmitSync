@@ -13,6 +13,16 @@ const admitSync = (() => {
   const navigation = mast.querySelector("#main-nav");
   const compact = matchMedia("(max-width: 1120px)");
 
+  // An older homepage can be restored alongside the current scripts. Repair
+  // its menu before translations, search and account controls read the links.
+  if (document.body.classList.contains("home-page") && !navigation.querySelector('[data-i18n="community"]')) {
+    const community = document.createElement("a");
+    community.href = "pages/community.html";
+    community.dataset.siteLink = "";
+    community.dataset.i18n = "community";
+    navigation.insertBefore(community, navigation.querySelector('[data-i18n="about"]'));
+  }
+
   function setMenu(open) {
     mast.toggleAttribute("data-compact", compact.matches);
     menu.setAttribute("aria-expanded", String(open));

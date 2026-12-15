@@ -2,8 +2,8 @@
 /* Keep the full Alibaba family below for dynamic titles and future copy. */
 @font-face {
   font-family: "PuHuiTi Pins";
-  src: url("../assets/fonts/home-pins.woff2?v=162ec86a0ac6") format("woff2"),
-       url("../assets/fonts/home-pins.woff?v=12c109ad0ae7") format("woff");
+  src: url("../assets/fonts/home-pins.woff2?v=d6c06c5153c0") format("woff2"),
+       url("../assets/fonts/home-pins.woff?v=bbbcdb8dbb45") format("woff");
   font-weight: 700;
   font-display: swap;
 }
