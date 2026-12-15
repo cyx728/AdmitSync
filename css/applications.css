@@ -75,6 +75,7 @@
 }
 #my-applications #edit-background:hover { background: #10213bed; }
 .profile-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+#my-applications #open-admin[hidden] { display: none; }
 #my-applications .profile-actions button { background: var(--control); color: var(--ink); }
 #my-applications .profile-actions button:hover { color: var(--blue); }
 #invite-count { background: var(--action); color: white; font-size: 12px; padding: 1px 6px; border-radius: 10px; }

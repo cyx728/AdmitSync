@@ -181,6 +181,7 @@ const flynAuth = (() => {
     return result;
   }
   return { available, probe, submit, syncRequest,
+    get adminUrl() { return user?.role === "admin" ? new URL("admin/", base).href : null; },
     friends: payload => request("friends", payload),
     get phoneRegistration() { return features.phoneRegistration === true && features.phoneOtp === true; },
     get phoneOtp() { return features.phoneOtp !== false; },

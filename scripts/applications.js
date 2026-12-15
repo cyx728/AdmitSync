@@ -13,6 +13,7 @@
   let selected = "total", opened;
   const cooldowns = new Map();
   const labels = {
+    admin: ["网站管理", "Site admin"],
     applications: ["我的申请", "My applications"], edit: ["编辑个人资料", "Edit profile"], logout: ["退出登录", "Log out"],
     settings: ["账号设置", "Account settings"], editHint: ["头像、背景图、用户名和个人介绍", "Photo, background, name and bio"],
     editShort: ["编辑资料", "Edit profile"], bio: ["个人介绍（选填）", "Bio (optional)"],
@@ -275,6 +276,7 @@
 
   function render() {
     const user = flynAuth.user;
+    $("#open-admin").hidden = !flynAuth.adminUrl;
     dashboard.hidden = $("#account-settings").hidden = !user;
     $("#guest-intro").hidden = !!user;
     document.title = user ? text("applications") + " | Flyn 飞临" : admitSync.translate("flagComparisonTitle");
@@ -724,6 +726,7 @@
     };
   }
   $("#sync-now").onclick = () => flynSync.sync();
+  $("#open-admin").onclick = () => { if (flynAuth.adminUrl) location.assign(flynAuth.adminUrl); };
   window.addEventListener("flyn:auth", render);
   window.addEventListener("flyn:change", event => {
     if (event.detail === "friends" || event.detail === "ready") opened?.refreshFriends?.();

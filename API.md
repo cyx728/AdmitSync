@@ -111,6 +111,24 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 
 更改联系方式、切换主要联系方式和修改密码均要求当前密码。绑定时也可同时提交 primaryChannel。主要联系方式须已绑定。上述敏感修改会注销其他设备的会话，并作废相关的未使用验证码。
 
+### 管理员入口
+
+`user.role` 为 `user` 或 `admin`，注册和编辑接口不接受客户端授予权限。个人主页只在 `flynAuth.adminUrl` 有效时展示「网站管理」。管理台及其脚本由后端在 `/api/v1/admin/` 输出，访问时重新校验会话与管理员身份。不要将管理员界面、账号数据、发件凭证或登录密码写进静态页面。
+
+管理台仅向同源 API 请求数据，以下路径相对 `/api/v1/admin/`。未登录的接口请求返回 401，权限不足返回 403。查询条件通过 POST JSON 传递，避免在 URL 中记录联系方式。
+
+| 方法与路径 | 参数与结果 |
+| --- | --- |
+| GET overview | 本环境的用户、同步、运行资源、数据库、接口请求和发信情况 |
+| POST users | 可选 query、filter 和 page。filter 取 all、active、disabled 或 admin，每页 20 条 |
+| POST detail | userId，返回联系方式、个人资料和存储计数，记录查看操作 |
+| POST manage | action、管理员当前 password。针对普通用户的 disable、enable、revoke 另传 userId。open_registration、close_registration 控制本环境的新账号注册 |
+| GET history | 最近 100 条管理记录 |
+| POST check-mail / check-site | 传空对象。分别检查个人 Graph 发件账号授权、服务器到固定公开站点的可达性 |
+| GET / POST speed | 下载 1 MiB 或提交最多 256 KiB 的 application/octet-stream 进行测速 |
+
+暂停注册时，注册验证码及注册提交返回 `403 registration_closed`，现有用户仍可正常登录。管理接口不提供提权和删除账号操作。
+
 ### 多设备更新
 
 生产设备使用同一 HTTPS 站点和同一后端。服务端使用已授权的 Outlook.com 邮箱通过 Microsoft Graph 发信，浏览器只调用 `auth/code`。请勿在前端配置发件凭证。各设备独立登录，不复制 Cookie。测试和生产账号相互隔离。

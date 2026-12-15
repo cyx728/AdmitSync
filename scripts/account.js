@@ -33,6 +33,7 @@
     sent: ["如该联系方式可用，验证码将在 5 分钟内有效。", "If eligible, your code is valid for 5 minutes."],
     sentEmail: ["请查看邮箱和垃圾邮件文件夹，验证码 5 分钟内有效。", "Check your inbox and spam folder. The code expires in 5 minutes."],
     phone_registration_disabled: ["暂时仅支持邮箱注册。", "Please register with email for now."],
+    registration_closed: ["目前暂停新账号注册，已有账号可正常登录。", "Registration is paused. Existing accounts can still sign in."],
     sms_unavailable: ["短信验证暂不可用，请使用邮箱。", "SMS is unavailable. Please use email."],
     sentTest: ["请查看后端控制台，验证码 5 分钟内有效。若没有新验证码，请核对账号和操作。", "Check the server console. Codes last 5 minutes. If no code appears, check the account and action."],
     password: ["密码", "Password"], newPassword: ["新密码", "New password"], confirm: ["确认密码", "Confirm password"],
