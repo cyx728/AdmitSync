@@ -1,3 +1,7 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "Microsoft YaHei", sans-serif;
+}
+
 .account-page {
   flex: 1;
   display: grid;

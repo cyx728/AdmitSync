@@ -2,18 +2,25 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 
 const read = file => fs.readFileSync(path.join(__dirname, "..", file));
 
-test("homepage subsets ship both webfont formats, with WOFF2 first", () => {
-  const css = read("css/home.css").toString();
+test("home and sign-in share versioned font subsets, with WOFF2 first", () => {
+  for (const page of ["index.html", "pages/verification.html"]) {
+    assert.match(read(page).toString(), /css\/entry-fonts\.css\?v=/);
+  }
+  assert.match(read("css/account.css").toString(), /"PuHuiTi Home"/);
   for (const name of ["400", "500", "700", "pins"]) {
+    const css = read(name === "pins" ? "css/home.css" : "css/entry-fonts.css").toString();
     const stem = "assets/fonts/home-" + name;
-    const preferred = css.indexOf(stem + '.woff2"');
-    const fallback = css.indexOf(stem + '.woff"');
+    const preferred = css.indexOf(stem + ".woff2?");
+    const fallback = css.indexOf(stem + ".woff?");
     assert.ok(preferred >= 0 && fallback > preferred && fallback < css.indexOf("}", preferred));
     for (const [ext, signature] of [["woff2", "wOF2"], ["woff", "wOFF"]]) {
       const font = read(stem + "." + ext);
+      const hash = createHash("sha256").update(font).digest("hex").slice(0, 12);
+      assert.ok(css.includes(stem + "." + ext + "?v=" + hash));
       assert.equal(font.toString("ascii", 0, 4), signature);
       assert.equal(font.readUInt32BE(8), font.length);
     }

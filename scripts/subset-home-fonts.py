@@ -1,5 +1,7 @@
-"""Rebuild the home page webfonts with fonttools and brotli."""
+"""Rebuild the shared home and sign-in webfonts with fonttools and brotli."""
+import hashlib
 import json
+import re
 from pathlib import Path
 
 from fontTools import subset
@@ -7,7 +9,9 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "assets/fonts"
-SOURCES = ("index.html", "scripts/main.js", "scripts/home.js", "scripts/tilt.js",
+SOURCES = ("index.html", "pages/verification.html", "scripts/account.js",
+           "scripts/site-search.js", "scripts/daylight.js", "scripts/auth-client.js",
+           "scripts/main.js", "scripts/home.js", "scripts/tilt.js",
            "scripts/countdowns.js", "css/home.css", "css/countdowns.css")
 # The original faces remain the final fallback for new data and older pins.
 characters = set(range(32, 127)) | {0xA0, 0x2026, 0x2212}
@@ -31,6 +35,14 @@ def export(label, face, repertoire):
         font.save(output)
         with TTFont(output) as saved:
             assert available <= saved.getBestCmap().keys()
+        digest = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+        sheet = ROOT / "css" / ("home.css" if label == "pins" else "entry-fonts.css")
+        css = sheet.read_text(encoding="utf-8")
+        pattern = re.escape(output.name) + r'(?:\?v=[0-9a-f]{12})?(?=")'
+        updated, count = re.subn(pattern, output.name + "?v=" + digest, css)
+        assert count == 1, output.name
+        if updated != css:
+            sheet.write_text(updated, encoding="utf-8", newline="\n")
         print(output.name, len(available), output.stat().st_size)
 
 

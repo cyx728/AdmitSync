@@ -1,30 +1,9 @@
 /* Loaded only by index.html. The page keeps native scrolling and hash navigation. */
 /* Keep the full Alibaba family below for dynamic titles and future copy. */
 @font-face {
-  font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-400.woff2") format("woff2"),
-       url("../assets/fonts/home-400.woff") format("woff");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-500.woff2") format("woff2"),
-       url("../assets/fonts/home-500.woff") format("woff");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "PuHuiTi Home";
-  src: url("../assets/fonts/home-700.woff2") format("woff2"),
-       url("../assets/fonts/home-700.woff") format("woff");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
   font-family: "PuHuiTi Pins";
-  src: url("../assets/fonts/home-pins.woff2") format("woff2"),
-       url("../assets/fonts/home-pins.woff") format("woff");
+  src: url("../assets/fonts/home-pins.woff2?v=162ec86a0ac6") format("woff2"),
+       url("../assets/fonts/home-pins.woff?v=12c109ad0ae7") format("woff");
   font-weight: 700;
   font-display: swap;
 }

@@ -1,0 +1,22 @@
+/* Shared subsets keep full CJK fonts off the critical path to sign-in. */
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-400.woff2?v=81041d54c86b") format("woff2"),
+       url("../assets/fonts/home-400.woff?v=da8498dae0f3") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-500.woff2?v=ffdb3c01cc5e") format("woff2"),
+       url("../assets/fonts/home-500.woff?v=b67cdcdc43c2") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PuHuiTi Home";
+  src: url("../assets/fonts/home-700.woff2?v=6a5809d936a9") format("woff2"),
+       url("../assets/fonts/home-700.woff?v=6334b107a1fd") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
