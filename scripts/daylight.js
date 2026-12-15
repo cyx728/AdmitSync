@@ -67,8 +67,11 @@
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) restore(); });
   window.addEventListener("admitsync:language", sync);
-  document.addEventListener("DOMContentLoaded", () => {
+  // Build the header as soon as parsing ends, before deferred page modules
+  // and their dependencies can delay DOMContentLoaded.
+  function mountTools() {
     restore();
+    if (group) return;
     const locale = document.querySelector(".mast .locale");
     const tools = document.createElement("div");
     tools.className = "mast-tools";
@@ -103,5 +106,7 @@
     locale.before(tools);
     tools.append(group, locale);
     sync();
-  });
+  }
+  document.addEventListener("readystatechange", mountTools, { once: true });
+  document.addEventListener("DOMContentLoaded", mountTools, { once: true });
 })();

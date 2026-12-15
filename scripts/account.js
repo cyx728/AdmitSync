@@ -6,6 +6,7 @@
   const fields = form.elements;
   const heading = $("#account-heading");
   const feedback = $("#feedback");
+  const retry = $("#retry-connection");
   const submit = $(".account-primary");
   const file = $("#avatar-file");
   const preview = $("#avatar-preview");
@@ -16,6 +17,7 @@
     home: ["返回首页", "Back to home"], journey: ["你的申请旅程，从这里起飞。", "Your application journey starts here."],
     test: ["测试环境", "Test mode"], testHint: ["测试验证码仅显示在后端控制台。", "Look for your test code in the server console."],
     connecting: ["正在连接 Flyn…", "Connecting to Flyn…"],
+    retry: ["重新连接", "Reconnect"],
     offline: ["账号服务暂不可用，仍可浏览全部申请信息。", "Accounts are unavailable. You can still explore all programs."],
     login: ["欢迎回来", "Welcome back"], register: ["创建账号", "Create account"],
     reset: ["重置密码", "Reset password"],
@@ -117,6 +119,7 @@
     document.querySelectorAll("[data-copy]").forEach(node => node.textContent = text(node.dataset.copy));
     $(".connection").hidden = flynAuth.available();
     $(".account-panel").hidden = !flynAuth.available();
+    retry.hidden = !flynAuth.showEntry() || flynAuth.environment !== "offline";
     $("#connection-text").textContent = text(flynAuth.environment === "pending" ? "connecting" : "offline");
     document.title = flynAuth.available() ? text(page) + " | Flyn 飞临" : "Flyn 飞临";
     if (!flynAuth.available()) return;
@@ -302,6 +305,12 @@
       busy = false;
       refreshButtons();
     }
+  });
+  retry.addEventListener("click", async () => {
+    retry.disabled = true;
+    $("#connection-text").textContent = text("connecting");
+    try { await flynAuth.probe(); }
+    finally { retry.disabled = false; render(); }
   });
   window.addEventListener("hashchange", () => { navigate(); heading.focus(); });
   window.addEventListener("flyn:auth", navigate);

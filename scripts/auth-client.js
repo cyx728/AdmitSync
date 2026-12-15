@@ -7,7 +7,8 @@ const flynAuth = (() => {
   const local = loopback && location.protocol === "http:";
   // A Pages preview cannot host a dynamic API. Never probe a visitor's
   // loopback address from a public site or accept endpoints from the URL.
-  const enabled = local || (location.protocol === "https:" && !location.hostname.endsWith(".github.io"));
+  const hosted = location.protocol === "https:" && !location.hostname.endsWith(".github.io");
+  const enabled = local || hosted;
   const bundled = document.querySelector('meta[name="flyn-local-api"][content="same-origin"]');
   const base = new URL("/api/v1/", local && !bundled ? "http://" + location.hostname + ":8787" : root);
   const link = document.createElement("a");
@@ -19,7 +20,7 @@ const flynAuth = (() => {
   icon.setAttribute("viewBox", "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
   icon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>';
-  let environment = "pending", user = null, pending, timer, revision = 0;
+  let environment = "pending", user = null, pending, timer, revision = 0, failures = 0;
   let features = {};
   let events, watching;
 
@@ -31,7 +32,7 @@ const flynAuth = (() => {
     if (nav) nav.hidden = Boolean(user);
     link.title = label;
     link.setAttribute("aria-label", label);
-    link.hidden = !available();
+    link.hidden = !showEntry();
     if (user) avatar.src = user.avatar;
     else avatar.removeAttribute("src");
     link.replaceChildren(user ? avatar : icon);
@@ -39,6 +40,12 @@ const flynAuth = (() => {
 
   function available() {
     return environment === "test" || environment === "production";
+  }
+
+  // The sign-in route must stay reachable while an HTTPS session is being
+  // checked. Forms, session data and admin controls still require a valid API.
+  function showEntry() {
+    return hosted || available();
   }
 
   function stopWatching() {
@@ -87,9 +94,11 @@ const flynAuth = (() => {
 
   async function request(path, body) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), path === "auth/code" ? 30000 : body ? 15000 : 3000);
+    const discovery = path === "health" || path === "me" || path.startsWith("me?");
+    const timeout = setTimeout(() => controller.abort(), path === "auth/code" ? 30000 : body || discovery ? 15000 : 3000);
     try {
       const response = await fetch(new URL(path, base), {
+        ...(discovery && { priority: "high" }),
         ...(body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
         credentials: "include", cache: "no-store", redirect: "error", signal: controller.signal,
       });
@@ -121,12 +130,15 @@ const flynAuth = (() => {
         // Another tab may have signed into an account at the same revision.
         if (!state || state.userId) state = await request("me");
         if (state.user !== null && !state.user?.id) throw new Error("unavailable");
+        failures = 0;
         if (revision === starting) update(health.environment, state.user, health.features ?? {});
       } catch {
+        failures = Math.min(failures + 1, 5);
         if (revision === starting) update("offline", null);
       } finally {
         pending = null;
-        if (!document.hidden) timer = setTimeout(probe, available() ? 30000 : local ? 8000 : 60000);
+        const retry = local ? 8000 : Math.min(30000, 1000 * 2 ** failures);
+        if (!document.hidden) timer = setTimeout(probe, available() ? 30000 : retry);
       }
     })();
     return pending;
@@ -150,11 +162,12 @@ const flynAuth = (() => {
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelector(".mast-tools")?.append(link);
-    paint();
-    probe();
-  });
+  // This script is deferred. Start before the heavier page modules finish,
+  // but let flynAuth be assigned before the first auth event can fire.
+  document.querySelector(".mast-tools")?.append(link);
+  html.dataset.backend = environment;
+  paint();
+  queueMicrotask(probe);
   document.addEventListener("visibilitychange", () => {
     watch();
     if (document.hidden) clearTimeout(timer);
@@ -180,7 +193,7 @@ const flynAuth = (() => {
     }
     return result;
   }
-  return { available, probe, submit, syncRequest,
+  return { available, showEntry, probe, submit, syncRequest,
     get adminUrl() { return user?.role === "admin" ? new URL("admin/", base).href : null; },
     friends: payload => request("friends", payload),
     get phoneRegistration() { return features.phoneRegistration === true && features.phoneOtp === true; },

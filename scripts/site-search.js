@@ -47,7 +47,7 @@
   }));
 
   function quickLinks() {
-    if (!flynAuth.available()) return entries;
+    if (!flynAuth.showEntry()) return entries;
     if (flynAuth.user) return entries.map((item, index) => pages[index] !== "navFlags" ? item : {
       ...item, title: () => message("我的申请", "My applications"),
       names: [...item.names, ...terms(["我的申请", "My applications", "账号设置", "My account"])],

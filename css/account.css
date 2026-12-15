@@ -19,6 +19,7 @@
 .account-page :is(a, button):enabled:hover, .account-page a:hover { text-decoration: underline; }
 .connection { text-align: center; color: var(--muted); }
 .connection p { margin-bottom: 16px; }
+.connection button { margin-inline-end: 18px; }
 .account-panel {
   width: min(100%, 996px);
   display: grid;

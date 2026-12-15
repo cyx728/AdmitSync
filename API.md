@@ -1,6 +1,6 @@
 # Flyn 账号与申请同步 API 交接
 
-账号功能是可选模块。访客仍可在浏览器本地标记项目、固定倒计时和保存偏好。登录后，连接同一后端的设备可共享账号资料和申请数据。生产 IP 和域名暂留空。
+账号功能是可选模块。访客仍可在浏览器本地标记项目、固定倒计时和保存偏好。登录后，连接同一后端的设备可共享账号资料和申请数据。前端使用当前站点的地址，无需写入生产 IP 或域名。
 
 ## 页面如何判断环境
 
@@ -10,14 +10,16 @@
 | --- | --- | --- |
 | 双击前端 start 脚本，在本地 HTTP 打开 | 当前本地主机的 8787 端口下的 `/api/v1/` | 使用相同的 127.0.0.1 或 localhost 主机名，支持不同预览端口 |
 | 从本地后端直接打开前端 | `/api/v1/` | 默认端口 8787。自定义端口的内置预览会在返回的 HTML 标注同源 API |
-| 未来的生产 HTTPS 站点 | 同源 `/api/v1/` | 站点代理该路径，保留 Host。仅接受 production。当前未指定任何生产 IP 或域名 |
+| 生产 HTTPS 站点 | 同源 `/api/v1/` | 站点代理该路径，保留 Host。仅接受 production |
 | GitHub Pages、file 协议、其他非本地 HTTP | 不发请求 | 隐藏账号入口和账号搜索结果，保留静态浏览 |
 
-页面首先调用 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，且环境为 test 或 production。随后请求 `GET me`。两者通过后才显示账号功能。单次探测请求超时为 3 秒。网络错误或响应不符合约定时，表单会隐藏，直接访问账号页也只显示返回首页的提示。
+HTTPS 站点在导航栏就绪后即显示登录入口和账号搜索结果。GitHub Pages 仍隐藏入口，本地预览在后端可用后显示入口。入口可见性由 `flynAuth.showEntry()` 判断，实际连接状态由 `flynAuth.available()` 判断。
+
+页面先请求 `GET health`，要求 `service` 为 flyn、`version` 为数字 1，并核对运行环境。随后请求 `GET me`。两次检查各有 15 秒的超时时间，均通过后才显示登录、注册或重置密码表单。网络中断时，HTTPS 账号页可点击「重新连接」，不需要刷新整个页面。
 
 从 health.features 读取渠道能力。phoneRegistration 默认为 false，注册页仅显示邮箱。phoneOtp 控制已注册用户的手机验证码登录、找回和绑定。emailDelivery 为 console、outlook、graph 或 gateway，只有 console 邮件验证码在本机控制台显示。测试环境启用 outlook 或 graph 后也会真实发信。通过 `flynAuth.consoleCode(channel)` 选择取码提示。Graph 只由后端调用，前端不接触发件账号和授权凭据。请求成功仅表示受理，邮件可能延迟到达。
 
-在控制台可用 `document.documentElement.dataset.backend` 查看 pending、offline、test 或 production。页面可见时，已连接每 30 秒复查，本地离线每 8 秒重试，HTTPS 离线每 60 秒重试。恢复网络、切回标签页也会触发检查。
+在控制台可用 `document.documentElement.dataset.backend` 查看 pending、offline、test 或 production。页面可见时，已连接每 30 秒复查，本地离线每 8 秒重试。HTTPS 首次失败后 2 秒自动重试，后续间隔依次为 4、8、16 秒，最长 30 秒。恢复网络、切回标签页也会触发检查。
 
 ## 浏览器调用
 
@@ -25,7 +27,7 @@
 
 ```js
 function updateAccountEntry() {
-  entry.hidden = !flynAuth.available();
+  entry.hidden = !flynAuth.showEntry();
   entry.textContent = flynAuth.user?.username ?? admitSync.translate("login");
 }
 window.addEventListener("flyn:auth", updateAccountEntry);
