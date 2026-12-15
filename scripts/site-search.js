@@ -29,7 +29,7 @@
   const terms = values => values.flatMap(value => typeof value === "string" ? value : Object.values(value))
     .map(label => label.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim());
   const labels = key => [admitSync.translate(key, "zh-CN"), admitSync.translate(key, "en-US")];
-  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navCourses", "navFlags", "navCases", "campusMap", "about", "home"];
+  const pages = ["navUs", "navHk", "navUk", "navOther", "navSummer", "navCourses", "navFlags", "navCases", "campusMap", "community", "about", "home"];
   const regions = { us: "navUs", hk: "navHk", uk: "navUk", overseas: "navOther" };
   const paths = { home: "index.html", login: "pages/verification.html", about: "pages/about.html" };
   for (const link of mast.querySelectorAll("#main-nav a")) {
@@ -37,6 +37,7 @@
   }
   const pageTags = {
     home: ["首页", "flyn", "飞临"],
+    community: ["联系我们", "支持我们", "微信", "公众号", "收款码", "contact", "support", "wechat", "flyn public outlook com"],
     navCourses: ["大学学分", "ap", "ap credit", "课程兑换", "大学课程", "university courses", "抵学分"],
     navCases: ["真实录取案例", "申请材料", "admission profiles", "college results"],
   };
