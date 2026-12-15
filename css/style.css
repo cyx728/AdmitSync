@@ -52,6 +52,12 @@
   font-synthesis: none;
 }
 
+/* Decide before page-specific sheets arrive. A cached base sheet can
+   otherwise start full CJK downloads during navigation to sign-in. */
+html.entry-page {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PuHuiTi Home", "Microsoft YaHei", sans-serif;
+}
+
 html[data-time="sunset"] {
   --background: #faf1eb;
   --surface: #fffaf6;

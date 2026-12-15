@@ -9,8 +9,9 @@ const read = file => fs.readFileSync(path.join(__dirname, "..", file));
 test("home and sign-in share versioned font subsets, with WOFF2 first", () => {
   for (const page of ["index.html", "pages/verification.html"]) {
     assert.match(read(page).toString(), /css\/entry-fonts\.css\?v=/);
+    assert.match(read(page).toString(), /<html [^>]*class="entry-page"/);
   }
-  assert.match(read("css/account.css").toString(), /"PuHuiTi Home"/);
+  assert.match(read("css/style.css").toString(), /html\.entry-page\s*\{[^}]*"PuHuiTi Home"/);
   for (const name of ["400", "500", "700", "pins"]) {
     const css = read(name === "pins" ? "css/home.css" : "css/entry-fonts.css").toString();
     const stem = "assets/fonts/home-" + name;
