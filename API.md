@@ -49,7 +49,7 @@ updateAccountEntry();
 | GET sync | 可选查询参数 since 和 profileRevision | 200，独立比较申请和资料版本，按需返回更新 |
 | GET sync/events | 登录后用 EventSource 订阅 | 200，text/event-stream，仅推送变更通知 |
 | POST sync | userId、revision、data | 200，返回写入后的版本与快照 |
-| POST auth/code | channel、value、purpose | 200，`{"expiresIn":300,"retryAfter":60}` |
+| POST auth/code | channel、value、purpose | 200，通常为 `{"expiresIn":300,"retryAfter":60}`。第 5 封后 retryAfter 可能更长 |
 | POST auth/register | primary、username、password、confirmPassword，可选 avatar | 201，设置会话并返回 user |
 | POST auth/login | method 与下文对应字段 | 200，设置会话并返回 user |
 | POST auth/reset-password | channel、value、code、password、confirmPassword | 200，`{"ok":true}`。原会话失效，需重新登录 |
@@ -70,6 +70,7 @@ await flynAuth.submit("register", {
 
 - 当前仅允许 email 作为 primary，省略 secondary。注册时请求手机验证码，或在任一联系方式中提交手机号，都会返回 400。将来后端明确开启 phoneRegistration 且支持 phoneOtp 后，才能重新使用原来的双渠道注册。旧账号仍可以用绑定过的手机号和密码登录。
 - 验证码为六位字符串，按联系方式与用途隔离，5 分钟有效。申请新码替代旧码，单码可尝试 5 次，成功后失效。注册只向未绑定的联系方式发码，登录和重置只向已绑定的联系方式发码。接口的统一成功响应不保证已实际投递，响应体始终不含验证码。
+- 一个邮箱只能关联一个账号。服务端去除首尾空白，按小写地址比较。注册或换绑已占用的邮箱不会发送验证码，页面不会根据发信响应透露账号是否存在。
 - 用户名为 2–32 个字符，支持 Unicode 文字、数字、点、下划线、短横线，至少一个文字字符。使用 NFKC 规范化，按小写比较唯一性。密码最长 128 个 UTF-16 单元，去除首尾空白后至少 8 位，原文必须与确认值相同。
 - avatar 为可选的 JPEG、PNG、WebP 静态图 Data URL。原文件不超过 2 MiB 和 1600 万像素，服务端居中裁剪为 256 × 256 的 WebP。省略时按用户 ID 生成对称像素头像。注册 JSON 上限 2,810,000 字节，资料修改上限 9,800,000 字节，同步上限 1 MiB，其余写请求上限 8192 字节。
 
@@ -217,7 +218,9 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 | 400 | invalid_email、invalid_phone、invalid_channel、invalid_username、invalid_password、password_mismatch、invalid_avatar、invalid_code | 核对相应字段，过期或用完尝试次数后重新取码 |
 | 400 | invalid_bio、invalid_cover、invalid_revision、invalid_application_data | 检查资料长度、图片或快照字段 |
 | 400 | phone_registration_disabled、sms_unavailable | 使用邮箱注册或改用已绑定的邮箱验证 |
-| 401 | invalid_login、authentication_required | 检查当前密码或重新登录 |
+| 401 | invalid_login | 密码错误、账号不存在、账号已停用或登录验证码无效时只显示「输入有误」 |
+| 401 | authentication_required | 重新登录 |
+| 403 | invalid_login | 管理操作再次验证失败时只显示「输入有误」 |
 | 403 | account_changed | 停止当前写入，重新检测会话 |
 | 409 | sync_conflict | 读取新版本并合并重试 |
 | 409 | profile_conflict | 保留草稿，核对新资料后再提交 |
@@ -226,5 +229,9 @@ await flynAuth.submit("profile", { userId, profileRevision, password: nextPasswo
 | 413 / 415 | too_large、json_required | 缩小图片或改用 JSON |
 | 429 | rate_limited | 等待 retryAfter 秒，避免自动重复提交 |
 | 503 | delivery_failed | 邮箱客户端或网关提交失败，本次验证码已失效 |
+
+同一设备每 60 秒最多申请 1 封邮件，滚动 30 分钟内最多 5 封。注册、登录、重置、换绑和管理员权限审批共用此额度，切换账号或邮箱不会重置。通过资格校验前即预留额度，未投递和投递失败也计数。限流拒绝不占额度，也不撤销旧码。刷新页面不会让验证码失效或延长其 300 秒有效期。
+
+先请求 `GET health`，后续请求携带 Cookie。服务端用签名的 HttpOnly Cookie 区分浏览器配置，未携带有效标识时按来源 IP 限制。`health` 和管理台 `overview` 的 `emailRetryAfter` 返回该设备发信还需等待的秒数。发码时按返回的 `retryAfter` 设置倒计时，遇到 429 或 503 时还可读取 `emailRetryAfter` 区分设备限额和特定地址限额。请勿写死 60 秒。
 
 同一联系方式每个用途间隔 60 秒，所有用途合计 24 小时最多申请 20 次。同一 IP 每 10 分钟最多申请 40 次验证码，每 5 分钟最多 100 次账号写请求。同一登录标识每 5 分钟最多尝试 15 次密码登录。每个账号每 5 分钟最多 15 次敏感资料修改尝试，每分钟最多 120 次同步写入。

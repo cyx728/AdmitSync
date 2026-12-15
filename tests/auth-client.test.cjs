@@ -35,6 +35,21 @@ function load(origin, respond) {
   return { auth, link, timers, requests };
 }
 
+test("email wait is restored at discovery and a fifth request can return a longer countdown", async () => {
+  const {auth} = load("https://flyn.example/", path => {
+    if (path.endsWith("/health")) return {...health, emailRetryAfter:23};
+    if (path.endsWith("/me")) return {user:null};
+    return {expiresIn:300, retryAfter:1560};
+  });
+  await tick();
+  const initial = auth.emailUntil;
+  assert.ok(initial > Date.now() + 21000);
+  await auth.submit("code", {channel:"phone"});
+  assert.equal(auth.emailUntil, initial);
+  await auth.submit("code", {channel:"email"});
+  assert.ok(auth.emailUntil > Date.now() + 1558000);
+});
+
 test("HTTPS navigation is usable before discovery, but the session waits for both responses", async () => {
   let resolveMe;
   const me = new Promise(resolve => { resolveMe = resolve; });

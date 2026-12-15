@@ -161,6 +161,9 @@ const flynAuth = (() => {
     window.dispatchEvent(new Event("flyn:auth"));
   }
 
+  // Device-wide email cooldown comes from the server, including on reload.
+  // Per-address and SMS cooldowns stay on their respective forms.
+  let emailUntil = 0;
   async function request(path, body) {
     const controller = new AbortController();
     const discovery = path === "health" || path === "me" || path.startsWith("me?");
@@ -172,6 +175,9 @@ const flynAuth = (() => {
         credentials: "include", cache: "no-store", redirect: "error", signal: controller.signal,
       });
       const data = await response.json();
+      const wait = path === "auth/code" && body?.channel === "email" && response.ok
+        ? data.retryAfter : data.emailRetryAfter;
+      if (Number.isFinite(wait) && wait > 0) emailUntil = Math.max(emailUntil, Date.now() + wait * 1000);
       if (!response.ok) throw Object.assign(new Error(data.error), { retryAfter: data.retryAfter });
       return data;
     } finally {
@@ -263,6 +269,7 @@ const flynAuth = (() => {
     return result;
   }
   return { available, showEntry, probe, submit, syncRequest,
+    get emailUntil() { return emailUntil; },
     get adminUrl() { return user?.role === "admin" ? new URL("admin/", base).href : null; },
     friends: payload => request("friends", payload),
     get phoneRegistration() { return features.phoneRegistration === true && features.phoneOtp === true; },

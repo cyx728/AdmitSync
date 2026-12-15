@@ -34,6 +34,8 @@
     code: ["6 位验证码", "6-digit code"], send: ["获取验证码", "Send code"], sending: ["发送中…", "Sending…"],
     sent: ["如该联系方式可用，验证码将在 5 分钟内有效。", "If eligible, your code is valid for 5 minutes."],
     sentEmail: ["请查看邮箱和垃圾邮件文件夹，验证码 5 分钟内有效。", "Check your inbox and spam folder. The code expires in 5 minutes."],
+    emailLimits: ["每台设备每分钟可申请 1 封，30 分钟内最多 5 封。验证码 5 分钟有效，重新获取后旧码失效。", "Each device can request 1 email per minute and up to 5 in 30 minutes. Codes last 5 minutes. A new code replaces the previous one."],
+    uniqueEmail: ["每个邮箱只能注册一个账号。", "Each email can be used for one account."],
     phone_registration_disabled: ["暂时仅支持邮箱注册。", "Please register with email for now."],
     registration_closed: ["目前暂停新账号注册，已有账号可正常登录。", "Registration is paused. Existing accounts can still sign in."],
     sms_unavailable: ["短信验证暂不可用，请使用邮箱。", "SMS is unavailable. Please use email."],
@@ -48,7 +50,7 @@
     invalid_phone: ["请输入有效的手机号，海外号码请包含国家区号。", "Enter a valid phone number including the country code."],
     invalid_username: ["用户名需为 2–32 位，包含文字，可用数字、点、下划线和短横线。", "Use 2–32 letters, numbers, dots, underscores or hyphens, including at least one letter."],
     invalid_code: ["验证码有误或已过期，请核对联系方式和验证码。", "Incorrect or expired code. Check the contact and code."],
-    invalid_login: ["账号或密码有误，请重试。", "Incorrect account or password."],
+    invalid_login: ["输入有误", "Invalid input"],
     invalid_password: ["密码需为 8–128 位，首尾空格不计入最短长度。", "Use 8–128 characters, with at least 8 excluding outer spaces."],
     password_mismatch: ["两次输入的密码不一致。", "Passwords do not match."],
     invalid_avatar: ["请使用 2 MB 以内的 JPG、PNG 或 WebP 静态图片。", "Use a still JPG, PNG or WebP up to 2 MB."],
@@ -90,9 +92,12 @@
   function refreshButtons() {
     for (const group of contacts) {
       const button = group.querySelector("button");
-      const remaining = Math.ceil(((cooldowns.get(cooldownKey(group)) || 0) - Date.now()) / 1000);
+      const until = Math.max(cooldowns.get(cooldownKey(group)) || 0, group.dataset.channel === "email" ? flynAuth.emailUntil : 0);
+      const remaining = Math.ceil((until - Date.now()) / 1000);
       button.disabled = busy || remaining > 0;
-      button.textContent = button.dataset.wait ? text("sending") : remaining > 0 ? remaining + " s" : text("send");
+      const label = remaining >= 60 ? Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0") : remaining + " s";
+      const next = button.dataset.wait ? text("sending") : remaining > 0 ? label : text("send");
+      if (button.textContent !== next) button.textContent = next;
     }
     submit.disabled = busy;
     submit.textContent = busy ? text("submitting") : text(page === "login" ? "signIn" : page);
@@ -135,6 +140,8 @@
     }
     $(".test-label").hidden = !testing;
     $("#test-hint").hidden = !flynAuth.consoleCode(channel) && !(register && extra && flynAuth.consoleCode(opposite()));
+    $("#email-limits").hidden = channel !== "email" && !(register && extra);
+    $("#unique-email").hidden = !register;
     $("#switch-channel").hidden = !allowPhone;
     form.hidden = false;
     $("#methods").hidden = !login;
@@ -300,7 +307,9 @@
       if (action === "reset") message("changed");
       heading.focus();
     } catch (error) {
-      message(error.message, true);
+      const invalid = action === "login" && /^invalid_/.test(error.message) ||
+        action === "reset" && error.message === "invalid_code";
+      message(invalid ? "invalid_login" : error.message, true);
     } finally {
       busy = false;
       refreshButtons();
@@ -316,7 +325,7 @@
   window.addEventListener("flyn:auth", navigate);
   window.addEventListener("admitsync:language", render);
   setInterval(() => {
-    if (!flynAuth.available() || form.hidden || document.hidden || !cooldowns.size) return;
+    if (!flynAuth.available() || form.hidden || document.hidden || $("#contacts").hidden) return;
     for (const [key, until] of cooldowns) if (until <= Date.now()) cooldowns.delete(key);
     refreshButtons();
   }, 1000);

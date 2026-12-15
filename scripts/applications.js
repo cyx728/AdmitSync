@@ -34,7 +34,7 @@
     unfriend: ["删除好友", "Remove"], confirmRemove: ["确认删除", "Confirm removal"], keep: ["取消", "Cancel"],
     noFriends: ["还没有好友，输入用户名发送第一条申请吧。", "No friends yet. Enter a username to send a request."],
     loading: ["正在加载…", "Loading…"], retry: ["刷新", "Refresh"], requested: ["好友申请已发送。", "Request sent."],
-    unknown_username: ["未找到该用户名，请核对后重试。", "Username not found. Check the spelling."],
+    unknown_username: ["输入有误", "Invalid input"],
     self_request: ["不能添加自己为好友。", "You can’t add yourself."],
     already_connected: ["已是好友或已有待处理的申请。", "Already friends or a request is pending."],
     friend_changed: ["好友状态已变化，请刷新列表。", "Friend status changed. Refresh the list."],
@@ -76,7 +76,7 @@
     revoke: ["保存后，其他设备需要重新登录。", "Saving signs you out on other devices."],
     save: ["保存更改", "Save changes"], saved: ["账号信息已更新。", "Account updated."], close: ["关闭", "Close"],
     invalid_username: ["用户名需为 2–32 位，至少含一个汉字或字母。", "Use 2–32 characters including a letter."],
-    invalid_login: ["当前密码不正确。", "Incorrect current password."],
+    invalid_login: ["输入有误", "Invalid input"],
     invalid_code: ["新联系方式的验证码错误或已过期。", "Invalid or expired code."],
     invalid_password: ["密码需为 8–128 位。", "Use 8–128 characters."],
     password_mismatch: ["两次输入的密码不一致。", "Passwords do not match."],
@@ -592,10 +592,13 @@
     let waiting = false;
     const address = () => channel + ":" + fields.value.value.trim().toLowerCase();
     function update() {
-      const seconds = Math.ceil(((cooldowns.get(address()) || 0) - Date.now()) / 1000);
+      const until = Math.max(cooldowns.get(address()) || 0, channel === "email" ? flynAuth.emailUntil : 0);
+      const seconds = Math.ceil((until - Date.now()) / 1000);
       send.disabled = waiting || seconds > 0;
-      send.textContent = seconds > 0 ? seconds + " s" : text("send");
+      send.textContent = seconds >= 60 ? Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0")
+        : seconds > 0 ? seconds + " s" : text("send");
     }
+    update();
     const timer = setInterval(update, 1000);
     panel.addEventListener("close", () => clearInterval(timer));
     fields.value.oninput = () => { fields.code.value = ""; hint.textContent = ""; update(); };
